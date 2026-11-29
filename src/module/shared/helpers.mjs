@@ -8,6 +8,25 @@
 export const t = (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key));
 
 /**
+ * Escapes text for use inside HTML. Use on any name or other user-editable text placed in dialog
+ * or chat HTML, since players control their characters' and items' names.
+ *
+ * @param {*} value - Text to escape; null and undefined become "".
+ * @returns {string}
+ */
+export const esc = (value) => foundry.utils.escapeHTML(String(value ?? ""));
+
+/**
+ * Like {@link t}, but escapes the substitution data, for output that goes into HTML.
+ *
+ * @param {string} key - i18n key.
+ * @param {object} [data] - format() substitution data.
+ * @returns {string}
+ */
+export const tHTML = (key, data) =>
+	t(key, data && Object.fromEntries(Object.entries(data).map(([k, v]) => [k, esc(v)])));
+
+/**
  * Measure distance between two points using the v13+ measurePath API,
  * falling back to the legacy measureDistance method on older grids.
  * Returns Number.POSITIVE_INFINITY when no grid measurement is available.
@@ -580,17 +599,25 @@ const activeOwner = (actor) =>
  * Asks the current user whether to use an item, and spends a use of it (and the actor's reaction,
  * when asked and in combat) if they agree.
  *
+ * The prompt is sent as an i18n key plus substitution data, never as HTML, and the data is escaped
+ * here, so a relayed request can't put markup or script into the dialog.
+ *
  * @param {string} itemUuid - UUID of the item being offered.
- * @param {string} content - Prompt text.
+ * @param {string} key - i18n key of the prompt; must be one of this module's.
+ * @param {object} data - Substitution data for the prompt.
  * @param {boolean} reaction - Whether using the item spends the actor's reaction.
  * @returns {Promise<boolean>} Whether the item was used.
  */
-async function applyOfferItemUse(itemUuid, content, reaction) {
-	const item = await fromUuid(itemUuid).catch(() => null);
-	if (!(item?.system.uses?.value > 0)) return false;
+async function applyOfferItemUse(itemUuid, key, data, reaction) {
+	if (!activeSender(this?.socketdata)) return false;
+	if (typeof key !== "string" || !key.startsWith("elkan5e.")) return false;
+	const item = typeof itemUuid === "string" ? await fromUuid(itemUuid).catch(() => null) : null;
+	if (item?.documentName !== "Item" || !item.isOwner) return false;
+	if (!(item.system.uses?.value > 0)) return false;
+	const values = data && typeof data === "object" ? data : {};
 	const confirmed = await foundry.applications.api.DialogV2.confirm({
 		window: { title: item.name },
-		content: `<p>${content}</p>`,
+		content: `<p>${tHTML(key, values)}</p>`,
 		rejectClose: false,
 		modal: true,
 	});
@@ -605,19 +632,20 @@ async function applyOfferItemUse(itemUuid, content, reaction) {
  * client when it isn't this one.
  *
  * @param {Item} item - Item being offered.
- * @param {string} content - Prompt text.
+ * @param {string} key - i18n key of the prompt.
+ * @param {object} [data] - Substitution data for the prompt; escaped before display.
  * @param {object} [options]
  * @param {boolean} [options.reaction] - Whether using the item spends the actor's reaction.
  * @returns {Promise<boolean>} Whether the item was used.
  */
-export async function offerItemUse(item, content, { reaction = false } = {}) {
+export async function offerItemUse(item, key, data = {}, { reaction = false } = {}) {
 	const actor = item?.actor;
 	if (!actor) return false;
 	const user = activeOwner(actor);
 	if (!user) return false;
-	if (user.isSelf) return applyOfferItemUse(item.uuid, content, reaction);
+	if (user.isSelf) return applyOfferItemUse(item.uuid, key, data, reaction);
 	if (!elkan5eSocket) return false;
-	return elkan5eSocket.executeAsUser("offerItemUse", user.id, item.uuid, content, reaction);
+	return elkan5eSocket.executeAsUser("offerItemUse", user.id, item.uuid, key, data, reaction);
 }
 
 /**
@@ -629,7 +657,11 @@ export async function offerItemUse(item, content, { reaction = false } = {}) {
  * @returns {Promise<void>}
  */
 async function applyPlanTeleport(tokenUuid, maxDistance, action = "blink") {
-	const tokenDoc = await fromUuid(tokenUuid).catch(() => null);
+	if (!activeSender(this?.socketdata)) return;
+	if (!["blink", "displace"].includes(action) || !Number.isFinite(maxDistance)) return;
+	const tokenDoc =
+		typeof tokenUuid === "string" ? await fromUuid(tokenUuid).catch(() => null) : null;
+	if (tokenDoc?.documentName !== "Token" || !tokenDoc.isOwner) return;
 	const token = tokenDoc?.object;
 	if (!token?.planMovement) return;
 	const plan = await token.planMovement({
@@ -684,22 +716,59 @@ const RELAYED_ACTOR_FIELDS = new Set([
 const RELAYED_UPDATE_OPTIONS = new Set(["elkan5eSpiritLink"]);
 
 /**
+ * The user who sent a relayed socket request, or true when the handler is running locally.
+ * Returns null (after a warning) when the sender isn't an active user.
+ *
+ * @param {object|undefined} socketdata - socketlib caller data; undefined when run locally.
+ * @returns {User|true|null}
+ */
+function activeSender(socketdata) {
+	if (!socketdata) return true;
+	const user = game.users.get(socketdata.userId);
+	if (user?.active) return user;
+	console.warn("Elkan 5e | Refused a relayed request from an unknown user.");
+	return null;
+}
+
+/**
+ * Whether a document lives on the scene a user is viewing. Relayed requests are limited to
+ * the sender's own scene, so a player can't reach into other scenes.
+ *
+ * @param {User} user - Requesting user.
+ * @param {Scene|null|undefined} scene - Scene the document is on.
+ * @returns {boolean}
+ */
+const onSendersScene = (user, scene) =>
+	!!scene && scene.id === (user.viewedScene ?? game.scenes.active?.id);
+
+/**
  * Resolves the actor a GM-side handler acts on. Requests relayed over the socket must come from
- * an active user and name an Actor; any other document type is refused.
+ * an active user and name an Actor that the sender owns or that has a token on the scene the
+ * sender is viewing; anything else is refused.
  *
  * @param {object|undefined} socketdata - socketlib caller data; undefined when run locally.
  * @param {string} actorUuid - UUID of the actor.
  * @returns {Promise<Actor|null>}
  */
 async function relayedActor(socketdata, actorUuid) {
-	if (socketdata && !game.users.get(socketdata.userId)?.active) {
-		console.warn("Elkan 5e | Refused a relayed request from an unknown user.");
+	const sender = activeSender(socketdata);
+	if (!sender) return null;
+	const doc = typeof actorUuid === "string" ? await fromUuid(actorUuid).catch(() => null) : null;
+	if (doc?.documentName !== "Actor") {
+		if (socketdata)
+			console.warn(`Elkan 5e | Refused a relayed request for non-actor ${actorUuid}.`);
 		return null;
 	}
-	const doc = typeof actorUuid === "string" ? await fromUuid(actorUuid).catch(() => null) : null;
-	if (doc?.documentName === "Actor") return doc;
-	if (socketdata)
-		console.warn(`Elkan 5e | Refused a relayed request for non-actor ${actorUuid}.`);
+	if (sender === true || doc.testUserPermission(sender, "OWNER")) return doc;
+	const present = doc.isToken
+		? onSendersScene(sender, doc.token?.parent)
+		: game.scenes
+				.get(sender.viewedScene ?? game.scenes.active?.id)
+				?.tokens.some((tk) => tk.actorId === doc.id && tk.actorLink);
+	if (present) return doc;
+	console.warn(
+		`Elkan 5e | Refused a relayed request for ${doc.name}, who isn't on the sender's scene.`,
+	);
 	return null;
 }
 
@@ -835,9 +904,33 @@ export function updateActorAsGM(actor, data, options = {}) {
  * @returns {Promise<void>}
  */
 async function applyActorDamage(actorUuid, damages) {
-	const actor = await relayedActor(this?.socketdata, actorUuid);
+	const socketdata = this?.socketdata;
+	const actor = await relayedActor(socketdata, actorUuid);
 	if (!actor || !Array.isArray(damages)) return;
+	if (socketdata && !damages.every(validRelayedDamage)) {
+		console.warn(`Elkan 5e | Refused relayed damage to ${actor.name}:`, damages);
+		return;
+	}
 	await actor.applyDamage(damages);
+}
+
+/**
+ * Whether one relayed damage description is a plain { value, type } with a finite, non-negative
+ * value and a known damage or healing type.
+ *
+ * @param {*} damage - Damage description from the socket.
+ * @returns {boolean}
+ */
+function validRelayedDamage(damage) {
+	if (!damage || typeof damage !== "object") return false;
+	if (Object.keys(damage).some((k) => k !== "value" && k !== "type")) return false;
+	const types = { ...CONFIG.DND5E.damageTypes, ...CONFIG.DND5E.healingTypes, healing: true };
+	return (
+		Number.isFinite(damage.value) &&
+		damage.value >= 0 &&
+		typeof damage.type === "string" &&
+		Object.hasOwn(types, damage.type)
+	);
 }
 
 /**
@@ -861,9 +954,51 @@ export function applyDamageAsGM(actor, damages) {
  * @returns {Promise<void>}
  */
 async function applyCreateEffects(actorUuid, effects) {
-	const actor = await relayedActor(this?.socketdata, actorUuid);
+	const socketdata = this?.socketdata;
+	const actor = await relayedActor(socketdata, actorUuid);
 	if (!actor || !Array.isArray(effects)) return;
+	if (socketdata && !effects.every(validRelayedEffect)) {
+		console.warn(`Elkan 5e | Refused relayed effects on ${actor.name}:`, effects);
+		return;
+	}
 	await actor.createEmbeddedDocuments("ActiveEffect", effects);
+}
+
+// Effect data a player may ask the GM to create on an actor they don't own: a named effect that
+// sets conditions, with only these change keys. Anything else (flags, macros, other changes)
+// is refused, so the relay can't be used to change arbitrary fields or trigger macros.
+const RELAYED_EFFECT_KEYS = new Set(["name", "img", "origin", "statuses", "duration", "changes"]);
+const RELAYED_EFFECT_CHANGES = new Set(["flags.midi-qol.neverTarget"]);
+
+/**
+ * Whether relayed ActiveEffect create data stays within what RELAYED_EFFECT_KEYS and
+ * RELAYED_EFFECT_CHANGES allow, with statuses limited to the game's own conditions.
+ *
+ * @param {*} effect - Effect data from the socket.
+ * @returns {boolean}
+ */
+function validRelayedEffect(effect) {
+	if (!effect || typeof effect !== "object") return false;
+	if (Object.keys(effect).some((k) => !RELAYED_EFFECT_KEYS.has(k))) return false;
+	if (typeof effect.name !== "string") return false;
+	for (const k of ["img", "origin"]) {
+		if (effect[k] != null && typeof effect[k] !== "string") return false;
+	}
+	const statusIds = new Set(CONFIG.statusEffects.map((s) => s.id));
+	if (effect.statuses != null) {
+		if (!Array.isArray(effect.statuses) || !effect.statuses.every((s) => statusIds.has(s)))
+			return false;
+	}
+	if (effect.duration != null) {
+		const { seconds, ...rest } = effect.duration;
+		if (Object.keys(rest).length || (seconds != null && !Number.isFinite(seconds)))
+			return false;
+	}
+	if (effect.changes != null) {
+		if (!Array.isArray(effect.changes)) return false;
+		if (!effect.changes.every((c) => RELAYED_EFFECT_CHANGES.has(c?.key))) return false;
+	}
+	return true;
 }
 
 /**
@@ -889,7 +1024,12 @@ export function createEffectsAsGM(actor, effects) {
  * @returns {Promise<number|null>} The roll total.
  */
 async function applyRollSkill(actorUuid, skill, advantage, flavor) {
-	const actor = await fromUuid(actorUuid).catch(() => null);
+	if (!activeSender(this?.socketdata)) return null;
+	const actor =
+		typeof actorUuid === "string" ? await fromUuid(actorUuid).catch(() => null) : null;
+	if (actor?.documentName !== "Actor" || !actor.isOwner) return null;
+	if (!Object.hasOwn(CONFIG.DND5E.skills, skill)) return null;
+	if (flavor != null && typeof flavor !== "string") flavor = undefined;
 	const rolls = await actor?.rollSkill(
 		{ skill, advantage },
 		{ configure: false },
@@ -968,16 +1108,33 @@ export const targetedActors = () =>
  * @returns {Promise<unknown>} The created/updated RegionBehavior document.
  */
 async function applyLightRegion(regionUuid, config, name = "Midi Region Light") {
-	const regionDoc = await fromUuid(regionUuid).catch(() => null);
-	if (!regionDoc) {
+	const socketdata = this?.socketdata;
+	const sender = activeSender(socketdata);
+	if (!sender) return null;
+	const regionDoc =
+		typeof regionUuid === "string" ? await fromUuid(regionUuid).catch(() => null) : null;
+	if (regionDoc?.documentName !== "Region") {
 		ui.notifications.warn("No region found to attach a light behavior.");
 		return null;
 	}
+	if (socketdata) {
+		// Relayed: only regions on the sender's scene, with plain light settings.
+		if (!onSendersScene(sender, regionDoc.parent)) {
+			console.warn(
+				`Elkan 5e | Refused a relayed light on region ${regionUuid} off the sender's scene.`,
+			);
+			return null;
+		}
+		if (!config || typeof config !== "object" || typeof name !== "string") return null;
+	}
 
+	// A relayed request may only update lights this module created, never other behaviors that
+	// happen to share the name.
 	const existingBehavior = regionDoc.behaviors.find(
 		(behavior) =>
 			behavior.type === "midi-qol.regionLight" &&
-			(behavior.getFlag("elkan5e", "createLightRegion") || behavior.name === name),
+			(behavior.getFlag("elkan5e", "createLightRegion") ||
+				(!socketdata && behavior.name === name)),
 	);
 	const behaviorId = existingBehavior?.id ?? randomString();
 

@@ -3,6 +3,7 @@ import {
 	forEachDamagedTarget,
 	markUsedThisTurn,
 	t,
+	tHTML,
 	updateActorAsGM,
 	usedThisTurn,
 } from "../shared/helpers.mjs";
@@ -167,7 +168,7 @@ export async function sneakAttack(args) {
 		if (precisionFeatures.length) {
 			choice = await DialogV2.wait({
 				window: { title: t("elkan5e.rogue.sneakAttackTitle") },
-				content: `<p>${t("elkan5e.rogue.sneakAttackContent", { target: target.name })}</p>`,
+				content: `<p>${tHTML("elkan5e.rogue.sneakAttackContent", { target: target.name })}</p>`,
 				buttons: [
 					{ label: sneakItem.name, action: "sneak", default: true },
 					...precisionFeatures.map((f) => ({ label: f.name, action: f.id })),
@@ -246,7 +247,7 @@ export async function finishingBlow(workflow) {
 
 		const confirmed = await DialogV2.confirm({
 			window: { title: t("elkan5e.rogue.finishingBlowTitle") },
-			content: `<p>${t("elkan5e.rogue.finishingBlowContent", { target: target.name, hp: remaining })}</p>`,
+			content: `<p>${tHTML("elkan5e.rogue.finishingBlowContent", { target: target.name, hp: remaining })}</p>`,
 			rejectClose: false,
 			modal: true,
 		});
@@ -282,7 +283,7 @@ export async function brutalFighting(workflow, targetToken, action) {
 	);
 	const confirmed = await DialogV2.confirm({
 		window: { title: t("elkan5e.rogue.brutalFightingTitle") },
-		content: `<p>${t("elkan5e.rogue.brutalFightingContent", { action: actionLabel, target: targetToken.actor.name })}</p>`,
+		content: `<p>${tHTML("elkan5e.rogue.brutalFightingContent", { action: actionLabel, target: targetToken.actor.name })}</p>`,
 		rejectClose: false,
 		modal: true,
 	});
