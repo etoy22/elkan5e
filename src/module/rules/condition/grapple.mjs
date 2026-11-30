@@ -1,6 +1,6 @@
 import { chooseDefenderSkill, sizeIndex } from "../../global.mjs";
 import { createClimberEffect, createGrappledEffect } from "../../shared/effect-factories.mjs";
-import { measureRangeDistance, t } from "../../shared/helpers.mjs";
+import { esc, measureRangeDistance, t, tHTML } from "../../shared/helpers.mjs";
 import { brutalFighting } from "../../classes/rogue.mjs";
 import { contestedRoll, tokenForActor } from "../../shared/midi-compat.mjs";
 
@@ -208,7 +208,7 @@ const promptDeadUngrapple = async (deadActor, links) => {
 		window: { title: t("elkan5e.grapple.deadDialog.title") },
 		content: `
 			<form>
-				<p>${t("elkan5e.grapple.deadDialog.prompt", { name: deadActor.name })}</p>
+				<p>${tHTML("elkan5e.grapple.deadDialog.prompt", { name: deadActor.name })}</p>
 				${partners.length ? `<p>${t("elkan5e.grapple.deadDialog.partners")}</p><ul>${partnerList}</ul>` : ""}
 			</form>
 		`,
@@ -268,7 +268,7 @@ const chooseGrapplesToRelease = async (grapplerActor, active) => {
 				<div class="form-group">
 					<label>
 						<input type="checkbox" name="release" value="${idx}">
-						${g.actor?.name ?? t("elkan5e.grapple.releaseDialog.target", { index: idx + 1 })}
+						${esc(g.actor?.name ?? t("elkan5e.grapple.releaseDialog.target", { index: idx + 1 }))}
 					</label>
 				</div>
 			`,

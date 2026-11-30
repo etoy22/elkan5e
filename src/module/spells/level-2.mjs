@@ -3,6 +3,7 @@ import {
 	createLightRegion,
 	deleteEffects,
 	drainedEffect,
+	esc,
 	removeStatuses,
 	updateActorAsGM,
 	withoutTokens,
@@ -292,19 +293,19 @@ export async function mirrorImage(workflow) {
 				const concentration = getMirrorImageConcentration(actor);
 				await deleteEffects(actor, [duplicateEffects[0], concentration].filter(Boolean));
 				await ChatMessage.create({
-					content: `<p><strong>${actor.name}'s</strong> final Mirror Image duplicate was destroyed — the spell ends!</p>`,
+					content: `<p><strong>${esc(actor.name)}'s</strong> final Mirror Image duplicate was destroyed — the spell ends!</p>`,
 					speaker: ChatMessage.getSpeaker({ token: speakerToken }),
 				});
 			} else {
 				await deleteEffects(actor, [duplicateEffects[0]]);
 				await ChatMessage.create({
-					content: `<p>A <strong>Mirror Image</strong> duplicate of ${actor.name} was destroyed! <em>${newCount} duplicate${newCount === 1 ? "" : "s"} remain.</em></p>`,
+					content: `<p>A <strong>Mirror Image</strong> duplicate of ${esc(actor.name)} was destroyed! <em>${newCount} duplicate${newCount === 1 ? "" : "s"} remain.</em></p>`,
 					speaker: ChatMessage.getSpeaker({ token: speakerToken }),
 				});
 			}
 		} else {
 			await ChatMessage.create({
-				content: `<p>An attack targeted a <strong>Mirror Image</strong> duplicate of ${actor.name} but missed! (AC 15)</p>`,
+				content: `<p>An attack targeted a <strong>Mirror Image</strong> duplicate of ${esc(actor.name)} but missed! (AC 15)</p>`,
 				speaker: ChatMessage.getSpeaker({ token: speakerToken }),
 			});
 		}
@@ -369,7 +370,7 @@ export async function lesserRestoration(workflow) {
 		// Build one button per present condition, plus Cancel.
 		const chosen = await foundry.applications.api.DialogV2.wait({
 			window: { title: "Lesser Restoration" },
-			content: `<p>Which condition on <strong>${actor.name}</strong> do you want to remove?</p>`,
+			content: `<p>Which condition on <strong>${esc(actor.name)}</strong> do you want to remove?</p>`,
 			buttons: [
 				...present.map((cond) => ({ label: cond.label, action: cond.id })),
 				{ label: "Cancel", action: "cancel" },
@@ -386,7 +387,7 @@ export async function lesserRestoration(workflow) {
 
 		const label = REMOVABLE.find((c) => c.id === chosen)?.label ?? chosen;
 		await ChatMessage.create({
-			content: `<p><strong>Lesser Restoration</strong> removes the <em>${label}</em> condition from <strong>${actor.name}</strong>.</p>`,
+			content: `<p><strong>Lesser Restoration</strong> removes the <em>${label}</em> condition from <strong>${esc(actor.name)}</strong>.</p>`,
 			speaker: ChatMessage.getSpeaker({ actor: workflow.actor }),
 		});
 	} catch (err) {
@@ -457,7 +458,7 @@ export async function spiritLinkUpdate(actor, updates, options) {
 		const distance = computeDistance(thisToken, partnerToken);
 		if (distance > 60) {
 			await ChatMessage.create({
-				content: `Spirit Link ends — ${actor.name} and ${partnerActor.name} are more than 60 feet apart (${distance} ft).`,
+				content: `Spirit Link ends — ${esc(actor.name)} and ${esc(partnerActor.name)} are more than 60 feet apart (${distance} ft).`,
 			});
 			await thisEffect.delete();
 			return;
@@ -472,7 +473,7 @@ export async function spiritLinkUpdate(actor, updates, options) {
 	if (newHp < oldHp && partnerToken) {
 		const damage = oldHp - newHp;
 		await ChatMessage.create({
-			content: `Spirit Link: ${damage} damage is shared from ${actor.name} to ${partnerActor.name}.`,
+			content: `Spirit Link: ${damage} damage is shared from ${esc(actor.name)} to ${esc(partnerActor.name)}.`,
 		});
 		// The partner's half can't be reduced, so it skips resistances and goes straight to hit points.
 		const hp = partnerActor.system.attributes.hp;

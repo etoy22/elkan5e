@@ -15,6 +15,12 @@
     - Lava: a creature in it takes 10d10 fire damage at the start of each of its turns.
     - Sucking Ground: a creature that enters makes a DC 10 Athletics or Acrobatics check. On a failure it is Restrained and stops moving. At the end of each of its turns the escape DC rises by 5 (shown in the effect's name), and after two turns it starts Suffocating. Escaping ends both.
 
+## Security
+
+- Requests that players send to the GM's client are now checked before the GM's client acts on them. A player can only affect actors they own or that are on the scene they're viewing, effects can only carry a name, image, origin, conditions, duration, and the "can't be targeted" change, and damage must be an amount with a known damage type. Light regions, teleports, and skill rolls requested this way are checked the same way.
+- Actor and item names are escaped in dialogs and chat messages, so a name containing HTML displays as text instead of being run as part of the page. This includes the prompt to use an item on another player's turn.
+- Updated development dependencies to fix reported vulnerabilities. This doesn't change the module in Foundry.
+
 # v14.6.0.1
 
 ## Bug Fixes

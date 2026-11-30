@@ -7,7 +7,14 @@ import {
 	SURGE_SOURCE,
 	WILD_SURGE_MAX_TABLE_LEVEL,
 } from "../shared/wild-surge.mjs";
-import { excludeTargets, markUsedThisTurn, t, usedThisTurn } from "../shared/helpers.mjs";
+import {
+	esc,
+	excludeTargets,
+	markUsedThisTurn,
+	t,
+	tHTML,
+	usedThisTurn,
+} from "../shared/helpers.mjs";
 
 /**
  * Runs wild Surge class feature automation.
@@ -419,7 +426,7 @@ export async function carefulSpell(workflow) {
 			const targetActor = targetToken?.actor;
 			const confirmed = await DialogV2.confirm({
 				window: { title: "Careful Spell" },
-				content: `<p>Protect <strong>${targetActor?.name ?? targetToken?.name}</strong> from this spell? (${chosen.length}/${maxProtect} used)</p>`,
+				content: `<p>Protect <strong>${esc(targetActor?.name ?? targetToken?.name)}</strong> from this spell? (${chosen.length}/${maxProtect} used)</p>`,
 				rejectClose: false,
 				modal: true,
 			});
@@ -477,7 +484,7 @@ export async function elementalInfusion(workflow, activity, _config, dialog) {
 		const choices = infusion.flags.elkan5e.infusionTypes;
 		const choice = await DialogV2.wait({
 			window: { title: infusion.name },
-			content: `<p>${t("elkan5e.sorcerer.infusionContent", { spell: workflow.item.name })}</p>`,
+			content: `<p>${tHTML("elkan5e.sorcerer.infusionContent", { spell: workflow.item.name })}</p>`,
 			buttons: [
 				...choices.map((type) => ({
 					action: type,
