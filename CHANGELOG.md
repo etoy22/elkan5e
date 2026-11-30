@@ -6,6 +6,10 @@
 
 - Burning deals its 1d8 fire damage at the end of the creature's turn, as written, instead of the start. It no longer asks for a save, since burning has none. Use the Quench Burning action to put it out.
 - Suffocation: when a creature stops suffocating, it loses the levels of exhaustion it gained from suffocating, as written. Before, they stayed.
+- Restored automation lost in the dnd5e 6 migration:
+    - Rage ends when you drop to 0 hit points again.
+    - Champion's Improved Critical adds an extra damage die to melee critical hits again.
+    - Empowered Evocation's Intelligence damage bonus is passive again, instead of an effect you had to apply to yourself.
 
 ## Game Rules
 
