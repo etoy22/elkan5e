@@ -19,6 +19,16 @@
     - Lava: a creature in it takes 10d10 fire damage at the start of each of its turns.
     - Sucking Ground: a creature that enters makes a DC 10 Athletics or Acrobatics check. On a failure it is Restrained and stops moving. At the end of each of its turns the escape DC rises by 5 (shown in the effect's name), and after two turns it starts Suffocating. Escaping ends both.
 
+## Creature Features
+
+- Added automation to creature features:
+    - Blood Frenzy gives advantage on melee attacks against a creature that is missing hit points.
+    - Bloodied Fury gives advantage on attacks while bloodied without needing Midi-QOL.
+    - Gnome Cunning gives advantage on Intelligence, Wisdom, and Charisma saves.
+    - Magic Resistance gives advantage on saves against spells and magical effects.
+    - Permanent Invisibility makes the creature Invisible, and Deafened Sentries makes it Deafened.
+    - Vampire Weakness: sunlight damage now targets the vampire itself, and the new Staked to the Heart effect marks it as dead. Fixed a typo in its sunlight damage message.
+
 ## Security
 
 - Requests that players send to the GM's client are now checked before the GM's client acts on them. A player can only affect actors they own or that are on the scene they're viewing, effects can only carry a name, image, origin, conditions, duration, and the "can't be targeted" change, and damage must be an amount with a known damage type. Light regions, teleports, and skill rolls requested this way are checked the same way.
