@@ -1,5 +1,13 @@
 # Changelog
 
+# v14.6.1
+
+## Security
+
+- Requests that players send to the GM's client are now checked before the GM's client acts on them. A player can only affect actors they own or that are on the scene they're viewing, effects can only carry a name, image, origin, conditions, duration, and the "can't be targeted" change, and damage must be an amount with a known damage type. Light regions, teleports, and skill rolls requested this way are checked the same way.
+- Actor and item names are escaped in dialogs and chat messages, so a name containing HTML displays as text instead of being run as part of the page. This includes the prompt to use an item on another player's turn.
+- Updated development dependencies to fix reported vulnerabilities. This doesn't change the module in Foundry.
+
 # v14.6.0.1
 
 ## Bug Fixes
