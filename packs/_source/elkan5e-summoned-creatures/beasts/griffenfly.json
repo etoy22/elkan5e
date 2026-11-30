@@ -1,6 +1,8 @@
 {
-	"name": "Riding Horse",
+	"folder": "sZp8iPulLry2FZPt",
+	"name": "Griffenfly",
 	"type": "npc",
+	"img": "icons/svg/mystery-man.svg",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -11,7 +13,7 @@
 		},
 		"abilities": {
 			"str": {
-				"value": 16,
+				"value": 6,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -34,7 +36,7 @@
 				}
 			},
 			"dex": {
-				"value": 12,
+				"value": 14,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -80,7 +82,7 @@
 				}
 			},
 			"int": {
-				"value": 2,
+				"value": 1,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -126,7 +128,7 @@
 				}
 			},
 			"cha": {
-				"value": 6,
+				"value": 4,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -409,52 +411,59 @@
 					"check": "",
 					"passive": ""
 				}
+			},
+			"engineering": {
+				"ability": "int",
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				},
+				"value": 0,
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				}
 			}
 		},
 		"tools": {},
 		"spells": {
 			"spell1": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell2": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell3": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell4": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell5": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell6": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell7": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell8": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"spell9": {
-				"value": 0,
-				"override": null
+				"value": 0
 			},
 			"pact": {
-				"value": 0,
-				"override": null
+				"value": 0
 			}
 		},
 		"attributes": {
+			"ac": {
+				"calc": "default",
+				"flat": 11
+			},
 			"init": {
 				"ability": "",
 				"roll": {
@@ -466,15 +475,16 @@
 			},
 			"movement": {
 				"speeds": {
-					"walk": 60,
+					"walk": 10,
 					"burrow": null,
 					"climb": null,
 					"fly": null,
-					"swim": null
+					"swim": 30
 				},
-				"units": null,
+				"units": "ft",
 				"hover": false,
-				"ignoredDifficultTerrain": []
+				"ignoredDifficultTerrain": [],
+				"special": ""
 			},
 			"attunement": {
 				"max": 3
@@ -489,7 +499,7 @@
 				"units": null,
 				"special": ""
 			},
-			"spellcasting": "str",
+			"spellcasting": "",
 			"exhaustion": 0,
 			"concentration": {
 				"ability": "",
@@ -503,19 +513,16 @@
 				},
 				"limit": 1
 			},
-			"ac": {
-				"flat": null,
-				"calc": "default"
-			},
+			"loyalty": {},
 			"hd": {
 				"spent": 0
 			},
 			"hp": {
 				"value": 13,
 				"max": 13,
-				"temp": null,
-				"tempmax": null,
-				"formula": "2d10 + 2"
+				"temp": 0,
+				"tempmax": 0,
+				"formula": "3d6+3"
 			},
 			"death": {
 				"roll": {
@@ -531,36 +538,29 @@
 			},
 			"spell": {
 				"level": 0
-			},
-			"loyalty": {
-				"value": null
 			}
 		},
 		"details": {
 			"biography": {
-				"value": "<p><em>Token artwork by <a href=\"https://www.forgotten-adventures.net/\" target=\"_blank\" rel=\"noopener\">Forgotten Adventures</a>.</em></p><p><em>Token artwork by <a href=\"https://www.forgotten-adventures.net/\" target=\"_blank\" rel=\"noopener\">Forgotten Adventures</a>.</em></p>",
+				"value": "",
 				"public": ""
 			},
-			"alignment": "Unaligned",
+			"alignment": "",
 			"ideal": "",
 			"bond": "",
 			"flaw": "",
 			"race": null,
 			"type": {
-				"value": "beast"
+				"value": "beast",
+				"custom": "",
+				"subtype": "",
+				"swarm": ""
 			},
-			"cr": 1,
 			"habitat": {
-				"value": [
-					{
-						"type": "grassland"
-					},
-					{
-						"type": "urban"
-					}
-				],
+				"value": [],
 				"custom": ""
 			},
+			"cr": 3,
 			"treasure": {
 				"value": []
 			}
@@ -583,25 +583,24 @@
 		"source": {
 			"revision": 1,
 			"rules": "",
-			"book": "Elkan 5e",
-			"license": ""
+			"book": "Elkan 5e"
 		},
 		"traits": {
-			"size": "lg",
+			"size": "tiny",
 			"di": {
-				"bypasses": [],
 				"value": [],
-				"custom": ""
+				"custom": "",
+				"bypasses": []
 			},
 			"dr": {
-				"bypasses": [],
 				"value": [],
-				"custom": ""
+				"custom": "",
+				"bypasses": []
 			},
 			"dv": {
-				"bypasses": [],
 				"value": [],
-				"custom": ""
+				"custom": "",
+				"bypasses": []
 			},
 			"dm": {
 				"amount": {},
@@ -618,24 +617,21 @@
 			},
 			"important": false
 		},
-		"identifier": "riding-horse"
+		"identifier": "griffenfly"
 	},
-	"img": "systems/dnd5e/tokens/beast/RidingHorse.webp",
 	"prototypeToken": {
-		"name": "Riding Horse",
+		"name": "Griffenfly Nymph",
 		"displayName": 0,
 		"actorLink": false,
-		"appendNumber": false,
-		"prependAdjective": false,
-		"width": 2,
-		"height": 2,
+		"width": 0.5,
+		"height": 0.5,
 		"texture": {
-			"src": "systems/dnd5e/tokens/beast/RidingHorse.webp",
+			"src": "icons/svg/mystery-man.svg",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 2,
-			"scaleY": 2,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -702,7 +698,6 @@
 				"texture": null
 			}
 		},
-		"randomImg": false,
 		"turnMarker": {
 			"mode": 1,
 			"animation": null,
@@ -710,72 +705,203 @@
 			"disposition": false
 		},
 		"movementAction": null,
-		"depth": 2
+		"randomImg": false,
+		"appendNumber": false,
+		"prependAdjective": false,
+		"depth": 0.5
 	},
 	"items": [
 		{
-			"_id": "mmHooves00000000",
-			"name": "Hooves",
+			"_id": "F0TRaxrMCGykUNY8",
+			"name": "Bite",
 			"type": "weapon",
+			"img": "icons/creatures/abilities/mouth-teeth-long-red.webp",
 			"system": {
+				"description": {
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]]</p></li></ul>",
+					"chat": "<p>The Cat attacks with its Claws.</p>"
+				},
+				"source": {
+					"custom": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": "",
+					"rules": "",
+					"revision": 1
+				},
+				"quantity": 1,
+				"weight": {
+					"value": 0,
+					"units": "lb"
+				},
+				"price": {
+					"value": 0,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"rarity": "",
+				"identified": true,
+				"cover": null,
+				"range": {
+					"value": null,
+					"long": null,
+					"units": "ft",
+					"reach": null
+				},
+				"uses": {
+					"max": "",
+					"recovery": [],
+					"spent": 0
+				},
+				"damage": {
+					"versatile": {
+						"number": null,
+						"denomination": null,
+						"bonus": "",
+						"types": [],
+						"custom": {
+							"enabled": false,
+							"formula": ""
+						},
+						"scaling": {
+							"mode": "",
+							"number": null,
+							"formula": ""
+						}
+					},
+					"base": {
+						"number": null,
+						"denomination": null,
+						"bonus": "",
+						"types": [
+							"slashing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "1"
+						},
+						"scaling": {
+							"mode": "",
+							"number": null,
+							"formula": ""
+						}
+					}
+				},
+				"armor": {
+					"value": 10
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"properties": [],
+				"proficient": 1,
+				"unidentified": {
+					"description": ""
+				},
 				"type": {
 					"value": "natural",
 					"baseItem": ""
 				},
+				"container": null,
+				"crewed": false,
 				"activities": {
-					"6U2Wc2qWocyuASbe": {
-						"_id": "6U2Wc2qWocyuASbe",
+					"dnd5eactivity000": {
+						"_id": "dnd5eactivity000",
 						"type": "attack",
 						"activation": {
 							"type": "action",
-							"value": null,
+							"value": 1,
+							"condition": "",
 							"override": false
 						},
 						"consumption": {
+							"targets": [],
 							"scaling": {
-								"allowed": false
+								"allowed": false,
+								"max": ""
 							},
-							"spellSlot": true,
-							"targets": []
+							"spellSlot": true
 						},
-						"description": {},
+						"description": {
+							"chatFlavor": ""
+						},
 						"duration": {
-							"units": "inst",
 							"concentration": false,
+							"value": "",
+							"units": "inst",
+							"special": "",
 							"override": false
 						},
 						"effects": [],
 						"range": {
-							"override": false,
-							"units": "self"
+							"value": "5",
+							"units": "ft",
+							"special": "",
+							"override": false
 						},
 						"target": {
 							"template": {
+								"count": "",
 								"contiguous": false,
+								"type": "",
+								"size": "",
+								"width": "",
+								"height": "",
 								"units": "ft"
 							},
 							"affects": {
-								"choice": false
+								"count": "",
+								"type": "",
+								"choice": false,
+								"special": ""
 							},
-							"override": false,
-							"prompt": true
+							"prompt": true,
+							"override": false
 						},
 						"uses": {
 							"spent": 0,
+							"max": "",
 							"recovery": []
 						},
 						"attack": {
+							"ability": "",
+							"bonus": "",
 							"critical": {
 								"threshold": null
 							},
 							"flat": false,
-							"type": {}
+							"type": {
+								"value": "melee",
+								"classification": "weapon"
+							}
 						},
 						"damage": {
-							"critical": {},
-							"includeBase": true,
-							"parts": []
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": false,
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": "1"
+									},
+									"number": 1,
+									"denomination": 4,
+									"bonus": "2",
+									"types": [
+										"piercing"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							]
 						},
+						"name": "",
 						"useConditionText": "",
 						"useConditionReason": "",
 						"effectConditionText": "",
@@ -832,16 +958,166 @@
 						"fumbleThreshold": 1
 					}
 				},
+				"ammunition": {},
+				"magicalBonus": null,
+				"identifier": "bite",
+				"mastery": "",
+				"attuned": false,
+				"equipped": true
+			},
+			"effects": [],
+			"folder": null,
+			"_key": "!actors.items!iBz3ATrF2WUOVnyv.F0TRaxrMCGykUNY8"
+		},
+		{
+			"_id": "hKhBmHXBeH3tKzU1",
+			"name": "Stinging Spit",
+			"type": "weapon",
+			"system": {
+				"type": {
+					"value": "natural",
+					"baseItem": ""
+				},
+				"activities": {
+					"ExJB3aZAPF3shVJA": {
+						"type": "attack",
+						"_id": "ExJB3aZAPF3shVJA",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false,
+							"condition": ""
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"override": false,
+							"units": "self"
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"units": "ft",
+								"type": ""
+							},
+							"affects": {
+								"choice": false,
+								"type": ""
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"attack": {
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "ranged",
+								"classification": ""
+							},
+							"ability": "dex",
+							"bonus": ""
+						},
+						"damage": {
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
+							"parts": []
+						},
+						"name": "",
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "[\"tiny\"].includes(target.traits.size)&& !target.traits.ci.value.has('poisoned')",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"autoCEEffects": "default"
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"otherActivityId": "",
+						"otherActivityAsParentType": true,
+						"attackMode": "oneHanded",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"fumbleThreshold": 1
+					}
+				},
 				"uses": {
 					"spent": 0,
-					"recovery": [],
-					"max": ""
+					"recovery": [
+						{
+							"period": "recharge",
+							"formula": "3",
+							"type": "recoverAll"
+						}
+					],
+					"max": "1"
 				},
 				"description": {
-					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]]</p></li></ul>",
+					"value": "<p><span><strong>Ranged Attack</strong> - 1 Creature (30 ft.) - Recharge 3-6</span></p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul>",
 					"chat": ""
 				},
-				"identifier": "hooves",
+				"identifier": "stinging-spit",
 				"source": {
 					"revision": 1,
 					"rules": "",
@@ -849,6 +1125,41 @@
 					"license": "",
 					"page": "",
 					"custom": ""
+				},
+				"properties": [],
+				"mastery": "",
+				"range": {
+					"units": "",
+					"value": null,
+					"long": null,
+					"reach": null
+				},
+				"damage": {
+					"base": {
+						"denomination": 6,
+						"bonus": "2",
+						"number": 1,
+						"types": [
+							"piercing"
+						],
+						"custom": {
+							"enabled": false
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"versatile": {
+						"number": null,
+						"denomination": null,
+						"types": [],
+						"custom": {
+							"enabled": false
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
 				},
 				"identified": true,
 				"unidentified": {
@@ -866,66 +1177,24 @@
 				},
 				"rarity": "",
 				"attunement": "",
-				"attuned": false,
-				"equipped": false,
+				"cover": null,
+				"crewed": false,
+				"ammunition": {},
 				"armor": {
 					"value": null
 				},
-				"cover": null,
-				"crewed": false,
-				"hp": {
-					"value": null,
-					"max": null,
-					"dt": null,
-					"conditions": ""
-				},
-				"ammunition": {},
-				"damage": {
-					"base": {
-						"number": 1,
-						"denomination": 8,
-						"types": [
-							"bludgeoning"
-						],
-						"custom": {
-							"enabled": false
-						},
-						"scaling": {
-							"number": 1
-						},
-						"bonus": ""
-					},
-					"versatile": {
-						"number": null,
-						"denomination": null,
-						"types": [],
-						"custom": {
-							"enabled": false
-						},
-						"scaling": {
-							"number": 1
-						}
-					}
-				},
 				"magicalBonus": null,
-				"properties": [],
 				"proficient": null,
-				"range": {
-					"value": null,
-					"long": null,
-					"reach": null,
-					"units": ""
-				},
-				"mastery": ""
+				"attuned": false,
+				"equipped": true
 			},
 			"folder": "pSCWWdqMX9eUATRJ",
-			"img": "icons/commodities/bones/hooves-cloven-brown.webp",
+			"img": "icons/creatures/abilities/stinger-poison-green.webp",
 			"effects": [],
-			"_key": "!actors.items!mEQZMzQQBjaPHewv.mmHooves00000000"
+			"_key": "!actors.items!iBz3ATrF2WUOVnyv.hKhBmHXBeH3tKzU1"
 		}
 	],
 	"effects": [],
-	"folder": "O82g8xeewp7adeEr",
-	"_id": "mEQZMzQQBjaPHewv",
-	"_key": "!actors!mEQZMzQQBjaPHewv"
+	"_id": "iBz3ATrF2WUOVnyv",
+	"_key": "!actors!iBz3ATrF2WUOVnyv"
 }
