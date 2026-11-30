@@ -21,6 +21,7 @@
 ## Content Fixes
 
 - Fixed Brawler's advancement so its damage upgrade applies to the standard unarmed strike, and renamed its attack activity to Improvised Attack.
+- Engineering now has an icon in the Skills rules reference.
 
 
 # v14.6.0.1
