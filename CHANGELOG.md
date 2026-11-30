@@ -1,5 +1,20 @@
 # Changelog
 
+# v14.6.1
+
+## Bug Fixes
+
+- Burning deals its 1d8 fire damage at the end of the creature's turn, as written, instead of the start. It no longer asks for a save, since burning has none. Use the Quench Burning action to put it out.
+- Suffocation: when a creature stops suffocating, it loses the levels of exhaustion it gained from suffocating, as written. Before, they stayed.
+
+## Game Rules
+
+- Environmental effects can now be placed on the map. Draw a Region, add the Elkan Environment behavior, and pick an environment, such as Blizzard, Dense Forest, Heavy Fog, Lava, Sandstorm, Strong Wind, Sucking Ground, Thunderstorm, or Thorn Bush. Creatures inside get its effects and lose them when they leave, including creatures already inside when you add it. Terrain environments count as difficult terrain. The Strong Wind, Submerged in Lava, and Sucking Ground effects are also in the Effects compendium, under Environment, to drag onto a creature.
+    - Strong Wind (also in Blizzard, Sandstorm, and Thunderstorm): disadvantage on ranged weapon attacks.
+    - Fog, precipitation, Dense Forest, and storms make creatures inside Lightly or Heavily Obscured.
+    - Lava: a creature in it takes 10d10 fire damage at the start of each of its turns.
+    - Sucking Ground: a creature that enters makes a DC 10 Athletics or Acrobatics check. On a failure it is Restrained and stops moving. At the end of each of its turns the escape DC rises by 5 (shown in the effect's name), and after two turns it starts Suffocating. Escaping ends both.
+
 # v14.6.0.1
 
 ## Bug Fixes
