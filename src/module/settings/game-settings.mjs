@@ -48,6 +48,8 @@ export async function registerGameSettings() {
 		config: false,
 		type: String,
 		default: "",
+	});
+
 	game.settings.register(MODULE_ID, "toolsMigration", {
 		name: "Elkan 5e Tools Migration Flag",
 		scope: "world",
@@ -139,7 +141,6 @@ export async function registerGameSettings() {
 		type: Boolean,
 		restricted: true,
 	});
-
 
 	game.settings.register(MODULE_ID, "tool", {
 		name: "elkan5e.tools.name",

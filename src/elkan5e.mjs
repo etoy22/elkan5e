@@ -76,8 +76,6 @@ import {
 	undeadNature,
 	marksmanCover,
 	marksmanLongRange,
-	initFeatIdentifierMap,
-	onFilterOwnedFeats,
 } from "./module/feats.mjs";
 import { sailorVigilance } from "./module/origin/background.mjs";
 import { armor } from "./module/rules/armor.mjs";
