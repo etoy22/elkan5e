@@ -1,5 +1,14 @@
 # Changelog
 
+# v14.6.1
+
+## Bug Fixes
+
+- Restored automation lost in the dnd5e 6 migration:
+    - Rage ends when you drop to 0 hit points again.
+    - Champion's Improved Critical adds an extra damage die to melee critical hits again.
+    - Empowered Evocation's Intelligence damage bonus is passive again, instead of an effect you had to apply to yourself.
+
 # v14.6.0.1
 
 ## Bug Fixes
