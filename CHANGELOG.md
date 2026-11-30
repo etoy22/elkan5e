@@ -1,5 +1,17 @@
 # Changelog
 
+# v14.6.1
+
+## Creature Features
+
+- Added automation to creature features:
+    - Blood Frenzy gives advantage on melee attacks against a creature that is missing hit points.
+    - Bloodied Fury gives advantage on attacks while bloodied without needing Midi-QOL.
+    - Gnome Cunning gives advantage on Intelligence, Wisdom, and Charisma saves.
+    - Magic Resistance gives advantage on saves against spells and magical effects.
+    - Permanent Invisibility makes the creature Invisible, and Deafened Sentries makes it Deafened.
+    - Vampire Weakness: sunlight damage now targets the vampire itself, and the new Staked to the Heart effect marks it as dead. Fixed a typo in its sunlight damage message.
+
 # v14.6.0.1
 
 ## Bug Fixes
