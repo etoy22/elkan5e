@@ -129,6 +129,17 @@ export async function registerGameSettings() {
 		restricted: true,
 	});
 
+	game.settings.register(MODULE_ID, "encounterBuilding", {
+		name: "elkan5e.encounterBuilding.name",
+		hint: "elkan5e.encounterBuilding.hint",
+		scope: "world",
+		config: true,
+		requiresReload: true,
+		default: false,
+		type: Boolean,
+		restricted: true,
+	});
+
 	game.settings.register(MODULE_ID, "draconic-toughness", {
 		name: "elkan5e.draconic-toughness.name",
 		hint: "elkan5e.draconic-toughness.hint",

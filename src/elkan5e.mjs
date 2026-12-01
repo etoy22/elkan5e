@@ -120,6 +120,7 @@ import {
 } from "./module/rules/midi-fallback.mjs";
 import { refs } from "./module/rules/references.mjs";
 import { scroll } from "./module/rules/scroll.mjs";
+import { encounters } from "./module/rules/encounters.mjs";
 import { skills } from "./module/rules/skills.mjs";
 import { tools, updateToolTypes } from "./module/rules/tools.mjs";
 import { weapons } from "./module/rules/weapon.mjs";
@@ -197,6 +198,7 @@ function registerHooks() {
 			language();
 			formating();
 			scroll();
+			encounters();
 			skills();
 			refs();
 			speed();
