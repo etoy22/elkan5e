@@ -1,5 +1,47 @@
 # Changelog
 
+# v14.6.1
+
+## Bug Fixes
+
+- Level 8 combat maneuvers (Bull Rush, Cleave, Dazing Blow, Parry, Powerful Attack, and Volley) now require an Extra Attack feature, as the Feats rules say.
+- Opportunistic Strike is now a level 4 combat maneuver, requiring a Fighting Style like the other level 4 maneuvers. It was labeled as a level 8 maneuver.
+- Three wild surge results now apply their effect instead of linking to an effect that didn't exist: Charmed for 1 minute (level 3 table), Goaded for 1 round (level 5 table), and Confused for 1 minute (level 8 table).
+
+## Content Fixes
+
+- The feat choice hints for Barbarian, Fighter, and Paladin now say you can pick your own class's feats instead of monk feats. Sorcerer now says sorcerer feats instead of wizard feats.
+- The Swarmhost's feature table was titled "The Slayer".
+- Arcane Sword's name no longer has a double space.
+- Extra Attack (Warrior) now lists Pact of the Warrior as its requirement instead of Pact of the Blade, and Eldritch Weapon (Warrior) now lists Pact of the Warrior.
+
+## Rules References
+
+- Warlock Invocations: added Gift of the Depths and Sculptor of Flesh, added a Level 7 section, moved Whispers of the Grave to level 7 and Master of Myriad Forms and Visions of Distant Realms to level 9, fixed the Lifedrinker link that read "Extra Attack (3 Attacks)", and renamed "Pact of the Tomes" to "Pact of the Tome".
+- Spell lists:
+    - Hellcaller now lists the spells the subclass grants (Blindness/Deafness, Dominate, and Hallow instead of Suggestion, Geas, and Insect Plague).
+    - Hellcaller, Radiant Servant, Chthonic, Paragon, Draconic, and Air Savant spell lists are now connected to their subclasses.
+    - Removed the old Death Domain, Life Domain, and Fiend Patron lists, which duplicated Reaper, Lifebinder, and Hellcaller.
+    - Added Reconstruct, Metalline Weapon, Touch of Corrosion, and Master's Touch to the Artificer list, and Master's Touch to the Enchanter list.
+    - Removed Detect Magic from the Lorekeeper list. Lorekeepers still get it from Student of Ages, and it's on the Bard list.
+- Spellcasting: the Wizards links went to the Warlock class. Also fixed "ability modifier modifier" and broken dashes in Area of Effect.
+- Breaking Objects: the Attack and Utilize links were broken. They now go to the Attack and Use an Object rules.
+- Summary of Changes:
+    - Renamed spells and subclasses now use their current names, such as Spirit Link, Speak with Nature, Turn the Unholy, and Windwalker (formerly Open Hand).
+    - Fixed names that showed a rules-reference tag in the middle, such as Conjure Beast, Giant Insect, and Plant Growth.
+    - Removed stray hidden characters.
+    - Added the Criminal and Entertainer backgrounds, and the Slayer, Swarmhost, Deceiver, Mentor, Blackguard, and Inquisitor subclasses to New Subclasses.
+    - Spellbreaker's description no longer repeats Beastmaster's.
+    - Uncanny Dodge is now described as Thief-only at level 6, instead of moving to level 15.
+    - Added a New Spells section listing the Elkan 5e spells by level.
+    - Replaced, Renamed, or Moved Spells now covers Find Steed becoming the Spirit Steed feat, Speak with Plants becoming Speak with Nature, and Prismatic Spray moving to 5th level.
+    - Spell Lists: Haste is listed as a Bard spell instead of a Druid spell, Raise Dead as a Druid spell instead of a spell the Bard lost, and Expeditious Retreat now shows its level. Removed a stray "Vicious" before Bane in the Warlock list.
+    - Spell Schools: Dancing Lights now shows its school change (Evocation to Illusion).
+    - Weapons now mention that Blowguns deal 1d4 damage and Sickles have the finesse property.
+    - Armor: fixed the note on using padded and leather armor from other sources, which said "leather armor" twice.
+    - Rogue changes now name Precision Attacks. Fixed typos in the Bard and Spellcasting sections.
+- Fixed typos in the Feats, Conditions, Tools, and The Chimera Heresy journals.
+
 # v14.6.0.1
 
 ## Bug Fixes
