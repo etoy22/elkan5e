@@ -1,5 +1,5 @@
 import { mkdirSync, readdirSync, readFileSync } from "node:fs";
-import { readdir, readFile, unlink, rm, writeFile } from "node:fs/promises";
+import { readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import logger from "fancy-log";
 import yargs from "yargs";
@@ -8,15 +8,11 @@ import { compilePack, extractPack } from "@foundryvtt/foundryvtt-cli";
 
 const PACK_DEST = "packs";
 const PACK_SRC = "packs/_source";
-const PACK_SOURCE_NAME_OVERRIDES = {
-	"elkan5e-ancestry-background": "elkan5e-ancestry-background",
-};
-
 // Ensure base folders exist
 mkdirSync(PACK_SRC, { recursive: true });
 mkdirSync(PACK_DEST, { recursive: true });
 
-const argv = yargs(hideBin(process.argv)).command(packageCommand()).help().alias("help", "h").argv;
+await yargs(hideBin(process.argv)).command(packageCommand()).help().alias("help", "h").parseAsync();
 
 function packageCommand() {
 	return {
@@ -26,7 +22,7 @@ function packageCommand() {
 			yargs.positional("action", {
 				describe: "The action to perform.",
 				type: "string",
-				choices: ["unpack", "pack", "clean", "remove"],
+				choices: ["unpack", "pack", "clean"],
 			});
 			yargs.positional("pack", {
 				describe: "Name of the pack upon which to work.",
@@ -47,8 +43,6 @@ function packageCommand() {
 					return await compilePacks(pack);
 				case "unpack":
 					return await extractPacks(pack, entry);
-				case "remove":
-					return await removePacks(pack);
 			}
 		},
 	};
@@ -98,7 +92,7 @@ function replaceSpellRefsInHtml(html) {
 	});
 	// Italicize anchor labels and keep UUID
 	out = out.replace(
-		/<a([^>]*?)\sdata-uuid=\"(Compendium\.[^\"]+)\"([^>]*)>([\s\S]*?)<\/a>/g,
+		/<a([^>]*?)\sdata-uuid="(Compendium\.[^"]+)"([^>]*)>([\s\S]*?)<\/a>/g,
 		(m, pre, uuid, post, inner) => {
 			if (!/spells/i.test(uuid)) return m;
 			const innerItal = /<\/?em>/.test(inner) ? inner : `<em>${inner}</em>`;
@@ -280,9 +274,8 @@ async function cleanPacks(packName, entryName) {
 			await writeFile(outPath, JSON.stringify(data, null, "\t"), { mode: 0o664 });
 
 			if (outPath !== src) {
-				try {
-					await unlink(src);
-				} catch {}
+				// The old _container.json may already be gone.
+				await unlink(src).catch(() => {});
 			}
 		}
 	}
@@ -294,8 +287,7 @@ async function compilePacks(packName) {
 	);
 
 	for (const folder of folders) {
-		const folderName = PACK_SOURCE_NAME_OVERRIDES[folder.name] ?? folder.name;
-		const src = path.join(PACK_SRC, folderName);
+		const src = path.join(PACK_SRC, folder.name);
 		const dest = path.join(PACK_DEST, folder.name);
 
 		mkdirSync(dest, { recursive: true });
@@ -315,8 +307,7 @@ async function extractPacks(packName, entryName) {
 	const packs = module.packs.filter((p) => !packName || p.name === packName);
 
 	for (const packInfo of packs) {
-		const folderName = PACK_SOURCE_NAME_OVERRIDES[packInfo.name] ?? packInfo.name;
-		const dest = path.join(PACK_SRC, folderName);
+		const dest = path.join(PACK_SRC, packInfo.name);
 
 		mkdirSync(dest, { recursive: true });
 		logger.info(`Extracting pack ${packInfo.name}`);
@@ -370,7 +361,9 @@ async function extractPacks(packName, entryName) {
 		let existingFiles = [];
 		try {
 			for await (const f of walkDir(dest)) existingFiles.push(f);
-		} catch {}
+		} catch {
+			// No source folder yet: nothing to compare against.
+		}
 		const existingFilesSet = new Set(existingFiles.map((f) => path.normalize(f)));
 		const writtenFiles = new Set();
 
@@ -382,7 +375,6 @@ async function extractPacks(packName, entryName) {
 
 				cleanPackEntry(entry);
 				if (entry.system?.source?.sourceClass) delete entry.system.source.sourceClass;
-				if (entry.system?.materials?.value) entry.system.materials.value = "";
 
 				let filename;
 				if (entry._id in folders) {
@@ -423,28 +415,6 @@ async function extractPacks(packName, entryName) {
 					logger.warn(`Failed to delete file ${file}: ${e.message}`);
 				}
 			}
-		}
-	}
-}
-
-async function removePacks(packName) {
-	const entries = await readdir(PACK_DEST, { withFileTypes: true });
-	const targets = entries.filter(
-		(e) => e.isDirectory() && e.name !== "_source" && (!packName || e.name === packName),
-	);
-
-	if (targets.length === 0) {
-		logger.info("No matching folders to remove.");
-		return;
-	}
-
-	for (const entry of targets) {
-		const fullPath = path.join(PACK_DEST, entry.name);
-		try {
-			await rm(fullPath, { recursive: true, force: true });
-			logger.info(`Removed folder: ${fullPath}`);
-		} catch (err) {
-			logger.warn(`Failed to remove folder ${fullPath}: ${err.message}`);
 		}
 	}
 }

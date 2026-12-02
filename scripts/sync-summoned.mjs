@@ -1,63 +1,10 @@
-import fs from "fs";
-import path from "path";
-import crypto from "node:crypto";
+import path from "node:path";
+import { loadJson, randomId, saveJson, walkJsonFiles } from "./lib/json.mjs";
 
 const CREATURES_ROOT = "packs/_source/elkan5e-creatures";
 const SUMMONED_ROOT = "packs/_source/elkan5e-summoned-creatures";
 
-/**
- * Utility function for random Id.
- *
- * @returns Operation result.
- */
-function randomId() {
-	// Foundry ids are 16 alphanumeric characters; base64url would add "-" and "_".
-	const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-	return Array.from(crypto.randomBytes(16), (byte) => chars[byte % chars.length]).join("");
-}
-
-/**
- * Utility function for load Json.
- *
- * @param {*} file - Filesystem path to process.
- * @returns Operation result.
- */
-function loadJson(file) {
-	const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
-	return JSON.parse(text);
-}
-
-/**
- * Utility function for save Json.
- *
- * @param {*} file - Filesystem path to process.
- * @param {*} data - Data object used for processing.
- */
-function saveJson(file, data) {
-	fs.writeFileSync(file, JSON.stringify(data, null, "\t"));
-}
-
-/**
- * Utility function for walk Json Files.
- *
- * @param {*} dir - Directory path to process.
- * @param {*} list - List.
- * @returns Operation result.
- */
-function walkJsonFiles(dir, list = []) {
-	return fs.readdirSync(dir, { withFileTypes: true }).reduce((acc, entry) => {
-		const full = path.join(dir, entry.name);
-		if (entry.isDirectory()) return walkJsonFiles(full, acc);
-		if (entry.isFile() && entry.name.endsWith(".json")) acc.push(full);
-		return acc;
-	}, list);
-}
-
-/**
- * Utility function for sync Summoned Creatures.
- *
- * @returns Operation result.
- */
+/** Copy each base creature onto its summoned copy, keeping the summoned copy's ids. */
 function syncSummonedCreatures() {
 	const baseFiles = walkJsonFiles(CREATURES_ROOT);
 	const summonedFiles = walkJsonFiles(SUMMONED_ROOT);

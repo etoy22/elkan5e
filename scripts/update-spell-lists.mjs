@@ -1,409 +1,147 @@
-import fs from "fs";
-import path from "path";
-import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { loadJson, randomId, saveJson, walkJsonFiles } from "./lib/json.mjs";
 
 const SPELLS_ROOT = "packs/_source/elkan5e-spells";
-const SPELLS_BY_CLASS_PATH = "packs/_source/elkan5e-rules/spell-lists/spells-by-class.json";
-const SPELLS_BY_SCHOOL_PATH =
-	"packs/_source/elkan5e-rules/spell-lists/spells-by-school-of-magic.json";
-const SPELLS_BY_SUBCLASS_PATH = "packs/_source/elkan5e-rules/spell-lists/spells-by-subclass.json";
+const SPELL_LISTS = "packs/_source/elkan5e-rules/spell-lists";
+const SPELLS_BY_CLASS_PATH = `${SPELL_LISTS}/spells-by-class.json`;
+const SPELLS_BY_SCHOOL_PATH = `${SPELL_LISTS}/spells-by-school-of-magic.json`;
+const SPELLS_BY_SUBCLASS_PATH = `${SPELL_LISTS}/spells-by-subclass.json`;
 const SUBCLASS_ROOT = "packs/_source/elkan5e-class";
+const CLASS_SPECIFIC_DIR = path.join(SPELLS_ROOT, "spells-class-specific-versions");
 const SPELL_LEVEL_DIRS = [
 	["cantrip", 0],
-	["level-1", 1],
-	["level-2", 2],
-	["level-3", 3],
-	["level-4", 4],
-	["level-5", 5],
-	["level-6", 6],
-	["level-7", 7],
-	["level-8", 8],
-	["level-9", 9],
+	...Array.from({ length: 9 }, (_, i) => [`level-${i + 1}`, i + 1]),
 ];
-const CLASS_SPECIFIC_DIR = path.join(SPELLS_ROOT, "spells-class-specific-versions");
 
-/**
- * Utility function for normalize Spell Level.
- *
- * @param {*} rawLevel - Raw Level.
- * @returns Operation result.
- */
-function normalizeSpellLevel(rawLevel) {
-	const level = Number(rawLevel);
-	if (!Number.isInteger(level)) return null;
-	if (level < 0 || level > 9) return null;
-	return level;
-}
+const SCHOOLS = {
+	abj: { page: "Abjuration Spells", wizard: "Abjurer" },
+	con: { page: "Conjuration Spells", wizard: "Conjurer" },
+	div: { page: "Divination Spells", wizard: "Diviner" },
+	enc: { page: "Enchantment Spells", wizard: "Enchanter" },
+	evo: { page: "Evocation Spells", wizard: "Evoker" },
+	ill: { page: "Illusion Spells", wizard: "Illusionist" },
+	nec: { page: "Necromancy Spells", wizard: "Necromancer" },
+	trs: { page: "Transmutation Spells", wizard: "Transmuter" },
+};
 
-/**
- * Utility function for get Expected Spell Dir.
- *
- * @param {*} level - Level.
- * @returns Operation result.
- */
-function getExpectedSpellDir(level) {
-	return level === 0 ? "cantrip" : `level-${level}`;
-}
+/** Subclasses whose pages are built from class or school lists, not from their advancements. */
+const GENERATED_SUBCLASSES = new Set([
+	...Object.values(SCHOOLS).map((s) => s.wizard),
+	...["Spellsword", "Mystic Trickster"].flatMap((sub) =>
+		["Bard", "Cleric", "Druid", "Sorcerer", "Warlock", "Wizard"].map((c) => `${sub} (${c})`),
+	),
+]);
 
-// Foundry-style short ID for new pages (16 chars, URL-safe)
-/**
- * Utility function for random Id.
- *
- * @returns Operation result.
- */
-function randomId() {
-	return crypto.randomBytes(9).toString("base64url").slice(0, 16);
-}
+const slug = (name) => name.toLowerCase().replace(/\s+/g, "-");
+const spellUuid = (id) => `Compendium.elkan5e.elkan5e-spells.Item.${id}`;
+const uuidToId = (uuid) => uuid.split(".").at(-1);
 
-/**
- * Utility function for load Json.
- *
- * @param {*} file - Filesystem path to process.
- * @returns Operation result.
- */
-function loadJson(file) {
-	return JSON.parse(fs.readFileSync(file, "utf8"));
-}
-
-/**
- * Utility function for save Json.
- *
- * @param {*} file - Filesystem path to process.
- * @param {*} data - Data object used for processing.
- */
-function saveJson(file, data) {
-	fs.writeFileSync(file, JSON.stringify(data, null, "\t"));
-}
-
-/**
- * Utility function for build Spell Level Map.
- *
- * @returns Operation result.
- */
-function buildSpellLevelMap() {
-	const map = new Map();
-	for (const [dir, lvl] of SPELL_LEVEL_DIRS) {
-		const dirPath = path.join(SPELLS_ROOT, dir);
-		if (!fs.existsSync(dirPath)) continue;
-		for (const file of fs.readdirSync(dirPath)) {
-			if (!file.endsWith(".json")) continue;
-			const json = loadJson(path.join(dirPath, file));
-			if (!json?._id) continue;
-
-			const jsonLevel = normalizeSpellLevel(json?.system?.level);
-			const resolvedLevel = jsonLevel ?? lvl;
-
-			// Source of truth: level 0 spells are always cantrips.
-			if (jsonLevel !== null && getExpectedSpellDir(jsonLevel) !== dir) {
-				console.warn(
-					`Spell directory mismatch for "${json.name ?? json._id}": expected ${getExpectedSpellDir(jsonLevel)}, found ${dir}`,
-				);
-			}
-
-			map.set(json._id, resolvedLevel);
-		}
-	}
-	return map;
-}
-
-/**
- * Utility function for build Class Spell Map.
- *
- * @returns Operation result.
- */
-function buildClassSpellMap() {
-	const data = loadJson(SPELLS_BY_CLASS_PATH);
-	const map = new Map();
-	for (const page of data.pages || []) {
-		if (page.type !== "spells") continue;
-		map.set(page.name.toLowerCase(), page.system.spells || []);
-	}
-	return map;
-}
-
-/**
- * Utility function for build School Spell Map.
- *
- * @returns Operation result.
- */
-function buildSchoolSpellMap() {
-	const data = loadJson(SPELLS_BY_SCHOOL_PATH);
-	const map = new Map();
-	for (const page of data.pages || []) {
-		if (page.type !== "spells") continue;
-		map.set(page.name.toLowerCase(), page.system.spells || []);
-	}
-	return map;
-}
-
-/**
- * Utility function for uuid To Id.
- *
- * @param {*} uuid - Identifier value.
- * @returns Operation result.
- */
-function uuidToId(uuid) {
-	const parts = uuid.split(".");
-	return parts[parts.length - 1];
-}
-
-/**
- * Utility function for filter By Level.
- *
- * @param {*} spells - Spells.
- * @param {*} levelMap - Level Map.
- * @param {*} maxLevel - Max Level.
- * @returns Operation result.
- */
-function filterByLevel(spells, levelMap, maxLevel) {
-	return spells.filter((uuid) => {
-		const lvl = levelMap.get(uuidToId(uuid));
-		return lvl !== undefined && lvl <= maxLevel;
-	});
-}
-
-/**
- * Utility function for ensure Page.
- *
- * @param {*} data - Data object used for processing.
- * @param {*} name - Name value used by the operation.
- * @param {*} identifier - Identifier.
- * @returns Operation result.
- */
-function ensurePage(data, name, identifier) {
-	let page = data.pages.find((p) => p.name === name && p.type === "spells");
-	if (!page) {
-		const id = randomId();
-		page = {
-			name,
-			type: "spells",
-			system: {
-				type: "subclass",
-				grouping: "level",
-				description: { value: "" },
-				spells: [],
-				unlinkedSpells: [],
-				identifier: identifier ?? name.toLowerCase().replace(/\s+/g, "-"),
-			},
-			title: { show: true, level: 1 },
-			image: {},
-			text: { format: 1 },
-			video: { controls: true, volume: 0.5 },
-			src: null,
-			flags: {
-				"monks-enhanced-journal": {
-					appendix: false,
-				},
-			},
-			_id: id,
-			_key: `!journal.pages!${data._id}.${id}`,
-		};
-		data.pages.push(page);
-	}
-	if (!page._key) page._key = `!journal.pages!${data._id}.${page._id}`;
-	return page;
-}
-
-/**
- * Utility function for ensure School Page.
- *
- * @param {*} data - Data object used for processing.
- * @param {*} name - Name value used by the operation.
- * @param {*} identifier - Identifier.
- * @returns Operation result.
- */
-function ensureSchoolPage(data, name, identifier) {
-	let page = data.pages.find((p) => p.name === name && p.type === "spells");
-	if (!page) {
-		const id = randomId();
-		page = {
-			name,
-			type: "spells",
-			system: {
-				type: "other",
-				grouping: "level",
-				description: { value: "" },
-				spells: [],
-				unlinkedSpells: [],
-				identifier: identifier ?? name.toLowerCase().replace(/\s+/g, "-"),
-			},
-			title: { show: true, level: 1 },
-			image: {},
-			text: { format: 1 },
-			video: { controls: true, volume: 0.5 },
-			src: null,
-			flags: {
-				"monks-enhanced-journal": {
-					appendix: false,
-				},
-			},
-			_id: id,
-			_key: `!journal.pages!${data._id}.${id}`,
-		};
-		data.pages.push(page);
-	}
-	if (!page._key) page._key = `!journal.pages!${data._id}.${page._id}`;
-	return page;
-}
-
-/**
- * Utility function for update Spellsword And Mystic Trickster.
- *
- * @param {*} data - Data object used for processing.
- * @param {*} classSpellMap - Class Spell Map.
- * @param {*} levelMap - Level Map.
- */
-function updateSpellswordAndMysticTrickster(data, classSpellMap, levelMap) {
-	for (const page of data.pages || []) {
-		if (page.type !== "spells") continue;
-		const match = page.name.match(/^(Spellsword|Mystic Trickster) \(([^)]+)\)/);
-		if (!match) continue;
-		const className = match[2].toLowerCase();
-		const classSpells = classSpellMap.get(className);
-		if (!classSpells) continue; // class without spell list
-		const filtered = filterByLevel(classSpells, levelMap, 5);
-		page.system.spells = filtered;
-	}
-}
-
-/**
- * Utility function for update Wizard Schools.
- *
- * @param {*} data - Data object used for processing.
- * @param {*} classSpellMap - Class Spell Map.
- * @param {*} schoolMap - School Map.
- * @param {*} excludedSpellUuids - Excluded Spell Uuids.
- */
-function updateWizardSchools(data, classSpellMap, schoolMap, excludedSpellUuids = new Set()) {
-	const wizardSpells = new Set(classSpellMap.get("wizard") || []);
-	const subclasses = [
-		["Abjurer", "abjuration spells", "abjurer"],
-		["Conjurer", "conjuration spells", "conjurer"],
-		["Diviner", "divination spells", "diviner"],
-		["Enchanter", "enchantment spells", "enchanter"],
-		["Evoker", "evocation spells", "evoker"],
-		["Illusionist", "illusion spells", "illusionist"],
-		["Necromancer", "necromancy spells", "necromancer"],
-		["Transmuter", "transmutation spells", "transmuter"],
-	];
-	for (const [name, schoolKey, identifier] of subclasses) {
-		const schoolSpells = schoolMap.get(schoolKey) || [];
-		const filtered = schoolSpells.filter(
-			(uuid) => !wizardSpells.has(uuid) && !excludedSpellUuids.has(uuid),
-		);
-		const page = ensurePage(data, name, identifier);
-		page.system.spells = filtered;
-	}
-}
-
-/**
- * Utility function for walk Json Files.
- *
- * @param {*} dir - Directory path to process.
- * @param {*} list - List.
- * @returns Operation result.
- */
-function walkJsonFiles(dir, list = []) {
-	return fs.readdirSync(dir, { withFileTypes: true }).reduce((acc, entry) => {
-		const full = path.join(dir, entry.name);
-		if (entry.isDirectory()) return walkJsonFiles(full, acc);
-		if (entry.isFile() && entry.name.endsWith(".json")) acc.push(full);
-		return acc;
-	}, list);
-}
-
-/**
- * Utility function for build Class Specific Spell Set.
- *
- * @returns Operation result.
- */
-function buildClassSpecificSpellSet() {
-	if (!fs.existsSync(CLASS_SPECIFIC_DIR)) return new Set();
-	const set = new Set();
-	for (const file of walkJsonFiles(CLASS_SPECIFIC_DIR)) {
-		const json = loadJson(file);
-		if (json?._id) {
-			set.add(`Compendium.elkan5e.elkan5e-spells.Item.${json._id}`);
-		}
-	}
-	return set;
-}
-
-/**
- * Utility function for update Schools.
- *
- * @param {*} data - Data object used for processing.
- * @param {*} excludedSpellUuids - Excluded Spell Uuids.
- */
-function updateSchools(data, excludedSpellUuids = new Set()) {
-	const schoolNames = {
-		abj: "Abjuration Spells",
-		con: "Conjuration Spells",
-		div: "Divination Spells",
-		enc: "Enchantment Spells",
-		evo: "Evocation Spells",
-		ill: "Illusion Spells",
-		nec: "Necromancy Spells",
-		trs: "Transmutation Spells",
-	};
-
-	const schoolLists = Object.fromEntries(Object.keys(schoolNames).map((k) => [k, []]));
-
-	for (const [dir] of SPELL_LEVEL_DIRS) {
+/** Every spell in the level folders, warning when a spell sits in the wrong level folder. */
+function loadSpells() {
+	const spells = [];
+	for (const [dir, dirLevel] of SPELL_LEVEL_DIRS) {
 		const dirPath = path.join(SPELLS_ROOT, dir);
 		if (!fs.existsSync(dirPath)) continue;
 		for (const file of fs.readdirSync(dirPath)) {
 			if (!file.endsWith(".json")) continue;
 			const spell = loadJson(path.join(dirPath, file));
-			const school = spell?.system?.school;
-			if (!school || !schoolLists[school]) continue;
-			if (!spell._id) continue;
-			const uuid = `Compendium.elkan5e.elkan5e-spells.Item.${spell._id}`;
-			if (excludedSpellUuids.has(uuid)) continue;
-			schoolLists[school].push(uuid);
+			if (!spell?._id) continue;
+			const level = Number(spell.system?.level);
+			const valid = Number.isInteger(level) && level >= 0 && level <= 9;
+			if (valid && level !== dirLevel) {
+				console.warn(
+					`Spell directory mismatch for "${spell.name ?? spell._id}": expected ${level ? `level-${level}` : "cantrip"}, found ${dir}`,
+				);
+			}
+			spells.push({ spell, level: valid ? level : dirLevel });
 		}
 	}
+	return spells;
+}
 
-	for (const [code, name] of Object.entries(schoolNames)) {
-		const page = ensureSchoolPage(data, name, name.toLowerCase().replace(/\s+/g, "-"));
-		page.system.spells = schoolLists[code] || [];
+/** Spell UUIDs on each "spells" page of a journal, keyed by lowercase page name. */
+function pageSpellMap(journal) {
+	const map = new Map();
+	for (const page of journal.pages || []) {
+		if (page.type === "spells") map.set(page.name.toLowerCase(), page.system.spells || []);
+	}
+	return map;
+}
+
+/** Find a spell list page by name, creating it when missing. */
+function ensurePage(journal, name, { identifier = slug(name), type = "subclass" } = {}) {
+	let page = journal.pages.find((p) => p.name === name && p.type === "spells");
+	if (!page) {
+		const id = randomId();
+		page = {
+			name,
+			type: "spells",
+			system: {
+				type,
+				grouping: "level",
+				description: { value: "" },
+				spells: [],
+				unlinkedSpells: [],
+				identifier,
+			},
+			title: { show: true, level: 1 },
+			image: {},
+			text: { format: 1 },
+			video: { controls: true, volume: 0.5 },
+			src: null,
+			flags: { "monks-enhanced-journal": { appendix: false } },
+			_id: id,
+			_key: `!journal.pages!${journal._id}.${id}`,
+		};
+		journal.pages.push(page);
+	}
+	if (!page._key) page._key = `!journal.pages!${journal._id}.${page._id}`;
+	return page;
+}
+
+/** School pages: every spell of that school, minus class-specific versions. */
+function updateSchools(schoolJournal, spells, excluded) {
+	const lists = Object.fromEntries(Object.keys(SCHOOLS).map((k) => [k, []]));
+	for (const { spell } of spells) {
+		const uuid = spellUuid(spell._id);
+		if (lists[spell.system?.school] && !excluded.has(uuid))
+			lists[spell.system.school].push(uuid);
+	}
+	for (const [code, { page }] of Object.entries(SCHOOLS)) {
+		ensurePage(schoolJournal, page, { type: "other" }).system.spells = lists[code];
 	}
 }
 
-/**
- * Utility function for update Subclass Grant Pages.
- *
- * @param {*} subclassData - Subclass Data.
- */
-function updateSubclassGrantPages(subclassData) {
-	const skipNames = new Set([
-		"Abjurer",
-		"Conjurer",
-		"Diviner",
-		"Enchanter",
-		"Evoker",
-		"Illusionist",
-		"Necromancer",
-		"Transmuter",
-		"Spellsword (Bard)",
-		"Spellsword (Cleric)",
-		"Spellsword (Druid)",
-		"Spellsword (Sorcerer)",
-		"Spellsword (Warlock)",
-		"Spellsword (Wizard)",
-		"Mystic Trickster (Bard)",
-		"Mystic Trickster (Cleric)",
-		"Mystic Trickster (Druid)",
-		"Mystic Trickster (Sorcerer)",
-		"Mystic Trickster (Warlock)",
-		"Mystic Trickster (Wizard)",
-	]);
+/** Spellsword and Mystic Trickster pages: their class's spells up to 5th level. */
+function updateHalfCasterPages(subclassJournal, classSpells, levels) {
+	for (const page of subclassJournal.pages || []) {
+		if (page.type !== "spells") continue;
+		const match = page.name.match(/^(Spellsword|Mystic Trickster) \(([^)]+)\)/);
+		const spells = match && classSpells.get(match[2].toLowerCase());
+		if (!spells) continue;
+		page.system.spells = spells.filter((uuid) => (levels.get(uuidToId(uuid)) ?? 99) <= 5);
+	}
+}
 
-	const subclassFiles = walkJsonFiles(SUBCLASS_ROOT);
-	for (const file of subclassFiles) {
+/** Wizard school subclass pages: that school's spells that aren't already wizard spells. */
+function updateWizardSchools(subclassJournal, classSpells, schoolSpells, excluded) {
+	const wizardSpells = new Set(classSpells.get("wizard") || []);
+	for (const { page, wizard } of Object.values(SCHOOLS)) {
+		const spells = (schoolSpells.get(page.toLowerCase()) || []).filter(
+			(uuid) => !wizardSpells.has(uuid) && !excluded.has(uuid),
+		);
+		ensurePage(subclassJournal, wizard, { identifier: wizard.toLowerCase() }).system.spells =
+			spells;
+	}
+}
+
+/** Other subclass pages: the spells their advancements grant. */
+function updateGrantedSubclassPages(subclassJournal) {
+	for (const file of walkJsonFiles(SUBCLASS_ROOT)) {
 		if (path.basename(file) === "_folder.json") continue;
 		const data = loadJson(file);
-		if (data.type !== "subclass") continue;
+		if (data.type !== "subclass" || GENERATED_SUBCLASSES.has(data.name)) continue;
 		const spells = new Set();
 		for (const adv of Object.values(data.system?.advancement ?? {})) {
 			for (const item of adv.configuration?.items || []) {
@@ -413,35 +151,34 @@ function updateSubclassGrantPages(subclassData) {
 			}
 		}
 		if (spells.size === 0) continue;
-		if (skipNames.has(data.name)) continue;
-		const page = ensurePage(
-			subclassData,
-			data.name,
-			data.identifier || data.name.toLowerCase().replace(/\s+/g, "-"),
-		);
-		page.system.spells = Array.from(spells);
+		const identifier = data.system?.identifier || slug(data.name);
+		ensurePage(subclassJournal, data.name, { identifier }).system.spells = [...spells];
 	}
 }
 
-/**
- * Utility function for run.
- *
- */
 function run() {
-	const levelMap = buildSpellLevelMap();
-	const classSpellMap = buildClassSpellMap();
-	const schoolMap = buildSchoolSpellMap();
-	const excludedSpellUuids = buildClassSpecificSpellSet();
-	const subclassData = loadJson(SPELLS_BY_SUBCLASS_PATH);
-	const schoolData = loadJson(SPELLS_BY_SCHOOL_PATH);
+	const spells = loadSpells();
+	const levels = new Map(spells.map(({ spell, level }) => [spell._id, level]));
+	const excluded = new Set(
+		fs.existsSync(CLASS_SPECIFIC_DIR)
+			? walkJsonFiles(CLASS_SPECIFIC_DIR)
+					.map((file) => loadJson(file)._id)
+					.filter(Boolean)
+					.map(spellUuid)
+			: [],
+	);
+	const classSpells = pageSpellMap(loadJson(SPELLS_BY_CLASS_PATH));
+	const schoolJournal = loadJson(SPELLS_BY_SCHOOL_PATH);
+	const subclassJournal = loadJson(SPELLS_BY_SUBCLASS_PATH);
 
-	updateSpellswordAndMysticTrickster(subclassData, classSpellMap, levelMap);
-	updateWizardSchools(subclassData, classSpellMap, schoolMap, excludedSpellUuids);
-	updateSubclassGrantPages(subclassData, classSpellMap);
-	updateSchools(schoolData, excludedSpellUuids);
+	// Refresh the school pages first: the wizard school subclasses are built from them.
+	updateSchools(schoolJournal, spells, excluded);
+	updateHalfCasterPages(subclassJournal, classSpells, levels);
+	updateWizardSchools(subclassJournal, classSpells, pageSpellMap(schoolJournal), excluded);
+	updateGrantedSubclassPages(subclassJournal);
 
-	saveJson(SPELLS_BY_SUBCLASS_PATH, subclassData);
-	saveJson(SPELLS_BY_SCHOOL_PATH, schoolData);
+	saveJson(SPELLS_BY_SUBCLASS_PATH, subclassJournal);
+	saveJson(SPELLS_BY_SCHOOL_PATH, schoolJournal);
 	console.log("Spell lists updated: subclass and school spell pages refreshed.");
 }
 

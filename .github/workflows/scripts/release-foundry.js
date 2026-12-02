@@ -1,14 +1,14 @@
-import { pathToFileURL } from 'url';
+import { pathToFileURL } from "url";
 
 export function buildPayload({ repo, version, minimum, verified, maximum }) {
-	if (!repo) throw new Error('GITHUB_REPOSITORY not set');
-	if (!version) throw new Error('VERSION not set');
-	if (!minimum) throw new Error('MINIMUM compatibility not set');
-	if (!verified) throw new Error('VERIFIED compatibility not set');
+	if (!repo) throw new Error("GITHUB_REPOSITORY not set");
+	if (!version) throw new Error("VERSION not set");
+	if (!minimum) throw new Error("MINIMUM compatibility not set");
+	if (!verified) throw new Error("VERIFIED compatibility not set");
 
 	const repoUrl = `https://github.com/${repo}`;
 	const payload = {
-		id: 'elkan5e',
+		id: "elkan5e",
 		release: {
 			version,
 			manifest: `${repoUrl}/releases/download/${version}/module.json`,
@@ -21,7 +21,7 @@ export function buildPayload({ repo, version, minimum, verified, maximum }) {
 		},
 	};
 
-	if (maximum && maximum.trim() !== '') {
+	if (maximum && maximum.trim() !== "") {
 		payload.release.compatibility.maximum = maximum;
 	}
 
@@ -41,37 +41,37 @@ export async function releaseToFoundry({
 	const maximum = env.MAXIMUM;
 	const test = env.TEST;
 
-	if (!token) throw new Error('FOUNDRY_API_TOKEN not set');
+	if (!token) throw new Error("FOUNDRY_API_TOKEN not set");
 
 	const payload = buildPayload({ repo, version, minimum, verified, maximum });
 
-	consoleImpl.log('Payload to Foundry API:');
+	consoleImpl.log("Payload to Foundry API:");
 	consoleImpl.log(JSON.stringify(payload, null, 2));
 
-	if (test === 'true' || test === '1') {
-		consoleImpl.log('Test mode enabled - skipping Foundry API request.');
+	if (test === "true" || test === "1") {
+		consoleImpl.log("Test mode enabled - skipping Foundry API request.");
 		return { skipped: true, payload };
 	}
 
-	const response = await fetchImpl('https://api.foundryvtt.com/_api/packages/release_version', {
-		method: 'POST',
+	const response = await fetchImpl("https://api.foundryvtt.com/_api/packages/release_version", {
+		method: "POST",
 		headers: {
 			Authorization: token,
-			'Content-Type': 'application/json',
+			"Content-Type": "application/json",
 		},
 		body: JSON.stringify(payload),
 	});
 
 	const responseText = await response.text();
 
-	consoleImpl.log('Foundry API response:');
+	consoleImpl.log("Foundry API response:");
 	consoleImpl.log(responseText);
 
 	if (!response.ok) {
 		throw new Error(`Foundry API request failed: ${response.status} ${response.statusText}`);
 	}
 
-	consoleImpl.log('Foundry release successful!');
+	consoleImpl.log("Foundry release successful!");
 
 	return { skipped: false, payload, responseText };
 }
@@ -80,7 +80,7 @@ async function main() {
 	try {
 		await releaseToFoundry();
 	} catch (error) {
-		console.error('Error releasing to Foundry:', error);
+		console.error("Error releasing to Foundry:", error);
 		process.exit(1);
 	}
 }

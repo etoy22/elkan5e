@@ -1,6 +1,6 @@
-import fs from "fs";
-import path from "path";
-import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { clone, loadJson, randomId, saveJson, walkJsonFiles } from "./lib/json.mjs";
 
 const FEATURE_ROOT = "packs/_source/elkan5e-creature-features";
 const CREATURE_ROOT = "packs/_source/elkan5e-creatures";
@@ -9,81 +9,17 @@ const EQUIPMENT_ROOTS = ["packs/_source/elkan5e-equipment"];
 const SPELL_ROOT = "packs/_source/elkan5e-spells";
 const REPORT_PATH = "scripts/logs/sync-features-report.log";
 
-/**
- * Utility function for random Id.
- *
- * @returns Operation result.
- */
-function randomId() {
-	return crypto.randomBytes(9).toString("base64url").slice(0, 16);
-}
-
-/**
- * Utility function for ensure Item Identity.
- *
- * @param {*} item - Item document to process.
- * @returns Operation result.
- */
 function ensureItemIdentity(item) {
-	const id = item?._id && item._id.length <= 16 ? item._id : item?._id || randomId();
+	const id = item?._id || randomId();
 	const key = item?._key || (id ? `!items!${id}` : undefined);
 	return { id, key };
 }
 
-/**
- * Utility function for load Json.
- *
- * @param {*} file - Filesystem path to process.
- * @returns Operation result.
- */
-function loadJson(file) {
-	const text = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
-	return JSON.parse(text);
-}
-
-/**
- * Utility function for save Json.
- *
- * @param {*} file - Filesystem path to process.
- * @param {*} data - Data object used for processing.
- */
-function saveJson(file, data) {
-	fs.writeFileSync(file, JSON.stringify(data, null, "\t"));
-}
-
-/**
- * Utility function for ensure Dir For.
- *
- * @param {*} file - Filesystem path to process.
- */
 function ensureDirFor(file) {
 	const dir = path.dirname(file);
 	fs.mkdirSync(dir, { recursive: true });
 }
 
-/**
- * Utility function for walk Json Files.
- *
- * @param {*} dir - Directory path to process.
- * @param {*} list - List.
- * @returns Operation result.
- */
-function walkJsonFiles(dir, list = []) {
-	return fs.readdirSync(dir, { withFileTypes: true }).reduce((acc, entry) => {
-		const full = path.join(dir, entry.name);
-		if (entry.isDirectory()) return walkJsonFiles(full, acc);
-		if (entry.isFile() && entry.name.endsWith(".json")) acc.push(full);
-		return acc;
-	}, list);
-}
-
-const clone = (v) => JSON.parse(JSON.stringify(v));
-
-/**
- * Utility function for build Feature Descriptions.
- *
- * @returns Operation result.
- */
 function buildFeatureDescriptions() {
 	const files = walkJsonFiles(FEATURE_ROOT);
 	const byKey = new Map();
@@ -103,11 +39,6 @@ function buildFeatureDescriptions() {
 	return byKey;
 }
 
-/**
- * Utility function for build Base Items.
- *
- * @returns Operation result.
- */
 function buildBaseItems() {
 	const files = EQUIPMENT_ROOTS.flatMap((r) => walkJsonFiles(r));
 	const byId = new Map();
@@ -117,26 +48,6 @@ function buildBaseItems() {
 		if (ident) byId.set(ident, data);
 	}
 	return byId;
-}
-
-/**
- * Utility function for build Cantrips.
- *
- * @returns Operation result.
- */
-function buildCantrips() {
-	const files = walkJsonFiles(SPELL_ROOT);
-	const byKey = new Map();
-	for (const file of files) {
-		const data = loadJson(file);
-		if (data?.type !== "spell") continue;
-		if (data?.system?.level !== 0) continue;
-		const identifier = data?.system?.identifier;
-		const name = data?.name;
-		if (identifier && !byKey.has(identifier)) byKey.set(identifier, data);
-		if (name && !byKey.has(name)) byKey.set(name, data);
-	}
-	return byKey;
 }
 
 /**
@@ -170,17 +81,12 @@ function applySpellLevelScaling(activities, levelDiff) {
 	}
 }
 
-/**
- * Utility function for build Spell Index.
- *
- * @returns Operation result.
- */
-function buildSpellIndex() {
-	const files = walkJsonFiles(SPELL_ROOT);
+/** Spells by identifier and by name (first match wins), optionally only those passing a filter. */
+function buildSpellIndex(filter = () => true) {
 	const byKey = new Map();
-	for (const file of files) {
+	for (const file of walkJsonFiles(SPELL_ROOT)) {
 		const data = loadJson(file);
-		if (data?.type !== "spell") continue;
+		if (data?.type !== "spell" || !filter(data)) continue;
 		const identifier = data?.system?.identifier;
 		const name = data?.name;
 		if (identifier && !byKey.has(identifier)) byKey.set(identifier, data);
@@ -189,16 +95,11 @@ function buildSpellIndex() {
 	return byKey;
 }
 
-/**
- * Utility function for sync Features.
- *
- * @returns Operation result.
- */
 function syncFeatures() {
 	const featureMap = buildFeatureDescriptions();
 	const BASE_ITEMS = buildBaseItems();
-	const CANTRIPS = buildCantrips();
 	const SPELLS = buildSpellIndex();
+	const CANTRIPS = buildSpellIndex((spell) => spell.system?.level === 0);
 	const creatureFiles = walkJsonFiles(CREATURE_ROOT);
 
 	let updatedFiles = 0;
@@ -405,23 +306,6 @@ function syncFeatures() {
 					baseAct.consumption.targets = creatureTargets;
 				}
 			}
-			// If only one activity total and it lacks consumption.targets, but creature had them, copy them
-			if (actIds.length === 1) {
-				const actId = actIds[0];
-				const baseAct = mergedActs[actId];
-				const creatureAct = creatureActs[actId];
-				const creatureTargets = creatureAct?.consumption?.targets;
-				const baseTargets = baseAct?.consumption?.targets;
-				if (
-					(!baseTargets || baseTargets.length === 0) &&
-					creatureTargets &&
-					creatureTargets.length
-				) {
-					if (!baseAct.consumption) baseAct.consumption = {};
-					baseAct.consumption.targets = creatureTargets;
-				}
-			}
-
 			const current = {
 				img: item.img,
 				flags: item.flags,
@@ -560,6 +444,10 @@ function syncFeatures() {
 			newItem._id = keepFields._id;
 			newItem._key = keepFields._key;
 
+			const armorFields = (it) =>
+				JSON.stringify([it._id, it._key, it.img, it.flags, it.folder, it.system]);
+			if (armorFields(item) === armorFields(newItem)) continue;
+
 			item._id = newItem._id;
 			item._key = newItem._key;
 			item.img = newItem.img;
@@ -615,8 +503,7 @@ function syncFeatures() {
 	}
 	const report = lines.join("\n") + "\n";
 	ensureDirFor(REPORT_PATH);
-	const previous = fs.existsSync(REPORT_PATH) ? fs.readFileSync(REPORT_PATH, "utf8") : "";
-	fs.writeFileSync(REPORT_PATH, report + (previous ? "\n" + previous : ""), "utf8");
+	fs.writeFileSync(REPORT_PATH, report, "utf8");
 }
 
 syncFeatures();

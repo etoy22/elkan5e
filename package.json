@@ -2,21 +2,15 @@
   "name": "elkan5e",
   "version": "1.0.0",
   "description": "A FoundryVTT module for D&D 5e.",
-  "main": "elkan5e.mjs",
+  "private": true,
   "type": "module",
   "scripts": {
-    "pack": "npm run clean && npm run pack:raw",
-    "pack:raw": "node ./scripts/packs.mjs package pack",
+    "pack": "node ./scripts/packs.mjs package pack",
     "clean": "node ./scripts/packs.mjs package clean",
-    "unpack": "npm run unpack:raw && node ./scripts/sync-features.mjs && node ./scripts/sync-summoned.mjs && node ./scripts/update-spell-lists.mjs",
-    "unpack:raw": "node ./scripts/packs.mjs package unpack",
-    "remove": "node ./scripts/packs.mjs package remove",
-    "lint": "eslint \"src/**/*.mjs\" \"scripts/**/*.mjs\"",
-    "lint:fix": "eslint --fix \"src/**/*.mjs\" \"scripts/**/*.mjs\"",
-    "format": "prettier --config .prettierrc.json --write \"src/**/*.{js,mjs,json,md}\" \"scripts/**/*.{js,mjs,json,md}\"",
-    "test": "node --test scripts/tests.mjs",
-    "audit:packs": "node ./scripts/audit-packs.mjs",
-    "fix": "npm run lint:fix && npm run format"
+    "unpack": "node ./scripts/packs.mjs package unpack && node ./scripts/sync-features.mjs && node ./scripts/sync-summoned.mjs && node ./scripts/update-spell-lists.mjs",
+    "lint": "eslint \"src/**/*.mjs\" \"scripts/**/*.mjs\" \".github/workflows/scripts/*.js\"",
+    "fix": "npm run lint -- --fix",
+    "test": "node --test scripts/tests.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -25,10 +19,8 @@
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
     "fancy-log": "^2.0.0",
-    "level": "^10.0.0",
-    "node-fetch": "^3.3.2",
+    "globals": "^17.15.0",
     "prettier": "^3.8.3",
-    "yaml": "^2.8.3",
     "yargs": "^18.0.0"
   },
   "repository": {
@@ -36,7 +28,7 @@
     "url": "https://github.com/etoy22/elkan5e.git"
   },
   "author": "Ethan Leider",
-  "license": "ISC",
+  "license": "SEE LICENSE IN LICENCE.md",
   "bugs": {
     "url": "https://github.com/etoy22/elkan5e/issues"
   },
