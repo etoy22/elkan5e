@@ -1,5 +1,31 @@
 # Changelog
 
+# v14.6.1
+
+## Creature Features
+
+- Legendary creatures now take two turns in initiative. Once a Legendary creature rolls initiative, it gets a second turn at that roll −10, or +10 if that would be negative. The second turn moves if initiative changes, follows the creature's hidden and defeated state, and is removed when initiative is reset. Removing either turn from combat removes both.
+- Legendary's description now says five times as many hit points (it said four) and describes the second turn.
+- Undead Fortitude now works on the Zombie, Zombie Brute, Swarm of Zombies, Cadaverous Graveguard, and summoned Zombie. Before, their copy of the feature didn't have the effect that turns on its automation.
+
+## Game Rules
+
+- New Second Turn special trait (Elkan Rules section of Special Traits). It sets the initiative offset of a creature's second turn, so any creature can have one. The Legendary feature sets it to 10.
+- Undead Fortitude's special trait name and description can now be translated.
+
+## Rules References
+
+- Added the Building Combat Encounters journal from elkan5e.com.
+
+## Settings
+
+- New Encounter Building Rules setting (off by default):
+    - NPC XP uses the Elkan creature level table. Elite creatures count as 2 monsters and Legendary creatures as 5.
+    - Fractional CRs round up to the next creature level.
+    - Encounter sheet difficulty treats one monster of the party's level per character as a Moderate encounter.
+    - Challenge Rating (CR) is labeled Creature Level (CL).
+- When a world loads, the GM is asked once whether to update existing Legendary and Undead Fortitude creatures in that world so their automation works. Choosing Skip doesn't ask again; closing the dialog asks again next time. Worlds with no outdated creatures aren't asked.
+
 # v14.6.0.1
 
 ## Bug Fixes

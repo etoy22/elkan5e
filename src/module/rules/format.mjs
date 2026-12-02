@@ -156,10 +156,18 @@ export function traits() {
 	}
 	if (!CONFIG.DND5E.characterFlags.undeadFortitude) {
 		CONFIG.DND5E.characterFlags.undeadFortitude = {
-			name: "Undead Fortitude",
-			hint: "When reduced to 0 HP, this creature rolls a Constitution saving throw (DC 5 + damage taken), dropping to 1 HP on a success. Bypassed by radiant damage and critical hits.",
+			name: "elkan5e.traits.undeadFortitude.name",
+			hint: "elkan5e.traits.undeadFortitude.hint",
 			section: game.i18n.localize("elkan5e.traits.section"),
 			type: Boolean,
+		};
+	}
+	if (!CONFIG.DND5E.characterFlags.secondTurn) {
+		CONFIG.DND5E.characterFlags.secondTurn = {
+			name: "elkan5e.traits.secondTurn.name",
+			hint: "elkan5e.traits.secondTurn.hint",
+			section: game.i18n.localize("elkan5e.traits.section"),
+			type: Number,
 		};
 	}
 }

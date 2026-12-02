@@ -49,6 +49,14 @@ export async function registerGameSettings() {
 		default: false,
 	});
 
+	game.settings.register(MODULE_ID, "creatureFlagsMigration", {
+		name: "Elkan 5e Creature Flags Migration Flag",
+		scope: "world",
+		config: false,
+		type: Boolean,
+		default: false,
+	});
+
 	game.settings.register(MODULE_ID, "deathSaveClear", {
 		name: "elkan5e.deathSaveClear.name",
 		hint: "elkan5e.deathSaveClear.hint",

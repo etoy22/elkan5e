@@ -5,7 +5,16 @@ import {
 	creatureLevelXP,
 	monsterCount,
 	encounterDifficultyThresholds,
+	secondTurnInitiative,
 } from "../src/module/rules/encounters.mjs";
+
+test("a second turn is 10 lower, or 10 higher if that would be negative", () => {
+	assert.equal(secondTurnInitiative(15, 10), 5);
+	assert.equal(secondTurnInitiative(10, 10), 0);
+	assert.equal(secondTurnInitiative(9, 10), 19);
+	assert.equal(secondTurnInitiative(-2, 10), 8);
+	assert.equal(secondTurnInitiative(12, 5), 7);
+});
 
 test("creature level XP follows the Elkan table", () => {
 	assert.equal(creatureLevelXP(null), null);

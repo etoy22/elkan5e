@@ -159,3 +159,119 @@ export function encounters() {
 		console.warn("Elkan 5e | Failed to patch creature XP:", e);
 	}
 }
+
+const SECOND_TURN_FLAG = "secondTurn";
+
+/**
+ * Initiative of a creature's second turn: its rolled initiative minus the offset, or plus the
+ * offset if that would be negative (Legendary creatures use an offset of 10).
+ *
+ * @param {number} initiative - The creature's rolled initiative.
+ * @param {number} offset - Initiative offset of the second turn.
+ * @returns {number} Initiative of the second turn.
+ */
+export function secondTurnInitiative(initiative, offset) {
+	const lower = initiative - offset;
+	return lower < 0 ? initiative + offset : lower;
+}
+
+/**
+ * Second turn offset of an actor, from the Second Turn special trait
+ * (flags.dnd5e.secondTurn, set by the Legendary feature) or flags.elkan5e.secondTurn.
+ *
+ * @param {Actor5e} actor - Actor to check.
+ * @returns {number} The offset, or 0 when the actor has no second turn.
+ */
+function secondTurnOffset(actor) {
+	const value = Number(actor?.flags?.dnd5e?.secondTurn ?? actor?.flags?.elkan5e?.secondTurn);
+	return Number.isFinite(value) && value > 0 ? value : 0;
+}
+
+/**
+ * Finds the second turn combatant created for a combatant.
+ *
+ * @param {Combatant} combatant - The creature's main combatant.
+ * @returns {Combatant|undefined} Its second turn combatant.
+ */
+function findSecondTurn(combatant) {
+	return combatant.parent?.combatants.find(
+		(c) => c.getFlag(MODULE_ID, SECOND_TURN_FLAG) === combatant.id,
+	);
+}
+
+/**
+ * Keeps a creature's second turn in step with its main combatant: creates it once initiative is
+ * rolled, moves it when initiative changes, removes it when initiative is cleared, and mirrors
+ * the hidden and defeated states. A second turn whose own initiative is changed is put back.
+ * Runs on the active GM.
+ *
+ * @param {Combatant} combatant - Combatant that was created or updated.
+ * @param {object} [changes] - Changes to the combatant (omitted on creation).
+ * @returns {Promise<void>}
+ */
+export async function syncSecondTurn(combatant, changes) {
+	if (!game.users.activeGM?.isSelf || !combatant?.parent) return;
+	const has = (key) => !changes || foundry.utils.hasProperty(changes, key);
+
+	const mainId = combatant.getFlag(MODULE_ID, SECOND_TURN_FLAG);
+	if (mainId) {
+		const main = combatant.parent.combatants.get(mainId);
+		if (!main || main.initiative === null || !has("initiative")) return;
+		const initiative = secondTurnInitiative(main.initiative, secondTurnOffset(main.actor));
+		if (combatant.initiative !== initiative) await combatant.update({ initiative });
+		return;
+	}
+
+	// Extra turns from other features (Assassin's Reflexes) never get a second turn of their own.
+	if (combatant.getFlag(MODULE_ID, "assassinsReflexes")) return;
+	if (!has("initiative") && !has("hidden") && !has("defeated")) return;
+	const existing = findSecondTurn(combatant);
+	const offset = secondTurnOffset(combatant.actor);
+	if (combatant.initiative === null || !offset) {
+		if (existing) await existing.delete();
+		return;
+	}
+
+	const data = {
+		initiative: secondTurnInitiative(combatant.initiative, offset),
+		hidden: combatant.hidden,
+		defeated: combatant.defeated,
+	};
+	if (existing) {
+		const updates = Object.fromEntries(
+			Object.entries(data).filter(([key, value]) => existing[key] !== value),
+		);
+		if (Object.keys(updates).length) await existing.update(updates);
+		return;
+	}
+	await combatant.parent.createEmbeddedDocuments("Combatant", [
+		{
+			...data,
+			tokenId: combatant.tokenId,
+			sceneId: combatant.sceneId,
+			actorId: combatant.actorId,
+			name: game.i18n.format("elkan5e.traits.secondTurn.turnName", { name: combatant.name }),
+			flags: { [MODULE_ID]: { [SECOND_TURN_FLAG]: combatant.id } },
+		},
+	]);
+}
+
+/**
+ * Keeps a creature's two turns together when one is removed: deleting the main combatant
+ * removes its second turn, and deleting the second turn removes the main combatant. Runs on
+ * the active GM.
+ *
+ * @param {Combatant} combatant - Combatant that was deleted.
+ * @returns {Promise<void>}
+ */
+export async function removeSecondTurn(combatant) {
+	if (!game.users.activeGM?.isSelf) return;
+	const combat = combatant?.parent;
+	if (!combat || !game.combats.has(combat.id)) return;
+	const mainId = combatant.getFlag(MODULE_ID, SECOND_TURN_FLAG);
+	const linked = mainId ? combat.combatants.get(mainId) : findSecondTurn(combatant);
+	// Both turns may be deleted together; skip one that is already gone.
+	if (linked && combat.combatants.has(linked.id)) {
+		await combat.deleteEmbeddedDocuments("Combatant", [linked.id]);
+	}
+}

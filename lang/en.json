@@ -134,7 +134,24 @@
       "unpushable": {
         "name": "Unpushable",
         "hint": "Makes this creature unpushable."
+      },
+      "undeadFortitude": {
+        "name": "Undead Fortitude",
+        "hint": "When reduced to 0 HP, this creature rolls a Constitution saving throw (DC 5 + damage taken), dropping to 1 HP on a success. Bypassed by radiant damage and critical hits."
+      },
+      "secondTurn": {
+        "name": "Second Turn",
+        "hint": "Initiative offset of a second turn each round (10 for Legendary creatures). The second turn takes place at the creature's initiative minus this value, or plus it if that would be negative. 0 for no second turn.",
+        "turnName": "{name} (Second Turn)"
       }
+    },
+    "creatureFlagsMigration": {
+      "title": "Elkan 5e: Update Creature Features",
+      "content": "Some creatures in this world were made before these features applied their automation. Choose which to update. This is only asked once.",
+      "secondTurn": "Legendary creatures take a second turn in initiative ({count} found)",
+      "undeadFortitude": "Undead Fortitude saves creatures from dropping to 0 hit points ({count} found)",
+      "apply": "Update Selected",
+      "skip": "Skip"
     },
     "migration": {
       "start": "Start Migration: {type}",
