@@ -8,6 +8,10 @@
 - Legendary's description now says five times as many hit points (it said four) and describes the second turn.
 - Undead Fortitude now works on the Zombie, Zombie Brute, Swarm of Zombies, Cadaverous Graveguard, and summoned Zombie. Before, their copy of the feature didn't have the effect that turns on its automation.
 
+## Creatures
+
+- Abbot no longer has 3 legendary actions or a lair. These were left over from its old stat block; Elite creatures don't use them, and the lair made its XP count as one level higher.
+
 ## Game Rules
 
 - New Second Turn special trait (Elkan Rules section of Special Traits). It sets the initiative offset of a creature's second turn, so any creature can have one. The Legendary feature sets it to 10.
