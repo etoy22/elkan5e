@@ -1,5 +1,5 @@
 import path from "node:path";
-import { loadJson, randomId, saveJson, walkJsonFiles } from "./lib/json.mjs";
+import { loadJson, randomId, saveJson, walkJsonFiles } from "./packs.mjs";
 
 const CREATURES_ROOT = "packs/_source/elkan5e-creatures";
 const SUMMONED_ROOT = "packs/_source/elkan5e-summoned-creatures";

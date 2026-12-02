@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { loadJson, randomId, saveJson, walkJsonFiles } from "./lib/json.mjs";
+import { loadJson, randomId, saveJson, walkJsonFiles } from "./packs.mjs";
 
 const SPELLS_ROOT = "packs/_source/elkan5e-spells";
 const SPELL_LISTS = "packs/_source/elkan5e-rules/spell-lists";

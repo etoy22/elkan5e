@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { clone, loadJson, randomId, saveJson, walkJsonFiles } from "./lib/json.mjs";
+import { clone, loadJson, randomId, saveJson, walkJsonFiles } from "./packs.mjs";
 
 const FEATURE_ROOT = "packs/_source/elkan5e-creature-features";
 const CREATURE_ROOT = "packs/_source/elkan5e-creatures";

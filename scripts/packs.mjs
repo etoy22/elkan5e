@@ -1,6 +1,8 @@
-import { mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
+import crypto from "node:crypto";
+import { pathToFileURL } from "node:url";
 import logger from "fancy-log";
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
@@ -8,11 +10,40 @@ import { compilePack, extractPack } from "@foundryvtt/foundryvtt-cli";
 
 const PACK_DEST = "packs";
 const PACK_SRC = "packs/_source";
-// Ensure base folders exist
-mkdirSync(PACK_SRC, { recursive: true });
-mkdirSync(PACK_DEST, { recursive: true });
 
-await yargs(hideBin(process.argv)).command(packageCommand()).help().alias("help", "h").parseAsync();
+/* ----------------------------------------- */
+/*  Shared JSON helpers (used by the sync    */
+/*  scripts as well)                         */
+/* ----------------------------------------- */
+
+const ID_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+/** A new Foundry document id: 16 letters and digits. Foundry rejects ids containing "-" or "_". */
+export function randomId() {
+	return Array.from(crypto.randomBytes(16), (byte) => ID_CHARS[byte % ID_CHARS.length]).join("");
+}
+
+/** Read a JSON file, ignoring a leading byte order mark. */
+export function loadJson(file) {
+	return JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+}
+
+/** Write JSON in the tab-indented format used by packs/_source. */
+export function saveJson(file, data) {
+	writeFileSync(file, JSON.stringify(data, null, "\t"));
+}
+
+/** Every .json file under a directory, recursively. */
+export function walkJsonFiles(dir) {
+	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+		const full = path.join(dir, entry.name);
+		if (entry.isDirectory()) return walkJsonFiles(full);
+		return entry.isFile() && entry.name.endsWith(".json") ? [full] : [];
+	});
+}
+
+/** Deep copy of plain JSON data. */
+export const clone = (value) => JSON.parse(JSON.stringify(value));
 
 function packageCommand() {
 	return {
@@ -433,4 +464,19 @@ function slugify(name) {
 		.replace(/[^a-z0-9]+/gi, " ")
 		.trim()
 		.replace(/\s+/g, "-");
+}
+
+/* ----------------------------------------- */
+/*  Command line (only when run directly,    */
+/*  not when the sync scripts import this)   */
+/* ----------------------------------------- */
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+	mkdirSync(PACK_SRC, { recursive: true });
+	mkdirSync(PACK_DEST, { recursive: true });
+	await yargs(hideBin(process.argv))
+		.command(packageCommand())
+		.help()
+		.alias("help", "h")
+		.parseAsync();
 }
