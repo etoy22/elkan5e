@@ -10,17 +10,12 @@
     - Rage ends when you drop to 0 hit points again.
     - Champion's Improved Critical adds an extra damage die to melee critical hits again.
     - Empowered Evocation's Intelligence damage bonus is passive again, instead of an effect you had to apply to yourself.
-- Level 8 combat maneuvers (Bull Rush, Cleave, Dazing Blow, Parry, Powerful Attack, and Volley) now require an Extra Attack feature, as the Feats rules say.
-- Opportunistic Strike is now a level 4 combat maneuver, requiring a Fighting Style like the other level 4 maneuvers. It was labeled as a level 8 maneuver.
 - Three wild surge results now apply their effect instead of linking to an effect that didn't exist: Charmed for 1 minute (level 3 table), Goaded for 1 round (level 5 table), and Confused for 1 minute (level 8 table).
-
-## Game Rules
-
-- Environmental effects can now be placed on the map. Draw a Region, add the Elkan Environment behavior, and pick an environment, such as Blizzard, Dense Forest, Heavy Fog, Lava, Sandstorm, Strong Wind, Sucking Ground, Thunderstorm, or Thorn Bush. Creatures inside get its effects and lose them when they leave, including creatures already inside when you add it. Terrain environments count as difficult terrain. The Strong Wind, Submerged in Lava, and Sucking Ground effects are also in the Effects compendium, under Environment, to drag onto a creature.
-    - Strong Wind (also in Blizzard, Sandstorm, and Thunderstorm): disadvantage on ranged weapon attacks.
-    - Fog, precipitation, Dense Forest, and storms make creatures inside Lightly or Heavily Obscured.
-    - Lava: a creature in it takes 10d10 fire damage at the start of each of its turns.
-    - Sucking Ground: a creature that enters makes a DC 10 Athletics or Acrobatics check. On a failure it is Restrained and stops moving. At the end of each of its turns the escape DC rises by 5 (shown in the effect's name), and after two turns it starts Suffocating. Escaping ends both.
+- Fixed Brawler's advancement so its damage upgrade applies to the standard unarmed strike, and renamed its attack activity to Improvised Attack.
+- The feat choice hints for Barbarian, Fighter, and Paladin now say you can pick your own class's feats instead of monk feats. Sorcerer now says sorcerer feats instead of wizard feats.
+- The Swarmhost's feature table was titled "The Slayer".
+- Arcane Sword's name no longer has a double space.
+- Extra Attack (Warrior) now lists Pact of the Warrior as its requirement instead of Pact of the Blade, and Eldritch Weapon (Warrior) now lists Pact of the Warrior.
 
 ## Creature Features
 
@@ -32,33 +27,22 @@
     - Permanent Invisibility makes the creature Invisible, and Deafened Sentries makes it Deafened.
     - Vampire Weakness: sunlight damage now targets the vampire itself, and the new Staked to the Heart effect marks it as dead. Fixed a typo in its sunlight damage message.
 
-## Character and Item Updates
+## Feats
 
-- Added a player- and GM-accessible character build update tool for updating an actor's Elkan 5e ancestry, background, class, and subclass. It supports previewing changes and prompts for advancement choices that could not be carried over.
-- Reworked the GM item update tool with separate controls for character and NPC features, items, and spells. Updates can be previewed, stopped between actors, and reviewed in a detailed report that can be exported.
-- Added support for updating content from selected active modules and the D&D system's compendiums, as well as Elkan 5e content.
-- Improved item matching for renamed content and same-named features, and made ambiguous matches, missing versions, and errors visible in the report rather than silently selecting a questionable match.
-- Added optional duplicate removal and preserved actor-specific data such as spent uses, equipped state, quantities, spell preparation, class levels, and spent hit dice during updates.
+- Level 8 combat maneuvers (Bull Rush, Cleave, Dazing Blow, Parry, Powerful Attack, and Volley) now require an Extra Attack feature, as the Feats rules say.
+- Opportunistic Strike is now a level 4 combat maneuver, requiring a Fighting Style like the other level 4 maneuvers. It was labeled as a level 8 maneuver.
 
-## Settings and Interface
+## Game Rules
 
-- Added a welcome dialog with the module version and links to the changelog, website, Discord, Patreon, and Ko-fi. It can be suppressed until the next module update.
-- Added progress, preview, and exportable report interfaces for item updates, with dedicated responsive styling.
-- Registered the existing skill check critical, spell scroll, language, and Draconic Toughness settings so they can be configured; hid internal migration state from the settings UI.
-- Draconic Toughness now uses 13 + Charisma when enabled; disabling it restores the standard 13 + Dexterity formula.
-- Made skill check critical adjustments easier to spot in chat by labeling natural 1 and natural 20 adjustments on the roll.
-
-## Content Fixes
-
-- Fixed Brawler's advancement so its damage upgrade applies to the standard unarmed strike, and renamed its attack activity to Improvised Attack.
-- Engineering now has an icon in the Skills rules reference.
-- The feat choice hints for Barbarian, Fighter, and Paladin now say you can pick your own class's feats instead of monk feats. Sorcerer now says sorcerer feats instead of wizard feats.
-- The Swarmhost's feature table was titled "The Slayer".
-- Arcane Sword's name no longer has a double space.
-- Extra Attack (Warrior) now lists Pact of the Warrior as its requirement instead of Pact of the Blade, and Eldritch Weapon (Warrior) now lists Pact of the Warrior.
+- Environmental effects can now be placed on the map. Draw a Region, add the Elkan Environment behavior, and pick an environment, such as Blizzard, Dense Forest, Heavy Fog, Lava, Sandstorm, Strong Wind, Sucking Ground, Thunderstorm, or Thorn Bush. Creatures inside get its effects and lose them when they leave, including creatures already inside when you add it. Terrain environments count as difficult terrain. The Strong Wind, Submerged in Lava, and Sucking Ground effects are also in the Effects compendium, under Environment, to drag onto a creature.
+    - Strong Wind (also in Blizzard, Sandstorm, and Thunderstorm): disadvantage on ranged weapon attacks.
+    - Fog, precipitation, Dense Forest, and storms make creatures inside Lightly or Heavily Obscured.
+    - Lava: a creature in it takes 10d10 fire damage at the start of each of its turns.
+    - Sucking Ground: a creature that enters makes a DC 10 Athletics or Acrobatics check. On a failure it is Restrained and stops moving. At the end of each of its turns the escape DC rises by 5 (shown in the effect's name), and after two turns it starts Suffocating. Escaping ends both.
 
 ## Rules References
 
+- Engineering now has an icon in the Skills rules reference.
 - Warlock Invocations: added Gift of the Depths and Sculptor of Flesh, added a Level 7 section, moved Whispers of the Grave to level 7 and Master of Myriad Forms and Visions of Distant Realms to level 9, fixed the Lifedrinker link that read "Extra Attack (3 Attacks)", and renamed "Pact of the Tomes" to "Pact of the Tome".
 - Spell lists:
     - Hellcaller now lists the spells the subclass grants (Blindness/Deafness, Dominate, and Hallow instead of Suggestion, Geas, and Insect Plague).
@@ -84,7 +68,24 @@
     - Rogue changes now name Precision Attacks. Fixed typos in the Bard and Spellcasting sections.
 - Fixed typos in the Feats, Conditions, Tools, and The Chimera Heresy journals.
 
-## Security
+## UI
+
+- Added progress, preview, and exportable report interfaces for item updates, with dedicated responsive styling.
+- Made skill check critical adjustments easier to spot in chat by labeling natural 1 and natural 20 adjustments on the roll.
+
+## Settings
+
+- Added a welcome dialog with the module version and links to the changelog, website, Discord, Patreon, and Ko-fi. It can be suppressed until the next module update.
+- Registered the existing skill check critical, spell scroll, language, and Draconic Toughness settings so they can be configured; hid internal migration state from the settings UI.
+- Draconic Toughness now uses 13 + Charisma when enabled; disabling it restores the standard 13 + Dexterity formula.
+- Added a player- and GM-accessible character build update tool for updating an actor's Elkan 5e ancestry, background, class, and subclass. It supports previewing changes and prompts for advancement choices that could not be carried over.
+- Update Elkan Items:
+    - Reworked the GM item update tool with separate controls for character and NPC features, items, and spells. Updates can be previewed, stopped between actors, and reviewed in a detailed report that can be exported.
+    - Added support for updating content from selected active modules and the D&D system's compendiums, as well as Elkan 5e content.
+    - Improved item matching for renamed content and same-named features, and made ambiguous matches, missing versions, and errors visible in the report rather than silently selecting a questionable match.
+    - Added optional duplicate removal and preserved actor-specific data such as spent uses, equipped state, quantities, spell preparation, class levels, and spent hit dice during updates.
+
+## Misc
 
 - Requests that players send to the GM's client are now checked before the GM's client acts on them. A player can only affect actors they own or that are on the scene they're viewing, effects can only carry a name, image, origin, conditions, duration, and the "can't be targeted" change, and damage must be an amount with a known damage type. Light regions, teleports, and skill rolls requested this way are checked the same way.
 - Actor and item names are escaped in dialogs and chat messages, so a name containing HTML displays as text instead of being run as part of the page. This includes the prompt to use an item on another player's turn.
@@ -111,7 +112,7 @@
 - Grouped Hazards and Environmental Effects pages into separate alphabetical sections, and alphabetized the hazard links.
 - Moved Ooze into alphabetical order in the Creature Types reference.
 
-# Misc
+## Misc
 
 - Removed the Legacy Tools option as it only existed for the short period. Migrated existing setting to the current Elkan tools selection.
 
