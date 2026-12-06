@@ -195,6 +195,22 @@ test("getZipIncludes ships only what the manifest references plus extras", () =>
 	assert.ok(!includes.some((p) => p.includes("_source")));
 });
 
+test("pack source JSON files parse cleanly", () => {
+	const files = walkJsonFiles(packsRoot);
+	const errors = [];
+
+	for (const filePath of files) {
+		try {
+			const content = readFileSync(filePath, "utf8");
+			JSON.parse(content);
+		} catch (err) {
+			errors.push(formatJsonParseError(filePath, err));
+		}
+	}
+
+	assert.equal(errors.length, 0, errors.join("\n\n"));
+});
+
 test("Brawler upgrades the existing unarmed strike", () => {
 	const brawler = JSON.parse(
 		readFileSync(join(packsRoot, "elkan5e-feats", "level-1-feats", "brawler.json"), "utf8"),
