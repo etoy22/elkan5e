@@ -97,8 +97,8 @@ class UpdateOptionsWindow extends ApplicationV2 {
 		const extraModules = [...root.querySelectorAll("input[name='extra-module']:checked")].map(
 			(el) => el.value,
 		);
-		// Any row set to "other modules" makes this a run over the ticked modules: those rows
-		// update from them and every other row is skipped.
+		// Each row keeps its own source: "Elkan" rows update only from Elkan 5e, "other modules"
+		// rows only from the ticked modules, and "both" rows from both with Elkan first.
 		const rowKeys = [
 			"actorFeatures",
 			"actorItems",
@@ -109,8 +109,20 @@ class UpdateOptionsWindow extends ApplicationV2 {
 		];
 		const modes = rowKeys.map((k) => selection[k]);
 		const wantsModules = modes.some((m) => m === MODULES_MODE || m === BOTH_MODE);
-		const wantsElkan = modes.some((m) => m === "update-Elkan" || m === BOTH_MODE);
+		const wantsElkan = modes.some(
+			(m) => m === "update-Elkan" || m === "update-All" || m === BOTH_MODE,
+		);
 		const scope = !wantsModules ? "elkan" : wantsElkan ? "both" : "modules";
+		const sources = Object.fromEntries(
+			rowKeys.map((k) => [
+				k,
+				selection[k] === MODULES_MODE
+					? "modules"
+					: selection[k] === BOTH_MODE
+						? "both"
+						: "elkan",
+			]),
+		);
 		if (scope !== "elkan") {
 			if (extraModules.length === 0) {
 				ui.notifications.info(L("modules.pickOne"));
@@ -129,7 +141,7 @@ class UpdateOptionsWindow extends ApplicationV2 {
 			ui.notifications.info(L("ui.nothing"));
 			return null;
 		}
-		return { ...selection, extraModules, scope };
+		return { ...selection, extraModules, scope, sources };
 	}
 
 	static async #onPreview() {
@@ -391,7 +403,8 @@ class UpdateBuildWindow extends ApplicationV2 {
 	async #execute(selection, dryRun) {
 		await this.close();
 		const report = await processElkanUpdateForm(selection, { dryRun });
-		if (!dryRun) await offerPendingChoices(report);
+		// No report when another update was already running.
+		if (!dryRun && report) await offerPendingChoices(report);
 	}
 
 	static async #onPreview() {

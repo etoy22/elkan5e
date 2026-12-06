@@ -6,6 +6,7 @@ import {
 	differingFields,
 	identifierOf,
 	pairActivities,
+	pairActivitiesForUses,
 	planEffectSync,
 	resolveMatch,
 	suggestVariantOf,
@@ -80,41 +81,57 @@ export function getModulesWithItemPacks() {
 	return [...systemEntry, ...out.sort((a, b) => a.title.localeCompare(b.title))];
 }
 
-/** Whether this run updates from Elkan 5e ("elkan" or "both"). */
-const usesElkan = () => scope !== "modules";
-/** Whether this run updates from ticked other modules ("modules" or "both"). */
-const usesModules = () => scope !== "elkan";
+/**
+ * Whether a source selection updates from Elkan 5e ("elkan" or "both").
+ *
+ * @param {string} [source] - A row's source; defaults to the run's.
+ * @returns {boolean}
+ */
+const usesElkan = (source = scope) => source !== "modules";
+/**
+ * Whether a source selection updates from the ticked other modules ("modules" or "both").
+ *
+ * @param {string} [source] - A row's source; defaults to the run's.
+ * @returns {boolean}
+ */
+const usesModules = (source = scope) => source !== "elkan";
 
 /**
- * Whether a compendium document counts as content this run should update from.
+ * Whether a compendium document counts as content a row should update from.
  *
  * @param {object} doc - Compendium document.
- * @returns {boolean} True for Elkan content (Elkan run) or content from a selected module (modules run).
+ * @param {string} [source] - The row's source; defaults to the run's.
+ * @returns {boolean} True for Elkan content (Elkan rows) or content from a selected module (module rows).
  */
-function isManagedDoc(doc) {
-	if (usesElkan() && isElkanBook(doc.system?.source?.book)) return true;
-	return usesModules() && extraModuleIds.has(moduleOfPack(doc.pack ?? doc.uuid));
+function isManagedDoc(doc, source = scope) {
+	if (usesElkan(source) && isElkanBook(doc.system?.source?.book)) return true;
+	return usesModules(source) && extraModuleIds.has(moduleOfPack(doc.pack ?? doc.uuid));
 }
 
 /**
  * Whether an actor's item came from Elkan or a selected module (by book or compendium origin).
  *
  * @param {Item} item - Actor item.
- * @returns {boolean} True when it should be reported if no match is found (Elkan content, or content from a selected module in a modules run).
+ * @param {string} [source] - The row's source; defaults to the run's.
+ * @returns {boolean} True when it should be reported if no match is found (Elkan content, or content from a selected module in a modules row).
  */
-function isManagedItem(item) {
-	if (usesElkan() && isElkanBook(item.system?.source?.book)) return true;
-	if (!usesModules()) return false;
+function isManagedItem(item, source = scope) {
+	if (usesElkan(source) && isElkanBook(item.system?.source?.book)) return true;
+	if (!usesModules(source)) return false;
 	const origin = item._stats?.compendiumSource ?? item.flags?.core?.sourceId;
 	return extraModuleIds.has(moduleOfPack(origin));
 }
 
 /**
- * Features Elkan moved to a different item type, by identifier. Only these may be replaced by a
- * different type. Any other item that shares a name with something of another type is left alone,
- * because NPCs often use a weapon item to stand in for a spell or feature of the same name.
+ * Features Elkan moved to a different item type: identifier of the new version -> the item types
+ * the old version had. Only an item of one of those types may become the new version. Any other
+ * item that shares a name with something of another type is left alone, because NPCs often use a
+ * weapon item to stand in for a spell or feature of the same name.
  */
-const KNOWN_TYPE_CHANGES = new Set(["ki-empowered-strikes"]);
+const KNOWN_TYPE_CHANGES = new Map([["ki-empowered-strikes", new Set(["weapon"])]]);
+
+/** Whether a run is in progress. Only one runs at a time, because a run keeps its selections in this module. */
+let running = false;
 
 /** Prefix dnd5e gives a spell scroll's name. */
 const SCROLL_PREFIX = "Spell Scroll: ";
@@ -340,9 +357,17 @@ function carryOverActorState(oldItem, newData) {
 		}
 	}
 
-	const newActivities = newData.system?.activities ?? {};
-	for (const [id, activity] of Object.entries(newActivities)) {
-		const spent = oldItem.system?.activities?.get?.(id)?.uses?.spent;
+	// Spent uses follow the same activity: same id first, then a unique name and type match when
+	// the compendium gave it a new id. Activities that are genuinely new keep their defaults.
+	const oldActivities = [...(oldItem.system?.activities?.values?.() ?? [])];
+	const newEntries = Object.entries(newData.system?.activities ?? {});
+	const usePairs = pairActivitiesForUses(
+		oldActivities.map((a) => ({ _id: a.id ?? a._id, name: a.name, type: a.type })),
+		newEntries.map(([id, a]) => ({ _id: a?._id ?? id, name: a?.name, type: a?.type })),
+	);
+	for (const [newIndex, oldIndex] of usePairs) {
+		const activity = newEntries[newIndex][1];
+		const spent = oldActivities[oldIndex]?.uses?.spent;
 		if (spent && activity?.uses) activity.uses.spent = spent;
 	}
 
@@ -421,12 +446,10 @@ function carryOverConsumption(oldItem, newData) {
 		const newActivity = newEntries[newIndex][1];
 		const newC = newActivity?.consumption;
 		if (!oldC || !newC) continue;
-		const same =
-			oldC.targets?.length === newC.targets?.length &&
-			oldC.scaling?.allowed === newC.scaling?.allowed &&
-			oldC.scaling?.max === newC.scaling?.max &&
-			oldC.spellSlot === newC.spellSlot;
-		if (!same) newActivity.consumption = foundry.utils.deepClone(oldC);
+		// The whole consumption block counts, including what each target consumes, so an
+		// actor-configured target is kept even when the number of targets is the same.
+		if (!deepEqualIgnoringMeta(oldC, newC))
+			newActivity.consumption = foundry.utils.deepClone(oldC);
 	}
 }
 
@@ -516,16 +539,46 @@ async function updateInPlace(item, newData) {
 
 /**
  * Replaces an item whose type changed (a type can't be edited in place). The new item is
- * created before the old one is deleted, so a failure never loses the item.
+ * created before the old one is deleted, so a failure never loses the item. If the old item
+ * can't be deleted, the new one is removed again so the actor doesn't end up with both. If an
+ * earlier run already created the replacement, it is reused instead of creating another.
  *
  * @param {Actor} actor - Owning actor.
  * @param {Item} item - Item on the actor.
  * @param {object} newData - Replacement data.
  * @returns {Promise<void>} Resolves when swapped.
+ * @throws {Error} When the old item can't be deleted; the message names both items if the
+ *   rollback failed too.
  */
 async function replaceItem(actor, item, newData) {
-	await actor.createEmbeddedDocuments("Item", [newData]);
-	await actor.deleteEmbeddedDocuments("Item", [item.id]);
+	const identifier = identifierOf(newData);
+	const existing = actor.items.find(
+		(i) => i.id !== item.id && i.type === newData.type && identifierOf(i) === identifier,
+	);
+	if (existing) {
+		await actor.deleteEmbeddedDocuments("Item", [item.id]);
+		return;
+	}
+
+	const [created] = (await actor.createEmbeddedDocuments("Item", [newData])) ?? [];
+	try {
+		await actor.deleteEmbeddedDocuments("Item", [item.id]);
+	} catch (err) {
+		if (!created) throw err;
+		try {
+			await actor.deleteEmbeddedDocuments("Item", [created.id]);
+		} catch (rollbackErr) {
+			console.error("Elkan 5e | Could not remove the replacement either", rollbackErr);
+			// Both items stay. A later run finds the replacement above and only deletes the old item.
+			throw new Error(
+				`Could not delete ${item.name} (${item.id}) after creating its replacement ` +
+					`${created.name} (${created.id}), and could not remove the replacement. ` +
+					`Delete ${item.name} by hand. (${err?.message ?? err})`,
+				{ cause: rollbackErr },
+			);
+		}
+		throw err;
+	}
 }
 
 /**
@@ -555,6 +608,7 @@ async function preparePhase({
 	compendiums,
 	types,
 	updateMode,
+	sources: rowSources = { players: scope, npcs: scope },
 	preserveProperties,
 	preserveConsumption = false,
 	filterDocByType = (docs, wanted) => docs.filter((d) => wanted.includes(d.type)),
@@ -570,11 +624,17 @@ async function preparePhase({
 		? { character: compendiums, npc: compendiums }
 		: compendiums;
 	const indexes = {};
+	const spells = {};
+	// Each actor kind uses its own row's source, so an "Elkan only" row never matches module
+	// content and a "modules only" row never matches Elkan content.
+	const sourceOf = { character: rowSources.players ?? scope, npc: rowSources.npcs ?? scope };
 	for (const kind of ["character", "npc"]) {
+		const source = sourceOf[kind];
 		const sources = [];
-		// Elkan packs come first, so Elkan wins when a module has an item of the same name.
-		const packs = usesElkan() ? [...(lists[kind] ?? [])] : [];
-		for (const id of extraModuleIds) {
+		// Elkan packs come first, so Elkan wins when a row uses both and a module has an item of
+		// the same name.
+		const packs = usesElkan(source) ? [...(lists[kind] ?? [])] : [];
+		for (const id of usesModules(source) ? extraModuleIds : []) {
 			packs.push(
 				...game.packs.filter(
 					(p) => p.metadata.packageName === id && p.documentName === "Item",
@@ -595,7 +655,9 @@ async function preparePhase({
 		// type changed. Other packs are left out on purpose: creature features such as Claws or
 		// Slam are templates, and NPCs keep their own damage on them.
 		const fallbackDocs = [];
-		const classPack = usesElkan() ? game.packs.get("elkan5e.elkan5e-class-features") : null;
+		const classPack = usesElkan(source)
+			? game.packs.get("elkan5e.elkan5e-class-features")
+			: null;
 		if (classPack) {
 			if (!packDocCache.has(classPack.collection))
 				packDocCache.set(classPack.collection, await classPack.getDocuments());
@@ -611,33 +673,37 @@ async function preparePhase({
 		}
 		sources.push({ pack: "elkan5e.other-packs", docs: fallbackDocs, weak: true });
 		indexes[kind] = buildIndex(sources);
-	}
 
-	// Spell scrolls are rebuilt from their spell, so the items phase also needs the spells by name.
-	let spells = null;
-	if (types.includes("consumable")) {
-		spells = new Map();
+		// Spell scrolls are rebuilt from their spell, so the items phase also needs the spells by
+		// name, from the same sources as the row.
+		if (!types.includes("consumable")) continue;
+		const byName = new Map();
 		const spellPacks = [
-			...(usesElkan()
+			...(usesElkan(source)
 				? ["elkan5e.elkan5e-spells", "elkan5e.elkan5e-class-features"]
 						.map((id) => game.packs.get(id))
 						.filter(Boolean)
 				: []),
-			...game.packs.filter(
-				(p) => extraModuleIds.has(p.metadata.packageName) && p.documentName === "Item",
-			),
+			...(usesModules(source)
+				? game.packs.filter(
+						(p) =>
+							extraModuleIds.has(p.metadata.packageName) && p.documentName === "Item",
+					)
+				: []),
 		];
 		for (const pack of spellPacks) {
 			if (!packDocCache.has(pack.collection))
 				packDocCache.set(pack.collection, await pack.getDocuments());
 			for (const d of packDocCache.get(pack.collection))
-				if (d.type === "spell" && !spells.has(d.name)) spells.set(d.name, d);
+				if (d.type === "spell" && !byName.has(d.name)) byName.set(d.name, d);
 		}
+		spells[kind] = byName;
 	}
 
 	return {
 		phase,
-		spells,
+		spells: types.includes("consumable") ? spells : null,
+		sources: sourceOf,
 		indexes,
 		types,
 		updateMode,
@@ -657,31 +723,40 @@ async function preparePhase({
 async function processActorForPhase(ctx, actor) {
 	const { phase, indexes, types, updateMode } = ctx;
 	const isChar = actor.type === "character";
+	const kind = isChar ? "character" : "npc";
 	const mode = isChar ? updateMode.players : updateMode.npcs;
 	if (mode === "none") return;
-	const index = indexes[isChar ? "character" : "npc"];
+	const index = indexes[kind];
+	const source = ctx.sources?.[kind] ?? scope;
 
 	for (const item of actor.items.filter((i) => types.includes(i.type))) {
 		// dnd5e keeps a hidden copy of each scroll's spell on the actor; it manages those itself.
 		if (item.flags?.dnd5e?.cachedFor) continue;
 		const entry = { actor: actor.name, actorType: actor.type, item: item.name };
 
-		if (ctx.spells && isSpellScroll(item)) {
-			await processScroll(ctx, actor, item, entry, mode);
+		if (ctx.spells?.[kind] && isSpellScroll(item)) {
+			await processScroll(ctx, actor, item, entry, mode, kind);
 			continue;
 		}
 
 		// Elkan's recorded renames only apply to Elkan items, never to a same-named SRD item.
+		// A candidate of a type this phase doesn't handle is only a known type change, and only for
+		// an item of the type that feature used to be.
 		const match = resolveMatch(item, index, {
 			renames:
-				usesElkan() && isElkanBook(item.system?.source?.book) ? RENAMED_IDENTIFIERS : {},
+				usesElkan(source) && isElkanBook(item.system?.source?.book)
+					? RENAMED_IDENTIFIERS
+					: {},
+			allowDoc: (doc) =>
+				types.includes(doc.type) ||
+				Boolean(KNOWN_TYPE_CHANGES.get(identifierOf(doc))?.has(item.type)),
 		});
 
 		if (
 			match.status === "none" &&
 			ctx.types.includes("feat") &&
 			item.type === "feat" &&
-			usesElkan() &&
+			usesElkan(source) &&
 			isElkanBook(item.system?.source?.book) &&
 			RETIRED_IDENTIFIERS.has(item.system?.identifier ?? "")
 		) {
@@ -700,12 +775,12 @@ async function processActorForPhase(ctx, actor) {
 		}
 
 		if (match.status !== "match") {
-			if (isManagedItem(item)) {
-				const kind = match.status === "ambiguous" ? "ambiguous" : "noMatch";
-				phase[kind]++;
+			if (isManagedItem(item, source)) {
+				const outcome = match.status === "ambiguous" ? "ambiguous" : "noMatch";
+				phase[outcome]++;
 				phase.details.push({
 					...entry,
-					kind,
+					kind: outcome,
 					message: describeUnmatched(match, suggestVariantOf(item, index)),
 				});
 			} else {
@@ -714,7 +789,7 @@ async function processActorForPhase(ctx, actor) {
 			continue;
 		}
 
-		if (mode === "update-Elkan" && !isManagedDoc(match.doc)) {
+		if (mode === "update-Elkan" && !isManagedDoc(match.doc, source)) {
 			phase.ignored++;
 			continue;
 		}
@@ -783,14 +858,16 @@ function isSpellScroll(item) {
  * @param {Item} item - The scroll.
  * @param {object} entry - Report entry for the item.
  * @param {string} mode - Update mode for this actor kind.
+ * @param {"character"|"npc"} kind - Actor kind, which picks the row's spells and source.
  * @returns {Promise<void>} Resolves when handled.
  */
-async function processScroll(ctx, actor, item, entry, mode) {
+async function processScroll(ctx, actor, item, entry, mode, kind) {
 	const { phase } = ctx;
+	const source = ctx.sources?.[kind] ?? scope;
 	const spellName = item.name.slice(SCROLL_PREFIX.length).trim();
-	const spell = ctx.spells.get(spellName);
+	const spell = ctx.spells[kind].get(spellName);
 	if (!spell) {
-		if (isManagedItem(item)) {
+		if (isManagedItem(item, source)) {
 			phase.noMatch++;
 			phase.details.push({
 				...entry,
@@ -800,7 +877,7 @@ async function processScroll(ctx, actor, item, entry, mode) {
 		} else phase.custom++;
 		return;
 	}
-	if (mode === "update-Elkan" && !isManagedDoc(spell)) {
+	if (mode === "update-Elkan" && !isManagedDoc(spell, source)) {
 		phase.ignored++;
 		return;
 	}
@@ -1150,9 +1227,10 @@ async function removeDuplicateItems({
  * Builds the options for the spells phase.
  *
  * @param {{players: string, npcs: string}} updateMode - Mode per actor kind.
+ * @param {{players: string, npcs: string}} [sources] - Source per actor kind ("elkan", "modules" or "both").
  * @returns {object|null} Phase options, or null when nothing is selected or a pack is missing.
  */
-function spellsPhaseOptions(updateMode) {
+function spellsPhaseOptions(updateMode, sources) {
 	if (updateMode.players === "none" && updateMode.npcs === "none") return null;
 	const compFeatures = game.packs.get("elkan5e.elkan5e-class-features");
 	const compSpells = game.packs.get("elkan5e.elkan5e-spells");
@@ -1161,6 +1239,7 @@ function spellsPhaseOptions(updateMode) {
 		compendiums: [compFeatures, compSpells],
 		types: ["spell"],
 		updateMode,
+		sources,
 		preserveProperties: PRESERVE.spells,
 		preserveConsumption: true,
 		progressLabel: "Spells",
@@ -1172,9 +1251,10 @@ function spellsPhaseOptions(updateMode) {
  * Builds the options for the items phase.
  *
  * @param {{players: string, npcs: string}} updateMode - Mode per actor kind.
+ * @param {{players: string, npcs: string}} [sources] - Source per actor kind ("elkan", "modules" or "both").
  * @returns {object|null} Phase options, or null when nothing is selected or the pack is missing.
  */
-function itemsPhaseOptions(updateMode) {
+function itemsPhaseOptions(updateMode, sources) {
 	if (updateMode.players === "none" && updateMode.npcs === "none") return null;
 	const compEquip = game.packs.get("elkan5e.elkan5e-equipment");
 	if (scope === "elkan" && !compEquip) return null;
@@ -1183,6 +1263,7 @@ function itemsPhaseOptions(updateMode) {
 		compendiums: [compEquip, game.packs.get("elkan5e.elkan5e-spells")],
 		types: ITEM_TYPES,
 		updateMode,
+		sources,
 		preserveProperties: PRESERVE.items,
 		progressLabel: "Items",
 		phaseKey: "items",
@@ -1194,9 +1275,10 @@ function itemsPhaseOptions(updateMode) {
  * feats. NPCs match creature features first.
  *
  * @param {{players: string, npcs: string}} updateMode - Mode per actor kind.
+ * @param {{players: string, npcs: string}} [sources] - Source per actor kind ("elkan", "modules" or "both").
  * @returns {object|null} Phase options, or null when nothing is selected or the pack is missing.
  */
-function featuresPhaseOptions(updateMode) {
+function featuresPhaseOptions(updateMode, sources) {
 	if (updateMode.players === "none" && updateMode.npcs === "none") return null;
 	const pack = (name) => game.packs.get(`elkan5e.${name}`);
 	const classFeatures = pack("elkan5e-class-features");
@@ -1208,6 +1290,7 @@ function featuresPhaseOptions(updateMode) {
 		},
 		types: ["feat"],
 		updateMode,
+		sources,
 		preserveProperties: PRESERVE.features,
 		progressLabel: "Features",
 		phaseKey: "features",
@@ -1308,13 +1391,41 @@ function logReport(report) {
  * Runs the selected update phases, one after another so they never edit the same actor at the
  * same time, then shows the report.
  *
- * @param {object} updates - Selections from the update dialog.
+ * @param {object} updates - Selections from the update dialog. `updates.sources` may give each
+ *   row's source ("elkan", "modules" or "both") by row key, such as `actorSpells`.
  * @param {{dryRun?: boolean}} [options] - Set dryRun to preview without changing anything.
- * @returns {Promise<object>} The finished report.
+ * @returns {Promise<object|null>} The finished report, or null when another run is still going.
  */
 export async function processElkanUpdateForm(updates, { dryRun = false } = {}) {
+	// A run keeps its scope, actor filter and modules in this module, so a second run started
+	// meanwhile would change what the first one updates.
+	if (running) {
+		ui.notifications.warn(game.i18n.localize("elkan5e.updateElkan.ui.alreadyRunning"));
+		return null;
+	}
+	running = true;
+	try {
+		return await runUpdate(updates, dryRun);
+	} finally {
+		running = false;
+	}
+}
+
+/**
+ * Does the work of {@link processElkanUpdateForm} once it has the run to itself.
+ *
+ * @param {object} updates - Selections from the update dialog.
+ * @param {boolean} dryRun - Preview without changing anything.
+ * @returns {Promise<object>} The finished report.
+ */
+async function runUpdate(updates, dryRun) {
 	const report = createReport(dryRun);
 	scope = ["modules", "both"].includes(updates.scope) ? updates.scope : "elkan";
+	const validSource = (value) => (["elkan", "modules", "both"].includes(value) ? value : null);
+	const rowSources = (name) => ({
+		players: validSource(updates.sources?.[`actor${name}`]) ?? scope,
+		npcs: validSource(updates.sources?.[`npc${name}`]) ?? scope,
+	});
 	actorFilter = Array.isArray(updates.actorIds) ? new Set(updates.actorIds) : null;
 	extraModuleIds = new Set(
 		scope !== "elkan"
@@ -1370,12 +1481,21 @@ export async function processElkanUpdateForm(updates, { dryRun = false } = {}) {
 			if (!progress.cancelled) {
 				// Items, spells and features run in one pass, so every actor is opened once.
 				const phases = [
-					itemsPhaseOptions({ players: updates.actorItems, npcs: updates.npcItems }),
-					spellsPhaseOptions({ players: updates.actorSpells, npcs: updates.npcSpells }),
-					featuresPhaseOptions({
-						players: updates.actorFeatures,
-						npcs: updates.npcFeatures ?? "none",
-					}),
+					itemsPhaseOptions(
+						{ players: updates.actorItems, npcs: updates.npcItems },
+						rowSources("Items"),
+					),
+					spellsPhaseOptions(
+						{ players: updates.actorSpells, npcs: updates.npcSpells },
+						rowSources("Spells"),
+					),
+					featuresPhaseOptions(
+						{
+							players: updates.actorFeatures,
+							npcs: updates.npcFeatures ?? "none",
+						},
+						rowSources("Features"),
+					),
 				].filter(Boolean);
 				if (phases.length) await migrateActorsTogether(phases, extra);
 			}

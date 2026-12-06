@@ -205,9 +205,11 @@ function reportHtml(report) {
 			`<p class="elkan-banner is-error"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(t("fatalBanner", { message: report.fatal }))}</p>`,
 		);
 
+	// Updated items that left a choice to make again need attention too, not only unmatched ones.
+	const needsChoice = (d) => ["updated", "replaced"].includes(d.kind) && d.lost?.length > 0;
 	const rows = report.phases
 		.map((p) => {
-			const attention = p.noMatch + p.ambiguous;
+			const attention = p.noMatch + p.ambiguous + p.details.filter(needsChoice).length;
 			return `<tr>
 				<th scope="row">${esc(p.label)}</th>
 				<td>${p.updatedInPlace + p.replaced}</td>
@@ -221,8 +223,8 @@ function reportHtml(report) {
 
 	const sections = report.phases
 		.map((p) => {
-			const attention = p.details.filter((d) =>
-				["ambiguous", "noMatch", "error"].includes(d.kind),
+			const attention = p.details.filter(
+				(d) => ["ambiguous", "noMatch", "error"].includes(d.kind) || needsChoice(d),
 			);
 			const changes = p.details.filter((d) =>
 				["updated", "replaced", "removed"].includes(d.kind),

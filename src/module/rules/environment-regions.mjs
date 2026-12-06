@@ -105,16 +105,31 @@ async function grant(actor, id) {
 
 /**
  * Removes environment effects the token no longer gets from any region, and optionally adds
- * the ones it should have.
+ * the ones it should have. A linked actor's effects are shared by all its tokens, so an effect
+ * stays while any of its tokens on the scene still gets it.
  *
  * @param {TokenDocument} token - Token.
- * @param {object} [options] - Same as environmentGrants, plus `add`.
+ * @param {object} [options] - Same as environmentGrants, plus `add`, and `regionDeleted` when
+ *   `excludeRegion` is being deleted (so it counts for no token, not only the one leaving it).
  * @returns {Promise<void>}
  */
-async function syncToken(token, { add = true, ...options } = {}) {
+async function syncToken(token, { add = true, regionDeleted = false, ...options } = {}) {
 	const actor = token.actor;
 	if (!actor) return;
 	const kept = environmentGrants(token, { ...options, includeEntryChecks: true });
+	if (token.actorLink) {
+		const others = (token.parent?.tokens ?? []).filter(
+			(t) => t !== token && t.actorLink && t.actorId === token.actorId,
+		);
+		for (const other of others) {
+			const theirs = environmentGrants(other, {
+				excludeBehavior: options.excludeBehavior,
+				excludeRegion: regionDeleted ? options.excludeRegion : undefined,
+				includeEntryChecks: true,
+			});
+			for (const g of theirs) kept.add(g);
+		}
+	}
 	const stale = actor.effects.filter((e) => {
 		const from = e.getFlag("elkan5e", ENVIRONMENT_FLAG);
 		return from && !kept.has(from);
@@ -183,19 +198,33 @@ async function onTokenEnter(event) {
 	if (!actor || !grants?.length) return;
 	if (token.disposition === CONST.TOKEN_DISPOSITIONS.SECRET) return;
 
+	const { behavior, region, environment } = this;
 	const resume = movement ? token.pauseMovement() : undefined;
-	if (entryCheck) {
-		const label = game.i18n.localize(`elkan5e.environment.types.${this.environment}`);
-		if (await rollEntryCheck(actor, entryCheck, label)) {
-			await resume?.();
+	// Every path either stops the movement (a failed entry check) or resumes it, even when
+	// granting an effect throws, so the token is never left paused.
+	let stop = false;
+	try {
+		if (entryCheck) {
+			const label = game.i18n.localize(`elkan5e.environment.types.${environment}`);
+			if (await rollEntryCheck(actor, entryCheck, label)) return;
+			// The prompt can stay open a while; the GM may have disabled or changed the
+			// behavior, or the token may have left, in the meantime.
+			const current = region?.behaviors?.get(behavior?.id);
+			const stillApplies =
+				current &&
+				!current.disabled &&
+				current.system?.environment === environment &&
+				token.regions?.has(region);
+			if (!stillApplies) return;
+			for (const g of grants) await grant(actor, g);
+			stop = true;
 			return;
 		}
 		for (const g of grants) await grant(actor, g);
-		token.stopMovement?.();
-		return;
+	} finally {
+		if (stop) token.stopMovement?.();
+		else await resume?.();
 	}
-	for (const g of grants) await grant(actor, g);
-	await resume?.();
 }
 
 /**
@@ -301,5 +330,5 @@ export function registerEnvironmentRegions() {
  * @returns {Promise<void>}
  */
 export async function clearEnvironmentRegion(region) {
-	await syncRegionTokens(region, { add: false, excludeRegion: region });
+	await syncRegionTokens(region, { add: false, excludeRegion: region, regionDeleted: true });
 }

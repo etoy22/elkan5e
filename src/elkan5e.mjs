@@ -81,6 +81,7 @@ import { sailorVigilance } from "./module/origin/background.mjs";
 import { armor } from "./module/rules/armor.mjs";
 import { speed } from "./module/rules/speed.mjs";
 import {
+	capSuffocationExhaustion,
 	conditions,
 	conditionsReady,
 	handleHazardExhaustion,
@@ -839,6 +840,12 @@ function registerHooks() {
 			await updateBloodragerOnLevelup(actor, changes);
 		} catch (error) {
 			console.error("Elkan 5e | Error in Bloodrager level-up spell pool hook:", error);
+		}
+
+		try {
+			await capSuffocationExhaustion(actor, changes);
+		} catch (error) {
+			console.error("Elkan 5e | Error in suffocation exhaustion hook:", error);
 		}
 	});
 

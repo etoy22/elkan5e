@@ -406,13 +406,36 @@ async function clearSuffocationExhaustion(actor) {
 	);
 	if (stillSuffocating) return;
 
-	const gained = Math.max(0, Number(states.exhaustion ?? 0));
-	if (gained) {
-		const current = Number(actor.system?.attributes?.exhaustion ?? 0);
-		const target = Math.clamp(current - gained, 0, 6);
-		if (target !== current) await actor.update({ "system.attributes.exhaustion": target });
-	}
-	await actor.unsetFlag("elkan5e", SUFFOCATION_STATES_FLAG);
+	const current = Number(actor.system?.attributes?.exhaustion ?? 0);
+	// A cure may already have removed some of these levels; never take away more than remain.
+	const gained = Math.min(Math.max(0, Number(states.exhaustion ?? 0)), current);
+	// The new exhaustion and the cleared record are saved together, so a retry can't subtract
+	// the same levels twice.
+	const update = {
+		[`flags.elkan5e.${SUFFOCATION_STATES_FLAG}`]: new foundry.data.operators.ForcedDeletion(),
+	};
+	if (gained) update["system.attributes.exhaustion"] = Math.clamp(current - gained, 0, 6);
+	await actor.update(update);
+}
+
+/**
+ * Keeps the suffocation exhaustion record no higher than the actor's exhaustion. When a cure
+ * (such as Power Cure or a long rest) removes levels, the record shrinks with it, so ending
+ * suffocation later doesn't also remove levels gained from something else.
+ * Hook: updateActor.
+ *
+ * @param {Actor} actor - Updated actor.
+ * @param {object} changes - Update data.
+ * @returns {Promise<void>} Completion.
+ */
+export async function capSuffocationExhaustion(actor, changes) {
+	if (!game.users.activeGM?.isSelf) return;
+	if (foundry.utils.getProperty(changes, "system.attributes.exhaustion") === undefined) return;
+	const states = actor.getFlag("elkan5e", SUFFOCATION_STATES_FLAG);
+	const recorded = Math.max(0, Number(states?.exhaustion ?? 0));
+	const current = Math.max(0, Number(actor.system?.attributes?.exhaustion ?? 0));
+	if (recorded <= current) return;
+	await actor.setFlag("elkan5e", SUFFOCATION_STATES_FLAG, { ...states, exhaustion: current });
 }
 
 /**

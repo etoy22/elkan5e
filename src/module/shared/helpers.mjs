@@ -1027,7 +1027,10 @@ async function applyRollSkill(actorUuid, skill, advantage, flavor) {
 	if (!activeSender(this?.socketdata)) return null;
 	const actor =
 		typeof actorUuid === "string" ? await fromUuid(actorUuid).catch(() => null) : null;
-	if (actor?.documentName !== "Actor" || !actor.isOwner) return null;
+	if (actor?.documentName !== "Actor") return null;
+	// Only relayed requests need ownership. Locally, the contest fallback rolls for a target no
+	// active player owns.
+	if (this?.socketdata && !actor.isOwner) return null;
 	if (!Object.hasOwn(CONFIG.DND5E.skills, skill)) return null;
 	if (flavor != null && typeof flavor !== "string") flavor = undefined;
 	const rolls = await actor?.rollSkill(

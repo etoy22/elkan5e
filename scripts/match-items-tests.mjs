@@ -7,6 +7,7 @@ import {
 	deepEqualIgnoringMeta,
 	differingFields,
 	pairActivities,
+	pairActivitiesForUses,
 	planEffectSync,
 	resolveMatch,
 	suggestVariantOf,
@@ -247,4 +248,90 @@ test("describeBuildChanges reports replaced, added and removed features by level
 		"Level 6: New One added",
 	]);
 	assert.equal(unchanged, 2);
+});
+
+test("pairActivities never gives one old activity to two new ones", () => {
+	const pairs = pairActivities(
+		[
+			{ type: "attack", name: "A" },
+			{ type: "attack", name: "B" },
+		],
+		[
+			{ type: "attack", name: "B" },
+			{ type: "attack", name: "C" },
+		],
+	);
+	// New B takes old B by name; new C would fall back to position 1, which old B already filled.
+	assert.deepEqual([...pairs], [[0, 1]]);
+});
+
+test("pairActivitiesForUses matches ids first, then only a unique name and type", () => {
+	const pairs = pairActivitiesForUses(
+		[
+			{ _id: "a", type: "utility", name: "Discharge" },
+			{ _id: "b", type: "attack", name: "Strike" },
+			{ _id: "c", type: "save", name: "Burst" },
+			{ _id: "d", type: "save", name: "Burst" },
+		],
+		[
+			{ _id: "b", type: "attack", name: "Strike" },
+			{ _id: "x", type: "utility", name: "Discharge" },
+			{ _id: "y", type: "save", name: "Burst" },
+			{ _id: "z", type: "heal", name: "New" },
+		],
+	);
+	assert.deepEqual(
+		[...pairs].sort((p, q) => p[0] - q[0]),
+		[
+			[0, 1],
+			[1, 0],
+		],
+	);
+});
+
+test("carryAdvancementValues drops a Trait choice the new version no longer offers", () => {
+	const old = [
+		{ _id: "t", type: "Trait", title: "Skills", level: 1, value: { chosen: ["skills:arc"] } },
+		{
+			_id: "u",
+			type: "Trait",
+			title: "Tools",
+			level: 1,
+			value: { chosen: ["tool:art:smith"] },
+		},
+	];
+	const fresh = [
+		{
+			_id: "t",
+			type: "Trait",
+			title: "Skills",
+			level: 1,
+			configuration: {
+				grants: [],
+				choices: [{ count: 1, pool: ["skills:ath", "skills:acr"] }],
+			},
+		},
+		{
+			_id: "u",
+			type: "Trait",
+			title: "Tools",
+			level: 1,
+			configuration: { grants: [], choices: [{ count: 1, pool: ["tool:art:*"] }] },
+		},
+	];
+	const { carried, lost } = carryAdvancementValues(old, fresh);
+	assert.equal(carried, 1);
+	assert.equal(fresh[0].value, undefined);
+	assert.deepEqual(fresh[1].value, { chosen: ["tool:art:smith"] });
+	assert.deepEqual(lost, [{ type: "Trait", title: "Skills", level: 1 }]);
+});
+
+test("resolveMatch skips candidates the caller does not allow before ranking", () => {
+	const idx = index(["a", [doc("Ki-Empowered Strikes", "feat", "ki-empowered-strikes")]]);
+	const onlyWeapons = { allowDoc: (d) => d.type !== "feat" };
+	assert.equal(
+		resolveMatch(doc("Ki-Empowered Strikes", "loot", "ki-empowered-strikes"), idx, onlyWeapons)
+			.status,
+		"none",
+	);
 });

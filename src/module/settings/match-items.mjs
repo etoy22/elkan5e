@@ -92,15 +92,22 @@ function narrow(entries, type, requirements = "") {
  * @param {{byId: Map, byName: Map}} index - From {@link buildIndex}.
  * @returns {{status: "match", doc: object, by: string}|{status: "ambiguous"|"none", identifier: string, count: number}} Result.
  */
-export function resolveMatch(item, index, { renames = RENAMED_IDENTIFIERS } = {}) {
+export function resolveMatch(
+	item,
+	index,
+	{ renames = RENAMED_IDENTIFIERS, allowDoc = () => true } = {},
+) {
 	const identifier = identifierOf(item);
+	// Candidates the caller rules out (a different type the item may not become) are dropped before
+	// ranking, so they can never win just by being the only name match.
+	const allowed = (entries) => entries.filter((e) => allowDoc(e.doc));
 
 	// Content Elkan renamed or replaced comes first, so an old item that still exists in the
 	// compendium (an orphan) is not matched to itself.
 	const renamedTo = renames[identifier] ?? renames[slugify(item.name)];
 	if (renamedTo && renamedTo !== identifier) {
 		const narrowedRename = narrow(
-			index.byId.get(renamedTo) ?? [],
+			allowed(index.byId.get(renamedTo) ?? []),
 			item.type,
 			item.system?.requirements,
 		);
@@ -108,8 +115,8 @@ export function resolveMatch(item, index, { renames = RENAMED_IDENTIFIERS } = {}
 			return { status: "match", doc: narrowedRename[0].doc, by: "renamed" };
 	}
 
-	const idEntries = (index.byId.get(identifier) ?? []).filter((e) => !e.weak);
-	const nameEntries = index.byName.get(item.name) ?? [];
+	const idEntries = allowed(index.byId.get(identifier) ?? []).filter((e) => !e.weak);
+	const nameEntries = allowed(index.byName.get(item.name) ?? []);
 
 	const both = nameEntries.filter((e) => identifierOf(e.doc) === identifier);
 	const tiers = [
@@ -275,6 +282,7 @@ export function planEffectSync(oldEffects, newEffects) {
 /**
  * Chooses which old activity each new activity corresponds to, for carrying over consumption
  * settings. Matches by unique non-empty name, then by position when the lists line up by type.
+ * Each old activity pairs with at most one new activity.
  *
  * @param {object[]} oldActivities - Old activities in order.
  * @param {object[]} newActivities - New activities in order.
@@ -282,17 +290,66 @@ export function planEffectSync(oldEffects, newEffects) {
  */
 export function pairActivities(oldActivities, newActivities) {
 	const pairs = new Map();
+	const claimed = new Set();
 	const sameShape =
 		oldActivities.length === newActivities.length &&
 		oldActivities.every((a, i) => a.type === newActivities[i].type);
+	// Unique name matches claim their old activity first.
 	newActivities.forEach((activity, i) => {
 		const named = activity.name
 			? oldActivities
 					.map((a, j) => [a, j])
 					.filter(([a]) => a.name === activity.name && a.type === activity.type)
 			: [];
-		if (named.length === 1) pairs.set(i, named[0][1]);
-		else if (sameShape) pairs.set(i, i);
+		if (named.length === 1 && !claimed.has(named[0][1])) {
+			pairs.set(i, named[0][1]);
+			claimed.add(named[0][1]);
+		}
+	});
+	// Position only pairs what is left, and never an old activity a name match already took.
+	if (sameShape) {
+		newActivities.forEach((_, i) => {
+			if (!pairs.has(i) && !claimed.has(i)) {
+				pairs.set(i, i);
+				claimed.add(i);
+			}
+		});
+	}
+	return pairs;
+}
+
+/**
+ * Chooses which old activity each new activity continues, for carrying over spent uses.
+ * Matches the same id first. A new activity with a new id only takes over from an old one when
+ * exactly one unclaimed old activity has its name and type, and no other new activity does.
+ *
+ * @param {{_id: string, name?: string, type: string}[]} oldActivities - Old activities.
+ * @param {{_id: string, name?: string, type: string}[]} newActivities - New activities.
+ * @returns {Map<number, number>} Index in newActivities -> index in oldActivities.
+ */
+export function pairActivitiesForUses(oldActivities, newActivities) {
+	const pairs = new Map();
+	const claimed = new Set();
+	newActivities.forEach((activity, i) => {
+		const j = oldActivities.findIndex((a) => a._id && a._id === activity._id);
+		if (j !== -1) {
+			pairs.set(i, j);
+			claimed.add(j);
+		}
+	});
+	const key = (a) => (a.name ? `${a.type}|${a.name}` : null);
+	newActivities.forEach((activity, i) => {
+		if (pairs.has(i) || !key(activity)) return;
+		const olds = oldActivities
+			.map((a, j) => j)
+			.filter((j) => !claimed.has(j) && key(oldActivities[j]) === key(activity));
+		const rivals = newActivities.filter(
+			(a, k) => k !== i && !pairs.has(k) && key(a) === key(activity),
+		);
+		if (olds.length === 1 && rivals.length === 0) {
+			pairs.set(i, olds[0]);
+			claimed.add(olds[0]);
+		}
 	});
 	return pairs;
 }
@@ -301,10 +358,48 @@ const hasValue = (adv) => adv?.value && Object.keys(adv.value).length > 0;
 const levelOf = (adv) => adv?.level ?? adv?.configuration?.level ?? null;
 
 /**
+ * Whether a Trait key is offered by a pool or grant entry. Entries can name a key exactly, end in
+ * a wildcard ("skills:*"), or name a category whose keys sit under it ("tool:art").
+ *
+ * @param {string} key - Chosen key, for example "skills:arc".
+ * @param {string} entry - Grant or pool entry.
+ * @returns {boolean} True when the entry covers the key.
+ */
+function traitEntryCovers(key, entry) {
+	if (typeof entry !== "string") return false;
+	if (entry === key) return true;
+	if (entry.endsWith("*")) return key.startsWith(entry.slice(0, -1));
+	return key.startsWith(`${entry}:`);
+}
+
+/**
+ * Whether the choices recorded on an old advancement are still allowed by the replacement.
+ * Only Trait advancements are checked; their grants and choice pools list every allowed key.
+ * Other types, and Traits whose configuration is missing, are assumed to still fit.
+ *
+ * @param {object} old - Old advancement, with its recorded value.
+ * @param {object} target - Replacement advancement.
+ * @returns {boolean} False when a recorded choice is no longer offered.
+ */
+export function valueStillAllowed(old, target) {
+	if (old.type !== "Trait") return true;
+	const config = target?.configuration;
+	if (!config || (config.grants == null && config.choices == null)) return true;
+	const offered = [
+		...[...(config.grants ?? [])],
+		...[...(config.choices ?? [])].flatMap((c) => [...(c?.pool ?? [])]),
+	];
+	const chosen = [...(old.value?.chosen ?? [])];
+	return chosen.every((key) => offered.some((entry) => traitEntryCovers(key, entry)));
+}
+
+/**
  * Copies the choices recorded on an old item's advancements (ability score picks, chosen
  * skills, granted items, hit point rolls) onto the matching advancements of the new data.
  * Matches by id first. When the compendium re-created an advancement with a new id, it falls
  * back to the same type, title and level, then to the only advancement of that type and level.
+ * A choice the replacement no longer offers is not copied; it is reported as lost so the player
+ * makes it again.
  *
  * @param {object[]} oldList - Advancements on the actor's item.
  * @param {object[]} newList - Advancements of the replacement data. Modified in place.
@@ -314,7 +409,13 @@ export function carryAdvancementValues(oldList, newList) {
 	const taken = new Set();
 	let carried = 0;
 	const lost = [];
+	const lose = (old) =>
+		lost.push({ type: old.type, title: old.title ?? "", level: levelOf(old) });
 	const give = (target, old) => {
+		if (!valueStillAllowed(old, target)) {
+			lose(old);
+			return;
+		}
 		target.value = structuredClone(old.value);
 		taken.add(target);
 		carried++;
@@ -346,7 +447,7 @@ export function carryAdvancementValues(oldList, newList) {
 			(o) => o.type === old.type && levelOf(o) === levelOf(old),
 		);
 		if (free.length === 1 && competing.length === 1) give(free[0], old);
-		else lost.push({ type: old.type, title: old.title ?? "", level: levelOf(old) });
+		else lose(old);
 	}
 	return { carried, lost };
 }
