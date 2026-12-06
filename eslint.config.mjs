@@ -1,17 +1,20 @@
 import js from "@eslint/js";
 import eslintPluginPrettier from "eslint-plugin-prettier";
 import eslintConfigPrettier from "eslint-config-prettier";
+import globals from "globals";
 
 export default [
-  { ignores: ["scripts/packs.mjs"] },
   js.configs.recommended,
   eslintConfigPrettier,
   {
-    files: ["src/**/*.mjs", "scripts/**/*.mjs"],
+    files: ["src/**/*.mjs", "scripts/**/*.mjs", ".github/workflows/scripts/*.js"],
     languageOptions: {
-      ecmaVersion: 2022,
+      ecmaVersion: "latest",
       sourceType: "module",
       globals: {
+        ...globals.browser,
+        ...globals.node,
+        // Foundry, dnd5e and module globals
         foundry: "readonly",
         game: "readonly",
         dnd5e: "readonly",
@@ -25,23 +28,14 @@ export default [
         Token: "readonly",
         fromUuid: "readonly",
         fromUuidSync: "readonly",
-        console: "readonly",
         token: "readonly",
-        process: "readonly",
         ChatMessage: "readonly",
         getProperty: "readonly",
-        structuredClone: "readonly",
-        document: "readonly",
-        setTimeout: "readonly",
-        FormData: "readonly",
         actor: "readonly",
         activity: "readonly",
         Hooks: "readonly",
-        fetch: "readonly",
         FormApplication: "readonly",
-        window: "readonly",
         macroItem: "readonly",
-        HTMLElement: "readonly",
         Dialog: "readonly",
       },
     },

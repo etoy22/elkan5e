@@ -15,6 +15,7 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  NODE_VERSION: 24
 
 jobs:
   version-check:
@@ -95,8 +96,15 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Use Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      # --ignore-scripts keeps dependency install hooks from running in CI
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run tests
         run: npm test
@@ -121,27 +129,15 @@ jobs:
       - name: Run pack script
         run: npm run pack
 
+      # Only ship what module.json references plus the extras listed in get-zip-includes.js,
+      # so new dev files never end up in the release by accident.
       - name: Zip module for release
         run: |
-          zip -r module.zip . \
-            -x "node_modules/**" \
-            -x "node_modules" \
-            -x "helperCode/**" \
-            -x "scripts/**" \
-            -x "scripts" \
-            -x "packs/_source/**" \
-            -x "packs/_source" \
-            -x "package.json" \
-            -x "package-lock.json" \
-            -x "jsconfig.json" \
-            -x ".gitignore" \
-            -x ".gitattributes" \
-            -x ".git" \
-            -x ".git/**" \
-            -x "eslint.config.mjs" \
-            -x ".prettierrc.json" \
-            -x ".vscode/**" \
-            -x ".github/**"
+          node .github/workflows/scripts/get-zip-includes.js > zip-includes.txt
+          mapfile -t includes < zip-includes.txt
+          rm zip-includes.txt
+          echo "Including: ${includes[*]}"
+          zip -r module.zip "${includes[@]}"
 
       - name: List zipped files
         run: unzip -l module.zip

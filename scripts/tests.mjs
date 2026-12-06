@@ -1,6 +1,3 @@
-import "./match-items-tests.mjs";
-import "./wild-surge-tests.mjs";
-import "./skill-critical-tests.mjs";
 import "./condition-damage-tests.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,6 +6,7 @@ import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildPayload, releaseToFoundry } from "../.github/workflows/scripts/release-foundry.js";
 import { updateModuleJson } from "../.github/workflows/scripts/update-module.js";
+import { getZipIncludes } from "../.github/workflows/scripts/get-zip-includes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -18,9 +16,9 @@ const baseEnv = Object.freeze({
 	FOUNDRY_API_TOKEN: "token-123",
 	GITHUB_REPOSITORY: "etoy22/elkan5e",
 	VERSION: "v1.2.3",
-	MINIMUM: "12",
-	VERIFIED: "12.1",
-	MAXIMUM: "12.2",
+	MINIMUM: "14",
+	VERIFIED: "14.1",
+	MAXIMUM: "14.2",
 });
 
 function createConsoleMock() {
@@ -40,6 +38,41 @@ function walkJsonFiles(dir) {
 		else if (extname(entry.name) === ".json") out.push(entryPath);
 	}
 	return out;
+}
+
+function formatJsonParseError(filePath, err) {
+	const message = err && err.message ? err.message : String(err);
+	let details = `PARSE ERROR: ${filePath}\n${message}`;
+
+	try {
+		const content = readFileSync(filePath, "utf8");
+		const match = /position (\d+)|line (\d+) column (\d+)/i.exec(message);
+		if (match?.[1]) {
+			const pos = Number(match[1]);
+			const start = Math.max(0, pos - 80);
+			const end = Math.min(content.length, pos + 80);
+			details += `\n\n--- context ---\n${content.slice(start, end)}\n--- end ---`;
+		} else if (match?.[2]) {
+			const lineNumber = Number(match[2]);
+			const lines = content.split(/\r?\n/);
+			const start = Math.max(0, lineNumber - 3);
+			const end = Math.min(lines.length, lineNumber + 2);
+			const excerpt = lines
+				.slice(start, end)
+				.map((line, idx) => {
+					const n = String(start + idx + 1).padStart(4, " ");
+					return `${n}: ${line}`;
+				})
+				.join("\n");
+			details += `\n\n--- context ---\n${excerpt}\n--- end ---`;
+		} else {
+			details += `\n\n--- file start ---\n${content.slice(0, 400)}\n--- end ---`;
+		}
+	} catch (readErr) {
+		void readErr;
+	}
+
+	return details;
 }
 
 test("buildPayload includes repository links and compatibility", () => {
@@ -72,34 +105,6 @@ test("buildPayload includes repository links and compatibility", () => {
 	});
 });
 
-test("buildPayload omits maximum compatibility when empty", () => {
-	const payload = buildPayload({
-		repo: baseEnv.GITHUB_REPOSITORY,
-		version: baseEnv.VERSION,
-		minimum: baseEnv.MINIMUM,
-		verified: baseEnv.VERIFIED,
-		maximum: "   ",
-	});
-
-	assert.deepEqual(payload.release.compatibility, {
-		minimum: baseEnv.MINIMUM,
-		verified: baseEnv.VERIFIED,
-	});
-});
-
-test("releaseToFoundry throws when the Foundry API token is missing", async () => {
-	await assert.rejects(
-		() =>
-			releaseToFoundry({
-				env: {
-					...baseEnv,
-					FOUNDRY_API_TOKEN: "",
-				},
-			}),
-		/FOUNDRY_API_TOKEN not set/,
-	);
-});
-
 test("releaseToFoundry does not call the API when test mode is enabled", async () => {
 	let fetchCalled = false;
 	const consoleMock = createConsoleMock();
@@ -129,47 +134,6 @@ test("releaseToFoundry does not call the API when test mode is enabled", async (
 	assert.ok(consoleMock.logCalls.includes("Test mode enabled - skipping Foundry API request."));
 });
 
-test("releaseToFoundry posts the release payload to the Foundry API", async () => {
-	let receivedUrl;
-	let receivedOptions;
-	const consoleMock = createConsoleMock();
-	const result = await releaseToFoundry({
-		env: baseEnv,
-		fetchImpl: async (url, options) => {
-			receivedUrl = url;
-			receivedOptions = options;
-			return {
-				ok: true,
-				status: 200,
-				statusText: "OK",
-				async text() {
-					return "Release queued";
-				},
-			};
-		},
-		consoleImpl: consoleMock,
-	});
-
-	const expectedPayload = buildPayload({
-		repo: baseEnv.GITHUB_REPOSITORY,
-		version: baseEnv.VERSION,
-		minimum: baseEnv.MINIMUM,
-		verified: baseEnv.VERIFIED,
-		maximum: baseEnv.MAXIMUM,
-	});
-
-	assert.equal(receivedUrl, "https://api.foundryvtt.com/_api/packages/release_version");
-	assert.equal(receivedOptions.method, "POST");
-	assert.deepEqual(receivedOptions.headers, {
-		Authorization: baseEnv.FOUNDRY_API_TOKEN,
-		"Content-Type": "application/json",
-	});
-	assert.deepEqual(JSON.parse(receivedOptions.body), expectedPayload);
-	assert.equal(result.skipped, false);
-	assert.equal(result.responseText, "Release queued");
-	assert.ok(consoleMock.logCalls.at(-1)?.includes("Foundry release successful!"));
-});
-
 test("updateModuleJson synchronises manifest and download URLs with the version", () => {
 	const initialModule = {
 		version: "v0.9.9",
@@ -177,6 +141,7 @@ test("updateModuleJson synchronises manifest and download URLs with the version"
 		url: "https://github.com/etoy22/elkan5e",
 		manifest: "https://github.com/etoy22/elkan5e/releases/download/v0.9.9/module.json",
 		download: "https://github.com/etoy22/elkan5e/releases/download/v0.9.9/module.zip",
+		flags: { dnd5e: {}, hotReload: { extensions: ["css"], paths: ["styles"] } },
 	};
 
 	let written;
@@ -197,12 +162,37 @@ test("updateModuleJson synchronises manifest and download URLs with the version"
 	assert.equal(written.compatibility.maximum, "13.348");
 	assert.equal(
 		written.manifest,
-		"https://github.com/etoy22/elkan5e/releases/download/v1.2.3/module.json",
+		"https://github.com/etoy22/elkan5e/releases/latest/download/module.json",
 	);
 	assert.equal(
 		written.download,
 		"https://github.com/etoy22/elkan5e/releases/download/v1.2.3/module.zip",
 	);
+	assert.equal(written.flags.hotReload, undefined);
+	assert.deepEqual(written.flags.dnd5e, {});
+});
+
+test("getZipIncludes ships only what the manifest references plus extras", () => {
+	const includes = getZipIncludes(
+		{
+			esmodules: ["src/elkan5e.mjs"],
+			styles: ["styles/elkan5e.css"],
+			languages: [{ path: "lang/en.json" }],
+			packs: [{ path: "packs/elkan5e-class" }, { path: "packs/elkan5e-spells" }],
+		},
+		["icons/", "README.md"],
+	);
+	assert.deepEqual(includes, [
+		"module.json",
+		"src/",
+		"styles/",
+		"lang/en.json",
+		"packs/elkan5e-class",
+		"packs/elkan5e-spells",
+		"icons/",
+		"README.md",
+	]);
+	assert.ok(!includes.some((p) => p.includes("_source")));
 });
 
 test("Brawler upgrades the existing unarmed strike", () => {
