@@ -8,6 +8,7 @@ import {
 	removeStatuses,
 	SIZE_ORDER,
 	t,
+	tHTML,
 } from "../shared/helpers.mjs";
 import { createGoodberryDurationEffect } from "../shared/effect-factories.mjs";
 
@@ -711,7 +712,7 @@ export async function hideousLaughterDamaged({ token, args } = {}) {
 	await deleteEffects(actor, [effect]);
 	await ChatMessage.create({
 		speaker: ChatMessage.getSpeaker({ actor }),
-		content: t("elkan5e.spells.hideousLaughterShaken", { name: actor.name }),
+		content: tHTML("elkan5e.spells.hideousLaughterShaken", { name: actor.name }),
 	});
 }
 
