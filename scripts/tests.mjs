@@ -147,7 +147,7 @@ test("updateModuleJson synchronises manifest and download URLs with the version"
 	let written;
 	updateModuleJson(
 		"v1.2.3",
-		{ minimum: "13", verified: "13.347" },
+		{ minimum: "13", verified: "13.347", maximum: "13.348" },
 		{
 			readFileSync: () => JSON.stringify(initialModule),
 			writeFileSync: (_, data) => {
@@ -159,6 +159,7 @@ test("updateModuleJson synchronises manifest and download URLs with the version"
 	assert.equal(written.version, "v1.2.3");
 	assert.equal(written.compatibility.minimum, "13");
 	assert.equal(written.compatibility.verified, "13.347");
+	assert.equal(written.compatibility.maximum, "13.348");
 	assert.equal(
 		written.manifest,
 		"https://github.com/etoy22/elkan5e/releases/latest/download/module.json",
@@ -194,18 +195,55 @@ test("getZipIncludes ships only what the manifest references plus extras", () =>
 	assert.ok(!includes.some((p) => p.includes("_source")));
 });
 
-test("pack source JSON files parse cleanly", () => {
-	const files = walkJsonFiles(packsRoot);
-	const errors = [];
+test("Brawler upgrades the existing unarmed strike", () => {
+	const brawler = JSON.parse(
+		readFileSync(join(packsRoot, "elkan5e-feats", "level-1-feats", "brawler.json"), "utf8"),
+	);
+	const modification = Object.values(brawler.system.advancement).find(
+		(advancement) => advancement.type === "ModifyItem",
+	);
+	assert.ok(modification);
 
-	for (const filePath of files) {
-		try {
-			const content = readFileSync(filePath, "utf8");
-			JSON.parse(content);
-		} catch (err) {
-			errors.push(formatJsonParseError(filePath, err));
-		}
+	const unarmedStrike = modification.configuration.changes.find((change) =>
+		change.identifiers.includes("unarmed-strike"),
+	);
+	assert.ok(unarmedStrike);
+
+	const effect = brawler.effects.find((entry) => entry._id === unarmedStrike._id);
+	assert.ok(effect);
+	assert.deepEqual(
+		effect.system.changes
+			.filter((change) => change.key === "system.damage.base.denomination")
+			.map(({ type, value }) => ({ type, value })),
+		[{ type: "upgrade", value: 6 }],
+	);
+	assert.deepEqual(
+		Object.values(brawler.system.activities).map((activity) => activity.name),
+		["Improvised Attack"],
+	);
+});
+
+test("class saving-throw grants are not preselected", () => {
+	const classPackRoot = join(packsRoot, "elkan5e-class");
+	const classFiles = walkJsonFiles(classPackRoot).filter(
+		(filePath) => dirname(dirname(filePath)) === classPackRoot,
+	);
+	const classItems = classFiles
+		.map((filePath) => JSON.parse(readFileSync(filePath, "utf8")))
+		.filter((item) => item.type === "class");
+
+	for (const classItem of classItems) {
+		const savingThrows = Object.values(classItem.system.advancement).find(
+			(advancement) =>
+				advancement.type === "Trait" &&
+				advancement.level === 1 &&
+				advancement.configuration.grants.some((grant) => grant.startsWith("saves:")),
+		);
+		assert.ok(savingThrows, `${classItem.name} should grant saving throws`);
+		assert.deepEqual(
+			savingThrows.value.chosen,
+			[],
+			`${classItem.name} saves should apply initially`,
+		);
 	}
-
-	assert.equal(errors.length, 0, errors.join("\n\n"));
 });

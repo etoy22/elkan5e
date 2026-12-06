@@ -1,4 +1,4 @@
-import { measureRangeDistance } from "./shared/helpers.mjs";
+import { esc, measureRangeDistance } from "./shared/helpers.mjs";
 
 const DialogV2 = foundry.applications.api.DialogV2;
 
@@ -34,7 +34,7 @@ export async function relentlessEndurance(actor) {
 
 	const confirmed = await DialogV2.confirm({
 		window: { title: "Relentless Endurance" },
-		content: `<p><strong>${actor.name}</strong> would drop to 0 HP. Use Relentless Endurance to drop to 1 HP instead? (${remaining} use${remaining === 1 ? "" : "s"} remaining)</p>`,
+		content: `<p><strong>${esc(actor.name)}</strong> would drop to 0 HP. Use Relentless Endurance to drop to 1 HP instead? (${remaining} use${remaining === 1 ? "" : "s"} remaining)</p>`,
 		rejectClose: false,
 		modal: true,
 	});
