@@ -3,6 +3,8 @@
 // inside get the environment's effects and lose them when they leave, and terrain environments
 // count as difficult terrain. Nothing is added to the token HUD.
 
+import { tHTML } from "../shared/helpers.mjs";
+
 const DialogV2 = foundry.applications.api.DialogV2;
 const { StringField } = foundry.data.fields;
 
@@ -152,7 +154,7 @@ async function rollEntryCheck(actor, { skills, dc }, label) {
 	if (skills.length > 1) {
 		skill = await DialogV2.wait({
 			window: { title: label },
-			content: `<p>${game.i18n.format("elkan5e.environment.entryCheck", { name: actor.name, dc })}</p>`,
+			content: `<p>${tHTML("elkan5e.environment.entryCheck", { name: actor.name, dc })}</p>`,
 			buttons: skills.map((s, i) => ({
 				action: s,
 				label: CONFIG.DND5E.skills[s]?.label ?? s,

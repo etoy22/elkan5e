@@ -4,7 +4,15 @@ import { pathToFileURL } from "url";
 /**
  * Files and folders shipped in module.zip that the manifest does not reference directly.
  */
-export const EXTRA_INCLUDES = ["icons/", "images/", "README.md", "LICENCE.md", "CHANGELOG.md"];
+export const EXTRA_INCLUDES = [
+	"icons/",
+	"images/",
+	"README.md",
+	"LICENSE",
+	"LICENSE-CONTENT.md",
+	"ATTRIBUTIONS.md",
+	"CHANGELOG.md",
+];
 
 /**
  * Top-level folder of a path ("src/elkan5e.mjs" -> "src/"), or the path itself when it has none.

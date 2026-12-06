@@ -6,8 +6,6 @@ Describe the user-visible or technical change.
 
 - [ ] `npm run lint`
 - [ ] `npm test`
-- [ ] `npm run validate:packs`
-- [ ] `npm run audit:packs -- --strict`
 
 ## Checklist
 
