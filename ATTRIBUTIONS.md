@@ -1,8 +1,10 @@
-# Licencing
+# Attributions
 
-This work includes material from the System Reference Document 5.2 (�SRD 5.2�) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd.
+Elkan 5e's own code is licensed under the MIT License, and its own game content under the Elkan 5e Content License (see [LICENSE-CONTENT.md](LICENSE-CONTENT.md)). See the "Credits and License" section of [README.md](README.md) for details. The third-party material listed below keeps its own licence.
 
-The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License,available at https://creativecommons.org/licenses/by/4.0/legalcode.
+This work includes material from the System Reference Document 5.2 ("SRD 5.2") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd.
+
+The SRD 5.2 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
 This work includes material taken from the System Reference Document 5.1 ("SRD 5.1") by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document.
 
@@ -131,6 +133,10 @@ This work includes icons from mikiko.art under the Creative Commons Attribution-
 <details>
 <a href="https://www.flaticon.com/free-icons/remember" title="remember icons">Remember icons created by Freepik - Flaticon</a> <br>
 </details>
+
+## Commissioned art (all rights reserved)
+
+These works are used with the artists' permission. They are not covered by the MIT License or the Creative Commons licence above, and you may not reuse them without the artist's permission.
 
 Weapon icons by Ulisses Klysman: https://www.instagram.com/klysman37/
 

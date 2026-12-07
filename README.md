@@ -64,4 +64,9 @@ Elkan 5e is free to use. If you'd like to help us keep building it, you can supp
 
 ## Credits and License
 
-This module includes material from other sources, licensed to us under Creative Commons and other licenses. See [LICENCE.md](LICENCE.md) for the full list of credits and sources.
+Copyright © Lore Leider and DM Staley.
+
+- **Code** (the JavaScript, CSS and build scripts) is licensed under the [MIT License](LICENSE). You may use, modify and share it for any purpose, including in your own modules, as long as you keep the copyright notice and licence text.
+- **Game content** (Elkan 5e rules text, compendium entries, lore, and original artwork) is licensed under the [Elkan 5e Content License](LICENSE-CONTENT.md). You may use it in Foundry VTT and share it unmodified and in full, with the licence text included and credit to Elkan 5e (https://elkan5e.com). You may not modify it, create derivative works, or sell it. Add-on modules that reference the content without copying it are fine.
+
+This module also includes material from other sources, such as the D&D SRD and icons from various artists, which keep their own licences. Commissioned art is used with permission and is not covered by either licence above. See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the full list of credits and sources.

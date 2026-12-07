@@ -296,6 +296,7 @@ function ensureMidiInvisibleVisionRule() {
 
 const HAZARD_EXHAUSTION_FLAG = "hazardExhaustionContribution";
 const HAZARD_STATUS_IDS = ["dehydration", "malnutrition"];
+const SUFFOCATION_STATES_FLAG = "suffocationStates";
 
 /**
  * Checks whether a status entry matches a requested status id.
@@ -386,6 +387,55 @@ async function syncHazardExhaustion(actor) {
 	if (nextContribution !== priorContribution) {
 		await actor.setFlag("elkan5e", HAZARD_EXHAUSTION_FLAG, nextContribution);
 	}
+
+	await clearSuffocationExhaustion(actor);
+}
+
+/**
+ * Once a creature stops suffocating, removes the exhaustion the Suffocation OverTime macro
+ * recorded in the suffocationStates flag.
+ *
+ * @param {*} actor - Actor.
+ * @returns {Promise<void>} Completion.
+ */
+async function clearSuffocationExhaustion(actor) {
+	const states = actor.getFlag("elkan5e", SUFFOCATION_STATES_FLAG);
+	if (!states) return;
+	const stillSuffocating = [...actor.effects].some(
+		(effect) => !effect.disabled && effectHasStatus(effect, "suffocation"),
+	);
+	if (stillSuffocating) return;
+
+	const current = Number(actor.system?.attributes?.exhaustion ?? 0);
+	// A cure may already have removed some of these levels; never take away more than remain.
+	const gained = Math.min(Math.max(0, Number(states.exhaustion ?? 0)), current);
+	// The new exhaustion and the cleared record are saved together, so a retry can't subtract
+	// the same levels twice.
+	const update = {
+		[`flags.elkan5e.${SUFFOCATION_STATES_FLAG}`]: new foundry.data.operators.ForcedDeletion(),
+	};
+	if (gained) update["system.attributes.exhaustion"] = Math.clamp(current - gained, 0, 6);
+	await actor.update(update);
+}
+
+/**
+ * Keeps the suffocation exhaustion record no higher than the actor's exhaustion. When a cure
+ * (such as Power Cure or a long rest) removes levels, the record shrinks with it, so ending
+ * suffocation later doesn't also remove levels gained from something else.
+ * Hook: updateActor.
+ *
+ * @param {Actor} actor - Updated actor.
+ * @param {object} changes - Update data.
+ * @returns {Promise<void>} Completion.
+ */
+export async function capSuffocationExhaustion(actor, changes) {
+	if (!game.users.activeGM?.isSelf) return;
+	if (foundry.utils.getProperty(changes, "system.attributes.exhaustion") === undefined) return;
+	const states = actor.getFlag("elkan5e", SUFFOCATION_STATES_FLAG);
+	const recorded = Math.max(0, Number(states?.exhaustion ?? 0));
+	const current = Math.max(0, Number(actor.system?.attributes?.exhaustion ?? 0));
+	if (recorded <= current) return;
+	await actor.setFlag("elkan5e", SUFFOCATION_STATES_FLAG, { ...states, exhaustion: current });
 }
 
 /**

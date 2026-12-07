@@ -1,4 +1,4 @@
-import { createLightRegion, planTeleportForOwner, t } from "../shared/helpers.mjs";
+import { createLightRegion, planTeleportForOwner, t, tHTML } from "../shared/helpers.mjs";
 
 const DialogV2 = foundry.applications.api.DialogV2;
 
@@ -79,7 +79,7 @@ export async function shiftingSandsTurnEnd(combat, prior) {
 	if (!allies.length) return;
 	const choice = await DialogV2.wait({
 		window: { title: t("elkan5e.druid.shiftingSandsTitle") },
-		content: `<p>${t("elkan5e.druid.shiftingSandsContent", { name: actor.name })}</p>`,
+		content: `<p>${tHTML("elkan5e.druid.shiftingSandsContent", { name: actor.name })}</p>`,
 		buttons: [
 			...allies.map((tk) => ({ action: tk.id, label: tk.name })),
 			{ action: "none", label: t("elkan5e.druid.shiftingSandsSkip"), default: true },

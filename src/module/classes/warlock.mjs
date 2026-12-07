@@ -1,5 +1,5 @@
 import { push } from "../rules/condition/push.mjs";
-import { markUsedThisTurn, t, usedThisTurn } from "../shared/helpers.mjs";
+import { markUsedThisTurn, t, tHTML, usedThisTurn } from "../shared/helpers.mjs";
 import { completeActivityUse } from "../shared/midi-compat.mjs";
 
 const DialogV2 = foundry.applications.api.DialogV2;
@@ -165,7 +165,7 @@ export async function powerOfLoveAndFearPrompt(workflow) {
 
 	const choice = await DialogV2.wait({
 		window: { title: t("elkan5e.warlock.loveAndFearTitle") },
-		content: `<p>${t("elkan5e.warlock.loveAndFearContent", { spell: item.name })}</p>`,
+		content: `<p>${tHTML("elkan5e.warlock.loveAndFearContent", { spell: item.name })}</p>`,
 		buttons: [
 			{ action: "charmed", label: CONFIG.DND5E.conditionTypes.charmed?.name ?? "Charmed" },
 			{
