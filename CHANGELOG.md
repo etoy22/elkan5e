@@ -1,5 +1,12 @@
 # Changelog
 
+# v14.6.2
+
+## Classes
+
+- Monk
+    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier. Its automation also works while you hold a shield again, as the feature says.
+
 # v14.6.1
 
 ## Bug Fixes
