@@ -61,7 +61,7 @@
 		},
 		"attributes": {
 			"ac": {
-				"flat": 10,
+				"flat": 13,
 				"calc": "natural",
 				"formula": ""
 			},
@@ -154,14 +154,16 @@
 			"flaw": ""
 		},
 		"traits": {
-			"size": "med",
+			"size": "sm",
 			"di": {
 				"value": [],
 				"bypasses": [],
 				"custom": ""
 			},
 			"dr": {
-				"value": [],
+				"value": [
+					"poison"
+				],
 				"bypasses": [],
 				"custom": ""
 			},
@@ -521,7 +523,97 @@
 			"page": "",
 			"license": ""
 		},
-		"identifier": "dire-badger"
+		"identifier": "dire-badger",
+		"rolls": {
+			"ability": {
+				"check": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"save": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"skill": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"tool": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"attack": {
+				"bonus": "",
+				"msak": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"mwak": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"rsak": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"rwak": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"min": null,
+				"max": null,
+				"mode": 0,
+				"fail": null,
+				"success": null
+			},
+			"damage": {
+				"msak": {
+					"bonus": ""
+				},
+				"mwak": {
+					"bonus": ""
+				},
+				"rsak": {
+					"bonus": ""
+				},
+				"rwak": {
+					"bonus": ""
+				}
+			}
+		}
 	},
 	"prototypeToken": {
 		"name": "Dire Badger",
@@ -574,8 +666,8 @@
 		"texture": {
 			"src": "icons/creatures/abilities/paw-print-pair-purple.webp",
 			"tint": "#ffffff",
-			"scaleX": 1.1,
-			"scaleY": 1.1,
+			"scaleX": 0.95,
+			"scaleY": 0.95,
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -999,7 +1091,7 @@
 						}
 					},
 					"base": {
-						"number": 2,
+						"number": 1,
 						"denomination": 4,
 						"bonus": "",
 						"types": [
@@ -1013,7 +1105,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					}
 				},
 				"armor": {
@@ -1211,7 +1304,7 @@
 			"folder": "l7f5m3qKNPTxwDpN",
 			"system": {
 				"description": {
-					"value": "<p>You can use smell most creatures within 100 ft. of you. You have advantage on &amp;reference[perception] checks, except where you cannot use smell. Note that when you have advantage, your passive perception increases by 5.</p>",
+					"value": "<p>This creature can smell most creatures within 100 ft. of them, which means that for the sake of &amp;reference[perception] checks and their &amp;reference[passive perception], invisible creatures and otherwise obscured creatures gain no benefit against them. They have &amp;reference[advantage] on &amp;reference[perception] checks, except where they cannot use smell. Note that when they have advantage, their &amp;reference[passive perception] increases by 5.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1240,310 +1333,6 @@
 				]
 			},
 			"_key": "!actors.items!H8DoNmKrQMfM7ERE.lQsbGZKM3YW7Z0VU"
-		},
-		{
-			"name": "Dire Transformation",
-			"type": "feat",
-			"system": {
-				"description": {
-					"value": "<p><strong>Action</strong> - Self</p><ul><li><p>The [[lookup @name lowercase]]'s skeleton suddenly grows spikes and other protrusions, which shoot out of its flesh as it enters a frenzy. While frenzied, the [[lookup @name lowercase]] gains Temporary Hit Points equal to its Hit Point maximum and can use its Multiattack as a Bonus Action.</p></li><li><p>The frenzy lasts 1 minute. When it ends, the [[lookup @name lowercase]] takes damage equal to its Hit Point maximum as its skeleton resets. This damage can't be reduced in any way.</p></li></ul>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e"
-				},
-				"uses": {
-					"max": "1",
-					"recovery": [
-						{
-							"period": "lr",
-							"type": "recoverAll"
-						}
-					],
-					"spent": 0
-				},
-				"type": {
-					"value": "",
-					"subtype": ""
-				},
-				"requirements": "",
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "heal",
-						"activation": {
-							"type": "action",
-							"value": 1,
-							"condition": "",
-							"override": false
-						},
-						"consumption": {
-							"targets": [
-								{
-									"type": "itemUses",
-									"value": "1",
-									"target": "",
-									"scaling": {}
-								}
-							],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"concentration": false,
-							"value": "",
-							"units": "inst",
-							"special": "",
-							"override": false
-						},
-						"effects": [
-							{
-								"_id": "UTNbL6L8sc0b9lwb"
-							}
-						],
-						"range": {
-							"units": "self",
-							"special": "",
-							"override": false
-						},
-						"target": {
-							"template": {
-								"count": "",
-								"contiguous": false,
-								"type": "",
-								"size": "",
-								"width": "",
-								"height": "",
-								"units": ""
-							},
-							"affects": {
-								"count": "",
-								"type": "self",
-								"choice": false,
-								"special": ""
-							},
-							"prompt": true,
-							"override": false
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"healing": {
-							"number": null,
-							"denomination": null,
-							"bonus": "",
-							"types": [
-								"temphp"
-							],
-							"custom": {
-								"enabled": true,
-								"formula": "@attributes.hp.max"
-							},
-							"scaling": {
-								"mode": "whole",
-								"number": null,
-								"formula": ""
-							}
-						},
-						"name": "Transformation",
-						"img": "",
-						"appliedEffects": [
-							"UTNbL6L8sc0b9lwb"
-						]
-					},
-					"tsWGKvMXMtQmcJaF": {
-						"type": "damage",
-						"_id": "tsWGKvMXMtQmcJaF",
-						"activation": {
-							"type": "special",
-							"value": null,
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
-							},
-							"spellSlot": true,
-							"targets": []
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"override": false,
-							"units": "self",
-							"special": ""
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"count": "",
-								"type": "self",
-								"special": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"damage": {
-							"critical": {
-								"allow": false
-							},
-							"parts": [
-								{
-									"custom": {
-										"enabled": true,
-										"formula": "@attributes.hp.max"
-									},
-									"number": null,
-									"denomination": 0,
-									"bonus": "",
-									"types": [],
-									"scaling": {
-										"number": 1
-									}
-								}
-							]
-						},
-						"useConditionText": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false
-						},
-						"midiProperties": {
-							"forceDialog": false,
-							"confirmTargets": "default",
-							"automationOnly": false
-						},
-						"name": "Transformation End",
-						"img": "",
-						"appliedEffects": []
-					}
-				},
-				"identifier": "dire-transformation",
-				"enchant": {},
-				"prerequisites": {
-					"level": null
-				},
-				"properties": []
-			},
-			"_id": "RvlYUjicxlwO4c8u",
-			"img": "icons/commodities/bones/teeth-sharp-white.webp",
-			"effects": [
-				{
-					"origin": "Actor.KIewrqqhytG321Ra.Item.TaOLtdlqBRLZwsAN",
-					"duration": {
-						"value": 60,
-						"units": "seconds",
-						"expiry": "turnStart",
-						"expired": false
-					},
-					"disabled": false,
-					"_id": "UTNbL6L8sc0b9lwb",
-					"tint": "#ffffff",
-					"transfer": false,
-					"flags": {
-						"dae": {
-							"selfTarget": false,
-							"selfTargetAlways": false,
-							"stackable": "none",
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"specialDuration": []
-						}
-					},
-					"name": "Dire Transformation",
-					"description": "",
-					"statuses": [],
-					"img": "icons/commodities/bones/teeth-sharp-white.webp",
-					"type": "base",
-					"system": {
-						"changes": []
-					},
-					"start": null,
-					"showIcon": 1,
-					"folder": null,
-					"_key": "!actors.items.effects!H8DoNmKrQMfM7ERE.RvlYUjicxlwO4c8u.UTNbL6L8sc0b9lwb"
-				}
-			],
-			"folder": null,
-			"flags": {
-				"midi-qol": {
-					"effectActivation": false,
-					"removeAttackDamageButtons": "default",
-					"AoETargetType": "any",
-					"AoETargetTypeIncludeSelf": true,
-					"autoTarget": "default",
-					"rollAttackPerTarget": "default",
-					"itemCondition": "",
-					"reactionCondition": "",
-					"otherCondition": "",
-					"effectCondition": ""
-				},
-				"midiProperties": {
-					"nodam": false,
-					"fulldam": false,
-					"halfdam": false,
-					"autoFailFriendly": false,
-					"autoSaveFriendly": false,
-					"rollOther": false,
-					"critOther": false,
-					"offHandWeapon": false,
-					"magicdam": false,
-					"magiceffect": false,
-					"concentration": false,
-					"toggleEffect": false,
-					"ignoreTotalCover": false,
-					"noConcentrationCheck": false,
-					"confirmTargets": "never",
-					"idr": false,
-					"idi": false,
-					"idv": false,
-					"ida": false
-				},
-				"dnd5e": {
-					"migratedUses": 1,
-					"riders": {
-						"activity": [],
-						"effect": []
-					}
-				}
-			},
-			"_key": "!actors.items!H8DoNmKrQMfM7ERE.RvlYUjicxlwO4c8u"
 		}
 	],
 	"effects": [

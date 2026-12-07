@@ -1,7 +1,7 @@
 {
 	"name": "Lobber",
 	"type": "npc",
-	"img": "systems/dnd5e/tokens/plant/AwakenedShrub.webp",
+	"img": "icons/commodities/flowers/clover-purple.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -551,7 +551,7 @@
 			"type": {
 				"value": "plant"
 			},
-			"cr": 2,
+			"cr": 3,
 			"habitat": {
 				"value": [
 					{
@@ -630,19 +630,19 @@
 	},
 	"prototypeToken": {
 		"name": "Lobber",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 1,
 		"height": 1,
 		"texture": {
-			"src": "systems/dnd5e/tokens/plant/AwakenedShrub.webp",
+			"src": "icons/commodities/flowers/clover-purple.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 0.8,
-			"scaleY": 0.8,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -650,7 +650,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -714,7 +714,7 @@
 				"texture": null
 			}
 		},
-		"randomImg": true,
+		"randomImg": false,
 		"turnMarker": {
 			"mode": 1,
 			"animation": null,
@@ -847,7 +847,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><span><strong>Action</strong> - 60 ft.</span></p><ul><li><p><span>The lobber spits out a Lobber Pod, which is hurled to the target location. The new pod takes its turn directly after the lobber.</span></p></li></ul>",
+					"value": "<p><span><strong>Action</strong> - 60 ft.</span></p><ul><li><p><span>The lobber spits out a Lobber Pod, which is hurled to the target location. The new pod takes its turn directly after the lobber.</span></p></li></ul><p><em>Any pod released by this ability grants no xp.</em></p>",
 					"chat": ""
 				},
 				"identifier": "release-pod",
@@ -1732,7 +1732,7 @@
 				"damage": {
 					"base": {
 						"denomination": 6,
-						"bonus": "2",
+						"bonus": "",
 						"number": 1,
 						"types": [
 							"acid"
@@ -1742,7 +1742,8 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,

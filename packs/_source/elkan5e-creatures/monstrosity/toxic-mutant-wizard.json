@@ -1,158 +1,9 @@
 {
 	"_id": "h4Aud0lG4mNU1RFg",
-	"name": "Mutant Wizard",
+	"name": "Toxic Mutant Wizard",
 	"type": "npc",
 	"img": "icons/magic/unholy/hand-grasping-green.webp",
 	"items": [
-		{
-			"name": "Rend the Veil (Recharge 6)",
-			"flags": {
-				"dnd5e": {
-					"migratedUses": 0
-				}
-			},
-			"type": "feat",
-			"img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
-			"effects": [],
-			"_id": "wvV53ECWcVifop42",
-			"folder": null,
-			"system": {
-				"description": {
-					"value": "<p><strong></strong> .</p><p>The lizard-orc wizard attempts to rip open the fabric of reality, creating a wave of unstable energy at point it can see within 60 ft. All creatures in a 20 ft. radius of that point must make a DC 15 constitution &amp;reference[savingthrow]{saving throw}, taking 6d8 force damage on a failure, and half as much on a success. If a target fails this save, it must make a DC 15 wisdom saving throw to avoid being &amp;reference[frightened apply=false]{frightened} of the space where the wave originated. The creature can attempt another save when the lizard-orc wizard dies, or when 1 hour has passed.</p>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e"
-				},
-				"uses": {
-					"max": "1",
-					"recovery": [
-						{
-							"period": "recharge",
-							"formula": "6",
-							"type": "recoverAll"
-						}
-					],
-					"spent": 1
-				},
-				"type": {
-					"value": "",
-					"subtype": ""
-				},
-				"requirements": "",
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "save",
-						"activation": {
-							"type": "action",
-							"value": 1,
-							"condition": "",
-							"override": false
-						},
-						"consumption": {
-							"targets": [
-								{
-									"type": "itemUses",
-									"target": "",
-									"value": "1",
-									"scaling": {
-										"mode": "",
-										"formula": ""
-									}
-								}
-							],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"concentration": false,
-							"value": "",
-							"units": "",
-							"special": "",
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"units": "",
-							"special": "",
-							"override": false
-						},
-						"target": {
-							"template": {
-								"count": "",
-								"contiguous": false,
-								"type": "radius",
-								"size": "20",
-								"width": "",
-								"height": "",
-								"units": "ft"
-							},
-							"affects": {
-								"count": "",
-								"type": "",
-								"choice": false,
-								"special": ""
-							},
-							"prompt": true,
-							"override": false
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"damage": {
-							"onSave": "half",
-							"parts": [
-								{
-									"number": 6,
-									"denomination": 8,
-									"bonus": "",
-									"types": [
-										"force"
-									],
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"scaling": {
-										"mode": "whole",
-										"number": null,
-										"formula": ""
-									}
-								}
-							]
-						},
-						"save": {
-							"ability": [
-								"con"
-							],
-							"dc": {
-								"calculation": "int",
-								"formula": "15"
-							}
-						}
-					}
-				},
-				"identifier": "rend-the-veil-(recharge-6)",
-				"enchant": {},
-				"prerequisites": {
-					"level": null
-				},
-				"properties": []
-			},
-			"_key": "!actors.items!h4Aud0lG4mNU1RFg.wvV53ECWcVifop42"
-		},
 		{
 			"name": "Toxic Regeneration",
 			"type": "feat",
@@ -554,704 +405,6 @@
 			"_key": "!actors.items!h4Aud0lG4mNU1RFg.6tvJNE655GX8f4ZU"
 		},
 		{
-			"folder": "KW6BGl3Q4MI91gEa",
-			"name": "Burning Beam",
-			"type": "spell",
-			"_id": "utdBEnHDSIHXGXcY",
-			"img": "icons/magic/fire/blast-jet-stream-splash.webp",
-			"system": {
-				"description": {
-					"value": "<p><em>Stretching out your hands, crackling flames extend between your fingertips, then strike outwards in a beam to burn everything in its path.</em></p><p><strong>[[/save dex]]{Dexterity Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage 4d6 fire]] damage.*</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul><p><strong>*Upcasting:</strong> Increase damage by [[/damage 2d6 fire]]{2d6} for each spell level above 2nd.</p>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "elkan5e.com/spells/burning-beam",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e",
-					"page": "",
-					"license": ""
-				},
-				"activation": {
-					"type": "action",
-					"condition": "",
-					"value": 1
-				},
-				"duration": {
-					"value": "",
-					"units": "inst"
-				},
-				"target": {
-					"affects": {
-						"choice": false,
-						"count": "",
-						"type": "any",
-						"special": ""
-					},
-					"template": {
-						"units": "ft",
-						"width": "5",
-						"type": "line",
-						"size": "45",
-						"contiguous": false,
-						"count": ""
-					}
-				},
-				"range": {
-					"units": "self",
-					"special": ""
-				},
-				"uses": {
-					"max": "2",
-					"recovery": [
-						{
-							"period": "lr",
-							"type": "recoverAll"
-						}
-					],
-					"spent": 0
-				},
-				"ability": "",
-				"level": 2,
-				"school": "evo",
-				"materials": {
-					"value": "",
-					"consumed": false,
-					"cost": 0,
-					"supply": 0
-				},
-				"preparation": {
-					"mode": "innate",
-					"prepared": true
-				},
-				"properties": [
-					"vocal",
-					"somatic",
-					"mgc"
-				],
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "save",
-						"activation": {
-							"type": "action",
-							"value": null,
-							"override": false
-						},
-						"consumption": {
-							"targets": [
-								{
-									"type": "itemUses",
-									"target": "",
-									"value": "1",
-									"scaling": {
-										"mode": "",
-										"formula": ""
-									}
-								}
-							],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"override": false
-						},
-						"target": {
-							"affects": {
-								"type": "creature",
-								"count": 1
-							},
-							"template": {
-								"units": "ft",
-								"width": null
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"damage": {
-							"onSave": "half",
-							"parts": [
-								{
-									"number": 4,
-									"denomination": 6,
-									"bonus": "",
-									"types": [
-										"fire"
-									],
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"scaling": {
-										"mode": "whole",
-										"number": 2,
-										"formula": ""
-									}
-								}
-							]
-						},
-						"save": {
-							"ability": [
-								"dex"
-							],
-							"dc": {
-								"calculation": "spellcasting",
-								"formula": ""
-							}
-						}
-					}
-				},
-				"identifier": "burning-beam"
-			},
-			"effects": [],
-			"flags": {
-				"dnd5e": {
-					"migratedUses": 2
-				}
-			},
-			"_key": "!actors.items!h4Aud0lG4mNU1RFg.utdBEnHDSIHXGXcY"
-		},
-		{
-			"folder": "KW6BGl3Q4MI91gEa",
-			"name": "Rend the Veil [Frighten]",
-			"type": "spell",
-			"img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
-			"system": {
-				"description": {
-					"value": "<p><strong>This ability is meant to be used after casting Rend the Veil to automate the &amp;reference[frightened apply=false]{frightened} effect it causes.</strong></p><p>60 ft. Radius</p><p><strong>Wisdom</strong> Save</p><ul><li><p><strong>Failure:</strong> Target is frightened of the center of this effect for 1 minute (save ends).</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "Elkan 5e",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e"
-				},
-				"activation": {
-					"type": "action",
-					"condition": "",
-					"value": 1
-				},
-				"duration": {
-					"value": "1",
-					"units": "minute"
-				},
-				"target": {
-					"affects": {
-						"type": "enemy",
-						"count": "60",
-						"choice": false
-					},
-					"template": {
-						"units": "ft",
-						"contiguous": false
-					}
-				},
-				"range": {
-					"value": "60",
-					"units": "ft"
-				},
-				"uses": {
-					"max": "",
-					"recovery": [],
-					"spent": 0
-				},
-				"ability": "",
-				"level": 5,
-				"school": "con",
-				"materials": {
-					"value": "A warped tuning fork meant for teleportation to another plane",
-					"consumed": false,
-					"cost": 50,
-					"supply": 1
-				},
-				"preparation": {
-					"mode": "innate",
-					"prepared": true
-				},
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "save",
-						"activation": {
-							"type": "action",
-							"value": null,
-							"override": false
-						},
-						"consumption": {
-							"targets": [],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [
-							{
-								"_id": "oVgZ9K0cjp3TL672",
-								"onSave": false
-							}
-						],
-						"range": {
-							"override": false
-						},
-						"target": {
-							"prompt": true,
-							"template": {
-								"contiguous": false,
-								"units": "ft"
-							},
-							"affects": {
-								"choice": false
-							},
-							"override": false
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"damage": {
-							"onSave": "half",
-							"parts": []
-						},
-						"save": {
-							"ability": [
-								"wis"
-							],
-							"dc": {
-								"calculation": "spellcasting",
-								"formula": ""
-							}
-						}
-					}
-				},
-				"identifier": "rend-the-veil-[frighten]",
-				"properties": [
-					"vocal",
-					"somatic",
-					"material"
-				]
-			},
-			"effects": [
-				{
-					"name": "Frightened",
-					"origin": "Item.NzNj8PEe2lqrzjEC",
-					"duration": {
-						"value": 60,
-						"units": "seconds",
-						"expiry": "turnStart",
-						"expired": false
-					},
-					"transfer": false,
-					"disabled": false,
-					"_id": "oVgZ9K0cjp3TL672",
-					"description": "",
-					"statuses": [],
-					"flags": {
-						"dae": {
-							"selfTarget": false,
-							"selfTargetAlways": false,
-							"dontApply": false,
-							"stackable": "noneName",
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"specialDuration": []
-						}
-					},
-					"tint": "#ffffff",
-					"img": "modules/elkan5e/icons/conditions/frightened.svg",
-					"type": "base",
-					"system": {
-						"changes": [
-							{
-								"key": "system.rolls.attack.mode",
-								"value": -1,
-								"priority": 50,
-								"type": "add"
-							},
-							{
-								"key": "system.rolls.ability.check.mode",
-								"value": -1,
-								"priority": 50,
-								"type": "add"
-							},
-							{
-								"key": "flags.midi-qol.OverTime",
-								"value": "turn=end,\nlabel=Rend the Veil,\nsaveAbility=wis,\nsaveDC=@attributes.spell.dc,\nsaveMagic=true",
-								"priority": 20,
-								"type": "custom",
-								"replacement": "origin"
-							}
-						],
-						"magical": true
-					},
-					"start": null,
-					"showIcon": 1,
-					"folder": null,
-					"_key": "!actors.items.effects!h4Aud0lG4mNU1RFg.vt7werShZeikFFCM.oVgZ9K0cjp3TL672"
-				}
-			],
-			"_id": "vt7werShZeikFFCM",
-			"_key": "!actors.items!h4Aud0lG4mNU1RFg.vt7werShZeikFFCM"
-		},
-		{
-			"folder": "KW6BGl3Q4MI91gEa",
-			"name": "Rend the Veil",
-			"type": "spell",
-			"_id": "ox73A21S9eX0mNSo",
-			"img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
-			"system": {
-				"description": {
-					"value": "<p><em>You hold out a damaged tuning fork attuned to another plane. You utter a corrupted version of the incantation needed to teleport to another plane, instead ripping a hole in space. All unsuspecting creatures are compelled to flee from it, and the area around the rip is twisted.</em></p><p><strong>Materials:</strong> Casting this spell requires a <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.tSdm8nQQqxsKBOnk]{damaged tuning fork}</em>, typically valued at 50 gold. The tuning fork is not consumed by the spell.</p><p><strong>[[/save constitution]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage 4d8 force]] damage.*</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul><hr><p>Additionally, all creatures who are not your allies who can see the rip in reality when it is formed must attempt a wisdom &amp;reference[savingthrow]{saving throw}.</p><p><strong>[[/save wis]]{Wisdom Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[frightened] of the center of this effect for 1 minute. Target rolls again at end of their turns, ending effect on success.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul><p><strong>*Upcasting:</strong> Increase damage by [[/damage 2d8 force]] for each spell level above 5th.</p>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "elkan5e.com/spells/rend-the-veil",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e",
-					"page": "",
-					"license": ""
-				},
-				"activation": {
-					"type": "action",
-					"condition": "",
-					"value": 1
-				},
-				"duration": {
-					"value": "1",
-					"units": "minute"
-				},
-				"target": {
-					"affects": {
-						"choice": false,
-						"count": "",
-						"type": ""
-					},
-					"template": {
-						"units": "ft",
-						"type": "sphere",
-						"size": "20",
-						"contiguous": false,
-						"count": ""
-					}
-				},
-				"range": {
-					"value": "60",
-					"units": "ft",
-					"special": ""
-				},
-				"uses": {
-					"max": "1",
-					"recovery": [
-						{
-							"period": "lr",
-							"type": "recoverAll"
-						}
-					],
-					"spent": 0
-				},
-				"ability": "",
-				"level": 5,
-				"school": "con",
-				"materials": {
-					"value": "",
-					"consumed": false,
-					"cost": 50,
-					"supply": 1
-				},
-				"preparation": {
-					"mode": "innate",
-					"prepared": true
-				},
-				"properties": [
-					"vocal",
-					"somatic",
-					"material"
-				],
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "save",
-						"activation": {
-							"type": "action",
-							"value": null,
-							"override": false
-						},
-						"consumption": {
-							"targets": [
-								{
-									"type": "itemUses",
-									"target": "",
-									"value": "1",
-									"scaling": {
-										"mode": "",
-										"formula": ""
-									}
-								}
-							],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"override": false
-						},
-						"target": {
-							"affects": {
-								"type": "creature",
-								"count": 1
-							},
-							"template": {
-								"units": "ft",
-								"width": null
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"damage": {
-							"onSave": "half",
-							"parts": [
-								{
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"number": 4,
-									"denomination": "8",
-									"bonus": "",
-									"types": [
-										"force"
-									],
-									"scaling": {
-										"mode": "whole",
-										"number": 2,
-										"formula": ""
-									}
-								}
-							]
-						},
-						"save": {
-							"ability": [
-								"con"
-							],
-							"dc": {
-								"calculation": "spellcasting",
-								"formula": ""
-							}
-						},
-						"name": "Initial Casting (Use First)",
-						"img": "",
-						"appliedEffects": [],
-						"midiProperties": {
-							"triggeredActivityId": "initial-casting-(use-second)",
-							"triggeredActivityTargets": "retarget",
-							"triggeredActivityConsume": false,
-							"triggeredActivityConfigure": false
-						},
-						"otherActivityId": "none",
-						"visibility": {
-							"level": {
-								"min": null,
-								"max": null
-							}
-						}
-					},
-					"1mL8muqBPuqOW8Ec": {
-						"type": "save",
-						"_id": "1mL8muqBPuqOW8Ec",
-						"activation": {
-							"type": "",
-							"value": null,
-							"override": true,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
-							},
-							"spellSlot": false,
-							"targets": []
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": true
-						},
-						"effects": [
-							{
-								"_id": "sry75IDMkhCZtmNg",
-								"level": {},
-								"onSave": false
-							}
-						],
-						"range": {
-							"override": false
-						},
-						"target": {
-							"type": "creature",
-							"value": 1,
-							"units": "ft",
-							"width": null,
-							"override": true,
-							"prompt": true,
-							"affects": {
-								"type": "enemy",
-								"count": "",
-								"special": ""
-							},
-							"template": {
-								"type": "sphere",
-								"size": "60",
-								"count": ""
-							}
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"damage": {
-							"parts": [],
-							"onSave": "half"
-						},
-						"save": {
-							"ability": [
-								"wis"
-							],
-							"dc": {
-								"calculation": "spellcasting",
-								"formula": ""
-							}
-						},
-						"useConditionText": "",
-						"forceDialog": false,
-						"effectConditionText": "!target.traits.ci.value.has('frightened')",
-						"name": "Initial Casting (Use Second)",
-						"img": "",
-						"appliedEffects": [
-							"LrRnZx9GBeTa8y76"
-						],
-						"otherActivityId": "none",
-						"otherActivityAsParentType": false,
-						"visibility": {
-							"level": {
-								"min": null,
-								"max": null
-							}
-						}
-					}
-				},
-				"identifier": "rend-the-veil"
-			},
-			"effects": [
-				{
-					"name": "Rend the Veil",
-					"img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
-					"origin": null,
-					"type": "base",
-					"_id": "sry75IDMkhCZtmNg",
-					"system": {
-						"changes": [
-							{
-								"key": "flags.midi-qol.OverTime",
-								"type": "custom",
-								"value": "turn=end,\nlabel=Rend the Veil,\nsaveAbility=wis,\nsaveDC=@attributes.spell.dc,\nsaveMagic=true",
-								"phase": "initial",
-								"priority": null,
-								"replacement": "origin"
-							},
-							{
-								"key": "macro.StatusEffect",
-								"type": "custom",
-								"value": "frightened",
-								"phase": "final",
-								"priority": 20
-							}
-						],
-						"magical": true
-					},
-					"disabled": false,
-					"start": null,
-					"duration": {
-						"value": 60,
-						"units": "seconds",
-						"expiry": "sourceEnd",
-						"expired": false
-					},
-					"description": "",
-					"tint": "#ffffff",
-					"transfer": false,
-					"statuses": [],
-					"showIcon": 0,
-					"folder": null,
-					"flags": {
-						"dae": {
-							"disableCondition": "",
-							"stackable": "noneName",
-							"expiryMode": "default",
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"disableIncapacitated": false,
-							"specialDuration": []
-						}
-					},
-					"_key": "!actors.items.effects!h4Aud0lG4mNU1RFg.ox73A21S9eX0mNSo.sry75IDMkhCZtmNg"
-				}
-			],
-			"flags": {
-				"dnd5e": {
-					"migratedUses": 1
-				}
-			},
-			"_key": "!actors.items!h4Aud0lG4mNU1RFg.ox73A21S9eX0mNSo"
-		},
-		{
 			"name": "Toxic Sting",
 			"type": "spell",
 			"img": "icons/magic/acid/dissolve-pool-bubbles.webp",
@@ -1440,142 +593,97 @@
 			"_key": "!actors.items!h4Aud0lG4mNU1RFg.GFxjOvMqHq7g2v83"
 		},
 		{
-			"name": "Greatsword",
-			"type": "weapon",
-			"img": "icons/weapons/swords/greatsword-guard-gem-blue.webp",
-			"effects": [],
-			"flags": {
-				"midi-qol": {
-					"effectActivation": false,
-					"fumbleThreshold": null,
-					"removeAttackDamageButtons": "default",
-					"rollAttackPerTarget": "default",
-					"itemCondition": "",
-					"effectCondition": ""
-				},
-				"midiProperties": {
-					"nodam": false,
-					"fulldam": false,
-					"halfdam": false,
-					"rollOther": false,
-					"critOther": false,
-					"magicdam": false,
-					"magiceffect": false,
-					"concentration": false,
-					"toggleEffect": false,
-					"autoFailFriendly": false,
-					"offHandWeapon": false,
-					"ignoreTotalCover": false,
-					"autoSaveFriendly": false,
-					"noConcentrationCheck": false,
-					"confirmTargets": "never"
-				}
-			},
+			"folder": "6J3i75lfD1J0xYwA",
+			"name": "Burning Beam",
+			"type": "spell",
+			"img": "icons/magic/fire/blast-jet-stream-splash.webp",
 			"system": {
 				"description": {
-					"value": "<p><em>Greatswords are heavy two-handed sword designed for slashing.</em></p><p>Properties:</p><p>&amp;reference[Heavy], &amp;reference[Handed]</p>",
+					"value": "<p><em>Stretching out your hands, crackling flames extend between your fingertips, then strike outwards in a beam to burn everything in its path.</em></p><p><strong>[[/save dex]]{Dexterity Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage 4d6 fire]] damage.*</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul><p><strong>*Upcasting:</strong> Increase damage by [[/damage 2d6 fire]]{2d6} for each spell level above 2nd.</p>",
 					"chat": ""
 				},
 				"source": {
-					"custom": "elkan5e.com/weapons",
+					"custom": "elkan5e.com/spells/burning-beam",
 					"revision": 1,
 					"rules": "",
-					"book": "Elkan 5e"
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
 				},
-				"quantity": 1,
-				"weight": {
-					"value": 6,
-					"units": "lb"
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
 				},
-				"price": {
-					"value": 50,
-					"denomination": "gp"
+				"duration": {
+					"value": "",
+					"units": "inst"
 				},
-				"attunement": "",
-				"rarity": "common",
-				"identified": true,
-				"cover": null,
-				"crewed": false,
-				"range": {
-					"value": null,
-					"long": null,
-					"units": "ft",
-					"reach": null
-				},
-				"uses": {
-					"max": "",
-					"recovery": [],
-					"spent": 0
-				},
-				"damage": {
-					"versatile": {
-						"number": null,
-						"denomination": null,
-						"bonus": "",
-						"types": [],
-						"custom": {
-							"enabled": false,
-							"formula": ""
-						},
-						"scaling": {
-							"mode": "",
-							"number": null,
-							"formula": ""
-						}
+				"target": {
+					"affects": {
+						"choice": false,
+						"count": "",
+						"type": "any",
+						"special": ""
 					},
-					"base": {
-						"number": 2,
-						"denomination": 6,
-						"bonus": "",
-						"types": [
-							"slashing"
-						],
-						"custom": {
-							"enabled": false,
-							"formula": ""
-						},
-						"scaling": {
-							"mode": "",
-							"number": null,
-							"formula": ""
-						}
+					"template": {
+						"units": "ft",
+						"width": "5",
+						"type": "line",
+						"size": "45",
+						"contiguous": false,
+						"count": ""
 					}
 				},
-				"armor": {
-					"value": 10
+				"range": {
+					"units": "self",
+					"special": ""
 				},
-				"hp": {
-					"value": 0,
-					"max": 0,
-					"dt": null,
-					"conditions": ""
+				"uses": {
+					"max": "2",
+					"recovery": [
+						{
+							"period": "lr",
+							"type": "recoverAll"
+						}
+					],
+					"spent": 0
+				},
+				"ability": "",
+				"level": 2,
+				"school": "evo",
+				"materials": {
+					"value": "",
+					"consumed": false,
+					"cost": 0,
+					"supply": 0
+				},
+				"preparation": {
+					"mode": "prepared",
+					"prepared": true
 				},
 				"properties": [
-					"hvy",
-					"two"
+					"vocal",
+					"somatic",
+					"mgc"
 				],
-				"unidentified": {
-					"description": ""
-				},
-				"type": {
-					"value": "martialM",
-					"baseItem": "greatsword"
-				},
-				"container": null,
-				"equipped": true,
-				"proficient": null,
 				"activities": {
 					"dnd5eactivity000": {
 						"_id": "dnd5eactivity000",
-						"type": "attack",
+						"type": "save",
 						"activation": {
 							"type": "action",
-							"value": 1,
-							"condition": "",
+							"value": null,
 							"override": false
 						},
 						"consumption": {
-							"targets": [],
+							"targets": [
+								{
+									"type": "itemUses",
+									"value": "1",
+									"scaling": {}
+								}
+							],
 							"scaling": {
 								"allowed": false,
 								"max": ""
@@ -1586,71 +694,609 @@
 							"chatFlavor": ""
 						},
 						"duration": {
+							"units": "inst",
 							"concentration": false,
-							"value": "",
-							"units": "",
-							"special": "",
 							"override": false
 						},
 						"effects": [],
 						"range": {
-							"units": "ft",
-							"special": "",
 							"override": false
 						},
 						"target": {
-							"template": {
-								"count": "",
-								"contiguous": false,
-								"type": "",
-								"size": "",
-								"width": "",
-								"height": "",
-								"units": ""
-							},
 							"affects": {
-								"count": "",
-								"type": "",
-								"choice": false,
-								"special": ""
+								"type": "creature",
+								"count": 1
 							},
-							"prompt": true,
-							"override": false
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
 						},
 						"uses": {
 							"spent": 0,
 							"max": "",
 							"recovery": []
 						},
-						"attack": {
-							"ability": "",
-							"bonus": "",
-							"critical": {
-								"threshold": null
-							},
-							"flat": false,
-							"type": {
-								"value": "melee",
-								"classification": "weapon"
-							}
-						},
 						"damage": {
-							"critical": {
-								"bonus": ""
-							},
-							"includeBase": true,
-							"parts": []
+							"onSave": "half",
+							"parts": [
+								{
+									"number": 4,
+									"denomination": 6,
+									"bonus": "",
+									"types": [
+										"fire"
+									],
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"scaling": {
+										"mode": "whole",
+										"number": 2,
+										"formula": ""
+									}
+								}
+							]
+						},
+						"save": {
+							"ability": [
+								"dex"
+							],
+							"dc": {
+								"calculation": "spellcasting",
+								"formula": ""
+							}
 						}
 					}
 				},
-				"identifier": "greatsword",
-				"attuned": false,
-				"ammunition": {},
-				"magicalBonus": null
+				"identifier": "burning-beam"
 			},
-			"folder": "l4LrhKIKQ5ca1N2r",
-			"_id": "qFVLg2DfWIuwi6Qg",
-			"_key": "!actors.items!h4Aud0lG4mNU1RFg.qFVLg2DfWIuwi6Qg"
+			"effects": [],
+			"flags": {
+				"midi-qol": {
+					"effectActivation": false,
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default",
+					"removeAttackDamageButtons": "default",
+					"itemCondition": "",
+					"reactionCondition": "",
+					"otherCondition": "",
+					"effectCondition": "",
+					"rollAttackPerTarget": "default"
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"rollOther": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"confirmTargets": "default",
+					"noConcentrationCheck": false,
+					"saveDamage": "default",
+					"bonusSaveDamage": "default",
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				}
+			},
+			"_id": "T0LKispaWTogDGjQ",
+			"_key": "!actors.items!h4Aud0lG4mNU1RFg.T0LKispaWTogDGjQ"
+		},
+		{
+			"folder": "PnZJTE6T4UQY81Pm",
+			"name": "Rend the Veil",
+			"type": "spell",
+			"img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
+			"system": {
+				"description": {
+					"value": "<p><em>You hold out a damaged tuning fork attuned to another plane. You utter a corrupted version of the incantation needed to teleport to another plane, instead ripping a hole in space. All unsuspecting creatures are compelled to flee from it, and the area around the rip is twisted.</em></p><p><strong>Materials:</strong> Casting this spell requires a <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.tSdm8nQQqxsKBOnk]{damaged tuning fork}</em>, typically valued at 50 gold. The tuning fork is not consumed by the spell.</p><p><strong>[[/save constitution]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage 4d8 force]] damage.*</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul><hr><p>Additionally, all creatures who are not your allies who can see the rip in reality when it is formed must attempt a wisdom &amp;reference[savingthrow]{saving throw}.</p><p><strong>[[/save wis]]{Wisdom Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[frightened] of the center of this effect for 1 minute. Target rolls again at end of their turns, ending effect on success.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul><p><strong>*Upcasting:</strong> Increase damage by [[/damage 2d8 force]] for each spell level above 5th.</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/spells/rend-the-veil",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
+				},
+				"duration": {
+					"value": "1",
+					"units": "minute"
+				},
+				"target": {
+					"affects": {
+						"choice": false,
+						"count": "",
+						"type": ""
+					},
+					"template": {
+						"units": "ft",
+						"type": "sphere",
+						"size": "20",
+						"contiguous": false,
+						"count": ""
+					}
+				},
+				"range": {
+					"value": "60",
+					"units": "ft",
+					"special": ""
+				},
+				"uses": {
+					"max": "1",
+					"recovery": [
+						{
+							"period": "lr",
+							"type": "recoverAll"
+						}
+					],
+					"spent": 0
+				},
+				"ability": "",
+				"level": 5,
+				"school": "con",
+				"materials": {
+					"value": "",
+					"consumed": false,
+					"cost": 50,
+					"supply": 1
+				},
+				"preparation": {
+					"mode": "prepared",
+					"prepared": true
+				},
+				"properties": [
+					"vocal",
+					"somatic",
+					"material"
+				],
+				"activities": {
+					"dnd5eactivity000": {
+						"_id": "dnd5eactivity000",
+						"type": "save",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"targets": [
+								{
+									"type": "itemUses",
+									"value": "1",
+									"scaling": {}
+								}
+							],
+							"scaling": {
+								"allowed": false,
+								"max": ""
+							},
+							"spellSlot": true
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": 1
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"max": "",
+							"recovery": []
+						},
+						"damage": {
+							"onSave": "half",
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 4,
+									"denomination": "8",
+									"bonus": "",
+									"types": [
+										"force"
+									],
+									"scaling": {
+										"mode": "whole",
+										"number": 2,
+										"formula": ""
+									}
+								}
+							]
+						},
+						"save": {
+							"ability": [
+								"con"
+							],
+							"dc": {
+								"calculation": "spellcasting",
+								"formula": ""
+							}
+						},
+						"name": "Initial Casting (Use First)",
+						"img": "",
+						"appliedEffects": [],
+						"midiProperties": {
+							"triggeredActivityId": "initial-casting-(use-second)",
+							"triggeredActivityTargets": "retarget",
+							"triggeredActivityConsume": false,
+							"triggeredActivityConfigure": false
+						},
+						"otherActivityId": "none",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							}
+						}
+					},
+					"1mL8muqBPuqOW8Ec": {
+						"type": "save",
+						"_id": "1mL8muqBPuqOW8Ec",
+						"activation": {
+							"type": "",
+							"value": null,
+							"override": true,
+							"condition": ""
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": false,
+							"targets": []
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": true
+						},
+						"effects": [
+							{
+								"_id": "sry75IDMkhCZtmNg",
+								"level": {},
+								"onSave": false
+							}
+						],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"type": "creature",
+							"value": 1,
+							"units": "ft",
+							"width": null,
+							"override": true,
+							"prompt": true,
+							"affects": {
+								"type": "enemy",
+								"count": "",
+								"special": ""
+							},
+							"template": {
+								"type": "sphere",
+								"size": "60",
+								"count": ""
+							}
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"damage": {
+							"parts": [],
+							"onSave": "half"
+						},
+						"save": {
+							"ability": [
+								"wis"
+							],
+							"dc": {
+								"calculation": "spellcasting",
+								"formula": ""
+							}
+						},
+						"useConditionText": "",
+						"forceDialog": false,
+						"effectConditionText": "!target.traits.ci.value.has('frightened')",
+						"name": "Initial Casting (Use Second)",
+						"img": "",
+						"appliedEffects": [
+							"LrRnZx9GBeTa8y76"
+						],
+						"otherActivityId": "none",
+						"otherActivityAsParentType": false,
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							}
+						}
+					}
+				},
+				"identifier": "rend-the-veil"
+			},
+			"effects": [
+				{
+					"name": "Rend the Veil",
+					"img": "icons/magic/sonic/explosion-impact-shock-wave.webp",
+					"origin": "Compendium.elkan5e.elkan5e-spells.Item.NWlrz1hV8joL8aaR",
+					"type": "base",
+					"_id": "sry75IDMkhCZtmNg",
+					"system": {
+						"changes": [
+							{
+								"key": "flags.midi-qol.OverTime",
+								"type": "custom",
+								"value": "turn=end,\nlabel=Rend the Veil,\nsaveAbility=wis,\nsaveDC=@attributes.spell.dc,\nsaveMagic=true",
+								"phase": "initial",
+								"priority": null,
+								"replacement": "origin",
+								"_id": "wX9ynnNic4lPkf9L",
+								"conditions": "{}"
+							},
+							{
+								"key": "macro.StatusEffect",
+								"type": "custom",
+								"value": "frightened",
+								"phase": "final",
+								"priority": 20,
+								"_id": "484R3Obj8RgJ575F",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"magical": true,
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"rider": {
+							"statuses": []
+						}
+					},
+					"disabled": false,
+					"start": null,
+					"duration": {
+						"value": 60,
+						"units": "seconds",
+						"expiry": "sourceEnd",
+						"expired": false
+					},
+					"description": "",
+					"tint": "#ffffff",
+					"transfer": false,
+					"statuses": [],
+					"showIcon": 0,
+					"folder": null,
+					"flags": {
+						"dae": {
+							"disableCondition": "",
+							"stackable": "noneName",
+							"expiryMode": "default",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"disableIncapacitated": false,
+							"specialDuration": []
+						}
+					},
+					"_key": "!actors.items.effects!h4Aud0lG4mNU1RFg.3JXo8EEieGJxhSPw.sry75IDMkhCZtmNg"
+				}
+			],
+			"flags": {
+				"midi-qol": {
+					"effectActivation": false,
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default",
+					"removeAttackDamageButtons": "default",
+					"itemCondition": "",
+					"reactionCondition": "",
+					"otherCondition": "",
+					"effectCondition": "",
+					"rollAttackPerTarget": "default"
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"rollOther": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"noConcentrationCheck": false,
+					"confirmTargets": "default",
+					"saveDamage": "default",
+					"bonusSaveDamage": "default",
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				}
+			},
+			"_id": "3JXo8EEieGJxhSPw",
+			"_key": "!actors.items!h4Aud0lG4mNU1RFg.3JXo8EEieGJxhSPw"
+		},
+		{
+			"name": "Elite",
+			"type": "feat",
+			"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+			"effects": [
+				{
+					"_id": "xvgdbskjzi8vtfi5",
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"origin": "Scene.3T2wHyISkVY8QnUv.Token.QDVHh3UJnRAGPYbT.Item.0ocy1a80k4aximla",
+					"transfer": true,
+					"flags": {
+						"core": {
+							"statusId": "yes"
+						},
+						"dae": {
+							"stackable": "none",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": [],
+							"transfer": true,
+							"selfTarget": false
+						}
+					},
+					"tint": "#ffffff",
+					"name": "Elite",
+					"description": "",
+					"statuses": [],
+					"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.rolls.ability.save.bonus",
+								"value": "+2",
+								"priority": 20,
+								"type": "add",
+								"phase": "initial",
+								"_id": "97vX5WvsNWGsaZJb",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!actors.items.effects!h4Aud0lG4mNU1RFg.aXFs6q8AvyishXjd.xvgdbskjzi8vtfi5"
+				}
+			],
+			"folder": null,
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p>An Elite creature counts as two monsters of a given level for the purposes of XP and encounter difficulty.</p><p>It has</p><ul><li><p>+2 to all saves.</p></li><li><p>Higher primary ability scores (~+2).</p></li><li><p>Twice as many hit points.</p></li><li><p>Twice as much damage as a typical monster of its level, often using area of effect abilities.</p></li></ul>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "Elkan 5e",
+					"rules": "",
+					"revision": 1,
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				},
+				"requirements": "",
+				"identifier": "elite",
+				"activities": {},
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"items": [],
+					"repeatable": false
+				},
+				"properties": [
+					"trait"
+				],
+				"advancement": {},
+				"crewed": false
+			},
+			"_id": "aXFs6q8AvyishXjd",
+			"_key": "!actors.items!h4Aud0lG4mNU1RFg.aXFs6q8AvyishXjd"
 		}
 	],
 	"effects": [],
@@ -1751,8 +1397,8 @@
 				"formula": ""
 			},
 			"hp": {
-				"value": 78,
-				"max": 78,
+				"value": 112,
+				"max": 112,
 				"temp": null,
 				"tempmax": null,
 				"formula": "15d8+45"
@@ -1832,7 +1478,7 @@
 				"custom": ""
 			},
 			"environment": "",
-			"cr": 9,
+			"cr": 16,
 			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",

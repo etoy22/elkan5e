@@ -5,7 +5,7 @@
 	"system": {
 		"abilities": {
 			"str": {
-				"value": 13,
+				"value": 14,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -50,7 +50,7 @@
 				}
 			},
 			"cha": {
-				"value": 5,
+				"value": 4,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -135,7 +135,7 @@
 		},
 		"details": {
 			"biography": {
-				"value": "<p>When the magic of necromancy is utilized upon the preserved flesh of a &amp;reference[humanoid], a zombie will rise to serve its dark master.  In much the same way that an animated skeleton is returned from the dead so too are zombies shunted back into this world.  While a skilled spellcaster may animate the dead and command the newly awakened, zombies may also rise in areas of the world saturated with necromantic energy.  In this situation, the zombies will not obey the command of a master, but roam aimlessly in a small area until they either find something to attack and consume or rot away into a pile of inanimate bones.</p>\n<p><strong>Re: Your Brains.</strong> Zombies do retain quite a lot of their former selves in regards to their physical appearance.  Zombies will still show the wounds or disease scars which slew them upon reanimating.  The symptoms of decay will also be present as many freshly spawned zombies will be bloated, have patches of skin sloughing from their bodies, or even trailing entrails from exploded abdomens.  While a zombie may resemble the person they were before, there is nothing at work within the head except mindless hunger.  Zombies stumble through their existence in a perpetual state of mindlessness only able to heed their master's orders.  This fact of the zombie's mind makes them invaluable warriors for a necromancer in need.  Zombies are direct and will shamble off towards their quarry without so much as a second thought to their own safety.  It's been noted that some zombies have walked through fires or pits of acid in order to reach their enemies.  Once they reach their target, zombies will pummel and bite at their enemy until either they or the enemy fall in the tussle.  Zombies may also wield weapons, though not cleverly; zombies will not be able to reclaim a weapon should they be disarmed as the lack of weapon will simply drive them to claw with their broken hands.  The magic which binds the zombie to the mortal plane is tricky to the uninitiated as well, so please be warned young adventurers!  Should you fell a zombie, be aware that the creature may not be fully dead for the second time; you should always be sure to wait and see if the &amp;reference[beast] attempts to rise once more before wandering deeper into the dungeon.</p>\n<ul>\n<li><em>Token artwork by Forgotten Adventures.</em></li>\n<li><em>Bestiary entry by Penelope (Vyrnali).</em></li>\n</ul>",
+				"value": "<p>Zombies mindlessly charge the closest living creature, grappling and swarming whoever is slowest to flee.</p><p>If an undead creature or construct hurts a zombie or its allies, the zombie becomes hostile to them.</p>",
 				"public": ""
 			},
 			"alignment": "",
@@ -147,7 +147,7 @@
 				"custom": ""
 			},
 			"environment": "",
-			"cr": 0.25,
+			"cr": 3,
 			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",
@@ -623,13 +623,13 @@
 	},
 	"items": [
 		{
-			"_id": "Ed7XgnZu9qRs3qdn",
-			"name": "Slam",
+			"_id": "C07fqTdCsRdQgVSq",
+			"name": "Grab",
 			"type": "weapon",
 			"img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
 			"system": {
 				"description": {
-					"value": "<section><p><em>Melee Weapon Attack:</em> <strong>+3 to hit,</strong> , <strong>5 ft.,</strong> one target. Hit: <strong>4 (1d6 + 1) </strong> <em> <strong>bludgeoning damage</strong></em> .</p></section><p>The Zombie attacks with its Slam. On a hit, the target is &amp;reference[grappled apply=false]{grappled}.</p>",
+					"value": "<section><p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage and the target is &amp;reference[grappled apply=false]{grappled}.</p></li></ul></section>",
 					"chat": ""
 				},
 				"source": {
@@ -800,11 +800,12 @@
 						}
 					}
 				},
-				"identifier": "slam",
+				"identifier": "",
 				"container": null,
 				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null
+				"magicalBonus": null,
+				"mastery": ""
 			},
 			"effects": [
 				{
@@ -826,12 +827,20 @@
 							"stackable": "none",
 							"durationExpression": "",
 							"macroRepeat": "none",
-							"specialDuration": []
+							"specialDuration": [],
+							"enableCondition": "",
+							"disableCondition": "",
+							"applicationMode": "default",
+							"expiryMode": "default",
+							"disableIncapacitated": false,
+							"dontApply": false
 						}
 					},
-					"name": "Grappled",
+					"name": "Grabbed",
 					"description": "",
-					"statuses": [],
+					"statuses": [
+						"grappled"
+					],
 					"img": "modules/elkan5e/icons/conditions/grappled.svg",
 					"type": "base",
 					"system": {
@@ -854,7 +863,7 @@
 					"start": null,
 					"showIcon": 1,
 					"folder": null,
-					"_key": "!actors.items.effects!HqqHpLSfMtaLnzSo.Ed7XgnZu9qRs3qdn.e7lEeBV86hFLDK7D"
+					"_key": "!actors.items.effects!HqqHpLSfMtaLnzSo.C07fqTdCsRdQgVSq.e7lEeBV86hFLDK7D"
 				}
 			],
 			"folder": null,
@@ -894,7 +903,7 @@
 					}
 				}
 			},
-			"_key": "!actors.items!HqqHpLSfMtaLnzSo.Ed7XgnZu9qRs3qdn"
+			"_key": "!actors.items!HqqHpLSfMtaLnzSo.C07fqTdCsRdQgVSq"
 		},
 		{
 			"_id": "RDeCoZRniQBNq0rX",
@@ -944,6 +953,216 @@
 				}
 			},
 			"_key": "!actors.items!HqqHpLSfMtaLnzSo.RDeCoZRniQBNq0rX"
+		},
+		{
+			"type": "feat",
+			"name": "Headshot Weakness",
+			"_id": "MwFyAal7ZmGdHJpn",
+			"img": "icons/skills/wounds/injury-eyes-blood-red-pink.webp",
+			"system": {
+				"activities": {
+					"nVLsSfEYEzGJJoDs": {
+						"type": "damage",
+						"name": "",
+						"_id": "nVLsSfEYEzGJJoDs",
+						"img": "",
+						"activation": {
+							"type": "special",
+							"override": false,
+							"condition": ""
+						},
+						"behaviors": [],
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"value": "",
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"expiry": null,
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"units": "self",
+							"override": false,
+							"special": ""
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"stationary": false,
+								"units": "ft",
+								"type": ""
+							},
+							"affects": {
+								"choice": false,
+								"type": "self",
+								"special": ""
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"damage": {
+							"critical": {
+								"allow": false
+							},
+							"parts": [
+								{
+									"custom": {
+										"enabled": true,
+										"formula": "20"
+									},
+									"number": null,
+									"denomination": null,
+									"bonus": "",
+									"modifiers": [],
+									"types": [],
+									"scaling": {
+										"number": 1
+									}
+								}
+							]
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": "none",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
+					}
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"advancement": {},
+				"description": {
+					"value": "<p>If a zombie is hit with a critical hit, it takes an additional 20 damage from that attack.</p>",
+					"chat": ""
+				},
+				"identifier": "",
+				"source": {
+					"revision": 1,
+					"rules": "2024"
+				},
+				"crewed": false,
+				"enchant": {},
+				"prerequisites": {
+					"items": [],
+					"repeatable": false,
+					"level": null
+				},
+				"properties": [],
+				"requirements": "Zombie",
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				}
+			},
+			"effects": [],
+			"folder": null,
+			"_key": "!actors.items!HqqHpLSfMtaLnzSo.MwFyAal7ZmGdHJpn"
 		}
 	],
 	"effects": [],

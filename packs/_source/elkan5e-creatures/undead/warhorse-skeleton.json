@@ -1,7 +1,7 @@
 {
 	"name": "Warhorse Skeleton",
 	"type": "npc",
-	"img": "systems/dnd5e/tokens/undead/WarhorseSkeleton.webp",
+	"img": "icons/magic/death/projectile-skull-animal-green.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -512,11 +512,12 @@
 				"spent": 0
 			},
 			"hp": {
-				"value": 22,
-				"max": 22,
+				"value": 30,
+				"max": 30,
 				"temp": null,
 				"tempmax": null,
-				"formula": "3d10 + 6"
+				"formula": "4d10 + 8",
+				"dt": null
 			},
 			"death": {
 				"roll": {
@@ -550,12 +551,11 @@
 			"type": {
 				"value": "undead"
 			},
-			"cr": 0.5,
+			"cr": 7,
 			"habitat": {
 				"value": [
 					{
-						"type": "planar",
-						"subtype": "Shadowfell"
+						"type": "swamp"
 					},
 					{
 						"type": "underdark"
@@ -602,13 +602,16 @@
 			},
 			"dr": {
 				"bypasses": [],
-				"value": [],
+				"value": [
+					"piercing"
+				],
 				"custom": ""
 			},
 			"dv": {
 				"bypasses": [],
 				"value": [
-					"bludgeoning"
+					"bludgeoning",
+					"thunder"
 				],
 				"custom": ""
 			},
@@ -618,6 +621,7 @@
 			},
 			"ci": {
 				"value": [
+					"diseased",
 					"exhaustion",
 					"poisoned"
 				],
@@ -634,19 +638,19 @@
 	},
 	"prototypeToken": {
 		"name": "Warhorse Skeleton",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 2,
 		"height": 2,
 		"texture": {
-			"src": "systems/dnd5e/tokens/undead/WarhorseSkeleton.webp",
+			"src": "icons/magic/death/projectile-skull-animal-green.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 1.5,
-			"scaleY": 1.5,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -654,7 +658,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -707,7 +711,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 2,
 				"texture": null
@@ -725,7 +729,241 @@
 	},
 	"items": [
 		{
-			"_id": "mmHooves00000000",
+			"_id": "pAaKt4sXsR9rOD3w",
+			"name": "Trample",
+			"type": "feat",
+			"system": {
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				},
+				"activities": {
+					"QckCIpsC3BdEHycI": {
+						"type": "save",
+						"_id": "QckCIpsC3BdEHycI",
+						"activation": {
+							"type": "bonus",
+							"value": null,
+							"override": false,
+							"condition": ""
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"chatFlavor": "",
+							"value": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false,
+							"expiry": null
+						},
+						"effects": [],
+						"range": {
+							"override": false,
+							"units": "ft",
+							"special": "",
+							"value": "5"
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"units": "ft",
+								"type": "",
+								"stationary": false
+							},
+							"affects": {
+								"choice": false,
+								"type": "creature",
+								"count": "1",
+								"special": ""
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"damage": {
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 1,
+									"denomination": 8,
+									"bonus": "@mod",
+									"modifiers": [],
+									"types": [
+										"bludgeoning"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							],
+							"onSave": "half",
+							"critical": {
+								"allow": false
+							}
+						},
+						"save": {
+							"ability": [
+								"dex"
+							],
+							"dc": {
+								"calculation": "str",
+								"formula": "8 + @mod + @prof"
+							},
+							"visible": true,
+							"bonus": ""
+						},
+						"name": "Save",
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"identifier": "",
+							"targetMustBeSeen": false,
+							"skipConcentrationCheck": false,
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": "",
+							"rollAs": "target"
+						},
+						"otherActivityId": "",
+						"otherActivityAsParentType": true,
+						"friendlySave": "default",
+						"img": "",
+						"behaviors": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
+					}
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"description": {
+					"value": "<p><strong>Bonus Action</strong> - 1 Creature (5 ft.)</p><p><em>This ability can only target &amp;reference[prone apply=false] creatures, &amp;reference[restrained apply=false] creatures, and stationary vehicles or objects.</em></p><p><strong>[[/save dex 16]]{Dexterity Save (DC 16)}</strong></p><ul><li><p><strong>Failure:</strong> [[/damage]] damage.</p></li><li><p><strong>Success:</strong> Half Damage.</p></li></ul>",
+					"chat": ""
+				},
+				"identifier": "trample",
+				"source": {
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"license": "",
+					"page": "",
+					"custom": ""
+				},
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"repeatable": false,
+					"items": []
+				},
+				"properties": [],
+				"requirements": "",
+				"advancement": {},
+				"cover": null,
+				"crewed": false
+			},
+			"folder": "4T18pEvubPMQLzvD",
+			"img": "icons/creatures/abilities/paw-print-pair-purple.webp",
+			"effects": [],
+			"_key": "!actors.items!lAl2LHNws3EPsn58.pAaKt4sXsR9rOD3w"
+		},
+		{
+			"_id": "d8XUBzY32QaIYrhZ",
 			"name": "Hooves",
 			"type": "weapon",
 			"system": {
@@ -734,7 +972,8 @@
 					"baseItem": ""
 				},
 				"activities": {
-					"uhMjUiILN5PeLj0Q": {
+					"6U2Wc2qWocyuASbe": {
+						"_id": "6U2Wc2qWocyuASbe",
 						"type": "attack",
 						"activation": {
 							"type": "action",
@@ -750,12 +989,14 @@
 							"targets": []
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"units": "inst",
 							"concentration": false,
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -766,11 +1007,14 @@
 							"template": {
 								"contiguous": false,
 								"units": "ft",
-								"type": ""
+								"type": "",
+								"stationary": false
 							},
 							"affects": {
 								"choice": false,
-								"type": ""
+								"type": "creature",
+								"count": "1",
+								"special": ""
 							},
 							"override": false,
 							"prompt": true
@@ -838,13 +1082,23 @@
 							"magicEffect": false,
 							"magicDamage": false,
 							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
+							"autoCEEffects": "default",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"identifier": "",
+							"targetMustBeSeen": false,
+							"skipConcentrationCheck": false,
+							"statuses": []
 						},
 						"isOverTimeFlag": false,
 						"overTimeProperties": {
 							"saveRemoves": true,
 							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
+							"postRemoveConditionText": "",
+							"rollAs": "target"
 						},
 						"otherActivityId": "none",
 						"otherActivityAsParentType": true,
@@ -854,145 +1108,44 @@
 						"attackRollPerTarget": "default",
 						"fumbleThreshold": 1,
 						"name": "",
-						"_id": "uhMjUiILN5PeLj0Q"
-					},
-					"uIzkzy9mcUfy4b5T": {
-						"type": "attack",
-						"activation": {
-							"type": "action",
-							"value": null,
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
+						"img": "",
+						"behaviors": [],
+						"visibility": {
+							"identifier": "",
+							"level": {
+								"min": null,
+								"max": null
 							},
-							"spellSlot": true,
-							"targets": []
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
 						},
-						"description": {
-							"chatFlavor": ""
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
 						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
 						},
-						"effects": [],
-						"range": {
-							"override": false,
-							"units": "self"
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"type": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"attack": {
-							"critical": {
-								"threshold": null
-							},
-							"flat": false,
-							"type": {
-								"value": "",
-								"classification": ""
-							},
-							"ability": "",
-							"bonus": ""
-						},
-						"damage": {
-							"critical": {
-								"bonus": ""
-							},
-							"includeBase": true,
-							"parts": [
-								{
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"number": 2,
-									"denomination": 4,
-									"bonus": "",
-									"types": [
-										"bludgeoning"
-									],
-									"scaling": {
-										"number": 1
-									}
-								}
-							]
-						},
-						"name": "Moving Attack",
-						"useConditionText": "",
-						"useConditionReason": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false,
-							"idm": false
-						},
-						"midiProperties": {
-							"ignoreTraits": [],
-							"triggeredActivityId": "none",
-							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "targets",
-							"triggeredActivityRollAs": "self",
-							"autoConsume": false,
-							"forceConsumeDialog": "default",
-							"forceRollDialog": "default",
-							"forceDamageDialog": "default",
-							"confirmTargets": "default",
-							"autoTargetType": "any",
-							"autoTargetAction": "default",
-							"automationOnly": false,
-							"otherActivityCompatible": true,
-							"otherActivityAsParentType": true,
-							"displayActivityName": false,
-							"rollMode": "default",
-							"chooseEffects": false,
-							"toggleEffect": false,
-							"ignoreFullCover": false,
-							"removeChatButtons": "default",
-							"magicEffect": false,
-							"magicDamage": false,
-							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
-						},
-						"isOverTimeFlag": false,
-						"overTimeProperties": {
-							"saveRemoves": true,
-							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
-						},
-						"otherActivityId": "none",
-						"otherActivityAsParentType": true,
-						"attackMode": "oneHanded",
-						"ammunition": "",
-						"otherActivityUuid": "",
-						"attackRollPerTarget": "default",
-						"fumbleThreshold": 1,
-						"_id": "uIzkzy9mcUfy4b5T"
+						"ammunitionPerTarget": "default"
 					}
 				},
 				"uses": {
@@ -1001,7 +1154,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]]. If the creature @UUID[Compendium.elkan5e.elkan5e-creatures.Actor.lAl2LHNws3EPsn58.Item.a5VyrXx7a1Ln4ZJw]{charged} on this attack, regardless of the creature's size, the target takes an extra [[/damage 2d4 bludgeoning]] damage.</p></li></ul>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul><p>If the Warhorse moved at least 30 ft. before this attack, the target must make a save:</p><p><strong>Strength Save</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[Prone]. The horse can use @UUID[Compendium.elkan5e.elkan5e-creatures.Actor.dyBoENFQQJWQfD81.Item.mmTrample0000000]{Trample}.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "hooves",
@@ -1027,15 +1180,11 @@
 					"value": 0,
 					"denomination": "gp"
 				},
-				"rarity": "",
 				"attunement": "",
-				"attuned": false,
-				"equipped": false,
 				"armor": {
 					"value": null
 				},
 				"cover": null,
-				"crewed": false,
 				"hp": {
 					"value": null,
 					"max": null,
@@ -1045,8 +1194,8 @@
 				"ammunition": {},
 				"damage": {
 					"base": {
-						"number": 2,
-						"denomination": 4,
+						"number": 1,
+						"denomination": 8,
 						"types": [
 							"bludgeoning"
 						],
@@ -1056,7 +1205,8 @@
 						"scaling": {
 							"number": 1
 						},
-						"bonus": ""
+						"bonus": "",
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1067,180 +1217,105 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					}
 				},
-				"magicalBonus": null,
 				"properties": [],
 				"proficient": null,
 				"range": {
 					"value": null,
 					"long": null,
 					"reach": null,
-					"units": ""
+					"units": "ft"
 				},
-				"mastery": ""
+				"mastery": "",
+				"rarities": [],
+				"crew": {
+					"value": []
+				},
+				"attuned": false,
+				"equipped": true
 			},
 			"folder": "pSCWWdqMX9eUATRJ",
 			"img": "icons/commodities/bones/hooves-cloven-brown.webp",
 			"effects": [],
-			"_key": "!actors.items!lAl2LHNws3EPsn58.mmHooves00000000"
+			"_key": "!actors.items!lAl2LHNws3EPsn58.d8XUBzY32QaIYrhZ"
 		},
 		{
-			"name": "Charge",
-			"type": "feat",
-			"img": "icons/creatures/abilities/cougar-pounce-stalk-black.webp",
+			"name": "Barding Scraps",
+			"type": "equipment",
+			"img": "icons/equipment/shoulder/shoulderguard-segmented-studded-leather-brown.webp",
+			"effects": [],
 			"system": {
 				"description": {
-					"value": "<p>If a target is a Large or smaller and the creature moved 20+ feet straight toward it immediately before the attack, the target becomes &amp;reference[Prone].</p>",
-					"chat": "<p>If the elephant moves at least <strong>20 ft.</strong> straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a Strength &amp;reference[savingthrow]{saving throw}.</p>"
+					"value": "<p>A skeleton's armor is barely functional at all, and would be more of a hindrance than an effective defense for most adventurers.</p>",
+					"chat": ""
 				},
 				"source": {
-					"custom": "",
-					"book": "Elkan 5e",
-					"page": "",
-					"license": "",
 					"rules": "",
-					"revision": 1
+					"revision": 1,
+					"book": "Elkan 5e"
 				},
+				"quantity": 1,
+				"weight": {
+					"value": 60,
+					"units": "lb"
+				},
+				"price": {
+					"value": 10,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"identified": true,
+				"cover": null,
 				"uses": {
 					"max": "",
-					"recovery": [],
-					"spent": 0
+					"spent": 0,
+					"recovery": []
+				},
+				"armor": {
+					"value": 12,
+					"dex": 2
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"speed": {
+					"value": null,
+					"conditions": "",
+					"units": "ft"
+				},
+				"strength": null,
+				"proficient": 1,
+				"identifier": "armor-scraps",
+				"unidentified": {
+					"description": ""
 				},
 				"type": {
-					"value": "",
-					"subtype": ""
+					"value": "medium",
+					"baseItem": "hide"
 				},
-				"requirements": "",
-				"properties": [],
-				"activities": {
-					"BSqKdNvFpP1f7WHX": {
-						"type": "utility",
-						"_id": "BSqKdNvFpP1f7WHX",
-						"activation": {
-							"type": "action",
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
-							},
-							"spellSlot": true,
-							"targets": []
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [
-							{
-								"_id": "JRCRHC7OuKREMOTE",
-								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000"
-							}
-						],
-						"range": {
-							"units": "spec",
-							"override": false,
-							"special": ""
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"type": "creature",
-								"count": "1",
-								"special": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"roll": {
-							"prompt": false,
-							"visible": false,
-							"name": "",
-							"formula": ""
-						},
-						"useConditionText": "",
-						"useConditionReason": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false,
-							"idm": false
-						},
-						"midiProperties": {
-							"ignoreTraits": [],
-							"triggeredActivityId": "none",
-							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "targets",
-							"triggeredActivityRollAs": "self",
-							"autoConsume": false,
-							"forceConsumeDialog": "default",
-							"forceRollDialog": "default",
-							"forceDamageDialog": "default",
-							"confirmTargets": "default",
-							"autoTargetType": "any",
-							"autoTargetAction": "default",
-							"automationOnly": false,
-							"otherActivityCompatible": true,
-							"otherActivityAsParentType": true,
-							"displayActivityName": false,
-							"rollMode": "default",
-							"chooseEffects": false,
-							"toggleEffect": false,
-							"ignoreFullCover": false,
-							"removeChatButtons": "default",
-							"magicEffect": false,
-							"magicDamage": false,
-							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
-						},
-						"isOverTimeFlag": false,
-						"overTimeProperties": {
-							"saveRemoves": true,
-							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
-						},
-						"otherActivityId": "none",
-						"otherActivityAsParentType": true,
-						"name": ""
-					}
+				"activities": {},
+				"container": null,
+				"properties": [
+					"gear"
+				],
+				"rarities": [
+					"common"
+				],
+				"crew": {
+					"value": []
 				},
-				"enchant": {},
-				"prerequisites": {
-					"level": null,
-					"items": [],
-					"repeatable": false
-				},
-				"identifier": "charge",
-				"advancement": [],
-				"crewed": false
+				"attuned": false,
+				"equipped": true
 			},
-			"effects": [],
 			"folder": null,
-			"_id": "a5VyrXx7a1Ln4ZJw",
-			"_key": "!actors.items!lAl2LHNws3EPsn58.a5VyrXx7a1Ln4ZJw"
+			"_id": "PIiykkgNMpb761Qp",
+			"_key": "!actors.items!lAl2LHNws3EPsn58.PIiykkgNMpb761Qp"
 		}
 	],
 	"effects": [],

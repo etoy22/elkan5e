@@ -1,7 +1,7 @@
 {
 	"name": "Deer",
 	"type": "npc",
-	"img": "systems/dnd5e/tokens/beast/Deer.webp",
+	"img": "icons/creatures/mammals/deer-movement-leap-green.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -550,7 +550,7 @@
 			"type": {
 				"value": "beast"
 			},
-			"cr": 1,
+			"cr": 2,
 			"habitat": {
 				"value": [
 					{
@@ -623,19 +623,19 @@
 	},
 	"prototypeToken": {
 		"name": "Deer",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 1,
 		"height": 1,
 		"texture": {
-			"src": "systems/dnd5e/tokens/beast/Deer.webp",
+			"src": "icons/creatures/mammals/deer-movement-leap-green.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 2,
-			"scaleY": 2,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -643,7 +643,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -696,7 +696,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 2,
 				"texture": null
@@ -761,8 +761,8 @@
 			"_key": "!actors.items!kSnlgy03LdfauKiu.mmAgile000000000"
 		},
 		{
-			"_id": "mmRam00000000000",
-			"name": "Ram",
+			"_id": "cvwnheVJLWjQDEnZ",
+			"name": "Hooves",
 			"type": "weapon",
 			"system": {
 				"type": {
@@ -770,8 +770,8 @@
 					"baseItem": ""
 				},
 				"activities": {
-					"z58sUDUmqxECJgT3": {
-						"_id": "z58sUDUmqxECJgT3",
+					"6U2Wc2qWocyuASbe": {
+						"_id": "6U2Wc2qWocyuASbe",
 						"type": "attack",
 						"activation": {
 							"type": "action",
@@ -787,19 +787,16 @@
 							"targets": []
 						},
 						"description": {
+							"value": "",
 							"chatFlavor": ""
 						},
 						"duration": {
 							"units": "inst",
 							"concentration": false,
-							"override": false
+							"override": false,
+							"expiry": null
 						},
-						"effects": [
-							{
-								"_id": "rfPN1QQmzPREMOTE",
-								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000"
-							}
-						],
+						"effects": [],
 						"range": {
 							"override": false,
 							"units": "self"
@@ -808,6 +805,7 @@
 							"template": {
 								"contiguous": false,
 								"units": "ft",
+								"stationary": false,
 								"type": ""
 							},
 							"affects": {
@@ -828,7 +826,7 @@
 							},
 							"flat": false,
 							"type": {
-								"value": "melee",
+								"value": "",
 								"classification": ""
 							},
 							"ability": "str",
@@ -841,7 +839,6 @@
 							"includeBase": true,
 							"parts": []
 						},
-						"name": "",
 						"useConditionText": "",
 						"useConditionReason": "",
 						"effectConditionText": "",
@@ -881,13 +878,23 @@
 							"magicEffect": false,
 							"magicDamage": false,
 							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
+							"autoCEEffects": "default",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"identifier": "",
+							"targetMustBeSeen": false,
+							"skipConcentrationCheck": false,
+							"statuses": []
 						},
 						"isOverTimeFlag": false,
 						"overTimeProperties": {
 							"saveRemoves": true,
 							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
+							"postRemoveConditionText": "",
+							"rollAs": "target"
 						},
 						"otherActivityId": "",
 						"otherActivityAsParentType": true,
@@ -895,7 +902,46 @@
 						"ammunition": "",
 						"otherActivityUuid": "",
 						"attackRollPerTarget": "default",
-						"fumbleThreshold": 1
+						"fumbleThreshold": 1,
+						"img": "",
+						"behaviors": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"ammunitionPerTarget": "default",
+						"name": ""
 					}
 				},
 				"uses": {
@@ -904,10 +950,10 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><span><strong>Melee Attack</strong> - 1 Creature (5 ft.)</span></p><ul><li><p><span><strong>Attack:</strong> [[/attack]]</span></p></li><li><p><span><strong>Hit:</strong> [[/damage]] damage.</span></p></li></ul>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul>",
 					"chat": ""
 				},
-				"identifier": "ram",
+				"identifier": "hooves",
 				"source": {
 					"revision": 1,
 					"rules": "",
@@ -928,15 +974,11 @@
 					"value": 0,
 					"denomination": "gp"
 				},
-				"rarity": "",
 				"attunement": "",
-				"attuned": false,
-				"equipped": true,
 				"armor": {
 					"value": null
 				},
 				"cover": null,
-				"crewed": false,
 				"hp": {
 					"value": null,
 					"max": null,
@@ -957,7 +999,8 @@
 						"scaling": {
 							"number": 1
 						},
-						"bonus": ""
+						"bonus": "",
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -968,24 +1011,30 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					}
 				},
-				"magicalBonus": null,
 				"properties": [],
 				"proficient": null,
 				"range": {
 					"value": null,
 					"long": null,
-					"reach": 5,
+					"reach": null,
 					"units": "ft"
 				},
-				"mastery": ""
+				"mastery": "",
+				"rarities": [],
+				"crew": {
+					"value": []
+				},
+				"attuned": false,
+				"equipped": true
 			},
 			"folder": "pSCWWdqMX9eUATRJ",
-			"img": "icons/creatures/mammals/elk-moose-marked-green.webp",
+			"img": "icons/commodities/bones/hooves-cloven-brown.webp",
 			"effects": [],
-			"_key": "!actors.items!kSnlgy03LdfauKiu.mmRam00000000000"
+			"_key": "!actors.items!kSnlgy03LdfauKiu.cvwnheVJLWjQDEnZ"
 		}
 	],
 	"effects": [],

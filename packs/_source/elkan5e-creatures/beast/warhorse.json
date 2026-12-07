@@ -57,7 +57,7 @@
 				}
 			},
 			"con": {
-				"value": 12,
+				"value": 14,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -511,11 +511,12 @@
 				"spent": 0
 			},
 			"hp": {
-				"value": 19,
-				"max": 19,
+				"value": 30,
+				"max": 30,
 				"temp": null,
 				"tempmax": null,
-				"formula": "3d10 + 3"
+				"formula": "4d10 + 8",
+				"dt": null
 			},
 			"death": {
 				"roll": {
@@ -549,12 +550,9 @@
 			"type": {
 				"value": "beast"
 			},
-			"cr": 0.5,
+			"cr": 7,
 			"habitat": {
 				"value": [
-					{
-						"type": "underdark"
-					},
 					{
 						"type": "urban"
 					}
@@ -620,22 +618,22 @@
 		},
 		"identifier": "warhorse"
 	},
-	"img": "systems/dnd5e/tokens/beast/Warhorse.webp",
+	"img": "icons/environment/creatures/horse-tan.webp",
 	"prototypeToken": {
 		"name": "Warhorse",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 2,
 		"height": 2,
 		"texture": {
-			"src": "systems/dnd5e/tokens/beast/Warhorse.webp",
+			"src": "icons/environment/creatures/horse-tan.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 1.5,
-			"scaleY": 1.5,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -643,7 +641,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -696,7 +694,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 1,
 				"texture": null
@@ -760,7 +758,9 @@
 							},
 							"affects": {
 								"choice": false,
-								"type": ""
+								"type": "creature",
+								"count": "1",
+								"special": ""
 							},
 							"override": false,
 							"prompt": true
@@ -845,144 +845,14 @@
 						"fumbleThreshold": 1,
 						"name": "",
 						"img": "",
-						"appliedEffects": []
-					},
-					"7wTjVaLZpj7XqTBW": {
-						"type": "attack",
-						"activation": {
-							"type": "action",
-							"value": null,
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
+						"appliedEffects": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
 							},
-							"spellSlot": true,
-							"targets": []
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"override": false,
-							"units": "self"
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"type": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"attack": {
-							"critical": {
-								"threshold": null
-							},
-							"flat": false,
-							"type": {
-								"value": "",
-								"classification": ""
-							},
-							"ability": "",
-							"bonus": ""
-						},
-						"damage": {
-							"critical": {
-								"bonus": ""
-							},
-							"includeBase": true,
-							"parts": [
-								{
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"number": 2,
-									"denomination": 4,
-									"bonus": "",
-									"types": [
-										"bludgeoning"
-									]
-								}
-							]
-						},
-						"_id": "7wTjVaLZpj7XqTBW",
-						"name": "Moving Attack",
-						"useConditionText": "",
-						"useConditionReason": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false,
-							"idm": false
-						},
-						"midiProperties": {
-							"ignoreTraits": [],
-							"triggeredActivityId": "none",
-							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "targets",
-							"triggeredActivityRollAs": "self",
-							"autoConsume": false,
-							"forceConsumeDialog": "default",
-							"forceRollDialog": "default",
-							"forceDamageDialog": "default",
-							"confirmTargets": "default",
-							"autoTargetType": "any",
-							"autoTargetAction": "default",
-							"automationOnly": false,
-							"otherActivityCompatible": true,
-							"otherActivityAsParentType": true,
-							"displayActivityName": false,
-							"rollMode": "default",
-							"chooseEffects": false,
-							"toggleEffect": false,
-							"ignoreFullCover": false,
-							"removeChatButtons": "default",
-							"magicEffect": false,
-							"magicDamage": false,
-							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
-						},
-						"isOverTimeFlag": false,
-						"overTimeProperties": {
-							"saveRemoves": true,
-							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
-						},
-						"otherActivityId": "none",
-						"otherActivityAsParentType": true,
-						"attackMode": "oneHanded",
-						"ammunition": "",
-						"otherActivityUuid": "",
-						"attackRollPerTarget": "default",
-						"fumbleThreshold": 1,
-						"img": "",
-						"appliedEffects": []
+							"identifier": ""
+						}
 					}
 				},
 				"uses": {
@@ -991,7 +861,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]]. If the creature @UUID[Compendium.elkan5e.elkan5e-creatures.Actor.BasaDI2yT7xMXjvq.Item.fXzEuhbvdeIEzW0E]{charged} on this attack, regardless of the creature's size, the target takes an extra [[/damage 2d4 bludgeoning]] damage.</p></li></ul>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul><p>If the Warhorse moved at least 30 ft. before this attack, the target must make a save:</p><p><strong>Strength Save</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[Prone]. The horse can use @UUID[Compendium.elkan5e.elkan5e-creatures.Actor.dyBoENFQQJWQfD81.Item.mmTrample0000000]{Trample}.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "hooves",
@@ -1035,8 +905,8 @@
 				"ammunition": {},
 				"damage": {
 					"base": {
-						"number": 2,
-						"denomination": 4,
+						"number": 1,
+						"denomination": 8,
 						"types": [
 							"bludgeoning"
 						],
@@ -1046,7 +916,8 @@
 						"scaling": {
 							"number": 1
 						},
-						"bonus": ""
+						"bonus": "",
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1077,39 +948,21 @@
 			"_key": "!actors.items!BasaDI2yT7xMXjvq.mmHooves00000000"
 		},
 		{
-			"name": "Charge",
+			"_id": "XCqLQ2jAH9PNQjww",
+			"name": "Trample",
 			"type": "feat",
-			"img": "icons/creatures/abilities/cougar-pounce-stalk-black.webp",
 			"system": {
-				"description": {
-					"value": "<p>If a target is a Large or smaller and the creature moved 20+ feet straight toward it immediately before the attack, the target becomes &amp;reference[Prone].</p>",
-					"chat": "<p>If the elephant moves at least <strong>20 ft.</strong> straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a Strength &amp;reference[savingthrow]{saving throw}.</p>"
-				},
-				"source": {
-					"custom": "",
-					"book": "Elkan 5e",
-					"page": "",
-					"license": "",
-					"rules": "",
-					"revision": 1
-				},
-				"uses": {
-					"max": "",
-					"recovery": [],
-					"spent": 0
-				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
-				"requirements": "",
-				"properties": [],
 				"activities": {
-					"BSqKdNvFpP1f7WHX": {
-						"type": "utility",
-						"_id": "BSqKdNvFpP1f7WHX",
+					"QckCIpsC3BdEHycI": {
+						"type": "save",
+						"_id": "QckCIpsC3BdEHycI",
 						"activation": {
-							"type": "action",
+							"type": "bonus",
+							"value": null,
 							"override": false,
 							"condition": ""
 						},
@@ -1121,29 +974,28 @@
 							"targets": []
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"units": "inst",
 							"concentration": false,
-							"override": false
-						},
-						"effects": [
-							{
-								"_id": "w4KQDGq7EEREMOTE",
-								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000"
-							}
-						],
-						"range": {
-							"units": "spec",
 							"override": false,
-							"special": ""
+							"expiry": null
+						},
+						"effects": [],
+						"range": {
+							"override": false,
+							"units": "ft",
+							"special": "",
+							"value": "5"
 						},
 						"target": {
 							"template": {
 								"contiguous": false,
 								"units": "ft",
-								"type": ""
+								"type": "",
+								"stationary": false
 							},
 							"affects": {
 								"choice": false,
@@ -1159,12 +1011,42 @@
 							"recovery": [],
 							"max": ""
 						},
-						"roll": {
-							"prompt": false,
-							"visible": false,
-							"name": "",
-							"formula": ""
+						"damage": {
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 1,
+									"denomination": 8,
+									"bonus": "@mod",
+									"modifiers": [],
+									"types": [
+										"bludgeoning"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							],
+							"onSave": "half",
+							"critical": {
+								"allow": false
+							}
 						},
+						"save": {
+							"ability": [
+								"dex"
+							],
+							"dc": {
+								"calculation": "str",
+								"formula": "8 + @mod + @prof"
+							},
+							"visible": true,
+							"bonus": ""
+						},
+						"name": "Save",
 						"useConditionText": "",
 						"useConditionReason": "",
 						"effectConditionText": "",
@@ -1204,33 +1086,207 @@
 							"magicEffect": false,
 							"magicDamage": false,
 							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
+							"autoCEEffects": "default",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"identifier": "",
+							"targetMustBeSeen": false,
+							"skipConcentrationCheck": false,
+							"statuses": []
 						},
 						"isOverTimeFlag": false,
 						"overTimeProperties": {
 							"saveRemoves": true,
 							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
+							"postRemoveConditionText": "",
+							"rollAs": "target"
 						},
-						"otherActivityId": "none",
+						"otherActivityId": "",
 						"otherActivityAsParentType": true,
-						"name": ""
+						"friendlySave": "default",
+						"img": "",
+						"behaviors": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
 					}
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"description": {
+					"value": "<p><strong>Bonus Action</strong> - 1 Creature (5 ft.)</p><p><em>This ability can only target &amp;reference[prone apply=false] creatures, &amp;reference[restrained apply=false] creatures, and stationary vehicles or objects.</em></p><p><strong>[[/save dex 16]]{Dexterity Save (DC 16)}</strong></p><ul><li><p><strong>Failure:</strong> [[/damage]] damage.</p></li><li><p><strong>Success:</strong> Half Damage.</p></li></ul>",
+					"chat": ""
+				},
+				"identifier": "trample",
+				"source": {
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"license": "",
+					"page": "",
+					"custom": ""
 				},
 				"enchant": {},
 				"prerequisites": {
 					"level": null,
-					"items": [],
-					"repeatable": false
+					"repeatable": false,
+					"items": []
 				},
-				"identifier": "charge",
-				"advancement": [],
+				"properties": [],
+				"requirements": "",
+				"advancement": {},
+				"cover": null,
 				"crewed": false
 			},
+			"folder": "4T18pEvubPMQLzvD",
+			"img": "icons/creatures/abilities/paw-print-pair-purple.webp",
 			"effects": [],
-			"folder": null,
-			"_id": "fXzEuhbvdeIEzW0E",
-			"_key": "!actors.items!BasaDI2yT7xMXjvq.fXzEuhbvdeIEzW0E"
+			"_key": "!actors.items!BasaDI2yT7xMXjvq.XCqLQ2jAH9PNQjww"
+		},
+		{
+			"name": "Scale Barding",
+			"type": "equipment",
+			"img": "icons/environment/people/cavalry-heavy.webp",
+			"effects": [],
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": "",
+					"reactionCondition": "",
+					"removeAttackDamageButtons": "default",
+					"otherCondition": ""
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p>Scale mail is made of overlapping scale shaped metal plates attached to a cloth or leather backing. It is extremely rare to see a suit of scale mail made of actual animal or monster scales, but such things do exist where the monster's scales are thick and durable, like those of dragons. Mundane scale mail is iron, bronze, or steel.</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/items/scale-mail",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"quantity": 1,
+				"weight": {
+					"value": 180,
+					"units": "lb"
+				},
+				"price": {
+					"value": 100,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"identified": true,
+				"cover": null,
+				"uses": {
+					"max": "",
+					"recovery": [],
+					"spent": 0
+				},
+				"armor": {
+					"value": 14,
+					"dex": 2
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"speed": {
+					"value": null,
+					"conditions": "",
+					"units": "ft"
+				},
+				"strength": null,
+				"proficient": null,
+				"unidentified": {
+					"description": "<p><em><strong>Unidentified</strong></em></p><p>Scale mail is made of overlapping scale shaped metal plates attached to a cloth or leather backing. It is extremely rare to see a suit of scale mail made of actual animal or monster scales, but such things do exist where the monster's scales are thick and durable, like those of dragons. Mundane scale mail is iron, bronze, or steel.</p>",
+					"name": "Unidentified Scale Mail"
+				},
+				"type": {
+					"value": "medium",
+					"baseItem": "scalemail"
+				},
+				"activities": {},
+				"identifier": "scale-mail",
+				"container": null,
+				"properties": [
+					"gear",
+					"stealthDisadvantage"
+				],
+				"rarities": [
+					"common"
+				],
+				"crew": {
+					"value": []
+				},
+				"attuned": false,
+				"equipped": true
+			},
+			"_id": "CkDyn2lySCPO64J6",
+			"folder": "91alEkQ2jZImItKu",
+			"_key": "!actors.items!BasaDI2yT7xMXjvq.CkDyn2lySCPO64J6"
 		}
 	],
 	"effects": [],

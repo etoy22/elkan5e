@@ -505,8 +505,11 @@
 				"limit": 1
 			},
 			"ac": {
-				"flat": null,
-				"calc": "default"
+				"flat": 12,
+				"calc": "default",
+				"calcs": [
+					"natural"
+				]
 			},
 			"hd": {
 				"spent": 0
@@ -620,17 +623,17 @@
 		},
 		"identifier": "scorpion"
 	},
-	"img": "systems/dnd5e/tokens/beast/Scorpion.webp",
+	"img": "icons/environment/creatures/bug-scorpion-silver.webp",
 	"prototypeToken": {
 		"name": "Scorpion",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 0.5,
 		"height": 0.5,
 		"texture": {
-			"src": "systems/dnd5e/tokens/beast/Scorpion.webp",
+			"src": "icons/environment/creatures/bug-scorpion-silver.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -643,7 +646,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -1117,14 +1120,15 @@
 						"bonus": "1",
 						"number": 1,
 						"types": [
-							"piercing"
+							"poison"
 						],
 						"custom": {
 							"enabled": false
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,

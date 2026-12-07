@@ -1,7 +1,7 @@
 {
 	"name": "Lobber Pod",
 	"type": "npc",
-	"img": "systems/dnd5e/tokens/plant/AwakenedShrub.webp",
+	"img": "icons/consumables/vegetable/root-beet-bulb-purple.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -489,7 +489,7 @@
 					"truesight": null
 				},
 				"units": "ft",
-				"special": "Blind"
+				"special": "Blind Beyond 60 ft."
 			},
 			"spellcasting": "str",
 			"exhaustion": 0,
@@ -513,11 +513,12 @@
 				"spent": 0
 			},
 			"hp": {
-				"value": 1,
-				"max": 1,
+				"value": 2,
+				"max": 2,
 				"temp": null,
 				"tempmax": null,
-				"formula": ""
+				"formula": "",
+				"dt": null
 			},
 			"death": {
 				"roll": {
@@ -633,15 +634,15 @@
 		"identifier": "lobber-pod"
 	},
 	"prototypeToken": {
-		"name": "Lobber",
-		"displayName": 0,
+		"name": "Lobber Pod",
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 0.5,
 		"height": 0.5,
 		"texture": {
-			"src": "systems/dnd5e/tokens/plant/AwakenedShrub.webp",
+			"src": "icons/consumables/vegetable/root-beet-bulb-purple.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -654,7 +655,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -895,18 +896,20 @@
 				},
 				"damage": {
 					"base": {
-						"denomination": 6,
+						"denomination": null,
 						"bonus": "",
 						"number": 1,
 						"types": [
 							"slashing"
 						],
 						"custom": {
-							"enabled": false
+							"enabled": true,
+							"formula": "1"
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,

@@ -3,7 +3,7 @@
 	"name": "Griffenfly Nymph",
 	"type": "npc",
 	"_id": "RBw6cIc4D2TdGEDZ",
-	"img": "icons/svg/mystery-man.svg",
+	"img": "icons/environment/creatures/bug-flea-beige.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -37,7 +37,7 @@
 				}
 			},
 			"dex": {
-				"value": 12,
+				"value": 10,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -519,11 +519,12 @@
 				"spent": 0
 			},
 			"hp": {
-				"value": 10,
-				"max": 10,
+				"value": 5,
+				"max": 5,
 				"temp": 0,
 				"tempmax": 0,
-				"formula": ""
+				"formula": "2d4",
+				"dt": null
 			},
 			"death": {
 				"roll": {
@@ -543,8 +544,8 @@
 		},
 		"details": {
 			"biography": {
-				"value": "",
-				"public": ""
+				"value": "<p>Normally, the griffenfly nymph will only attack creatures that are tiny, such as a character's familiar. In large numbers, griffenfly nymphs may attack larger creatures that are injured.</p><p>The griffenfly nymph attacks, incapacitating its prey and then withdrawing to a safe place.</p>",
+				"public": "<p>An aquatic adolescent form of the griffenfly.</p>"
 			},
 			"alignment": "",
 			"ideal": "",
@@ -622,12 +623,12 @@
 	},
 	"prototypeToken": {
 		"name": "Griffenfly Nymph",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"width": 0.5,
 		"height": 0.5,
 		"texture": {
-			"src": "icons/svg/mystery-man.svg",
+			"src": "icons/environment/creatures/bug-flea-beige.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -640,7 +641,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -693,7 +694,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 1,
 				"texture": null
@@ -784,7 +785,7 @@
 			"img": "icons/creatures/abilities/mouth-teeth-sharp.webp",
 			"system": {
 				"description": {
-					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (10 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage, and target is &amp;reference[grappled] and pushed 5 ft. towards the griffenfly.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -810,7 +811,7 @@
 				"cover": null,
 				"crewed": false,
 				"range": {
-					"value": 5,
+					"value": 10,
 					"long": null,
 					"units": "ft",
 					"reach": 10
@@ -902,7 +903,13 @@
 							"special": "",
 							"override": false
 						},
-						"effects": [],
+						"effects": [
+							{
+								"_id": "TO0ThkDaySDKmSys",
+								"uuid": null,
+								"level": {}
+							}
+						],
 						"range": {
 							"value": "5",
 							"units": "ft",
@@ -1008,7 +1015,14 @@
 						"fumbleThreshold": 1,
 						"name": "",
 						"img": "",
-						"appliedEffects": []
+						"appliedEffects": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						}
 					}
 				},
 				"identifier": "extending-jaw",
@@ -1047,7 +1061,9 @@
 					"description": "",
 					"tint": "#ffffff",
 					"transfer": false,
-					"statuses": [],
+					"statuses": [
+						"grappled"
+					],
 					"flags": {
 						"dae": {
 							"disableCondition": "",
@@ -1059,7 +1075,9 @@
 							"enableCondition": "",
 							"selfTarget": false,
 							"selfTargetAlways": false,
-							"dontApply": false
+							"dontApply": false,
+							"applicationMode": "default",
+							"expiryMode": "default"
 						}
 					},
 					"showIcon": 0,

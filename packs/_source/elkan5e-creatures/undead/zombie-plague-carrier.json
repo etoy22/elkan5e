@@ -5,7 +5,7 @@
 	"system": {
 		"abilities": {
 			"str": {
-				"value": 13,
+				"value": 12,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -50,7 +50,7 @@
 				}
 			},
 			"cha": {
-				"value": 5,
+				"value": 4,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -70,7 +70,8 @@
 				"max": 30,
 				"temp": null,
 				"tempmax": null,
-				"formula": "4d8 + 12"
+				"formula": "4d8 + 12",
+				"dt": null
 			},
 			"init": {
 				"ability": "",
@@ -147,7 +148,7 @@
 				"custom": ""
 			},
 			"environment": "",
-			"cr": 0.25,
+			"cr": 6,
 			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",
@@ -626,129 +627,6 @@
 	},
 	"items": [
 		{
-			"_id": "E6ZJzpgmxC88isea",
-			"name": "Plague Cloud",
-			"type": "feat",
-			"img": "icons/magic/air/fog-gas-smoke-green.webp",
-			"effects": [],
-			"folder": null,
-			"system": {
-				"description": {
-					"value": "<p>The plague bearer emenates an aura of disease, dealing damage to all creatures within 5 ft.</p>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e"
-				},
-				"uses": {
-					"max": "",
-					"recovery": [],
-					"spent": 0
-				},
-				"type": {
-					"value": "",
-					"subtype": ""
-				},
-				"requirements": "",
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "damage",
-						"activation": {
-							"type": "bonus",
-							"value": 1,
-							"condition": "",
-							"override": false
-						},
-						"consumption": {
-							"targets": [],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"concentration": false,
-							"value": "",
-							"units": "",
-							"special": "",
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"value": "5",
-							"units": "ft",
-							"special": "",
-							"override": false
-						},
-						"target": {
-							"template": {
-								"count": "",
-								"contiguous": false,
-								"type": "",
-								"size": "",
-								"width": "",
-								"height": "",
-								"units": "any"
-							},
-							"affects": {
-								"count": "",
-								"type": "creature",
-								"choice": false,
-								"special": ""
-							},
-							"prompt": true,
-							"override": false
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"damage": {
-							"critical": {
-								"allow": false,
-								"bonus": ""
-							},
-							"parts": [
-								{
-									"number": 1,
-									"denomination": 6,
-									"bonus": "",
-									"types": [
-										"poison"
-									],
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"scaling": {
-										"mode": "whole",
-										"number": null,
-										"formula": ""
-									}
-								}
-							]
-						}
-					}
-				},
-				"identifier": "plague-cloud",
-				"enchant": {},
-				"prerequisites": {
-					"level": null
-				},
-				"properties": []
-			},
-			"_key": "!actors.items!f2fTZsBCIul02fTx.E6ZJzpgmxC88isea"
-		},
-		{
 			"_id": "lSz4LjagQxopSXTG",
 			"name": "Death Burst",
 			"type": "feat",
@@ -762,7 +640,13 @@
 							"stackable": "none",
 							"durationExpression": "",
 							"macroRepeat": "none",
-							"specialDuration": []
+							"specialDuration": [],
+							"enableCondition": "",
+							"disableCondition": "",
+							"applicationMode": "default",
+							"expiryMode": "default",
+							"disableIncapacitated": false,
+							"dontApply": false
 						}
 					},
 					"duration": {
@@ -778,7 +662,9 @@
 					"transfer": false,
 					"name": "Poisoned",
 					"description": "",
-					"statuses": [],
+					"statuses": [
+						"poisoned"
+					],
 					"img": "modules/elkan5e/icons/conditions/poisoned.svg",
 					"type": "base",
 					"system": {
@@ -818,7 +704,7 @@
 			},
 			"system": {
 				"description": {
-					"value": "<p>When the plague bearer dies, it explodes, dealing damage centered on itself.</p>",
+					"value": "<p><em>When the plague bearer dies, it explodes.</em></p><p><strong>No Action Cost</strong> - 15 ft. Emanation (From Self) - Magic - 1 Minute</p><p><strong>Constitution Save</strong></p><ul><li><p><strong>Failure:</strong> Target takes 3d6 poison damage and is poisoned. Target rolls again at end of their turns, ending effect on success.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -868,7 +754,12 @@
 						"effects": [
 							{
 								"_id": "tr7MaUpLGknlKgxd",
-								"onSave": false
+								"uuid": null,
+								"onSave": false,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -904,20 +795,19 @@
 							"onSave": "half",
 							"parts": [
 								{
-									"number": 4,
-									"denomination": 6,
-									"bonus": "",
-									"types": [
-										"poison"
-									],
 									"custom": {
 										"enabled": false,
 										"formula": ""
 									},
+									"number": 3,
+									"denomination": 6,
+									"bonus": "",
+									"modifiers": [],
+									"types": [
+										"poison"
+									],
 									"scaling": {
-										"mode": "whole",
-										"number": null,
-										"formula": ""
+										"number": 1
 									}
 								}
 							]
@@ -929,8 +819,19 @@
 							"dc": {
 								"calculation": "con",
 								"formula": ""
-							}
-						}
+							},
+							"bonus": ""
+						},
+						"name": "",
+						"img": "",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						},
+						"otherActivityId": ""
 					}
 				},
 				"identifier": "death-burst",
@@ -956,12 +857,18 @@
 							"stackable": "none",
 							"durationExpression": "",
 							"macroRepeat": "none",
-							"specialDuration": []
+							"specialDuration": [],
+							"enableCondition": "",
+							"disableCondition": "",
+							"applicationMode": "default",
+							"expiryMode": "default",
+							"disableIncapacitated": false,
+							"dontApply": false
 						}
 					},
 					"duration": {
-						"value": null,
-						"units": "seconds",
+						"value": 1,
+						"units": "minutes",
 						"expiry": null,
 						"expired": false
 					},
@@ -970,9 +877,11 @@
 					"origin": null,
 					"tint": "#ffffff",
 					"transfer": false,
-					"name": "Poisoned",
+					"name": "Noxious Fumes",
 					"description": "",
-					"statuses": [],
+					"statuses": [
+						"poisoned"
+					],
 					"img": "modules/elkan5e/icons/conditions/poisoned.svg",
 					"type": "base",
 					"system": {
@@ -1016,7 +925,7 @@
 			},
 			"system": {
 				"description": {
-					"value": "<p>The plague bearer exhales noxious fumes in a 15 ft. cone.</p>",
+					"value": "<p><em>The plague bearer exhales noxious fumes in a 15 ft. cone.</em></p><p><strong>Action</strong> - 15 ft. Cone (Self) - Magic - 1 Minute - Recharge (5-6)</p><p><strong>Constitution Save</strong></p><ul><li><p><strong>Failure:</strong> Target takes 3d6 poison damage and is poisoned. Target rolls again at end of their turns, ending effect on success.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -1152,18 +1061,20 @@
 				"prerequisites": {
 					"level": null
 				},
-				"properties": []
+				"properties": [
+					"mgc"
+				]
 			},
 			"_key": "!actors.items!f2fTZsBCIul02fTx.run0fFoNXb7V9TCd"
 		},
 		{
-			"_id": "jlIpSd85BXnpbqUR",
-			"name": "Slam",
+			"_id": "ubznwvfM1nZCqZAi",
+			"name": "Grab",
 			"type": "weapon",
 			"img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
 			"system": {
 				"description": {
-					"value": "<section><p><em>Melee Weapon Attack:</em> <strong>+3 to hit,</strong> , <strong>5 ft.,</strong> one target. Hit: <strong>4 (1d6 + 1) </strong> <em> <strong>bludgeoning damage</strong></em> .</p></section><p>The Zombie attacks with its Slam. On a hit, the target is &amp;reference[grappled apply=false]{grappled}.</p>",
+					"value": "<section><p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage and the target is &amp;reference[grappled apply=false]{grappled}.</p></li></ul></section>",
 					"chat": ""
 				},
 				"source": {
@@ -1182,11 +1093,8 @@
 					"denomination": "gp"
 				},
 				"attunement": "",
-				"equipped": true,
-				"rarity": "",
 				"identified": true,
 				"cover": null,
-				"crewed": false,
 				"range": {
 					"value": 5,
 					"long": null,
@@ -1212,7 +1120,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					},
 					"base": {
 						"number": 1,
@@ -1229,7 +1138,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					}
 				},
 				"armor": {
@@ -1269,18 +1179,22 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [
 							{
-								"_id": "e7lEeBV86hFLDK7D"
+								"_id": "e7lEeBV86hFLDK7D",
+								"uuid": null,
+								"level": {}
 							}
 						],
 						"range": {
@@ -1297,7 +1211,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "",
@@ -1331,14 +1246,117 @@
 							},
 							"includeBase": true,
 							"parts": []
-						}
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"attackMode": "oneHanded",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"ammunitionPerTarget": "default",
+						"fumbleThreshold": 1
 					}
 				},
-				"identifier": "slam",
+				"identifier": "grab",
 				"container": null,
-				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null
+				"mastery": "",
+				"rarities": [],
+				"crew": {
+					"value": []
+				},
+				"attuned": false,
+				"equipped": true
 			},
 			"effects": [
 				{
@@ -1360,12 +1378,20 @@
 							"stackable": "none",
 							"durationExpression": "",
 							"macroRepeat": "none",
-							"specialDuration": []
+							"specialDuration": [],
+							"enableCondition": "",
+							"disableCondition": "",
+							"applicationMode": "default",
+							"expiryMode": "default",
+							"disableIncapacitated": false,
+							"dontApply": false
 						}
 					},
-					"name": "Grappled",
+					"name": "Grabbed",
 					"description": "",
-					"statuses": [],
+					"statuses": [
+						"grappled"
+					],
 					"img": "modules/elkan5e/icons/conditions/grappled.svg",
 					"type": "base",
 					"system": {
@@ -1374,27 +1400,72 @@
 								"key": "system.attributes.movement.all",
 								"value": 0,
 								"priority": 50,
-								"type": "custom"
+								"type": "custom",
+								"phase": "initial",
+								"_id": "FQkyUwH4ZjZ4gqDJ",
+								"conditions": "{}",
+								"replacement": ""
 							},
 							{
 								"key": "macro.StatusEffect",
 								"type": "custom",
 								"value": "grappled",
 								"phase": "final",
-								"priority": 20
+								"priority": 20,
+								"_id": "ufaAdDOkYbacpuL9",
+								"conditions": "{}",
+								"replacement": ""
 							}
-						]
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
 					},
 					"start": null,
 					"showIcon": 1,
 					"folder": null,
-					"_key": "!actors.items.effects!f2fTZsBCIul02fTx.jlIpSd85BXnpbqUR.e7lEeBV86hFLDK7D"
+					"_key": "!actors.items.effects!f2fTZsBCIul02fTx.ubznwvfM1nZCqZAi.e7lEeBV86hFLDK7D"
 				}
 			],
 			"folder": null,
 			"flags": {
 				"midi-qol": {
+					"effectActivation": false,
+					"rollAttackPerTarget": "default",
+					"removeAttackDamageButtons": "default",
+					"itemCondition": "",
+					"effectCondition": "",
 					"onUseMacroName": "[postActiveEffects]ItemMacro"
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"autoFailFriendly": false,
+					"rollOther": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"autoSaveFriendly": false,
+					"confirmTargets": "default",
+					"noConcentrationCheck": false,
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
 				},
 				"dae": {
 					"macro": {
@@ -1402,7 +1473,7 @@
 					}
 				}
 			},
-			"_key": "!actors.items!f2fTZsBCIul02fTx.jlIpSd85BXnpbqUR"
+			"_key": "!actors.items!f2fTZsBCIul02fTx.ubznwvfM1nZCqZAi"
 		}
 	],
 	"effects": [],

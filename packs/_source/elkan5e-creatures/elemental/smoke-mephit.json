@@ -1,7 +1,7 @@
 {
 	"name": "Smoke Mephit",
 	"type": "npc",
-	"img": "systems/dnd5e/tokens/elemental/SteamMephit.webp",
+	"img": "icons/magic/unholy/hand-claw-fire-blue.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -467,16 +467,18 @@
 			},
 			"movement": {
 				"speeds": {
-					"walk": 60,
-					"burrow": null,
-					"climb": null,
-					"fly": 30,
-					"swim": null
+					"walk": "",
+					"burrow": "",
+					"climb": "",
+					"fly": "60",
+					"swim": "",
+					"crawl": ""
 				},
 				"units": "ft",
-				"hover": false,
+				"hover": true,
 				"ignoredDifficultTerrain": [],
-				"special": ""
+				"special": "",
+				"bonus": ""
 			},
 			"attunement": {
 				"max": 3
@@ -540,10 +542,10 @@
 		},
 		"details": {
 			"biography": {
-				"value": "<h1>Mephits</h1><p>@Embed[Compendium.dnd5e.content24.JournalEntry.mmAppendixMonste.JournalEntryPage.C5AnYUB2Vhu0urqS caption=false cite=false classes=\"no-embed mm free-rules-embed\"]</p><h2>Steam Mephit</h2><p>@Embed[Compendium.dnd5e.content24.JournalEntry.mmAppendixMonste.JournalEntryPage.G3d4GDT0FWo30AdL caption=false cite=false classes=\"no-embed mm free-rules-embed\"]</p><p><em>Token artwork by <a href=\"https://www.forgotten-adventures.net/\" target=\"_blank\" rel=\"noopener\">Forgotten Adventures</a>.</em></p><p><em>Token artwork by <a href=\"https://www.forgotten-adventures.net/\" target=\"_blank\" rel=\"noopener\">Forgotten Adventures</a>.</em></p>",
+				"value": "<h1></h1>",
 				"public": ""
 			},
-			"alignment": "Neutral Evil",
+			"alignment": "",
 			"ideal": "",
 			"bond": "",
 			"flaw": "",
@@ -597,13 +599,23 @@
 				"bypasses": [],
 				"value": [
 					"fire",
+					"necrotic",
 					"poison"
 				],
 				"custom": ""
 			},
 			"dr": {
-				"bypasses": [],
-				"value": [],
+				"bypasses": [
+					"mgc"
+				],
+				"value": [
+					"acid",
+					"bludgeoning",
+					"cold",
+					"lightning",
+					"piercing",
+					"slashing"
+				],
 				"custom": ""
 			},
 			"dv": {
@@ -636,20 +648,20 @@
 		"identifier": "smoke-mephit"
 	},
 	"prototypeToken": {
-		"name": "Steam Mephit",
-		"displayName": 0,
+		"name": "Smoke Mephit",
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 1,
 		"height": 1,
 		"texture": {
-			"src": "systems/dnd5e/tokens/elemental/SteamMephit.webp",
+			"src": "icons/magic/unholy/hand-claw-fire-blue.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 2,
-			"scaleY": 2,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -657,7 +669,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -710,7 +722,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 2,
 				"texture": null

@@ -2,7 +2,7 @@
 	"folder": "g74Yk5RCg98JKk0V",
 	"name": "Griffenfly",
 	"type": "npc",
-	"img": "icons/svg/mystery-man.svg",
+	"img": "icons/creatures/invertebrates/dragonfly-teal.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -328,7 +328,7 @@
 					"max": null,
 					"mode": 0
 				},
-				"value": 0,
+				"value": 1,
 				"bonuses": {
 					"check": "",
 					"passive": ""
@@ -476,15 +476,17 @@
 			"movement": {
 				"speeds": {
 					"walk": 10,
-					"burrow": null,
-					"climb": null,
-					"fly": null,
-					"swim": 30
+					"burrow": "",
+					"climb": "",
+					"fly": "60",
+					"swim": "",
+					"crawl": ""
 				},
 				"units": "ft",
 				"hover": false,
 				"ignoredDifficultTerrain": [],
-				"special": ""
+				"special": "",
+				"bonus": ""
 			},
 			"attunement": {
 				"max": 3
@@ -542,8 +544,8 @@
 		},
 		"details": {
 			"biography": {
-				"value": "",
-				"public": ""
+				"value": "<p>The griffenfly uses Stinging Spit when it is recharged, flying out of reach. Otherwise, it will use its movement to swoop down, make an attack against a target, and then fly away. This provokes attacks of opportunity.</p>",
+				"public": "<p>A giant relative of a dragonfly</p>"
 			},
 			"alignment": "",
 			"ideal": "",
@@ -620,13 +622,13 @@
 		"identifier": "griffenfly"
 	},
 	"prototypeToken": {
-		"name": "Griffenfly Nymph",
-		"displayName": 0,
+		"name": "Griffenfly",
+		"displayName": 50,
 		"actorLink": false,
 		"width": 0.5,
 		"height": 0.5,
 		"texture": {
-			"src": "icons/svg/mystery-man.svg",
+			"src": "icons/creatures/invertebrates/dragonfly-teal.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -639,7 +641,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -692,7 +694,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 1,
 				"texture": null
@@ -1137,7 +1139,7 @@
 				"damage": {
 					"base": {
 						"denomination": 6,
-						"bonus": "2",
+						"bonus": "",
 						"number": 1,
 						"types": [
 							"piercing"
@@ -1147,7 +1149,8 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1196,5 +1199,10 @@
 	],
 	"effects": [],
 	"_id": "s8HhKMNJprodhB33",
+	"flags": {
+		"tidy5e-sheet": {
+			"skillsExpanded": true
+		}
+	},
 	"_key": "!actors!s8HhKMNJprodhB33"
 }
