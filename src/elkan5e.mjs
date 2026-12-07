@@ -81,6 +81,7 @@ import { sailorVigilance } from "./module/origin/background.mjs";
 import { armor } from "./module/rules/armor.mjs";
 import { speed } from "./module/rules/speed.mjs";
 import {
+	capSuffocationExhaustion,
 	conditions,
 	conditionsReady,
 	handleHazardExhaustion,
@@ -105,6 +106,10 @@ import {
 import { push } from "./module/rules/condition/push.mjs";
 import { fixRegionTurnEnd } from "./module/rules/region-turn-end.mjs";
 import { endEffectsOnRegionExit } from "./module/rules/region-exit.mjs";
+import {
+	clearEnvironmentRegion,
+	registerEnvironmentRegions,
+} from "./module/rules/environment-regions.mjs";
 import {
 	applyActorModifyItemRiders,
 	applyModifyItemRiders,
@@ -191,6 +196,7 @@ function registerHooks() {
 			registerSeeThroughDarkness();
 
 			conditions();
+			registerEnvironmentRegions();
 			tools();
 			weapons();
 			armor();
@@ -252,7 +258,11 @@ function registerHooks() {
 				conditionsReady();
 				updateToolTypes();
 				fixRegionTurnEnd();
-				await startDialog();
+				// Not awaited: the welcome dialog resolves only when the user closes it, and the
+				// remaining startup work shouldn't wait on that.
+				startDialog().catch((error) =>
+					console.error("Elkan 5e | Welcome dialog error:", error),
+				);
 				await backfillModifyItemRiders();
 				await migrateWarlockSpellMethod();
 
@@ -831,6 +841,12 @@ function registerHooks() {
 		} catch (error) {
 			console.error("Elkan 5e | Error in Bloodrager level-up spell pool hook:", error);
 		}
+
+		try {
+			await capSuffocationExhaustion(actor, changes);
+		} catch (error) {
+			console.error("Elkan 5e | Error in suffocation exhaustion hook:", error);
+		}
 	});
 
 	Hooks.on("updateToken", async (tokenDoc, changes) => {
@@ -896,6 +912,11 @@ function registerHooks() {
 			await deleteRegionLights(region);
 		} catch (error) {
 			console.error("Elkan 5e | Error in deleteRegion light cleanup hook:", error);
+		}
+		try {
+			await clearEnvironmentRegion(region);
+		} catch (error) {
+			console.error("Elkan 5e | Error in deleteRegion environment cleanup hook:", error);
 		}
 	});
 
