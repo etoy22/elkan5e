@@ -18,6 +18,17 @@
 - Potion of Mind Reading is used up when you drink it.
 - Empty Body and Ammunition of Slaying no longer show an empty uses counter.
 - A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+- Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
+- The feat type list has dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again. Elkan 5e was hiding them.
+- Removed the "During a Short Rest" and "During a Long Rest" activation types. No feature used them, and they duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
+- In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
+- About 180 features had no type, so they didn't sort or filter properly in compendiums. They now have one:
+    - Creature and summoned creature features are Monster Features.
+    - Class and subclass features are Class Features or Subclass Features.
+    - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
+    - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
+- Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
+- Spellbook and Holy Scripture of the Kraken are now Gear.
 
 ## Classes
 
@@ -41,6 +52,12 @@
 - Manacles: binding is DC 10 Sleight of Hand, unlocking without the key is DC 15 Sleight of Hand, and escaping is DC 30 Athletics or Acrobatics, matching the description. The activities are renamed Unlock Manacles and Escape Manacles.
 - Thrown melee weapons (daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions) use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack. Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
 
+## Feats
+
+- New Class Feat and Ancestry Feat subtypes for class feats and ancestry feats.
+- The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype. Champion's Improved Fighting Style features do too, replacing the separate Improved Fighting Style subtype.
+- The level 12 Extra Attack feat is now a feat instead of a class feature.
+
 ## Game Rules
 
 - Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
@@ -48,6 +65,11 @@
 ## Misc
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+
+## Rules References
+
+- Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
+- Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
 
 ## Spells
 

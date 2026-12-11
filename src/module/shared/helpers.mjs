@@ -504,15 +504,15 @@ export function registerDaeSpecials(_actorType, specials) {
 	];
 	specials["flags.elkan5e.undeadFortitude"] = [
 		new BooleanField({
-			label: "Undead Fortitude",
-			hint: "When enabled, this creature rolls a Constitution saving throw (DC 5 + damage taken) when reduced to 0 HP, dropping to 1 HP on a success.",
+			label: game.i18n.localize("elkan5e.traits.undeadFortitude.name"),
+			hint: game.i18n.localize("elkan5e.traits.undeadFortitude.hint"),
 		}),
 		CONST.ACTIVE_EFFECT_MODES.CUSTOM,
 	];
 	specials["flags.elkan5e.undeadFortitudeDCModifier"] = [
 		new NumberField({
-			label: "Undead Fortitude DC Modifier",
-			hint: "Added to the Undead Fortitude save DC. Use a negative number to lower the DC.",
+			label: game.i18n.localize("elkan5e.traits.undeadFortitude.dcModifier.name"),
+			hint: game.i18n.localize("elkan5e.traits.undeadFortitude.dcModifier.hint"),
 			integer: true,
 			initial: 0,
 		}),
