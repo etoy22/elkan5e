@@ -1,6 +1,6 @@
 /**
  * Updates armor and shield configuration for the armor setting, registers armored Barbarian's
- * Defense, and optionally updates Draconic Toughness to 13 + Charisma.
+ * Defense and Greater Mage Armor, and optionally updates Draconic Toughness to 13 + Charisma.
  *
  */
 export function armor() {
@@ -34,6 +34,13 @@ export function armor() {
 		formula:
 			"@attributes.ac.armor + max(@attributes.ac.clamped.dex, @attributes.ac.clamped.con)",
 		armored: true,
+	};
+
+	// Greater Mage Armor: like Mage Armor but 14 + Dexterity, only without armor.
+	CONFIG.DND5E.armorClasses["elkanGreaterMageArmor"] = {
+		label: "Greater Mage Armor",
+		formula: "14 + @abilities.dex.mod",
+		armored: false,
 	};
 
 	if (dragon) {
