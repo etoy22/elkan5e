@@ -2,9 +2,58 @@
 
 # v14.6.2
 
+## Bug Fixes
+
+- Effects now do what their item text says:
+    - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
+    - Robe of Stars gives its +1 bonus to saving throws.
+    - Ioun Stone of Fortitude raises Constitution instead of Strength.
+    - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30, so the cap can't be applied first.
+- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest. This affects Mage Armor, Greater Mage Armor, Monk Unarmored Defense, and Draconic Toughness, plus the Enlightened Initiate's Unarmored Defense.
+- Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
+- Limited uses and recharges are now spent when used. Before, these could be used again and again:
+    - Creatures: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
+    - Equipment: Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web.
+    - Feats: Volley.
+- Potion of Mind Reading is used up when you drink it.
+- Empty Body and Ammunition of Slaying no longer show an empty uses counter.
+- A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+
+## Classes
+
+- Monk
+    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier. Its automation also works while you hold a shield again, as the feature says.
+- Ranger
+    - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
+
+## Compatibility
+
+- Bloodrager's origin spells are filled in correctly on dnd5e 6.x.
+- Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
+- Midi-QOL 14.6.3 or later is now the minimum recommended version. It handles the area turn-end and area exit cases Elkan used to fix itself, so those fixes were removed.
+
+## Equipment
+
+- Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
+- Boots of Speed spend their 1/Long Rest use when activated. Removed the outdated Foundry note about tracking seconds with its uses.
+- Staff of Thunder and Lightning: each property can now be used once per dawn on its own, instead of sharing one use. Thunderclap now shows its DC 17 Constitution save.
+- Nine Lives Stealer shows its full description instead of only the embedded reference, and Life Stealing no longer costs an action since it triggers on a critical hit.
+- Manacles: binding is DC 10 Sleight of Hand, unlocking without the key is DC 15 Sleight of Hand, and escaping is DC 30 Athletics or Acrobatics, matching the description. The activities are renamed Unlock Manacles and Escape Manacles.
+- Thrown melee weapons (daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions) use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack. Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
+
+## Game Rules
+
+- Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
+
 ## Misc
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+
+## Spells
+
+- Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
+- Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
+- Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
 
 # v14.6.1
 
@@ -351,7 +400,7 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 - Rangers now get Natural Tracker at level 1. It now makes you ignore nonmagical difficult terrain, and its requirement reads "Ranger 1" instead of "Elkan Ranger 1".
 - Mark for Death's extra damage now works, and only applies to weapon attacks.
-- Mark for Death's die now becomes a d8 at ranger level 9, as the Ranger Progression Table shows, instead of incorrecly at level 8.
+- Mark for Death's die now becomes a d8 at ranger level 9, as the Ranger Progression Table shows, instead of incorrectly at level 8.
 - Mark for Death's Mark and Move Mark activities now place the mark on the target creature instead of on you. Marking a new creature removes your mark from the previous one, so you only have one marked target at a time.
 - Mark for Death can mark any creature you target, not only hostile ones. The ranger's passive damage effect is now named Mark for Death (Damage), so it's no longer mistaken for the mark itself.
 - Precise Hunter now adds its text to the Mark for Death description when gained, and its advantage only applies against creatures you marked, not creatures marked by another ranger.
@@ -577,7 +626,7 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - Dehydration and Malnutrition now add one level of exhaustion each when several GMs are connected. Before, each connected GM added a level. With several GMs, Burning also no longer gives a creature two Quench Burning actions, and grapple movement and dialogs only run once.
 - Condition rules links: Cursed and Diseased link to their rules again, and Dodging, Hiding, Squeezing, and Concentrating now link to theirs. Other statuses without a rules page (such as Bleeding and Advantage) no longer link to a page that doesn't exist.
 - Death saves that are kept until a short or long rest (the Death Save Clearing setting) are now cleared correctly when the GM rests several actors at once. Before, one actor's rest could change whether another actor's death saves were cleared.
-- Hasted (double speed) and Squeezing (half speed) now change movement speed. Squeezing also makes the creature one size smaller, the same way [Reduce](https://www.elkan5e.com/spells/enlarge-reduce) does.
+- Hasted (double speed) and Squeezing (half speed) now change movement speed. Squeezing also makes the creature one size smaller, the same way [Reduce](https://www.elkan5e.com/spells/enlarge%2Freduce) does.
 - Siphoned now halves damage and healing from all of the creature's spells and magical abilities, as written. Before, it only affected spell attacks, so saving-throw spells like Fireball dealt full damage.
 - Siphoned and Weakened now reliably reduce the hit points lost. Before, Midi-QOL could apply the original, unhalved amount.
 - [Spell scrolls](https://www.elkan5e.com/spellcasting#spell-scrolls) now follow the Elkan rules when a character uses one. You can turn this off with the Elkan Spell Scroll Rules setting (on by default).
@@ -769,11 +818,11 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Classes
 
-### Paladin
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - NEW: Blackguard subclass.
 
-## Formatting
+## Equipment
 
 - Updated Potions formatting to be clearer about their effects — potions now indicate Buff, Healing, or Utility depending on their effect instead of just saying "Potion", and "Consumed (1 Charge)" was changed to "Consumed on Use".
 
@@ -796,54 +845,61 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - Fixed Abbot and Touch of Corrosion content errors.
 - Fixed Elemental Attunement effect lookup (effects are matched by name, not label) and guarded against a bad element key.
 
+## Ancestries
+
+- Orc
+    - Relentless Endurance automated — prompts to drop to 1 HP instead of 0 when reduced to 0 HP, tracking remaining uses automatically.
+
 ## Classes
 
-### Barbarian
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Relentless Rage now tracks uses via effect names instead of flags, so players can manually edit the count.
-- Wild Blood:
+- Wild Blood
     - Keyed off `postUseActivity` and the feature identifier instead of a workflow/scope lookup that broke when the activity id didn't round-trip; dropped the redundant on-use active effect.
 
-### Fighter
+### [Cleric](https://www.elkan5e.com/cleric)
+
+- Deceiver
+    - Shroud of Darkness updated to match the website — invisibility now ends on an attack or spell cast by the target.
+
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - [Bodyblock](https://www.elkan5e.com/feats/bodyblock) can now be picked by level 2 fighters.
 
-### Paladin
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Holy Nimbus: now deals damage effect similar to spirit guardians
 
-### Cleric
-
-- Deceiver:
-    - Shroud of Darkness updated to match the website — invisibility now ends on an attack or spell cast by the target.
-
-### Ranger
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Unrelenting Focus: now automatically also deals Mark for Death damage when the ranger isn't maintaining any ranger mark, not just when the specific target lacks the effect.
 - Precise Hunter: now automatically grants advantage on attack rolls against any creature carrying Mark for Death.
 
-### Sorcerer
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Added Careful Spell Automation: Lets the sorcerer pick up to their Charisma modifier of targets to auto-succeed a save-forcing spell's save.
 
-### Wizard
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Evoker
-    - Automatted Overchannel: an arm-only utility that forces max damage on the next qualifying spell-slot cast (up to 5th level), with escalating self-damage for repeat uses before a long rest.
-- Necromancer:
+    - Automated Overchannel: an arm-only utility that forces max damage on the next qualifying spell-slot cast (up to 5th level), with escalating self-damage for repeat uses before a long rest.
+- Necromancer
     - Necromantic Surge: reworked into a condition picker that lists which removable conditions the caster actually has, gated on self-targeting.
-
-## Ancestries
-
-### Orc
-
-- Relentless Endurance automated — prompts to drop to 1 HP instead of 0 when reduced to 0 HP, tracking remaining uses automatically.
 
 ## Creature Features
 
 - Added a new Undead creatures module.
-- Automatted Undead Fortitude: Can be added as a special property or by adding the feature to the creature
+- Automated Undead Fortitude: Can be added as a special property or by adding the feature to the creature
 - Creature stat blocks: upcast spell-like abilities (e.g. "Fireball (5th Level)") now correctly scale their healing/damage dice relative to the base spell instead of being skipped during sync.
+
+## Equipment
+
+- Added a Magic property to items.
+
+## Game Rules
+
+- Added darkness vision automation — attacking unseen targets, being blinded by darkness, and the Vision condition applying correctly — and routed the Darkness spell's light creation through socketlib so players can trigger it.
 
 ## Spells
 
@@ -851,17 +907,18 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - [Detect Evil and Good](https://www.elkan5e.com/spells/detect-evil-and-good), [Detect Magic](https://www.elkan5e.com/spells/detect-magic), and [Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease) now use a moving emanation region — creatures/objects are detected as they enter or leave the spell's radius, instead of only what's in range at the moment of casting.
 - [Death Ward](https://www.elkan5e.com/spells/death-ward) automated — consumes the effect and sets HP to 1 instead of 0 when the warded creature would otherwise drop.
 - Changed [Sanctuary](https://www.elkan5e.com/spells/sanctuary)/[Mirror Image](https://www.elkan5e.com/spells/mirror-image) — removing a saved/failed target from the workflow no longer aborts the whole attack, so the roll chat card still shows for every other target.
-- Reworked area-effect triggers to fire when a creature enters or moves through the area (instead of the old aura-check approach), with per-spell control over once-per-turn, wall-blocking, and friend/foe targeting: [Antimagic Field](https://www.elkan5e.com/spells/antimagic-field), [Antipathy/Sympathy](https://www.elkan5e.com/spells/antipathy-sympathy), [Arms of Earth](https://www.elkan5e.com/spells/arms-of-earth), [Beacon of Hope](https://www.elkan5e.com/spells/beacon-of-hope), [Blade Barrier](https://www.elkan5e.com/spells/blade-barrier), [Cloudkill](https://www.elkan5e.com/spells/cloudkill), [Continual Flame](https://www.elkan5e.com/spells/continual-flame), [Entangle](https://www.elkan5e.com/spells/entangle), [Grease](https://www.elkan5e.com/spells/grease), [Gust of Wind](https://www.elkan5e.com/spells/gust-of-wind), [Holy Aura](https://www.elkan5e.com/spells/holy-aura), [Incendiary Cloud](https://www.elkan5e.com/spells/incendiary-cloud), [Insect Plague](https://www.elkan5e.com/spells/insect-plague), [Plant Growth](https://www.elkan5e.com/spells/plant-growth), [Silence](https://www.elkan5e.com/spells/silence), [Sleet Storm](https://www.elkan5e.com/spells/sleet-storm), [Spike Growth](https://www.elkan5e.com/spells/spike-growth), [Spirit Guardians](https://www.elkan5e.com/spells/spirit-guardians), [Vortex](https://www.elkan5e.com/spells/vortex), [Wall of Fire](https://www.elkan5e.com/spells/wall-of-fire), [Web](https://www.elkan5e.com/spells/web), [Well of Corruption](https://www.elkan5e.com/spells/well-of-corruption), and [Zone of Truth](https://www.elkan5e.com/spells/zone-of-truth).
+- Reworked area-effect triggers to fire when a creature enters or moves through the area (instead of the old aura-check approach), with per-spell control over once-per-turn, wall-blocking, and friend/foe targeting: [Antimagic Field](https://www.elkan5e.com/spells/antimagic-field), [Antipathy/Sympathy](https://www.elkan5e.com/spells/antipathy%2Fsympathy), [Arms of Earth](https://www.elkan5e.com/spells/arms-of-earth), [Beacon of Hope](https://www.elkan5e.com/spells/beacon-of-hope), [Blade Barrier](https://www.elkan5e.com/spells/blade-barrier), [Cloudkill](https://www.elkan5e.com/spells/cloudkill), [Continual Flame](https://www.elkan5e.com/spells/continual-flame), [Entangle](https://www.elkan5e.com/spells/entangle), [Grease](https://www.elkan5e.com/spells/grease), [Gust of Wind](https://www.elkan5e.com/spells/gust-of-wind), [Holy Aura](https://www.elkan5e.com/spells/holy-aura), [Incendiary Cloud](https://www.elkan5e.com/spells/incendiary-cloud), [Insect Plague](https://www.elkan5e.com/spells/insect-plague), [Plant Growth](https://www.elkan5e.com/spells/plant-growth), [Silence](https://www.elkan5e.com/spells/silence), [Sleet Storm](https://www.elkan5e.com/spells/sleet-storm), [Spike Growth](https://www.elkan5e.com/spells/spike-growth), [Spirit Guardians](https://www.elkan5e.com/spells/spirit-guardians), [Vortex](https://www.elkan5e.com/spells/vortex), [Wall of Fire](https://www.elkan5e.com/spells/wall-of-fire), [Web](https://www.elkan5e.com/spells/web), [Well of Corruption](https://www.elkan5e.com/spells/well-of-corruption), and [Zone of Truth](https://www.elkan5e.com/spells/zone-of-truth).
 
-## Equipment
+## UI
 
-- Added a Magic property to items.
-
-## Systems & Automation
-
-- Added darkness vision automation — attacking unseen targets, being blinded by darkness, and the Vision condition applying correctly — and routed the Darkness spell's light creation through socketlib so players can trigger it.
-- Added a configurable Death Save Reset Timing setting — controls when accumulated death save successes/failures are cleared (on HP recovery, at a short rest, or at a long rest).
 - Added a Short Rest dialog prompt for short-rest-activation features, showing remaining uses and matching activation type case-insensitively.
+
+## Settings
+
+- Added a configurable Death Save Reset Timing setting — controls when accumulated death save successes/failures are cleared (on HP recovery, at a short rest, or at a long rest).
+
+## Misc
+
 - Wired `reactionCondition` automation across reaction-granting items.
 - Wired up additional automation hooks across items.
 - Cleaned up leftover references to old subclass names (pre-rename) across several subclass features and Hold Creature.
@@ -885,52 +942,51 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Ancestries
 
-### Aasimar
-
-- Replaced Radiant damage resistance with immunity to the Frightened condition.
+- Aasimar
+    - Replaced Radiant damage resistance with immunity to the Frightened condition.
 
 ## Classes
 
-### Barbarian
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
-- **Swarmhost (New Subclass)**:
+- Swarmhost (New Subclass)
     - Added features: Critical Mass, Disperse, Gather Swarm, Legion, Swarm Form, and Whirling Form (bludgeoning, piercing, and slashing variants).
-- **Slayer (New Subclass)**:
+- Slayer (New Subclass)
     - Added features: Death Curse, Death Haze, Life Tap, Rampage, and Slay.
-- Bloodrager:
+- Bloodrager
     - Fully automated — spell pools are now populated automatically from the chosen sorcerer subclass's origin spells, including late-level spells unlocked at barbarian levels 6, 10, and 14.
-- Berserker:
+- Berserker
     - Frenzy and Seeing Red: Description reformatted to bulleted lists (no mechanical changes).
 
-### Cleric
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - Deceiver (renamed from Trickery Domain)
 - Lifebinder (renamed from Life Domain)
 - Reaper (renamed from Death Domain)
 
-### Monk
+### [Monk](https://www.elkan5e.com/monk)
 
 - Open Hand renamed to Windwalker.
 
-### Paladin
+### [Paladin](https://www.elkan5e.com/paladin)
 
-- Avenger, Inquisitor, and Paragon:
+- Avenger, Inquisitor, and Paragon
     - Oath spells restructured to grant one spell per level (3rd, 5th, 9th, 13th, 17th) instead of all at 3rd level.
     - Spell lists trimmed to remove redundant entries.
 
-### Rogue
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- Beastmaster: Companion hit points now explicitly scale to Ranger class level instead of total character level.
+
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Sneak Attack automation improvements — see Bug Fixes.
 
-### Warlock
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Fey Patron renamed to Dreamweaver, Fiend Patron renamed to Hellcaller, Celestial Patron renamed to Radiant Servant.
 - Advancement dialog now filters pact-specific invocations based on the actor's current pact boon, hiding Chain, Tome, and Warrior invocations that do not apply.
 - Pact of the Chain: Familiar hit points now explicitly scale to Warlock class level instead of total character level.
-
-### Ranger
-
-- Beastmaster: Companion hit points now explicitly scale to Ranger class level instead of total character level.
 
 ## Equipment
 
@@ -969,11 +1025,11 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 # v1.14.0.2
 
-## Bug Fix
+## Bug Fixes
 
 - Minor fixes to prices
 - Fixed Tool Tips
-- Removed Redudant Flags
+- Removed Redundant Flags
 
 # v1.14.0.1
 
@@ -987,28 +1043,27 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 ## Bug Fixes
 
 - Fixed Drained condition effect not applying correctly.
-
 - Standardized effect timing across all ancestries, backgrounds, and class features — duration units changed from seconds to rounds, expiry set to `sourceEnd`, and `expiryMode: default` added where missing.
 
 ## Classes
 
-[Barbarian](https://www.elkan5e.com/barbarian)
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Barbarian Defense bonus is now applied as a live active effect, updating dynamically when armor or ability scores change.
 
-[Cleric](https://www.elkan5e.com/cleric)
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - Automated Holy Strike — fires once per turn on the first hit, consistent with other on-hit class features.
 
-[Ranger](https://www.elkan5e.com/ranger)
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Automated Mark for Death — applies bonus damage on hit using the ranger's scale value, with critical hit support.
 
-[Rogue](https://www.elkan5e.com/rogue)
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Automated Sneak Attack — enforces once-per-turn usage, checks for advantage or a qualifying adjacent enemy, and scales damage by rogue level.
 
-[Sorcerer](https://www.elkan5e.com/sorcerer)
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Wild Mage
     - Delayed Wild Surge effect and item now clean up correctly after a leveled spell cast or scroll use.
@@ -1048,6 +1103,8 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 # v1.13.8
 
+## Compatibility
+
 - Update to dnd 5.3.0 in v13
 
 # v1.13.7
@@ -1064,18 +1121,36 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Classes
 
-- **[Bard](https://www.elkan5e.com/classes/bard)**
-    - Jester features updated, including `cutting-words` automation/reference alignment.
-- **[Cleric](https://www.elkan5e.com/classes/cleric)**
-    - Domain feature updates synchronized for `reaper` and `tricksters-misdirection`.
-- **[Druid](https://www.elkan5e.com/classes/druid)**
-    - Subclass feature updates applied to `unseen-menace`, `quake`, and shepherd features.
-- **[Fighter](https://www.elkan5e.com/classes/fighter)**
-    - Maneuver/feature updates synced for `brace`, `parry`, `tide-of-iron`, and `indomitable-squad`.
-- **[Monk](https://www.elkan5e.com/classes/monk)**
-    - Feature updates synchronized for `deflect-attack`, `deflect-elements`, `slow-fall`, and `sweep`.
-- **[Paladin](https://www.elkan5e.com/classes/paladin)**
-    - Avenger features and alternative smite options updated for automation consistency.
+### [Bard](https://www.elkan5e.com/bard)
+
+- Jester features updated, including `cutting-words` automation/reference alignment.
+
+### [Cleric](https://www.elkan5e.com/cleric)
+
+- Domain feature updates synchronized for `reaper` and `tricksters-misdirection`.
+
+### [Druid](https://www.elkan5e.com/druid)
+
+- Subclass feature updates applied to `unseen-menace`, `quake`, and shepherd features.
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Maneuver/feature updates synced for `brace`, `parry`, `tide-of-iron`, and `indomitable-squad`.
+
+### [Monk](https://www.elkan5e.com/monk)
+
+- Feature updates synchronized for `deflect-attack`, `deflect-elements`, `slow-fall`, and `sweep`.
+
+### [Paladin](https://www.elkan5e.com/paladin)
+
+- Avenger features and alternative smite options updated for automation consistency.
+
+## Creatures
+
+- Added and updated many creature features (for example absorb flesh, agile, hold breath, leap, shapechanger, shared mind/senses, smoke form, toxic regeneration, undead fortitude, volatile creation).
+- Refactored dire transformation feature layout by flattening the foldered structure and removing obsolete nested files.
+- Synced multiple creature entries across aberration/beast/humanoid/ooze/plant/undead sources.
+- Updated summoned-creature spell actor entries (`arcane-hand`, `arcane-sword`, `faithful-hound`, `flaming-sphere`, `rope-trick`, `spiritual-weapon`) and graveguard data.
 
 ## Equipment
 
@@ -1100,16 +1175,9 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 - Updated spell data entries across cantrip/level folders (including `vine-lash`, `thunderwave`, `crushing-wave`, `gust-of-wind`, `control-water`, and elementalist monk thunderwave variants).
 
-## Monsters
-
-- Added and updated many creature features (for example absorb flesh, agile, hold breath, leap, shapechanger, shared mind/senses, smoke form, toxic regeneration, undead fortitude, volatile creation).
-- Refactored dire transformation feature layout by flattening the foldered structure and removing obsolete nested files.
-- Synced multiple creature entries across aberration/beast/humanoid/ooze/plant/undead sources.
-- Updated summoned-creature spell actor entries (`arcane-hand`, `arcane-sword`, `faithful-hound`, `flaming-sphere`, `rope-trick`, `spiritual-weapon`) and graveguard data.
-
 # v1.13.6.1
 
-## Bug Fix
+## Bug Fixes
 
 - Restored Vocals as a choice
 - Removed broken links from gaming set
@@ -1119,26 +1187,26 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Classes
 
-**[Bard](https://www.elkan5e.com/classes/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Switched to two instrument proficiencies to reflect that instrument proficiencies are now by instrument category.
 
-**[Druid](https://www.elkan5e.com/classes/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
-- Chthonic:
+- Chthonic
     - Level 1 spells swapped to Color Spray and Dissonant Whispers. Otherworldly Veil replaces Passwall at level 5.
 
-**[Ranger](https://www.elkan5e.com/classes/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Ranger tool/vehicle options expanded to the whole list.
 
-**[Rogue](https://www.elkan5e.com/classes/rouge)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Ranger tool/vehicle options expanded to the whole list.
 
-**[Warlock](https://www.elkan5e.com/classes/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
-- Fiend:
+- Fiend
     - Dark One's Own Luck is no longer consumed when it fails.
 
 ## Equipment
@@ -1146,25 +1214,25 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - Instruments are grouped into one of five categories, some crafting tools were combined, and all references to gaining tools are now consistent with these changes
     - Fleshed out items for the various instrument types.
 
-## Feat
+## Feats
 
 - Turn the Unholy now ends early if the cleric becomes incapacitated.
+
+## Game Rules
+
+- Updated Wild Surge tables to have the same updated spells as Wild Mages at levels 1 and 2.
+- Update Faerie Fire Wild Surge for non-sorcerers.
 
 ## Spells
 
 - Otherworldly Veil reworked as a level 5 spell that prevents several targets from seeing any creature you choose to shield from them.
 - Snowball Swarm reworked as a cantrip that scales to larger sizes.
 - Spook reworked as a cantrip with a casting time of 1 action.
-- Some new Artificer spells:
+- Some new Artificer spells
     - Master's Touch spell for artificers and diviners.
     - Metalline Weapon spell (3rd level) for artificers and transmuters.
     - Reconstruct spell for artificers and transmuters.
     - Touch of Corrosion spell for artificers, transmuters, and water savants.
-
-## Rules
-
-- Updated Wild Surge tables to have the same updated spells as Wild Mages at levels 1 and 2.
-- Update Faerie Fire Wild Surge for non-sorcerers.
 
 # v1.13.5
 
@@ -1178,22 +1246,26 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 - Made Mounted Combat a fighting style
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - Trickery Domain
     - Added Shadow Refuge reminder on qualifying illusion spells.
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
-- Necromancer:
+- Spellbreaker
+    - Reworked level 3 features into a single Magic Shackles feature that marks a target and applies half speed, siphoned, and damage effects against that target.
+    - Reworked Rend Magic to break concentration, impose blind, and prevent teleportation with a 1/short rest recovery.
+
+### [Wizard](https://www.elkan5e.com/wizard)
+
+- Necromancer
     - Added Soul Conduit reminder for necromancy spells (level >=1).
     - Added Necromantic Surge reminder for necromancy spells (level >=3) with optional dialog prompt.
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+## Creatures
 
-- Spellbreaker:
-    - Reworked level 3 features into a single Magic Shackles feature that marks a target and applies half speed, siphoned, and damage effects against that target.
-    - Reworked Rend Magic to break concentration, impose blind, and prevent teleportation with a 1/short rest recovery.
+- Added new mounts and monsters, keeping their stat blocks synchronized with the summon machinery.
 
 ## Equipment
 
@@ -1209,10 +1281,6 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - Containers are renamed on extract to slugged filenames; folder metadata retained but excluded from clean.
 - Aligned the creature workflows with the summoned-creatures updates.
 - Updated class spell advancements so subclass spell lists and School of Magic spell lists automatically refresh when their sources change.
-
-## Monsters
-
-- Added new mounts and monsters, keeping their stat blocks synchronized with the summon machinery.
 
 ## UI
 
@@ -1233,15 +1301,16 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 ## Bug Fixes
 
 - Cover status now work appropriately.
-- Fixed Adantage and Disadvantage Conditions.
+- Fixed Advantage and Disadvantage Conditions.
 
-## Ancestry
+## Ancestries
 
 - Genasi now properly count as elementals.
 
-## Conditions
+## Creatures
 
-- Blinded Condition no longer affects Tremorsense and Blindsight.
+- Added mount stat blocks.
+- Added Unique Phantom Steed block.
 
 ## Equipment
 
@@ -1250,9 +1319,11 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Feats
 
-- _[Phantom Steed](https://www.elkan5e.com/feat/phantom-steed)_ now creates a summoned creature and includes a dedicated summon entry for automation.
+- [Phantom Steed](https://www.elkan5e.com/spells/phantom-steed) now creates a summoned creature and includes a dedicated summon entry for automation.
 
 ## Game Rules
+
+- Blinded Condition no longer affects Tremorsense and Blindsight.
 
 - Replaced the Tools setting with Elkan, Legacy, and SRD list options and added an automatic migration from the old boolean flag.
 - Overhauled the tool configuration to swap entire tool lists (including the legacy list that mirrors the previous behavior), align the default list with the new crafting rules, clean up legacy entries, and retag compendium tool items so their types match the selected list.
@@ -1264,12 +1335,11 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Spells
 
-- Added the _[Barrier](https://www.elkan5e.com/spells/barrier)_ cantrip to the sorcerer, wizard, and warlock spell lists.
+- Added the [Barrier](https://www.elkan5e.com/spells/barrier) cantrip to the sorcerer, wizard, and warlock spell lists.
 
-## Monsters
+## UI
 
-- Added mount stat blocks.
-- Added Unique Phantom Steed block.
+- Added a "Become a Patron" button to the modules list.
 
 ## Misc
 
@@ -1277,10 +1347,6 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - Class and subclass features now rely on reference macros for conditions, damage types, and keyword tooltips to keep automation aligned.
 - Added localized strings for the new tool list options and introduced a README for the project.
 - Standardized descriptions to the streamlined reference macro format, removing redundant headers and tagging keywords.
-
-## UI
-
-- Added a "Become a Patron" button to the modules list.
 
 # v1.13.3
 
@@ -1291,21 +1357,21 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 
 ## Classes
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - New Subclass Trickery Domain
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Shepard Druid
     - Removed Fast Climber
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
-- Spellbreaker:
+- Spellbreaker
     - Magic Shackles is now 3/Short Rest and no longer requires concentration
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Necromancer Revisions
     - Spectral Graveguard base damage increased to 1d8
@@ -1349,26 +1415,26 @@ Elkan 5e has a new version numbering scheme, so you can tell at a glance which F
 - Restored missing material components for certain spells.
 - Fixed the action cost on Abjurer's Control Magic.
 
-## Backgrounds
+## Background
 
 - Backgrounds now grant clothing.
 
 ## Classes
 
-All classes now provide starter equipment containing mundane items.
+- All classes now provide starter equipment containing mundane items.
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Bloodrager
-    - Updated Wild bloodrager to now use _[Chromatic Orb](https://www.elkan5e.com/spell/chromatic-orb)_
+    - Updated Wild bloodrager to now use [Chromatic Orb](https://www.elkan5e.com/spells/chromatic-orb)
     - Also made it so that you can rename your spells and not run into issues.
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
-- Draconic:
-    - _[Dragon's Breath](https://www.elkan5e.com/spell/dragons-breath)_ is now the 2nd-level spell granted instead of _[Alter Self](https://www.elkan5e.com/spell/alter-self)_.
-- Wild Mage:
-    - Now _[Chromatic Orb](https://www.elkan5e.com/spell/chromatic-orb)_ and _[Prismatic Bolt](https://www.elkan5e.com/spell/prismatic-bolt)_ are granted at Levels 1 and 2, rather than _[Prismatic Bolt](https://www.elkan5e.com/spell/prismatic-bolt)_ and _[Mirror Image](https://www.elkan5e.com/spell/mirror-image)_.
+- Draconic
+    - [Dragon's Breath](https://www.elkan5e.com/spells/dragons-breath) is now the 2nd-level spell granted instead of [Alter Self](https://www.elkan5e.com/spells/alter-self).
+- Wild Mage
+    - Now [Chromatic Orb](https://www.elkan5e.com/spells/chromatic-orb) and [Prismatic Bolt](https://www.elkan5e.com/spells/prismatic-bolt) are granted at Levels 1 and 2, rather than [Prismatic Bolt](https://www.elkan5e.com/spells/prismatic-bolt) and [Mirror Image](https://www.elkan5e.com/spells/mirror-image).
 
 ## Equipment
 
@@ -1383,16 +1449,16 @@ All classes now provide starter equipment containing mundane items.
 ## Spells
 
 - All SRD spells added by 2024 (and selected for Elkan) have been converted into our format and automated, except _Tsunami_.
-- _Ensnaring Strike_ renamed to _[Ensnaring Vine](https://www.elkan5e.com/spell/ensnaring-vine)_.
-- Power Word Heal renamed to _[Power Cure](https://www.elkan5e.com/spell/power-cure)_.
-- Starry Wisp renamed to _[Celestial Bolt](https://www.elkan5e.com/spell/celestial-bolt)_.
-- _[Prismatic Bolt](https://www.elkan5e.com/spell/prismatic-bolt)_ is now a 2nd-level spell.
+- _Ensnaring Strike_ renamed to [Ensnaring Vine](https://www.elkan5e.com/spells/ensnaring-vine).
+- Power Word Heal renamed to [Power Cure](https://www.elkan5e.com/spells/power-cure).
+- Starry Wisp renamed to [Celestial Bolt](https://www.elkan5e.com/spells/celestial-bolt).
+- [Prismatic Bolt](https://www.elkan5e.com/spells/prismatic-bolt) is now a 2nd-level spell.
 - All Elkan spells now include flavor text.
 - Most 6th level spells have been updated to the Elkan format. Some are fully updated, while others currently only have formatting changes.
 
 ## UI
 
-- Removed Elkan 5e from the begining of some compendiums
+- Removed Elkan 5e from the beginning of some compendiums
 
 ## Misc
 
@@ -1419,24 +1485,24 @@ All classes now provide starter equipment containing mundane items.
 
 ## Classes
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
-- Death Domain:
+- Death Domain
     - Draw Upon Vitality is now free
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
-- Paragon:
+- Paragon
     - Aura of Devotion now provides immunity to being goaded
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Warlock spellcasting has been updated to use Foundry's new system and no longer relies on Active Effects. The previous version may have caused lag.
 - Pact of the Chain is now mostly automated and can be applied by dragging the new class onto your familiar’s sheet
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
-- Necromancer:
+- Necromancer
     - Fixed Spectral Graveguard’s Life Drain
 
 ## Creatures
@@ -1487,7 +1553,7 @@ All classes now provide starter equipment containing mundane items.
 ## Misc
 
 - Cleaned up github actions
-- Commented out the warlock spell progresssion that wasnt in use anyways
+- Commented out the warlock spell progression that wasn't in use anyways
 
 # v1.13.0.3
 
@@ -1509,39 +1575,33 @@ All classes now provide starter equipment containing mundane items.
 
 # v1.13.0
 
-## Misc
-
-- A new popup will appear on first load of Elkan, allowing you to migrate all your features. You can access it again anytime from **Elkan Settings**.
-- This system will still work if you rename the file, as long as the identifier hasn’t been changed. The only thing that might be lost is any changes made to the description.
-- **Warning:** This Migration Tool is in beta. It may cause bugs or interact with custom content in unexpected ways. We strongly recommend you make a backup of the world before running it. If you find an issue, you can report it on our [Discord](https://discord.gg/4Z2c7b6).
-
 ## Bug Fixes
 
 - Some spells caused errors when turned into scrolls—this has now been fixed.
 - Not sure when it was removed but just in case Spare the Dying has an activity
 
-## Ancestry
+## Ancestries
 
-- **Dragonborn**:
+- Dragonborn
     - Breath Weapons now use a single activity that automatically chooses the higher of Charisma or Constitution.
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Barbarian Defense has been automated.
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Sapping Smite's drained effect now works.
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Slicing Blow's drained effect now works.
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
-- **Necromancer**:
+- Necromancer
     - Spectral Empowerment's drained effect now works.
     - Spectral Graveguard: Life Drain now works.
 
@@ -1553,21 +1613,27 @@ All classes now provide starter equipment containing mundane items.
 
 ## Spells
 
-- _[Enlarge/Reduce](https://www.elkan5e.com/spells/enlarge%2Freduce)_ spell automated.
-- _[Speak with Animals](https://www.elkan5e.com/spells/speak-with-animals)_ now grants a custom language.
-- _[Enervate](https://www.elkan5e.com/spells/enervate)_, _[Life Drain](https://www.elkan5e.com/spells/life-drain)_, _[Well of Corruption](https://www.elkan5e.com/spells/well-of-corruption)_, and _[Wrath of the Reaper](https://www.elkan5e.com/spells/wrath-of-the-reaper)_ drained effects now work.
-- _[Arcane Lock](https://www.elkan5e.com/spells/arcane-lock)_ increase DC to 25 + spell level.
+- [Enlarge/Reduce](https://www.elkan5e.com/spells/enlarge%2Freduce) spell automated.
+- [Speak with Animals](https://www.elkan5e.com/spells/speak-with-animals) now grants a custom language.
+- [Enervate](https://www.elkan5e.com/spells/enervate), [Life Drain](https://www.elkan5e.com/spells/life-drain), [Well of Corruption](https://www.elkan5e.com/spells/well-of-corruption), and [Wrath of the Reaper](https://www.elkan5e.com/spells/wrath-of-the-reaper) drained effects now work.
+- [Arcane Lock](https://www.elkan5e.com/spells/arcane-lock) increase DC to 25 + spell level.
 
 ## UI
 
 - Codebase converted to V2 version, including popups.
+
+## Settings
+
+- A new popup will appear on first load of Elkan, allowing you to migrate all your features. You can access it again anytime from **Elkan Settings**.
+- This system will still work if you rename the file, as long as the identifier hasn’t been changed. The only thing that might be lost is any changes made to the description.
+- **Warning:** This Migration Tool is in beta. It may cause bugs or interact with custom content in unexpected ways. We strongly recommend you make a backup of the world before running it. If you find an issue, you can report it on our [Discord](https://discord.gg/4Z2c7b6).
 
 ## Misc
 
 - Replaced `@attributes.spelldc` with `@attributes.spell.dc`.
 - Replaced `@spellLevel` with `@spell.level`.
 - System now works with JSON files, allowing for easier editing and merging.
-- Removed stale/old code that didnt do anything
+- Removed stale/old code that didn't do anything
 - Moved rest of code to the script side except for conditions
 
 # v1.12.27
@@ -1578,35 +1644,35 @@ All classes now provide starter equipment containing mundane items.
 
 ## Classes
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
-- Warchanter:
+- Warchanter
     - Fixed Warchant
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Wild Shape now resets on a Short Rest
 - Revised Druid subclasses
-- Grassland -> Shepard:
+- Grassland -> Shepard
     - New spell list
     - New level 10 feature
     - Features renamed
     - Shepard's Ward now has limited uses
-- Mountain -> Earthshaker:
+- Mountain -> Earthshaker
     - New spell list
     - New level 6 feature
     - Level 10 feature wording updated
-- Underworld -> Chthonic:
+- Underworld -> Chthonic
     - New spell list
     - Level 3 and 6 features adjusted
     - New level 10 feature
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
-- Shadowdancer:
+- Shadowdancer
     - Fixed incorrect 14th-level feature
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Fixed progression chart in class item description
 
@@ -1617,14 +1683,14 @@ All classes now provide starter equipment containing mundane items.
 ## Spells
 
 - All level 5 spells are complete
-- _[Thaumaturgy](https://www.elkan5e.com/spells/thaumaturgy)_ no longer has a limit of 3 effects at once
-- _[Prestidigitation](https://www.elkan5e.com/spells/prestidigitation)_ no longer has a limit of 3 effects at once
-- _Speak with Plants_ renamed to _[Speak with Nature](https://www.elkan5e.com/spells/speak-with-nature)_ and improved again, with an upcasting option. Replaces _Commune with Nature_
-- _[Banishment](https://www.elkan5e.com/spells/banishment)_ damage automation occurs only on success
-- _[Stinking Cloud](https://www.elkan5e.com/spells/stinking-cloud)_ now lightly obscures the area instead of heavily obscuring it
-- _[Cloudkill](https://www.elkan5e.com/spells/cloudkill)_ now lightly obscures the area instead of heavily obscuring it
-- _[Curse of Doom](https://www.elkan5e.com/spells/curse-of-doom)_ now deals one-time damage instead of damage over time
-- _[Gentle Repose](https://www.elkan5e.com/spells/gentle-repose)_ now includes a permanent casting option
+- [Thaumaturgy](https://www.elkan5e.com/spells/thaumaturgy) no longer has a limit of 3 effects at once
+- [Prestidigitation](https://www.elkan5e.com/spells/prestidigitation) no longer has a limit of 3 effects at once
+- _Speak with Plants_ renamed to [Speak with Nature](https://www.elkan5e.com/spells/speak-with-nature) and improved again, with an upcasting option. Replaces _Commune with Nature_
+- [Banishment](https://www.elkan5e.com/spells/banishment) damage automation occurs only on success
+- [Stinking Cloud](https://www.elkan5e.com/spells/stinking-cloud) now lightly obscures the area instead of heavily obscuring it
+- [Cloudkill](https://www.elkan5e.com/spells/cloudkill) now lightly obscures the area instead of heavily obscuring it
+- [Curse of Doom](https://www.elkan5e.com/spells/curse-of-doom) now deals one-time damage instead of damage over time
+- [Gentle Repose](https://www.elkan5e.com/spells/gentle-repose) now includes a permanent casting option
 
 # v1.12.26
 
@@ -1634,20 +1700,20 @@ All classes now provide starter equipment containing mundane items.
 
 ## Classes
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
-- Open Hand:
+- Open Hand
     - Added Twin Currents as a new 3rd level feature
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Update Cleansing Touch to use the Elkan version
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Increased number of spells known at level 1 from 2-4
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Level 11 pact boon invocations are now core class features.
 - Invocation choice moved from level 11 to level 13
@@ -1693,7 +1759,7 @@ All classes now provide starter equipment containing mundane items.
 - Cover was previously listed twice under conditions — now fixed
 - Celestial Warlock's Heavenly Aspect feature has been corrected
 
-## Ancestry
+## Ancestries
 
 - Flagged Soul Gem and Inorganic Form as Ancestry Features
 - Dwarf darkvision increased to 120 ft.
@@ -1703,46 +1769,46 @@ All classes now provide starter equipment containing mundane items.
 
 - Fixed the “Ability Score Improvement or feat” level-up logic — all feats now grant ASI benefits
 
-**Barbarian**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Barbarian’s Defense moved to level 1
 - Rage and Rumination moved to level 2
 - Reckless Attack reverted to its original form
 - Brutal Strike added at level 11
 
-**Fighter**
+### [Fighter](https://www.elkan5e.com/fighter)
 
-- **Champion**
+- Champion
     - Fixed an issue where Improved Fighting Styles were not accessible at the correct level
 
-**Monk**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Deflect Missiles reworked as Deflect Attacks: always costs 1 ki, reduces damage from all attacks, and allows redirection
 - Diamond Soul renamed to Monk's Resilience
 
-**Paladin**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Lay on Hands and Cleansing Touch are now bonus actions
 - Removed Divine Health
 
-**Ranger**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Unrelenting Focus now allows you to deal Mark for Death damage even when no mark is active
 - Added Precise Hunter feature at level 17
 
-**Rogue**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Sneak Attack and Precision Attack can now critically hit in the Foundry code
-- **Mystic Trickster**
+- Mystic Trickster
     - Updated Mystic-specific Precision Attacks to use the revised damage
 
-**Sorcerer**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - [Extended Spell](https://www.elkan5e.com/spells/extended-spell) now grants advantage on saves to maintain concentration on the affected spell
 - [Accurate Spell](https://www.elkan5e.com/spells/accurate-spell) renamed to [Seeking Spell](https://www.elkan5e.com/spells/seeking-spell); now costs only 1 sorcery point
 - [Careful Spell](https://www.elkan5e.com/spells/careful-spell) now prevents half damage, like Sculpt Spell
 
-**Warlock**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Lowered level requirements for several invocations
 - Contact Other Plane reworked as a 7th-level Warlock feature instead of a spell
@@ -1777,11 +1843,13 @@ All classes now provide starter equipment containing mundane items.
 
 ## Spells
 
-- _[Conjure Woodland Beings](https://www.elkan5e.com/spells/conjure-woodland-beings)_ now allows summoning plants
-- _[Lesser Restoration](https://www.elkan5e.com/spells/lesser-restoration)_ no longer removes disease
-- _[Phantom Steed](https://www.elkan5e.com/spells/phantom-steed)_ reverted to a 1-action casting time
+- [Conjure Woodland Beings](https://www.elkan5e.com/spells/conjure-woodland-beings) now allows summoning plants
+- [Lesser Restoration](https://www.elkan5e.com/spells/lesser-restoration) no longer removes disease
+- [Phantom Steed](https://www.elkan5e.com/spells/phantom-steed) reverted to a 1-action casting time
 
 # v1.12.24.1
+
+## Bug Fixes
 
 - Creature type references now work properly.
 
@@ -1794,63 +1862,63 @@ All classes now provide starter equipment containing mundane items.
 
 ## Classes
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Removed Song of Rest.
 - Jack of All Trades is now gained at level 2.
 - Bardic Inspiration is now a reaction.
 - Inspiring Performance has been removed to streamline related bard features.
 - Bard Magical Secrets no longer allows selecting ranger or paladin spells.
-- Jester:
+- Jester
     - Cutting Words is now a reaction.
-- Lorekeeper:
+- Lorekeeper
     - Voice of Legend reworked to allow rolling twice for Bardic Inspiration each time.
     - Foretold Victory is now 1/short rest instead of 1/long rest.
 - New Warchanter subclass.
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - Second Wind now allows you to move up to half your speed without provoking opportunity attacks.
 - Indomitable is now 3/long rest immediately, can be used on skill checks, and increases to 2d10 at level 13.
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Step of the Wind now grants both Dash and Disengage at the same time.
 - Ki-Empowered Strikes now count as adamantine, cold iron, and silver.
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Added Acrobatics to the ranger skill list.
 - Expertise is now granted at level 2.
 - Tireless feature replaces Expertise at level 15.
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Decreased the cost of most precision attack options.
 - Knockdown no longer works on creatures larger than Large.
 - Fixed rogue multiclass proficiencies.
 - Rogues can choose from previous lists of precision attacks at higher levels and gain a new precision attack at level 15 instead of more expertise.
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Effortless Metamagic no longer has a sorcery point limit.
-- Draconic:
+- Draconic
     - Draconic Resilience changed to 13 + CHA from 14 + DEX.
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Eldritch Recovery no longer mentions Wizard.
-- Fiend:
-    - Spell list changed: lost [Blindness/Deafness](https://www.elkan5e.com/spells/blindness%2Fdeafness), [Dominate](https://www.elkan5e.com/spells/dominate), and [Hallow](https://www.elkan5e.com/spells/hollow); gained [Suggestion](https://www.elkan5e.com/spells/suggestion), [Geas](https://www.elkan5e.com/spells/geas), and [Insect Plague](https://www.elkan5e.com/spells/insect-plague).
+- Fiend
+    - Spell list changed: lost [Blindness/Deafness](https://www.elkan5e.com/spells/blindness%2Fdeafness), [Dominate](https://www.elkan5e.com/spells/dominate), and [Hallow](https://www.elkan5e.com/spells/hallow); gained [Suggestion](https://www.elkan5e.com/spells/suggestion), [Geas](https://www.elkan5e.com/spells/geas), and [Insect Plague](https://www.elkan5e.com/spells/insect-plague).
     - Dark One's Blessing no longer requires you to last-hit the target, but provides fewer temporary hit points.
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Wizards now always get Arcana as a bonus skill; Nature is added to their skill list, and they get expertise in one skill only.
 - Reduced the number of known spells for wizards from spell levels 6–9 from 4 to 3.
-- Evoker:
+- Evoker
     - Swapped level 3 and 6 features.
-- Necromancer:
+- Necromancer
     - Added missing activity for Necromantic Surge.
 
 ## Equipment
@@ -1886,17 +1954,17 @@ All classes now provide starter equipment containing mundane items.
 
 - Add material component for Rend the Veil
 
-## Backgrounds
+## Background
 
 - Increase number of known languages per background by one
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Reckless Attack now tied to short rest rather than long rest
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Renamed College of Noise to Cacophony:
     - Blasting Volume 20 ft. cone -> 30 ft. cone
@@ -1930,21 +1998,21 @@ All classes now provide starter equipment containing mundane items.
 
 ## Classes
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Renamed Oath of Devotion to Paragon
-- New Vengence Subclass
+- New Vengeance Subclass
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - New Spellbreaker Subclass
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Fey
     - Added Conjure Woodland Creature to expanded list
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Necromancer
     - Spectral Graveguard force damage
@@ -1978,26 +2046,26 @@ All classes now provide starter equipment containing mundane items.
 - [Guiding Bolt](https://www.elkan5e.com/spells/guiding-bolt) now expires correctly.
 - [Phantasmal Killer](https://www.elkan5e.com/spells/phantasmal-killer) now adds the incapacitated condition.
 
-## Backgrounds
+## Background
 
-- Forge-Bound:
+- Forge-Bound
     - Feature options changed to [Armor Training](https://www.elkan5e.com/feats/armor-training), [Weapon Training](https://www.elkan5e.com/feats/weapon-training), or [Crafter](https://www.elkan5e.com/feats/crafter).
 
 ## Classes
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Now always gains performance as a skill in addition to a choice of three skills.
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Twisted Terrain is now properly a circle rather than an emanation.
-- Grassland:
+- Grassland
     - Shepherd's Ward switched to reroll rather than auto-miss.
-- Underworld:
+- Underworld
     - [Otherworldly Veil](https://www.elkan5e.com/spells/otherworldly-veil) replaces [Color Spray](https://www.elkan5e.com/spells/color-spray) and works with Echoes in the Dark.
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - Replaced outdated text on maneuvers (Fighter).
 
@@ -2006,7 +2074,7 @@ All classes now provide starter equipment containing mundane items.
 - [Shifty](https://www.elkan5e.com/feats/shifty) feat reworked so Attacks of Opportunity have disadvantage against you, and you can move 5 ft. extra when disengaging.
 - Added skill proficiency prerequisites to [Brawler](https://www.elkan5e.com/feats/brawler), [Fast Hands](https://www.elkan5e.com/feats/fast-hands), [Grapple Hold](https://www.elkan5e.com/feats/grapple-hold), [Danger Sense](https://www.elkan5e.com/feats/danger-sense), and [Gymnast](https://www.elkan5e.com/feats/gymnast).
 - [Battle Cry](https://www.elkan5e.com/feats/battle-cry) now grants targets advantage on their next attack instead of granting temporary hit points.
-- Changed [Find Familiar](https://elkan5e.com/feats/find-familiar) icon.
+- Changed [Find Familiar](https://www.elkan5e.com/feats/find-familiar) icon.
 - Added 5 new skill-related feats
 
 ## Game Rules
@@ -2032,29 +2100,29 @@ All classes now provide starter equipment containing mundane items.
 
 ## Bug Fixes
 
-- [Aid](https://www.elkan5e.com/spell/aid) scrolls no longer reduce maximum health.
-- Fixed [Lapidate](https://www.elkan5e.com/spell/lapidate) incorrectly dealing other damage on attack.
-- Corrected Jester's [Vicious Mockery](https://www.elkan5e.com/spell/vicious-mockery) dice scaling.
-- [Ray of Sickness](https://www.elkan5e.com/spell/ray-of-sickness) now uses Constitution saving throws instead of Strength.
-- [Lurking Fog](https://www.elkan5e.com/spell/lurking-fog) no longer has stacking conditions.
+- [Aid](https://www.elkan5e.com/spells/aid) scrolls no longer reduce maximum health.
+- Fixed [Lapidate](https://www.elkan5e.com/spells/lapidate) incorrectly dealing other damage on attack.
+- Corrected Jester's [Vicious Mockery](https://www.elkan5e.com/spells/vicious-mockery) dice scaling.
+- [Ray of Sickness](https://www.elkan5e.com/spells/ray-of-sickness) now uses Constitution saving throws instead of Strength.
+- [Lurking Fog](https://www.elkan5e.com/spells/lurking-fog) no longer has stacking conditions.
 
 ## Classes
 
 - If a class gains a bonus spell or cantrip, it is now mentioned in the class description.
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Subclasses are now gained at level 1, with an expanded spell list.
 - Clarified that Bardic Inspiration cannot be used on oneself.
-- Jester:
-    - Expanded Spells: [Hellish Rebuke](https://www.elkan5e.com/spell/hellish-rebuke), [Enthrall](https://www.elkan5e.com/spell/enthrall), [Major Image](https://www.elkan5e.com/spell/major-image), [Compulsion](https://www.elkan5e.com/spell/compulsion), [Dominate](https://www.elkan5e.com/spell/dominate).
-- Lorekeeper:
-    - Expanded Spells: [Identify](https://www.elkan5e.com/spell/identify), [Augury](https://www.elkan5e.com/spell/augury), [Tongues](https://www.elkan5e.com/spell/tongues), [Divination](https://www.elkan5e.com/spell/divination), [Legend Lore](https://www.elkan5e.com/spell/legend-lore).
+- Jester
+    - Expanded Spells: [Hellish Rebuke](https://www.elkan5e.com/spells/hellish-rebuke), [Enthrall](https://www.elkan5e.com/spells/enthrall), [Major Image](https://www.elkan5e.com/spells/major-image), [Compulsion](https://www.elkan5e.com/spells/compulsion), [Dominate](https://www.elkan5e.com/spells/dominate).
+- Lorekeeper
+    - Expanded Spells: [Identify](https://www.elkan5e.com/spells/identify), [Augury](https://www.elkan5e.com/spells/augury), [Tongues](https://www.elkan5e.com/spells/tongues), [Divination](https://www.elkan5e.com/spells/divination), [Legend Lore](https://www.elkan5e.com/spells/legend-lore).
     - Voice of Legend now allows an ally to reroll their roll instead of rerolling the Bardic Inspiration die.
-- Noise:
-    - Expanded Spells: [Thunderwave](https://www.elkan5e.com/spell/thunderwave), [Silence](https://www.elkan5e.com/spell/silence), [Thundering Omen](https://www.elkan5e.com/spell/thundering-omen), [Shockwave](https://www.elkan5e.com/spell/shockwave), [Telepathic Bond](https://www.elkan5e.com/spell/telepathic-bond).
+- Noise
+    - Expanded Spells: [Thunderwave](https://www.elkan5e.com/spells/thunderwave), [Silence](https://www.elkan5e.com/spells/silence), [Thundering Omen](https://www.elkan5e.com/spells/thundering-omen), [Shockwave](https://www.elkan5e.com/spells/shockwave), [Telepathic Bond](https://www.elkan5e.com/spells/telepathic-bond).
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Howling Storm: Duration changed from 1 minute to 10 minutes; radius reduced from 40 ft. to 30 ft.
 - Ice Flow: Duration increased from 1 minute to 10 minutes.
@@ -2067,11 +2135,11 @@ All classes now provide starter equipment containing mundane items.
 - Rising Mud: Radius reduced from 40 ft. to 30 ft.
 - Soaring Winds: Duration increased from 1 minute to 10 minutes.
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
-- Illusionist:
-    - [Silent Image](https://www.elkan5e.com/spell/silent-image) (Illusionist) moved to a different folder. If you have not yet gained this ability, you can find it in the Elkan 5e Spell Compendium under Spells (Class-Specific Versions).
-- Necromancer:
+- Illusionist
+    - [Silent Image](https://www.elkan5e.com/spells/silent-image) (Illusionist) moved to a different folder. If you have not yet gained this ability, you can find it in the Elkan 5e Spell Compendium under Spells (Class-Specific Versions).
+- Necromancer
     - Spectral Graveguard can now fly as intended.
     - Spectral Graveguard's Life Drain now has an activity.
 
@@ -2081,9 +2149,9 @@ All classes now provide starter equipment containing mundane items.
 
 ## Spells
 
-- [Curse of Frailty](https://www.elkan5e.com/spell/curse-of-frailty) no longer causes creatures to instantly die at 0 hit points. Instead, it blocks features that prevent dropping to 0 hit points and incapacitates creatures who survive the drop to 0.
-- [Identify](https://www.elkan5e.com/spell/identify) and [Shockwave](https://www.elkan5e.com/spell/shockwave) are no longer **[Bard](https://www.elkan5e.com/bard)** spells.
-- [Spiritual Weapon](https://www.elkan5e.com/spell/spiritual-weapon) now adds your modifier to damage.
+- [Curse of Frailty](https://www.elkan5e.com/spells/curse-of-frailty) no longer causes creatures to instantly die at 0 hit points. Instead, it blocks features that prevent dropping to 0 hit points and incapacitates creatures who survive the drop to 0.
+- [Identify](https://www.elkan5e.com/spells/identify) and [Shockwave](https://www.elkan5e.com/spells/shockwave) are no longer **[Bard](https://www.elkan5e.com/bard)** spells.
+- [Spiritual Weapon](https://www.elkan5e.com/spells/spiritual-weapon) now adds your modifier to damage.
 
 ## UI
 
@@ -2101,8 +2169,8 @@ All classes now provide starter equipment containing mundane items.
 ## Bug Fixes
 
 - Fixed Guardian Angel not being added to Celestial warlocks
-- Fix sending be avaliable on the level 4 warlock spell selection
-- Ambush Tactics (Rogue Assasin) had the wrong text
+- Fix sending be available on the level 4 warlock spell selection
+- Ambush Tactics (Rogue Assassin) had the wrong text
 - Greatclubs were dealing a d8 instead of their updated d10
 - Fix source for Elkan weapons (it currently says armor)
 
@@ -2112,31 +2180,31 @@ All classes now provide starter equipment containing mundane items.
 
 - Reverted languages on ancestries to resolve conflicts with other systems modifying languages.
 - Fixed [Shield](https://www.elkan5e.com/spells/shield) spell to correctly grant AC. Replace the spell to apply the fix.
-- Corrected Dazing Blow to use item instead of activity for consumtion.
+- Corrected Dazing Blow to use item instead of activity for consumption.
 
-## Ancestry
+## Ancestries
 
 - Fey Ancestry now grants advantage on saving throws against being Charmed.
 - Sturdy now grants advantage on saving throws against being Prone.
 - Dwarven Resilience now grants advantage on saving throws against being Poisoned.
 
-## Backgrounds
+## Background
 
 - Laborer's Endurance now grants advantage on saving throws against Exhaustion.
 
 ## Classes
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Open Hand
     - Renamed Shockwave to Repulsion Wave.
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Wild Mage
     - Swapped wild magic level 6 and 10 abilities.
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - New Subclass: Celestial Patron.
 
@@ -2163,19 +2231,17 @@ All classes now provide starter equipment containing mundane items.
 - [Hold Creature](https://www.elkan5e.com/spells/hold-creature) no longer applies the dazed condition.
 - Whirlwind renamed to [Vortex](https://www.elkan5e.com/spells/vortex) and now works in water.
 - [Protection from Evil and Good](https://www.elkan5e.com/spells/protection-from-evil-and-good) has been automated.
-
-### Removed Spells
-
-- Giant Insect merged into [Conjure Beast](https://www.elkan5e.com/spells/conjure-beast).
-- Creation has been removed.
+- Removed Spells
+    - Giant Insect merged into [Conjure Beast](https://www.elkan5e.com/spells/conjure-beast).
+    - Creation has been removed.
 
 # v1.12.18.2
 
 ## Classes
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
-- Elements Monk:
+- Elements Monk
     - Add note about Elemental Attunement requiring actor to be on screen
     - Make Elemental Thrusts equipped by default
 
@@ -2187,23 +2253,30 @@ All classes now provide starter equipment containing mundane items.
 
 # v1.12.18
 
+## Bug Fixes
+
+- Fixed formatting issues in chat descriptions for spells
+- [Curse of Mindfire](https://www.elkan5e.com/spells/curse-of-mindfire) disadvantage on int and cha save
+- Wild Surge on scrolls
+- Thunderwave upcasting now deals damage
+
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Reckless Attack changed to be 3/Long Rest at level 2 and unlimited at level 11
 - Relentless Endurance now gives health
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Flurry of Blows no longer requires the monk to also use the Attack action
 - New Subclass: Elements Monk
-- Open Hand:
+- Open Hand
     - Thrust renamed to Sweep, costs 1 ki and does not require the attack or flurry of blows actions to occur first.
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
-- Beastmaster:
+- Beastmaster
     - There is now a Beast Companion class that will scale things for you that can be found in Subclasses
     - Can now see through your companion's eyes and telepathically communicate starting at level 3 instead of 6.
     - Predator's Instinct feature at level 6, replacing One Mind, which is now redundant.
@@ -2211,7 +2284,7 @@ All classes now provide starter equipment containing mundane items.
     - Animal Companion now has an explanation on how they work in Foundry
     - Swapped Coordinated Attacks for Companion's Extra Attack
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - New Subclass: Abjurer
 - Necromancer
@@ -2234,22 +2307,19 @@ All classes now provide starter equipment containing mundane items.
 - [Gentle Current](https://www.elkan5e.com/spells/gentle-current) now has a better upcasting option, and doesn't work on restrained creatures.
 - [False Life](https://www.elkan5e.com/spells/false-life) increase base max health from 1d4+4 to 1d4+5 to make more sense with upcasting
 
-## Bug Fixes
-
-- Fixed formatting issues in chat descriptions for spells
-- [Curse of Mindfire](https://www.elkan5e.com/spells/curse-of-mindfire) disadvantage on int and cha save
-- Wild Surge on scrolls
-- Thunderwave upcasting now deals damage
-
 # v1.12.17
 
-## Ancestry
+## Bug Fixes
+
+- Fiend [Warlock](https://www.elkan5e.com/warlock) fix of dark one's blessing where it wasn't granting the 5 hit points and only giving the level bonus
+
+## Ancestries
 
 - Fixed Human Inspiration being labeled as passive
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Barbarians were dealing 2x the damage of a fighter at some levels. Reckless Attack moved to level 11
 - Feral Strike removed
@@ -2257,7 +2327,7 @@ All classes now provide starter equipment containing mundane items.
 - Bloodrager
     - Seething Blood now starts damage at 3d6 and scales to 6d6 but can only be used 3/long rest
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - Battlemaster
     - Reworked to fit the new combat maneuvers
@@ -2270,7 +2340,7 @@ All classes now provide starter equipment containing mundane items.
     - Rally now uses a d10 instead of a d8
     - Persistent Leader changed slightly so that when you use second wind you can also use commander's strike in the same turn
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Flurry of Blows now increases to two attacks at level 11
 - Effortless Step moved to level 13
@@ -2283,12 +2353,12 @@ All classes now provide starter equipment containing mundane items.
     - A number of QOL and formatting updates. Abilities work more consistently
     - Empty Body is now a level 14 feature
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Hunter
     - Improved Hunter's Prey now only grants the options granted by Hunter's Prey level 3
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Assassin
     - Finishing Blow now works on creatures with 10 or fewer hit points on any attack the assassin makes
@@ -2307,30 +2377,28 @@ All classes now provide starter equipment containing mundane items.
 - Reworked some Combat Maneuvers to have no action cost
 - [Spirit Speech](https://www.elkan5e.com/feats/spirit-speech) is now a level 8 monk feat
 
-## Bug Fixes
-
-- Fiend [Warlock](https://www.elkan5e.com/warlock) fix of dark one's blessing where it wasn't granting the 5 hitpoints and only giving the level bonus
-
 # v1.12.16.1
 
-Just updated version to work with the DND5E.
+## Compatibility
+
+- Updated version to work with the DND5E.
 
 # v1.12.16
 
 ## Classes
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Poisoned Weapon Precision Strike now poisons for 1 minute, with saves to end early
 - Make melee precision attacks more clear that they are melee only, and work with reach
 - Improve damage on several precision strike options (alternate sneak attacks)
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Wild Mage
     - Automated all wild surging abilities
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - New Subclass Fey Patron
 
@@ -2341,7 +2409,18 @@ Just updated version to work with the DND5E.
 
 # v1.12.15
 
-## Ancestry
+## Bug Fixes
+
+- Fixed missing damage type on Burning Hands
+- Fixed Sneak Attack
+- Fixed issue where backgrounds allowed picking all languages
+- Fixed condition issues
+- Fixed features that add conditions not adding conditions
+- Fixed cover being doubled
+- Removed size reference from Construct Ancestry (as the reference wasn't in the game)
+- Fixed reference for concentration
+
+## Ancestries
 
 - All ancestries now have a speed of 30
 
@@ -2350,21 +2429,21 @@ Just updated version to work with the DND5E.
 - There is now a guide for converting subclasses in Foundry
 - Add an overview of subclass features to subclass items
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Bloodrager
     - Automate Wild Blood
 
-**[Ranger](https://www.elkan5e.com/ranger)**
-
-- Added Magic Fang to Beastmasters at level 6, granting their companions magic cold iron attacks as an enchantment.
-
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Cleaned up formatting on Druid abilities.
 - Changed Magic Fang to Primal Talons, now granting cold iron properties in addition to magic as an enchantment.
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- Added Magic Fang to Beastmasters at level 6, granting their companions magic cold iron attacks as an enchantment.
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Wild Mage
     - More updates to automation for wild magic
@@ -2372,7 +2451,7 @@ Just updated version to work with the DND5E.
     - New Delayed Surge feature for Wild Mages at level 10, replacing Refract Magic
     - **Wild Surge Tables are done**
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Illusionist
     - Illusory attacks reduced to d6s from d8s
@@ -2408,25 +2487,12 @@ Just updated version to work with the DND5E.
 - Longstrider: Added an activity
 - Inflict Wounds: Damage decreased from 3d10 to 3d8
 
-## Bug Fixes
-
-- Fixed missing damage type on Burning Hands
-- Fixed Sneak Attack
-- Fixed issue where backgrounds allowed picking all languages
-- Fixed condition issues
-- Fixed features that add conditions not adding conditions
-- Fixed cover being doubled
-- Removed size reference from Construct Ancestry (as the reference wasn't in the game)
-- Fixed reference for concentration
-
 # v1.12.14
 
-## Misc
+> [!WARNING]
+> Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.
 
-**Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.**
-
-**Rename Module 'Elkan 5e Automated Content'**
-Stating the previous changes as they were testing updates
+This release restates the changes from the earlier testing updates (v1.12.9 to v1.12.13).
 
 ## Bug Fixes
 
@@ -2441,7 +2507,7 @@ Stating the previous changes as they were testing updates
 - Updated in v1.12.9
     - A lot of Bug Fixes
 
-## Ancestry
+## Ancestries
 
 - Updated in v1.12.13
     - Dragonborn are now considered dragons as their type
@@ -2449,14 +2515,14 @@ Stating the previous changes as they were testing updates
     - New Construct Ancestry
     - New Genasi Ancestry
 - Updated in v1.12.12
-    - Aasimar and Tieflings now get [_Thaumaturgy_](https://www.elkan5e.com/spells/thamaturgy) rather than a choice of two cantrips
+    - Aasimar and Tieflings now get [Thaumaturgy](https://www.elkan5e.com/spells/thaumaturgy) rather than a choice of two cantrips
 - Updated in v1.12.9
     - Dragonborn
         - Consolidated the two versions of dragon breath weapons
     - Minotaur
         - A minotaur's gore attack now pushes a target 5 ft. once per turn
 
-## Backgrounds
+## Background
 
 - Wild
     - Sudden Warning can no longer target self
@@ -2474,7 +2540,7 @@ Stating the previous changes as they were testing updates
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Feral Instincts and Improved Feral Instincts now give a notification to remind players that they can use it at initiative roll
 - Bloodrager
@@ -2490,19 +2556,19 @@ Stating the previous changes as they were testing updates
         - Add War Casting at level 6
         - Seething Blood range decreased to 10 ft. but now occurs when hit by a weapon attack and not reaction and doesn't take reaction
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Updated in v1.12.9
     - Fix Bardic Inspiration short rest recharge
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - Life Domain
     - Infused Healer has been automated and outputs a notification to indicate it has occurred
 - Updated in v1.12.12
     - New Death Domain Subclass
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Archdruid now gives a notification to remind players that they can use it at initiative roll
 - Updated in v1.12.12
@@ -2513,24 +2579,24 @@ Stating the previous changes as they were testing updates
 - Updated in v1.12.9
     - Increased speed increase on Herd's Momentum to 15 ft
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - Commander
     - Rallying Surge gives a notification when Action Surge is used
     - Persistent Leader gives a notification when Second Wind is used
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Updated in v1.12.9
     - Consolidated elemental smite
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Updated in v1.12.9
     - Beastmaster
         - Spell to restore companion was cleaned up
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Mystic Trickster
     - Combined the Precision Attacks
@@ -2540,7 +2606,7 @@ Stating the previous changes as they were testing updates
     - Duelist
         - New ability at level 6: Close the Gap, replacing Face Me!
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Wild Mage Subclass
     - New Subclass
@@ -2551,7 +2617,7 @@ Stating the previous changes as they were testing updates
 - Updated in v1.12.9
     - Distant Spell: Inverted the metamagic so that making a touch spell have a range of 30 ft. is free and doubling the range of a spell costs 1 sorcery point
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - [Invocations](https://www.elkan5e.com/invocations)
     - Armor of Shadows, Beast Speech, Eldritch Sight, Fiendish Vigor, Mask of Many Faces, Misty Visions, Otherworldly Leap, Ascendant Step, Whispers of the Grave, Master of Myriad Forms, Visions of Distant Realms can now cast spells from their feature
@@ -2565,7 +2631,7 @@ Stating the previous changes as they were testing updates
     - Fiend Patron
         - Dark One's Blessing can now only be used 3/Long Rest but doesn't damage self after use
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Illusionist
     - Added Masterful Illusions ability
@@ -2618,40 +2684,40 @@ Stating the previous changes as they were testing updates
 ## Spells
 
 - New Spells
-    - [_Curse of Frailty_](https://www.elkan5e.com/spells/curse-of-frailty)
-    - [_Curse of Mindfire_](https://www.elkan5e.com/spells/curse-of-mindfire)
-    - [_Curse of Fate_](https://www.elkan5e.com/spells/curse-of-fate)
-    - [_Curse of Foolishness_](https://www.elkan5e.com/spells/curse-of-foolishness)
-    - [_Curse of Clumsiness_](https://www.elkan5e.com/spells/curse-of-clumsiness)
-    - [_Curse of Doom_](https://www.elkan5e.com/spells/curse-of-doom)
-    - [_Curse of the Troll_](https://www.elkan5e.com/spells/curse-of-the-troll)
-    - [_Prismatic Bolt_](https://www.elkan5e.com/spells/prismatic-bolt)
+    - [Curse of Frailty](https://www.elkan5e.com/spells/curse-of-frailty)
+    - [Curse of Mindfire](https://www.elkan5e.com/spells/curse-of-mindfire)
+    - [Curse of Fate](https://www.elkan5e.com/spells/curse-of-fate)
+    - [Curse of Foolishness](https://www.elkan5e.com/spells/curse-of-foolishness)
+    - [Curse of Clumsiness](https://www.elkan5e.com/spells/curse-of-clumsiness)
+    - [Curse of Doom](https://www.elkan5e.com/spells/curse-of-doom)
+    - [Curse of the Troll](https://www.elkan5e.com/spells/curse-of-the-troll)
+    - [Prismatic Bolt](https://www.elkan5e.com/spells/prismatic-bolt)
 - Updated Spells
     - Remaining level 3 spells
-    - [_Cure Wounds_](https://www.elkan5e.com/spells/cure-wounds) healing increased
-    - [_Healing Word_](https://www.elkan5e.com/spells/healing-word) healing increased
-    - [_Dominate_](https://www.elkan5e.com/spells/dominate)
-    - [_Prismatic Spray_](https://www.elkan5e.com/spells/prismatic-spray) (now level 5)
-    - [_Druidcraft_](https://www.elkan5e.com/spells/druidcraft) can now clear a 5 ft. cube of difficult terrain
-    - [_Knock_](https://www.elkan5e.com/spells/knock) cannot be dispelled. Forcing the lock open ends the spell.
+    - [Cure Wounds](https://www.elkan5e.com/spells/cure-wounds) healing increased
+    - [Healing Word](https://www.elkan5e.com/spells/healing-word) healing increased
+    - [Dominate](https://www.elkan5e.com/spells/dominate)
+    - [Prismatic Spray](https://www.elkan5e.com/spells/prismatic-spray) (now level 5)
+    - [Druidcraft](https://www.elkan5e.com/spells/druidcraft) can now clear a 5 ft. cube of difficult terrain
+    - [Knock](https://www.elkan5e.com/spells/knock) cannot be dispelled. Forcing the lock open ends the spell.
     - [Goodberry](https://www.elkan5e.com/spells/goodberry) increased amount to 10 berries plus 5 on upcast
 - Spell List Changes
-    - Added [_Inflict Wounds_](https://www.elkan5e.com/spells/inflict-wounds) to sorcerer spell list
-    - Removed [_Confusion_](https://www.elkan5e.com/spells/confusion) from Druid spell list
+    - Added [Inflict Wounds](https://www.elkan5e.com/spells/inflict-wounds) to sorcerer spell list
+    - Removed [Confusion](https://www.elkan5e.com/spells/confusion) from Druid spell list
 - Updated in v1.12.13
     - Curse Rules can now be found
     - Phased out "As Part of a Weapon Attack" and added "Once per Turn" where it made sense
 - Updated in v1.12.12
-    - [_Produce Flame_](https://www.elkan5e.com/spells/produce-flame) can now set fires
+    - [Produce Flame](https://www.elkan5e.com/spells/produce-flame) can now set fires
 - Updated in v1.12.9
     - **Spells cast as rituals now have an activity that won't take a spell slot**
     - Now say if they are Melee Spell Attacks or Ranged Spell Attacks in the description
-    - [_Phantom Steed_](https://www.elkan5e.com/spells/phantom-steed) casting time of 1 minute (original time)
-    - [_Alarm_](https://www.elkan5e.com/spells/alarm) and [_Augury_](https://www.elkan5e.com/spells/augury) casting time 1 action
+    - [Phantom Steed](https://www.elkan5e.com/spells/phantom-steed) casting time of 1 minute (original time)
+    - [Alarm](https://www.elkan5e.com/spells/alarm) and [Augury](https://www.elkan5e.com/spells/augury) casting time 1 action
     - 1 Minute rituals: All spells that take 1 action to cast
-    - [_Life Drain_](https://www.elkan5e.com/spells/life-drain) now drains a creature on successful save
-    - [_Well of Corruption_](https://www.elkan5e.com/spells/well-of-corruption) - now a one-time drain and area hazard that prevents healing
-    - [_Floating Disk_](https://www.elkan5e.com/spells/floating-disk) updated
+    - [Life Drain](https://www.elkan5e.com/spells/life-drain) now drains a creature on successful save
+    - [Well of Corruption](https://www.elkan5e.com/spells/well-of-corruption) - now a one-time drain and area hazard that prevents healing
+    - [Floating Disk](https://www.elkan5e.com/spells/floating-disk) updated
     - Elkan Classes will now be listed on top of Elkan Spells for which spells they have access to
 
 ## UI
@@ -2672,6 +2738,7 @@ Stating the previous changes as they were testing updates
 
 ## Misc
 
+- Renamed the module to 'Elkan 5e Automated Content'
 - Update Summary of Changes
 - Updated in v1.12.9
     - Effects should not expire early when they have a duration of 1 round
@@ -2681,11 +2748,15 @@ Stating the previous changes as they were testing updates
 
 # v1.12.13
 
-## Misc
+> [!WARNING]
+> Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.
 
-**Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.**
+## Bug Fixes
 
-## Ancestry
+- Class Tags can now be seen again on spells
+- Fixed DND tools appearing when the setting for Elkan is unchecked
+
+## Ancestries
 
 - Dragonborn are now considered dragons as their type
 - Hobgoblins now have the Strength in Numbers feature instead of Repressed Memory
@@ -2694,11 +2765,11 @@ Stating the previous changes as they were testing updates
 
 ## Classes
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
-- Metamagic has been properly tied back to sorcerey points
+- Metamagic has been properly tied back to sorcery points
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Spells now appear properly onto warlock (might have been done in a previous version)
 
@@ -2725,29 +2796,26 @@ Stating the previous changes as they were testing updates
 
 - Fixed text in summoned creatures for dark mode
 
-## Bug Fixes
-
-- Class Tags can now be seen again on spells
-- Fixed DND tools appearing when the setting for Elkan is unchecked
-
 # v1.12.12
 
-## Misc
+> [!WARNING]
+> Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.
 
-**Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.**
+## Bug Fixes
 
-Rename Module 'Elkan 5e Automated Content'
+- In module.json a file was incorrectly named which was causing issues for all class features and equipment.
+- Fixed Dead links
 
-## Ancestry
+## Ancestries
 
 - Aasimar and Tieflings now get Thaumaturgy rather than a choice of two cantrips
 
-## Backgrounds
+## Background
 
 - New Criminal Background
 - New Entertainer Background
 - Relaxed the restrictions on what tools could be chosen by each background
-- Improved Wild Backgreound Feature
+- Improved Wild Background Feature
 - Maritime Background reworked, added new Sailor's Vigilance feature.
 - Coordinating Direction for Nobles now allows an ally to reroll a skill check
 - Cosmopolitan gains a choice of Crafter, Dabbler, or Polyglot feat
@@ -2757,18 +2825,18 @@ Rename Module 'Elkan 5e Automated Content'
 
 ## Classes
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - New Death Domain Subclass
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - New Grassland Subclass
 - New Mountain Subclass
 - New Underworld Subclass
 - Lesser Shifting added to Wild Shape options where it was previously missing from the list
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - New Illusionist Subclass
 
@@ -2776,22 +2844,24 @@ Rename Module 'Elkan 5e Automated Content'
 
 - [Produce Flame](https://www.elkan5e.com/spells/produce-flame) can now set fires
 
-## Bug Fixes
+## Misc
 
-- In module.json a file was incorrectly named which was causing issues for all class features and equipment.
-- Fixed Dead links
+- Renamed the module to 'Elkan 5e Automated Content'
 
 # v1.12.9
 
-## Misc
+> [!WARNING]
+> Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.
 
-**Existing characters using Elkan 5e will need to be recreated to work with this update. Due to extensive changes, many old features were incompatible with v4 of DND and had to be recreated from scratch. All the new features now use the NEW Activities system.**
+## Bug Fixes
 
-## Ancestry
+- A lot of Bug Fixes
+
+## Ancestries
 
 - Dragonborn
     - Consolidated the two versions dragon breath weapons
-- Minotaur:
+- Minotaur
     - A minotaur's gore attack now pushes a target 5 ft. once per turn.
 
 ## Classes
@@ -2799,7 +2869,9 @@ Rename Module 'Elkan 5e Automated Content'
 - Spellcasters now will now be able to see their amount of spells they can prepare'
 - Now have Primary Ability marked
 - All Spellcasting Classes now have their tables located in their Spellcasting Feature
-  **[Barbarian](https://www.elkan5e.com/barbarian)**
+
+### [Barbarian](https://www.elkan5e.com/barbarian)
+
 - Bloodrager
     - Has been Reworked
     - Move damage resistance to 10
@@ -2808,29 +2880,46 @@ Rename Module 'Elkan 5e Automated Content'
     - Add War Casting at level 6
     - Seething Blood ranged decreased to 10 ft. but now occurs When Hit by a Weapon Attack and not reaction and doesn't take reaction
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Fix Bardic Inspiration short rest recharge
-  **[Druid](https://www.elkan5e.com/druid)**
+
+### [Druid](https://www.elkan5e.com/druid)
+
 - Increased speed increase on Herd's Momentum to 15 ft
-  **[Paladin](https://www.elkan5e.com/paladin)**
+
+### [Paladin](https://www.elkan5e.com/paladin)
+
 - Consolidated elemental smite
-  **[Ranger](https://www.elkan5e.com/ranger)**
-- Beasmaster - Spell to restore companion was cleaned up
-  **[Rogue](https://www.elkan5e.com/rogue)**
-- Assasin:
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- Beastmaster
+    - Spell to restore companion was cleaned up
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
+- Assassin
     - Now Identifies as a rogue
-- Duelist: - New ability at level 6: Close the Gap, replacing Face Me!
-  **[Sorcerer](https://www.elkan5e.com/sorcerer)**
+- Duelist
+    - New ability at level 6: Close the Gap, replacing Face Me!
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
 - Distant Spell: Inverted the metamagic so that making a touch spell have a range of 30 ft. is free and doubling the range of a spell costs 1 sorcery point.
-  **[Warlock](https://www.elkan5e.com/warlock)**
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
 - Pact of the Chain
     - Spell to restore their familiar was cleaned up
 - Pact of the Warrior
-    - Thirsting Weapon has been Implementent
-- Fiend Patron - Dark One's Blessing can now only be used 3/Long Rest but doesn't damage self after use
-  **[Wizard](https://www.elkan5e.com/wizard)**
-- Evoker:
+    - Thirsting Weapon has been Implemented
+- Fiend Patron
+    - Dark One's Blessing can now only be used 3/Long Rest but doesn't damage self after use
+
+### [Wizard](https://www.elkan5e.com/wizard)
+
+- Evoker
     - Now adds int mod to all spell damage at level 6
     - New 'Closing Blast' ability at level 10
 - Necromancer
@@ -2891,37 +2980,53 @@ Rename Module 'Elkan 5e Automated Content'
 - Add generic Disadvantage and Advantage conditions
 - Fixed Use Custom Conditions having SRD Conditions and SRD Condition + Extra Conditions being mixed up
 
+# v1.12.8
+
 ## Bug Fixes
 
-- A lot of Bug Fixes
-
-# v1.12.8
+- Eldrich Weapon now uses Charisma instead of Wisdom
+- Heroes Feast now does its maximum hit point gain
+- Hold Creature is no longer giving the restrained condition on being granted
+- Remove Feral Strike, giving the active effect of Feral Instinct
+- Necromancer now identifies as a Wizard (meaning that it will now actually register as a subclass of wizard)
+- Fixed combat maneuver list not appearing in level up for fighters
+- Inflict Wounds is now a constitution save.
+- Harm now has a range on the spell
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Bloodrager
     - Can now cast their spells when not raging
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Lorekeeper
     - Add the new Master Ritualist ability
-- Noise: - Drown Out the Voices now synergizes with psychic damage
-  **[Fighter](https://www.elkan5e.com/fighter)**
-- Spellsword - Now granted [Combat Casting](<[Combat Casting](https://www.elkan5e.com/feats/combat-casting)>) Feat
-  **[Rogue](https://www.elkan5e.com/rogue)**
-- Mystic Trickster - Now granted [Combat Casting](<[Combat Casting](https://www.elkan5e.com/feats/combat-casting)>) Feat
-  **[Warlock](https://www.elkan5e.com/warlock)**
+- Noise
+    - Drown Out the Voices now synergizes with psychic damage
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Spellsword
+    - Now granted [Combat Casting](https://www.elkan5e.com/feats/combat-casting) Feat
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
+- Mystic Trickster
+    - Now granted [Combat Casting](https://www.elkan5e.com/feats/combat-casting) Feat
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
 - Now back to being only one class to choose instead of three
 - This was done a while ago: Make Pact of the Chain Unique Find Familiar with Unique Creatures
 - Invocation
     - [Book of Rituals](https://www.elkan5e.com/invocations/book-of-rituals) now allows the warlock to ritually cast scrolls and gives them two scrolls.
-    - [Eyes of the Rune Keeper](https://www.elkan5e.com/invocations/eyes-of-the-rune-keeper) now can see hidden message left by an [_Illusory Script_](https://www.elkan5e.com/spells/illusory-script)
+    - [Eyes of the Rune Keeper](https://www.elkan5e.com/invocations/eyes-of-the-rune-keeper) now can see hidden message left by an [Illusory Script](https://www.elkan5e.com/spells/illusory-script)
     - [One with Shadow](https://www.elkan5e.com/invocations/one-with-shadows) now properly synergizes with the hide action
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Now get Calligrapher's Tools in addition to a tool of their choice
 
@@ -2935,7 +3040,7 @@ Rename Module 'Elkan 5e Automated Content'
 
 ## Game Rules
 
-- New [Scroll Scribing](https://elkan5e.com/spellcasting#spell-scrolls) Rules
+- New [Scroll Scribing](https://www.elkan5e.com/spellcasting#spell-scrolls) Rules
 - Readying a bonus action ability now costs a bonus action instead of an action
 - New Spellcasting ability text to reference a separate rules page
 - Update Warlock Invocation Rules Page
@@ -2957,17 +3062,6 @@ Rename Module 'Elkan 5e Automated Content'
     - [Pain Reflection](https://www.elkan5e.com/spells/pain-reflection)
     - [Shadow Clone](https://www.elkan5e.com/spells/shadow-clone)
 
-## Bug Fixes
-
-- Eldrich Weapon now uses Charisma instead of Wisdom
-- Heroes Feast now does its maximum hit point gain
-- Hold Creature is no longer giving the restrained condition on being granted
-- Remove Feral Strike, giving the active effect of Feral Instinct
-- Necromancer now identifies as a Wizard (meaning that it will now actually register as a subclass of wizard)
-- Fixed combat maneuver list not appearing in level up for fighters
-- Inflict Wounds is now a constitution save.
-- Harm now has a range on the spell
-
 # v1.12.7.2
 
 ## Bug Fixes
@@ -2978,55 +3072,58 @@ Rename Module 'Elkan 5e Automated Content'
 
 ## Bug Fixes
 
-- Quick bug fix to recomment code
+- Quick bug fix to re-comment code
 
 # v1.12.7
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - New Level 11 Feature Feral Strike
 - Re-scale rages
 - Remove unlimited rage
 - Move relentless rage to 15
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
-- Assasin: - Finishing Blow now works on creatures with 10 hit points or fewer, regardless of rogue level.
-  **[Warlock](https://www.elkan5e.com/warlock)**
+- Assassin
+    - Finishing Blow now works on creatures with 10 hit points or fewer, regardless of rogue level.
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
 - Split Eldritch Recovery into its own feature for Pact of the Tome
 - Warlock Level 12 Invocation has been moved to Level 11
-- Added Thirsting Weapon ability to pact o- Invocations:
-- Fiend Patron:
+- Added Thirsting Weapon ability to Pact of the Warrior
+- Fiend Patron
     - Redesigned Dark One's Blessing
-- Invocations:
+- Invocations
     - Added Eldritch Arcanum invocation for level 11 Pact of the Tome
-    - Removed Minions of Choas
-
-## Conditions
-
-- Drained condition
-    - The health reduction is now working for features
+    - Removed Minions of Chaos
 
 ## Feats
 
 - Edited text for Large Frame on small characters with the Laborer background
-- [Spirit Steed](<[Spirit Steed](https://www.elkan5e.com/feats/spirit-steed)>)
+- [Spirit Steed](https://www.elkan5e.com/feats/spirit-steed)
     - Can now be taken as a level 1 paladin feat instead of level 4
     - Grants some of the benefits of [Mounted Combatant](https://www.elkan5e.com/feats/mounted-combat) for the steed
+
+## Game Rules
+
+- Drained condition
+    - The health reduction is now working for features
 
 ## Spells
 
 - Updated some of 3rd level spells
 - Renamed Vampiric Touch to [Life Drain](https://www.elkan5e.com/spells/life-drain) and updated it
 - New Spell [Sanctify](https://www.elkan5e.com/spells/sanctify)
-- [_Daylight_](https://www.elkan5e.com/spells/daylight) is now an illusion spell
-- [_Invisibility_](https://www.elkan5e.com/spells/invisibility) has its proper duration of 1 hour
+- [Daylight](https://www.elkan5e.com/spells/daylight) is now an illusion spell
+- [Invisibility](https://www.elkan5e.com/spells/invisibility) has its proper duration of 1 hour
 - Updated some level 4 and level 5 spells
 - Removed Spells
-    - [_Haste_](https://www.elkan5e.com/spells/haste) from druid spell list
-    - [_Slow_](https://www.elkan5e.com/spells/slow) from warlock spell list
+    - [Haste](https://www.elkan5e.com/spells/haste) from druid spell list
+    - [Slow](https://www.elkan5e.com/spells/slow) from warlock spell list
 
 ## UI
 
@@ -3034,28 +3131,36 @@ Rename Module 'Elkan 5e Automated Content'
 
 # v1.12.6
 
+## Bug Fixes
+
+- Fire Savant now gets Ascended Fire instead of Ascended Water
+- Elkan's Condition References are now actually being used
+- Fixed Elemental Smites Damage
+- Fixed Text on Pact of the Chain
+- Fixed Sunbeam duration
+
 ## Classes
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Updated Text on Magical Secrets for Bard to reflect how we implemented it
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - Fighter versions of Manuevers now have "(Fighter)" in their name
 - New Fighter level 20 feature
-- Commander:
+- Commander
     - Now gain conventional expertise features rather than their old ones.
-- Champion:
+- Champion
     - Now gain conventional expertise features rather than their old ones.
     - Now gets expertise at level 3 instead of 6
     - Gains a new feature at level 6 that allows them to dash as a bonus action.
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Divine Strike now deals damage on ranged weapons attacks
 
-**[Wizard](https://www.elkan5e.com/wizard)**
+### [Wizard](https://www.elkan5e.com/wizard)
 
 - Now gain Signature Spells at level 18, and must choose spells with a spellcasting time of 1 action.
 - Spell Mastery is a completely new ability for level 20 Wizards that lets them gain an extra action for spellcasting and ignore the normal limits on casting multiple spells in a turn for 1 turn, 1/Short Rest
@@ -3083,26 +3188,24 @@ Rename Module 'Elkan 5e Automated Content'
 - Added Image to Foundry Module Setup Page
 - Subclass Summary Journal Created (Individualized for each Class)
 - Add a link to the Github issue tracker on the Help journal entry
-- Make a summoned creature compendium (<span style="color:rgb(255, 0, 0)">WARNING</span> THIS MAY BREAK SUMMONING SPELLS)
+- Make a summoned creature compendium (**WARNING** THIS MAY BREAK SUMMONING SPELLS)
 - Reference Additions
     - Damage Types
     - Unarmed Attack
     - Opportunity Attack
     - Dual Wielding (AKA Two-weapon fighting)
 
+# v1.12.5
+
 ## Bug Fixes
 
-- Fire Savant now gets Ascended Fire instead of Ascended Water
-- Elkan's Condition References are now actually being used
-- Fixed Elemental Smites Damage
-- Fixed Text on Pact of the Chain
-- Fixed Sunbeam duration
-
-# v1.12.5
+- [Arcanist](https://www.elkan5e.com/background) now receive the common language by default
+- Fixed [Static Charge \[Air Savant\]](https://www.elkan5e.com/sorcerer) to deal 1d8 instead of 1d6
+- [Ray of Enfeeblement](https://www.elkan5e.com/spells/ray-of-enfeeblement) is now just be a saving throw
 
 ## Classes
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Clarified switching invocation when you use it as a requirement for a feat
 - Pact of the Warrior now gets a Fighting Style
@@ -3129,50 +3232,48 @@ Rename Module 'Elkan 5e Automated Content'
 
 - Updated description on pop up
 
-## Bug Fixes
-
-- [Arcanist](https://www.elkan5e.com/background) now receive the common language by default
-- Fixed [Static Charge \[Air Savant\]](https://www.elkan5e.com/sorcerer) to deal 1d8 instead of 1d6
-- [Ray of Enfeeblement](https://www.elkan5e.com/spells/ray-of-frost) is now just be a saving throw
-
 # v1.12.4
 
 ## Classes
 
-Made subclass names consistent in formatting
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+- Made subclass names consistent in formatting
+
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Rumination now works as a single click as it now has a item macro
 - Bloodrager
     - New Subclasses
 
-**[Bard](https://www.elkan5e.com/bard)**
+### [Bard](https://www.elkan5e.com/bard)
 
 - Lorekeeper
     - New name for College of Lore
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Meditation now works as a single click as it now has a item macro
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Plan the Hunt now works as a single click as it now has a item macro
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Sorcerers now get their first main subclass ability at level 3
 - Magic Coalescence now works as a single click as it now has a item macro
-- Elemental Savant - Four new subclasses based on the elements Air, Earth, Fire, Air Savant
-  **[Warlock](https://www.elkan5e.com/warlock)**
+- Elemental Savant
+    - Four new subclasses based on the elements Air, Earth, Fire, Air Savant
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
 - Eldritch Weapon is now automated using Enchantment System
 
 ## Feats
 
-- Polygot is now repeatable
+- Polyglot is now repeatable
 - Create Familiar's for [Find Familiar](https://www.elkan5e.com/feats/find-familiar)
 - Create Familiar's for [Find Familiar](https://www.elkan5e.com/feats/find-familiar)
-    - Automated Familiar's Cloack
+    - Automated Familiar's Cloak
 
 ## Game Rules
 
@@ -3192,39 +3293,35 @@ Made subclass names consistent in formatting
 
 # v1.12.3
 
-## Backgrounds
+## Background
 
 - Forge-bound now grants the option of an armor training feat instead of both light and medium armor training
 
-## Conditions
-
-- Fixed Confusion condition ending on a save when not tied to a spell
-
 ## Classes
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Clarified Howling Storm
 - Druids can now end a Wild Shape effect as a bonus action.
 - Shifter
     - Reduced expanded spell list to one spell per level
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Add a Fighting Style to monks
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Fixed that the class was getting two of the same choice for divine smite at Level 9
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Removed [Vicious Mockery](https://www.elkan5e.com/spells/vicious-mockery) from the spell choice (for real this time)
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Chain Invocations that use a familiar's action/reaction now say so at the top
-- Eldritch Weapon now works as an enchanment
+- Eldritch Weapon now works as an enchantment
 
 ## Feats
 
@@ -3232,6 +3329,8 @@ Made subclass names consistent in formatting
 - Feats source now link directly to their individual page on the website
 
 ## Game Rules
+
+- Fixed Confusion condition ending on a save when not tied to a spell
 
 - Made some edits to Summary of Changes
 - Add new subclasses to summary of changes
@@ -3269,10 +3368,10 @@ Made subclass names consistent in formatting
 
 ## Classes
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Arcane Tricksters
-    - Now able to use spellcasting ability for Precision Attack DCs\
+    - Now able to use spellcasting ability for Precision Attack DCs
 
 ## Feats
 
@@ -3284,7 +3383,7 @@ Made subclass names consistent in formatting
 
 # v1.12.2
 
-## Backgrounds
+## Background
 
 - Clarified Coordinating Direction
 
@@ -3292,18 +3391,20 @@ Made subclass names consistent in formatting
 
 - Each class now states their Multiclass Proficiencies with their stat restriction
 - Evasion has been fixed previously was functioning as an active ability even though it wasn't
-  **[Barbarian](https://www.elkan5e.com/barbarian)**
+
+### [Barbarian](https://www.elkan5e.com/barbarian)
+
 - Rumination now has the right amount of uses
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Meditation now has the right amount of uses
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Plan the Hunt now has the right amount of uses
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Magic Coalescence now has the right amount of uses
 
@@ -3327,31 +3428,31 @@ Made subclass names consistent in formatting
 
 ## Classes
 
-**[Barbarian](https://www.elkan5e.com/barbarian)**
+### [Barbarian](https://www.elkan5e.com/barbarian)
 
 - Rumination: A new recovery of rage
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
-- Life Domain:
+- Life Domain
     - Preserve Life feature reverted to its original design
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
-- Bulwark:
+- Bulwark
     - Iron Retribution now consumes Action Surge as part of using it
-- Commander:
+- Commander
     - Rallying Surge now consumes Action Surge as part of using it
-- Spellsword:
+- Spellsword
     - Spellsurge now consumes Action Surge as part of using it
     - Fixed incorrect cantrip lists
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Fixed glitch where they were getting their fighting style at level 2 instead of 1
 - Plan for Death: A new recovery of Mark for Death on long rest
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Mystic Trickster
     - Fixed incorrect cantrip lists
@@ -3360,14 +3461,6 @@ Made subclass names consistent in formatting
 
 - Cleave has been updated
 - Find Steed has become a Paladin Feat
-
-## Misc
-
-- Standardized text for upcasting
-
-## Misc
-
-- Medicine Journal now has its missing text
 
 ## Spells
 
@@ -3378,16 +3471,27 @@ Made subclass names consistent in formatting
 - Well of Corruption Drained Update
 - Alternative words for Save Ends Nomenclature
 
+## Misc
+
+- Standardized text for upcasting
+- Medicine Journal now has its missing text
+
 # v1.12.0
 
-- **Required Modules**
-    - Times-Up has become a required module
+## Bug Fixes
 
-## Ancestry
+- Emergency Bug Fix
+    - Temporarily put () around the damage in Dragonbreath, Sneak attack, precision attacks as it resolves a bug in the code
+
+## Compatibility
+
+- Times-Up has become a required module
+
+## Ancestries
 
 - Fixed Identifiers
 
-## Backgrounds
+## Background
 
 - Fixed Identifiers
 - Now has the starting equipment done (for future use)
@@ -3398,30 +3502,30 @@ Made subclass names consistent in formatting
 - Removed Unarmed Strike as it didn't make sense for it to exist there
 - Finished Reformatting Ability Descriptions
 
-**[Cleric](https://www.elkan5e.com/cleric)**
+### [Cleric](https://www.elkan5e.com/cleric)
 
 - Divine Intervention now has the tag magical ability
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Lurking Fog (Heavy) is now added when Lurking Fog is used
 
-**[Monk](https://www.elkan5e.com/monk)**
+### [Monk](https://www.elkan5e.com/monk)
 
 - Open Hand
     - Quivering Palm (Damage) now gets added after Quivering Palm - previously called Quivering Palm (Vibrations) - is used
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Oath of Devotion
     - Aura of Devotion says it blocks domination as well
 
-**[Ranger](https://www.elkan5e.com/ranger)**
+### [Ranger](https://www.elkan5e.com/ranger)
 
 - Shortened the description for Mark for Death Feature
 - Fixed broken link in ranger
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Fixed Rogue Progression Table
 - Precision Attack
@@ -3430,13 +3534,13 @@ Made subclass names consistent in formatting
 - Thief
     - New Subclass
 
-**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
 
 - Draconic Origin
     - Fixed Dragonbreath Choice
     - Fix Dragonbreath Damage Scaling
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Implant Suggestion grants suggestion
 - Invocations Switched to use the new system
@@ -3452,26 +3556,6 @@ Made subclass names consistent in formatting
 - Added a version of Combat Maneuvers with a lower level requirement for Fighters
 - Removed Supreme Might Feat
 
-## Misc
-
-- Clicking Ancestry, Background and Class on character sheet now gives Elkan stuff
-- Changed how we do resource consumption to work with the new update since its supported by default
-- Change source not to start with \http://www.
-- Introduced and Implemented Feature Categories and Subcategories
-    - Class Features (Not New)
-        - Wild Shape
-        - Precision Attack
-    - Subclass Features (New)
-        - Ki Ability
-        - Channel Divinity
-        - Hunter's Prey
-        - Improved Fighting Style
-
-## Misc
-
-- Fix links to summary of changes at top of class items
-- Fixed linking to the surprised rule
-
 ## Spells
 
 - Can be switched on Advancement
@@ -3481,40 +3565,58 @@ Made subclass names consistent in formatting
     - Pact Weapon
 - New Spells
 
-## Bug Fixes
+## Misc
 
-- Emergency Bug Fix
-    - Temporarily put () around the damage in Dragonbreath, Sneak attack, precision attacks as it resolves a bug in the code
+- Clicking Ancestry, Background and Class on character sheet now gives Elkan stuff
+- Changed how we do resource consumption to work with the new update since its supported by default
+- Change source not to start with `http://www.`
+- Introduced and Implemented Feature Categories and Subcategories
+    - Class Features (Not New)
+        - Wild Shape
+        - Precision Attack
+    - Subclass Features (New)
+        - Ki Ability
+        - Channel Divinity
+        - Hunter's Prey
+        - Improved Fighting Style
+- Fix links to summary of changes at top of class items
+- Fixed linking to the surprised rule
 
 # v1.11.6.2
 
-## Backgrounds
+## Bug Fixes
+
+- Emergency Bug Fix
+    - Fixed major error causing things not to load
+        - Did the wrong type of push on Feature Type
+
+## Background
 
 - Devout now gets skills
 
 ## Classes
 
-**[Druid](https://www.elkan5e.com/druid)**
+### [Druid](https://www.elkan5e.com/druid)
 
 - Cragged Path has had its details filled out
 
-**[Fighter](https://www.elkan5e.com/fighter)**
+### [Fighter](https://www.elkan5e.com/fighter)
 
 - Removed Challenger from combat maneuver choice list as it's not a combat maneuver
 - Spellsword
     - Now links to Action Surge
 
-**[Paladin](https://www.elkan5e.com/paladin)**
+### [Paladin](https://www.elkan5e.com/paladin)
 
 - Oath of Devotion
     - Gives immunity to Dominated condition as well
 
-**[Rogue](https://www.elkan5e.com/rogue)**
+### [Rogue](https://www.elkan5e.com/rogue)
 
 - Precision Attacks now added to progression
 - Thieves' tools item is now automatically given
 
-**[Warlock](https://www.elkan5e.com/warlock)**
+### [Warlock](https://www.elkan5e.com/warlock)
 
 - Implant Suggestion now gives Suggestion
 - Sculptor of Flesh now gives Alter Self
@@ -3528,407 +3630,629 @@ Made subclass names consistent in formatting
 
 - Moonbeam damage now has its Damage component
 
-## Bug Fixes
-
-- Emergency Bug Fix
-    - Fixed major error causing things not to load
-        - Did the wrong type of push on Feature Type
-
 # v1.11.6.1
+
+## Game Rules
 
 - Reverted attacks of opportunity to no longer trigger on spellcasting
 
 # v1.11.6
 
-- Action
-    - Features now have
-        - During a Long Rest
-        - No Action Cost
-    - Standard Actions now exist (With Dash, Hide and Disengage) all being merged into Standard Actions Feature
-- Classes
-    - Classes now give Standard Actions which explains all actions that can be taken with dodge and help seperate because they can be automated
-    - [Druid](https://www.elkan5e.com/druid)
-        - Losses Natural Recovery
-    - [Ranger](https://www.elkan5e.com/ranger)
-        - Primeval Awareness is a bonus action
-    - [Paladin](https://www.elkan5e.com/paladin)
-        - Subclass: Oath of Devotion
-            - Has been created and has some of its abilities changed and added to
-    - [Sorcerer](https://www.elkan5e.com/sorcerer)
-        - Magic Coalescence now allows Sorcerers to regain some metamagics (automated)
-- Feats
-    - Mark of Thorns now has a blank active effect to indicate who its affecting
-- Features
-    - Added Feature Type Precision Attack as a subtype of Class Feature
-- Language
-    - Fixed typos where Ancestral was spelled Ancestrial
-- Journals
-    - Standard Actions now appear in the new Combat Journal Entry in Rules
-        - Attacks of Opportunity now trigger on any movement moving away from a creature, rather than just movement that moves outside of a weapon's range. They also trigger on a spellcaster casting a spell with a casting time of 1 action.
-        - Readied Actions no longer require the readying creature to set a specific trigger.
-    - Added guidelines for GMs to set skill check DCs
-    - Updated Summary of Changes to conform with the changes that have been made
-        - It also now has a list of new spell
-- Weapons
-   \* Unarmed Strike has now been added to the weapon list
-- Spell
-    - New [Vine Lash](https://www.elkan5e.com/spells/vine-lash)
-    - Wizards have lost [Misty Step](https://www.elkan5e.com/spells/misty-step) and now requires somatic Components
+## Classes
+
+- Classes now give Standard Actions which explains all actions that can be taken with dodge and help separate because they can be automated
+
+### [Druid](https://www.elkan5e.com/druid)
+
+- Loses Natural Recovery
+
+### [Paladin](https://www.elkan5e.com/paladin)
+
+- Oath of Devotion
+    - Has been created and has some of its abilities changed and added to
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- Primeval Awareness is a bonus action
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
+- Magic Coalescence now allows Sorcerers to regain some metamagics (automated)
+
+## Equipment
+
+- Unarmed Strike has now been added to the weapon list
+
+## Feats
+
+- Mark of Thorns now has a blank active effect to indicate who its affecting
+
+## Game Rules
+
+- Features now have
+    - During a Long Rest
+    - No Action Cost
+- Standard Actions now exist (With Dash, Hide and Disengage) all being merged into Standard Actions Feature
+- Added Feature Type Precision Attack as a subtype of Class Feature
+
+## Rules References
+
+- Standard Actions now appear in the new Combat Journal Entry in Rules
+    - Attacks of Opportunity now trigger on any movement moving away from a creature, rather than just movement that moves outside of a weapon's range. They also trigger on a spellcaster casting a spell with a casting time of 1 action.
+    - Readied Actions no longer require the readying creature to set a specific trigger.
+- Added guidelines for GMs to set skill check DCs
+- Updated Summary of Changes to conform with the changes that have been made
+    - It also now has a list of new spells
+
+## Spells
+
+- New [Vine Lash](https://www.elkan5e.com/spells/vine-lash)
+- Wizards have lost [Misty Step](https://www.elkan5e.com/spells/misty-step) and now requires somatic Components
+
+## Misc
+
+- Fixed typos where Ancestral was spelled Ancestrial
 
 # v1.11.5
 
-- Character
-    - Characters now get ASI and feats at level 4, 8, 12 and 16
-- Classes:
-    - [Barbarian](https://www.elkan5e.com/barbarian)
-      - Bug Fix removed Stubborn Will getting bonus from Rage
-      - Rage Bonus scaling changed
-      - Primal Champion changed to +2 to Strength, Dexterity, Constitution
-      - Relentless Rage now resets on a long rest only.
-    - [Cleric](https://www.elkan5e.com/cleric)
-      - Subclass: Life Domain
-        - Reduced life domain's Preserve Life feature to restore hit points equal to 4 times cleric level instead of 5 times.
-    - [Paladin](https://www.elkan5e.com/paladin)
-      - Extra options for Divine Smites
-      - Removed spell slot level cap on paladin smites
-    - [Fighter](https://www.elkan5e.com/fighter)
-      - Subclass: Spellsword
-        - Reworked and reformatted Spellstrike to be used after hitting with an attack, and standardized the number of uses to 5/long rest
-        - Swapped the Improved Spellstrike and Rapid Warding features for Spellsword so they get spellstrike with spells earlier
-      - Subclass: Commander
-        - Added a 120 ft. range to Commander's Strike, which didn't have a listed range
-    - [Rogue](https://www.elkan5e.com/rogue)
-      - Added Poisoner's Tools as an option
-      - Rogues now gain their fighting style at level 1, and expertise at level 2, instead of vice versa.
-      - Moved reliable talent to level 13
-      - Move expertise to level 15
-      - Removed Uncanny Dodge from level 15
-      - Rogues now get a new feature called Precision Attack where they can sacrafice damage to gain effects
-      - Subclass: Mystic Trickster
-        - Can no longer sneak attack with minor magic missile or magic missile
-    - [Sorcerer](https://www.elkan5e.com/sorcerer)
-      - Twinned spell now only works with spells with a casting time of 1 action or bonus action, thereby preventing twinning smites.
-    - [Warlock](https://www.elkan5e.com/warlock)
-      - Split Warlock by there Pacts for now
-      - Repelling blast push distance dropped to 10 ft
-      - Warlock Invocation Page:
-        - Removed leftover footnotes
-    - [Wizard](https://www.elkan5e.com/wizard)
-      - Wizard savant subclass features now explicitly don't allow wizards to take smites
-    - Level 19 ASI Superior Ability Feature
-- Feats
-    - Added a Bunch of Feats to Foundry [check here to see all of them](https://www.elkan5e.com/feats)
-    - Added the requirement that characters must have Extra Attack to select level 8 combat maneuvers
-    - Reduced War Cry temporary hit points to two times proficiency bonus instead of equal to level.
-    - Removed the part of Stalwart that allowed for rerolling a failed save 1/long rest
-    - Reworked Bodyblock
-    - Moved Brawler to level 4 and added proficiency with unarmed strikes
-    - Improved Fighting Styles made into level 12 fighter feats
-    - Way Cry is now a level 12 feat instead of a level 8 one
-- Features
-    - Label all subclass features as 'Subclassname Feature' in character progression popups
-- Spell
-    - Fixed Hold Creature do restrained not paralyzed
-    - Reduced damage die for Acid Arrow back to a d4
-    - Fireball radius dropped to 10 ft
-    - Guidance Duration Fixed
-- Weapon
-    - Martial Arts now works with two-handed weapons, but not weapons with the heavy tag (allowing the adjusted quarterstaff and the shortbow and light crossbow)
-  **Note that classes may need to re-added to existing player characters (especially rogue) for new features to work**
+> [!WARNING]
+> Classes may need to be re-added to existing player characters (especially rogue) for new features to work.
+
+## Bug Fixes
+
+- Removed Stubborn Will getting a bonus from Rage
+
+## Classes
+
+- Characters now get ASI and feats at level 4, 8, 12 and 16
+- Level 19 ASI Superior Ability Feature
+- Label all subclass features as 'Subclassname Feature' in character progression popups
+
+### [Barbarian](https://www.elkan5e.com/barbarian)
+
+- Rage Bonus scaling changed
+- Primal Champion changed to +2 to Strength, Dexterity, Constitution
+- Relentless Rage now resets on a long rest only.
+
+### [Cleric](https://www.elkan5e.com/cleric)
+
+- Life Domain
+    - Reduced life domain's Preserve Life feature to restore hit points equal to 4 times cleric level instead of 5 times.
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Spellsword
+    - Reworked and reformatted Spellstrike to be used after hitting with an attack, and standardized the number of uses to 5/long rest
+    - Swapped the Improved Spellstrike and Rapid Warding features for Spellsword so they get spellstrike with spells earlier
+- Commander
+    - Added a 120 ft. range to Commander's Strike, which didn't have a listed range
+
+### [Paladin](https://www.elkan5e.com/paladin)
+
+- Extra options for Divine Smites
+- Removed spell slot level cap on paladin smites
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
+- Added Poisoner's Tools as an option
+- Rogues now gain their fighting style at level 1, and expertise at level 2, instead of vice versa.
+- Moved reliable talent to level 13
+- Move expertise to level 15
+- Removed Uncanny Dodge from level 15
+- Rogues now get a new feature called Precision Attack where they can sacrifice damage to gain effects
+- Mystic Trickster
+    - Can no longer sneak attack with minor magic missile or magic missile
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
+- Twinned spell now only works with spells with a casting time of 1 action or bonus action, thereby preventing twinning smites.
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
+- Split Warlock by their Pacts for now
+- Repelling blast push distance dropped to 10 ft
+- Warlock Invocation Page
+    - Removed leftover footnotes
+
+### [Wizard](https://www.elkan5e.com/wizard)
+
+- Wizard savant subclass features now explicitly don't allow wizards to take smites
+
+## Equipment
+
+- Martial Arts now works with two-handed weapons, but not weapons with the heavy tag (allowing the adjusted quarterstaff and the shortbow and light crossbow)
+
+## Feats
+
+- Added a Bunch of Feats to Foundry [check here to see all of them](https://www.elkan5e.com/feats)
+- Added the requirement that characters must have Extra Attack to select level 8 combat maneuvers
+- Reduced War Cry temporary hit points to two times proficiency bonus instead of equal to level.
+- Removed the part of Stalwart that allowed for rerolling a failed save 1/long rest
+- Reworked Bodyblock
+- Moved Brawler to level 4 and added proficiency with unarmed strikes
+- Improved Fighting Styles made into level 12 fighter feats
+- War Cry is now a level 12 feat instead of a level 8 one
+
+## Spells
+
+- Fixed Hold Creature to restrain instead of paralyze
+- Reduced damage die for Acid Arrow back to a d4
+- Fireball radius dropped to 10 ft
+- Guidance Duration Fixed
 
 # v1.11.4
 
-- Actions
-    - Applied the new terms that were put in last update
-- Classes
-    - Monk
-        - Ki was set to recover on short rest and has been fixed to be long rest
-        - Rewrote deflect missiles to be more clear
-    - Rogue
-        - Brute: Level 3 abilities renamed
-        - Duelist: Feint ability has been reworked to not take a reaction.
-        - Duelist: Reworked Master Duelist
-    - Sorcerer
-        - Draconic Orgin: Fixed getting wings at level 4 and changed it back to level 14
-    - Warlock
-        - Level 1 and Level 3 features have been switched
-    - Multiple
-        - Blindsights have all combined into one ability
-        - Move class footnotes text to bottom of abilities in italics
-- Equipment
-    - SRD Weapons have been removed for now while we figure out what we want to do with them
-- Spells
-    - Added 3 new spells ([Bloodlust](https://www.elkan5e.com/spells/bloodlust), [Ball Lightning](https://www.elkan5e.com/spells/ball-lightning), and [Shockwave](https://www.elkan5e.com/spells/shockwave))
-    - [Moonbeam](https://www.elkan5e.com/spells/moonbeam) is done
-    - Some spells now grant spells to cast at-will while concentrating for automation purposes
-    - Augury now explains why it has an active effect
+## Classes
+
+- Blindsights have all combined into one ability
+- Move class footnotes text to bottom of abilities in italics
+
+### [Monk](https://www.elkan5e.com/monk)
+
+- Ki was set to recover on short rest and has been fixed to be long rest
+- Rewrote deflect missiles to be more clear
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
+- Brute
+    - Level 3 abilities renamed
+- Duelist
+    - Feint ability has been reworked to not take a reaction.
+    - Reworked Master Duelist
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
+- Draconic Origin
+    - Fixed getting wings at level 4 and changed it back to level 14
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
+- Level 1 and Level 3 features have been switched
+
+## Equipment
+
+- SRD Weapons have been removed for now while we figure out what we want to do with them
+
+## Game Rules
+
+- Applied the new action terms that were put in last update
+
+## Spells
+
+- Added 3 new spells ([Bloodlust](https://www.elkan5e.com/spells/bloodlust), [Ball Lightning](https://www.elkan5e.com/spells/ball-lightning), and [Shockwave](https://www.elkan5e.com/spells/shockwave))
+- [Moonbeam](https://www.elkan5e.com/spells/moonbeam) is done
+- Some spells now grant spells to cast at-will while concentrating for automation purposes
+- Augury now explains why it has an active effect
 
 # v1.11.3.1
 
-- Emegency Update to Fix the program version control issue
+## Bug Fixes
+
+- Emergency Update to Fix the program version control issue
 
 # v1.11.3
 
-- Actions
-    - Added two new terms for when abilities occur
-        - As Part of a Weapon Attack
-        - During a Short Rest
-- Background
-    - Forge-Bound now gets access to Vehicles
-- Classes
-    - Format update for monk features (to be more in line with other features)
-    - Monks now have the Meditation Feature
-    - Unarmored Defense (Monk) can now be used with shields
-    - Stunning Strike cannot be used more than once per turn
-    - Made Arcane and Natural Recovery features work 1/long rest instead of 1/day
-- Conditions
-    - Fixed conditions added by the module
-    - Automated Exhaustion
-- Creature Features
-    - Created the swarm template
-- Equipment
-    - Staff of Truth has been remade
-    - Projectile weapons descriptions have been changed
-- Spells
-    - Moonbeam has been clarified
-    - Shadow strike clarification
-- Subclasses
-    - [Shadowdancer](https://www.elkan5e.com/monk) Monk now exists
+## Background
+
+- Forge-Bound now gets access to Vehicles
+
+## Classes
+
+- Made Arcane and Natural Recovery features work 1/long rest instead of 1/day
+
+### [Monk](https://www.elkan5e.com/monk)
+
+- Format update for monk features (to be more in line with other features)
+- Monks now have the Meditation Feature
+- Unarmored Defense (Monk) can now be used with shields
+- Stunning Strike cannot be used more than once per turn
+- Shadowdancer
+    - New subclass
+
+## Creature Features
+
+- Created the swarm template
+
+## Equipment
+
+- Staff of Truth has been remade
+- Projectile weapons descriptions have been changed
+
+## Game Rules
+
+- Added two new terms for when abilities occur
+    - As Part of a Weapon Attack
+    - During a Short Rest
+- Fixed conditions added by the module
+- Automated Exhaustion
+
+## Spells
+
+- Moonbeam has been clarified
+- Shadow strike clarification
 
 # v1.11.2
 
-- Ancestries
-    - Breath Weapons:
-        - Now have the Magical property
-        - Now have enrichers on them
-    - Fixed formatting inconsistencies
-    - Gave Mixed Ancestry a link to its Journal Note
-    - Minor Edit to Labyrinthine Recall
-- Background
-    - Now gives starting gold
-- Backend
-    - Weapon Property is now a type of Rule page
-    - Replaced all icons for conditions
-- Classes
-    - Minor Edit to Beastmaster's One Mind
-    - Unarmed Strike (Monk) now has its light weapon property
-    - Made the change from Unarmored Movement to Empowered Movement for Monks
-    - Merged Fighter (3 attacks) and Hunter (3 attacks)
-    - Mark for Death:
-        - Damage feature is now granted on Mark for Death Uses use
-        - Updated Description
-    - Cunning Action now mentions that you cannot use two of the same action
-    - Fighters now have a new level 20 feature, Endurance of Champions (has not been automated yet)
-    - Fighter chart updated
-    - Class equipment has been put in Starting Equipment (Currently does nothing)
-    - Familiar's Blast is an ability and not a cantrip
-- Subclass
-    - [Assassin](https://elkan5e.com/rogue) is now available
-    - Feint a [Duelist](https://elkan5e.com/rogue) feature has been clarified to be able to be used with throwing weapons
-- Compendium
-    - Fixed the folder name to be the proper spelling of Equipment
-    - Renamed and sorted Compendiums
-- Conditions
-    - Foundry now uses Elkan 5e conditions and has almost all been automated (exhaustion not with standing)
-    - Have been updated. The changes are reflected on the [website](https://www.elkan5e.com/conditions).
-    - Muted renamed to Silenced
-- Feats
-    - [Dragon Breath Control](https://www.elkan5e.com/feats) is now avalable to [Draconic Origin](https://www.elkan5e.com/sorcerer) Sorcerer
-    - Fixed Activation of Lay on Hands
-    - Minor Edit to Volley
-- Items
-    - Morning Star now has its versatile property
-    - Set Magical Equipment with the magical property
-    - Fixed Large and Small Shields being counted as a type of light armor
-    - Bugfix: Gave all Cold Iron Weapons their properties back
-    - +1 Rapier now exists
-    - Links to Weapon Property is now using the new referencing
-    - Pikes have now been updated to get there 15 feet range
-    - Pike Icon has changed
-    - +1 Sling and +3 Sling have been put in the right place
-- Journal
-    - Removed Changes to Spells
-    - The Weapons Rule page has been split up
-    - Removed footnote on conditions page
-    - Removed notes for weapons and armor and references to those pages
-    - Added Summary of Changes Journal Entry in Elkan 5e Rules (which will be the main place to check what changes have been made)
-    - Weapon Characteristics have now been moved to Weapon Rules Page
-- References changes:
-    - Using the new system, we have flipped over a lot of the referencing in dnd5e to the Elkan version
+## Bug Fixes
+
+- Gave all Cold Iron Weapons their properties back
+- All spells now have their spell components
+
+## Ancestries
+
+- Breath Weapons
+    - Now have the Magical property
+    - Now have enrichers on them
+- Fixed formatting inconsistencies
+- Gave Mixed Ancestry a link to its Journal Note
+- Minor Edit to Labyrinthine Recall
+
+## Background
+
+- Now gives starting gold
+
+## Classes
+
+- Merged Fighter (3 attacks) and Hunter (3 attacks)
+- Class equipment has been put in Starting Equipment (Currently does nothing)
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Fighters now have a new level 20 feature, Endurance of Champions (has not been automated yet)
+- Fighter chart updated
+
+### [Monk](https://www.elkan5e.com/monk)
+
+- Unarmed Strike (Monk) now has its light weapon property
+- Made the change from Unarmored Movement to Empowered Movement for Monks
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- Minor Edit to Beastmaster's One Mind
+- Mark for Death
+    - Damage feature is now granted on Mark for Death Uses use
+    - Updated Description
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
+- Cunning Action now mentions that you cannot use two of the same action
+- Assassin
+    - Now available
+- Duelist
+    - Feint has been clarified to be able to be used with throwing weapons
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
+- Familiar's Blast is an ability and not a cantrip
+
+## Equipment
+
+- Morning Star now has its versatile property
+- Set Magical Equipment with the magical property
+- Fixed Large and Small Shields being counted as a type of light armor
+- +1 Rapier now exists
+- Links to Weapon Property is now using the new referencing
+- Pikes have now been updated to get their 15 feet range
+- Pike Icon has changed
+- +1 Sling and +3 Sling have been put in the right place
+
+## Feats
+
+- [Dragon Breath Control](https://www.elkan5e.com/feats) is now available to [Draconic Origin](https://www.elkan5e.com/sorcerer) Sorcerer
+- Fixed Activation of Lay on Hands
+- Minor Edit to Volley
+
+## Game Rules
+
+- Foundry now uses Elkan 5e conditions and has almost all been automated (exhaustion notwithstanding)
+- Conditions have been updated. The changes are reflected on the [website](https://www.elkan5e.com/conditions).
+- Muted renamed to Silenced
+
+## Rules References
+
+- Weapon Property is now a type of Rule page
+- Removed Changes to Spells
+- The Weapons Rule page has been split up
+- Removed footnote on conditions page
+- Removed notes for weapons and armor and references to those pages
+- Added Summary of Changes Journal Entry in Elkan 5e Rules (which will be the main place to check what changes have been made)
+- Weapon Characteristics have now been moved to Weapon Rules Page
+- Using the new system, we have flipped over a lot of the referencing in dnd5e to the Elkan version
     - This includes weapon styles and conditions
-- Spells
-    - All 1st level spells now reference their location on the [website](https://www.elkan5e.com/spells).
-    - Spell Lists:
-        - Ranger got [Expeditious Retreat](https://www.elkan5e.com/spells/expeditious-retreat)
-        - Sorcerers lose the gained [Protection from Good and Evil](https://www.elkan5e.com/spells/protection-from-evil-and-good)
-        - Wizards losses [Hideous Laughter](https://www.elkan5e.com/spells/hideous-laughter)
-    - 1st level spells now all have enrichers
-    - Fixed formatting inconsistencies
-    - Fixed [Command](https://www.elkan5e.com/spells/command) saying that it was VSM when it really just V
-    - Minor Edits to [Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease)
-    - [Blindness/Deafness](https://www.elkan5e.com/spells/blindness%2Fdeafness) is now automated
-    - [Burning Hands](https://www.elkan5e.com/spells/burning-hands) adjustment added an additional 5 feet to the cone
-    - Fire Shield is no longer an attack
-    - [Ray of Enfeeblement](https://www.elkan5e.com/spells/ray-of-enfeeblement) now gives weakness condition
-    - [Shadow Strike](https://www.elkan5e.com/spells/shadow-strike) can no longer teleport to the air
-    - [Shield](https://www.elkan5e.com/spells/shield) Spell now says that it requires a free hand
-    - [Resistance](https://www.elkan5e.com/spells/resistance) now lasts for total concentration and no longer disappears after first hit
-    - Bugfix: All spells now have their spell components
-    - Some 2nd level spells have been updated
-    - Changed how spells were formatted
+
+## Spells
+
+- All 1st level spells now reference their location on the [website](https://www.elkan5e.com/spells).
+- Spell Lists
+    - Ranger got [Expeditious Retreat](https://www.elkan5e.com/spells/expeditious-retreat)
+    - Sorcerers lose the gained [Protection from Good and Evil](https://www.elkan5e.com/spells/protection-from-evil-and-good)
+    - Wizards lose [Hideous Laughter](https://www.elkan5e.com/spells/hideous-laughter)
+- 1st level spells now all have enrichers
+- Fixed formatting inconsistencies
+- Fixed [Command](https://www.elkan5e.com/spells/command) saying that it was VSM when it really just V
+- Minor Edits to [Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease)
+- [Blindness/Deafness](https://www.elkan5e.com/spells/blindness%2Fdeafness) is now automated
+- [Burning Hands](https://www.elkan5e.com/spells/burning-hands) adjustment added an additional 5 feet to the cone
+- Fire Shield is no longer an attack
+- [Ray of Enfeeblement](https://www.elkan5e.com/spells/ray-of-enfeeblement) now gives weakness condition
+- [Shadow Strike](https://www.elkan5e.com/spells/shadow-strike) can no longer teleport to the air
+- [Shield](https://www.elkan5e.com/spells/shield) Spell now says that it requires a free hand
+- [Resistance](https://www.elkan5e.com/spells/resistance) now lasts for total concentration and no longer disappears after first hit
+- Some 2nd level spells have been updated
+- Changed how spells were formatted
+
+## UI
+
+- Replaced all icons for conditions
+- Fixed the folder name to be the proper spelling of Equipment
+- Renamed and sorted Compendiums
 
 # v1.11.1
 
-- Foundry
-    - Fixes
-      - Improved Feral Instinct has the proper image
-      - Empty Body active feature properly named
-      - Lucky Feature Automation
-      - Powerful Attack
-      - Weapon Descriptions
-    - Added
-      - First Level Spells have been updated and reformatted
-      - Rain Spell (New Cantrip) has been created
-      - Floating Disk and Illusary Script have been made into cantrips
-      - Create and Destroy Water has been removed
-    - Updates
-      - Fey Ancestry charmed condition is now tied to the journal
-      - Clean up Extra Attacks
-      - Echolocation now has ATL vision attached
-      - Changes to spells School of Magic has been updated on the spells
-      - Danger Sense (Feat) now automated to make you immune to suprised condition
-      - Spells
-        - Fire Shield (Now Automated)
-        - _Slow_ (Now only works on 6 creatures)
-    - References
-      - Restore Familiar now has the correct reference
-- Code
-    - Added Spell Components as a loot type
-    - Added Maneuvers as a subtype of Feats
+## Bug Fixes
+
+- Improved Feral Instinct has the proper image
+- Empty Body active feature properly named
+- Fixed Lucky Feature Automation
+- Fixed Powerful Attack
+- Fixed Weapon Descriptions
+
+## Ancestries
+
+- Fey Ancestry charmed condition is now tied to the journal
+
+## Classes
+
+- Clean up Extra Attacks
+- Echolocation now has ATL vision attached
+
+## Feats
+
+- Danger Sense (Feat) now automated to make you immune to surprised condition
+- Added Maneuvers as a subtype of Feats
+
+## Rules References
+
+- Restore Familiar now has the correct reference
+
+## Spells
+
+- First Level Spells have been updated and reformatted
+- Rain Spell (New Cantrip) has been created
+- Floating Disk and Illusory Script have been made into cantrips
+- Create and Destroy Water has been removed
+- Changes to spells School of Magic has been updated on the spells
+- Fire Shield (Now Automated)
+- _Slow_ (Now only works on 6 creatures)
+
+## Misc
+
+- Added Spell Components as a loot type
 
 # v1.11.0
 
-- Changing style
-    - Module version of module numbers where vX.Y.Z
-      - X is the Elkan 5e version
-        - Most likely not to change
-      - Y is the foundry version
-      - Z is the version number in the Foundry version
-    - Updating module manifest and download going forward with that specific version module
-      - The idea is that people can easily download older versions
-- Code Updates
-      - Bardic Inspiration Class Features now consume uses of a meta-resource and are now automatically linked to do this properly
-      - Fixed spelling in Changelog
+Elkan 5e has a new version numbering scheme. In vX.Y.Z:
+
+- **X** is the Elkan 5e version (most likely not to change).
+- **Y** is the Foundry version.
+- **Z** is the version number in the Foundry version.
+
+The module manifest and download now point to that specific version going forward, so older versions are easy to download.
+
+## Classes
+
+### [Bard](https://www.elkan5e.com/bard)
+
+- Bardic Inspiration Class Features now consume uses of a meta-resource and are now automatically linked to do this properly
+
+## Misc
+
+- Fixed spelling in Changelog
 
 # v1.2.10
 
-- Foundry
-    - Deflect Missiles [Throw Back] Added
-    - Patient Defense now gives active effect
-    - Removed redundant text explaining how to automate features
-    - Fixed broken updates
+## Bug Fixes
+
+- Fixed broken updates
+
+## Classes
+
+### [Monk](https://www.elkan5e.com/monk)
+
+- Deflect Missiles (Throw Back) Added
+- Patient Defense now gives active effect
+
+## Misc
+
+- Removed redundant text explaining how to automate features
 
 # v1.2.9
 
-- Foundry Updates
-    - Addition/Changes
-      - [Berserker](https://www.elkan5e.com/barbarian) subclass is now on Foundry
-      - Fireball radius has been reduced to 15 feet
-    - Updates
-      - [Barbarian](https://www.elkan5e.com/barbarian)
-        - Level 17 is now just Focused Slaughter
-        - Focused Slaughter is now automated
-        - Stubborn Will now gives proficiency in wisdom saving throws (Whether raged or not)
-        - Level 13 has a new feature called Mindless Rage
-      - Shifter
-        - Durable Form has been made passive with its ability affecting Wild Shapeshifting Directly
-      - Feats
-        - Supreme Might has been added as a feat
-      - Journals
-        - Weapon Rules Page
-        - Class Notes Fighting Style Updated
-      - Updated some creatures in Elkan 5e Creatures
-        - Gave them the updated weapons
-        - Updated some attacks
-        - Elkan 5e Notes
-      - Evasion Automated
-      - Renamed Dueling to Single Weapon Fighting to better reflect what our version does
-      - Rangers Feral Instinct name has been changed to Blindsight
-    - Fixing
-      - Ancestry Features are now labeled as such
-      - Draconic Toughness is now being properly applied
-      - Unarmored movement has been fixed and renamed
-      - Removed redundant Evasions
-    - Sorting
-      - Changed permission levels of Compendiums
-      - Put Elkan Compendiums into Folders
-      - Sorted the Elkan 5e Rules compendium
-- Code Updates
-    - Foundry Class Features that consume uses of a meta-resource are now automatically linked to do this properly
+## Bug Fixes
+
+- Ancestry Features are now labeled as such
+- Draconic Toughness is now being properly applied
+- Unarmored movement has been fixed and renamed
+- Removed redundant Evasions
+
+## Classes
+
+- Evasion Automated
+- Renamed Dueling to Single Weapon Fighting to better reflect what our version does
+- Foundry Class Features that consume uses of a meta-resource are now automatically linked to do this properly
+
+### [Barbarian](https://www.elkan5e.com/barbarian)
+
+- Level 17 is now just Focused Slaughter
+- Focused Slaughter is now automated
+- Stubborn Will now gives proficiency in wisdom saving throws (Whether raged or not)
+- Level 13 has a new feature called Mindless Rage
+- Berserker
+    - Subclass is now on Foundry
+
+### [Druid](https://www.elkan5e.com/druid)
+
+- Shifter
+    - Durable Form has been made passive with its ability affecting Wild Shapeshifting Directly
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- Rangers Feral Instinct name has been changed to Blindsight
+
+## Creatures
+
+- Updated some creatures in Elkan 5e Creatures
+    - Gave them the updated weapons
+    - Updated some attacks
+    - Elkan 5e Notes
+
+## Feats
+
+- Supreme Might has been added as a feat
+
+## Rules References
+
+- Weapon Rules Page
+- Class Notes Fighting Style Updated
+
+## Spells
+
+- Fireball radius has been reduced to 15 feet
+
+## UI
+
+- Changed permission levels of Compendiums
+- Put Elkan Compendiums into Folders
+- Sorted the Elkan 5e Rules compendium
 
 # v1.2.8
 
-- Foundry Updates
-    - [Dragon Origin](https://www.elkan5e.com/sorcerer) added Sorcerer Subclass
-    - Improved Blasting Noise (College of Noise) provides temporary immunity to muted condition
-    - Fixed Cold Iron bypass not working
-    - Moved some of the changing of name hooks here instead
-    - Changed all cases of Race appearing and changed it with Ancestry
-    - Changed Thunder Damage to Sonic Damage
-- Code Updates
-    - Added Changelog
-    - Updated old releases with what we did in them to the best that I could find
-    - Updated module.json
-      - Added lang/en.json
-      - Description of what Elkan 5e is
-      - Updated with all possible information
-    - Removed code that didn't do anything
-    - Added Code to make sure that the Elkan Module was initializing in Foundry
-    - Added Comments to code for readability
-    - Changed js files to mjs
-    - Cleaned up Github tags so there are no more 1.1.2-Fixed
+## Classes
+
+### [Bard](https://www.elkan5e.com/bard)
+
+- Improved Blasting Noise (College of Noise) provides temporary immunity to muted condition
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
+- Dragon Origin
+    - New subclass
+
+## Equipment
+
+- Fixed Cold Iron bypass not working
+
+## Game Rules
+
+- Changed all cases of Race appearing and changed it with Ancestry
+- Changed Thunder Damage to Sonic Damage
+
+## Misc
+
+- Moved some of the changing of name hooks here instead
+- Added Changelog
+- Updated old releases with what we did in them to the best that I could find
+- Updated module.json
+    - Added lang/en.json
+    - Description of what Elkan 5e is
+    - Updated with all possible information
+- Removed code that didn't do anything
+- Added Code to make sure that the Elkan Module was initializing in Foundry
+- Added Comments to code for readability
+- Changed js files to mjs
+- Cleaned up Github tags so there are no more 1.1.2-Fixed
 
 # v1.2.7
 
-- Added Missing Conditions (Muted and Dazed)
+## Bug Fixes
+
 - Fixed Merge Error that occurred
-- Renamed file paths
-- Characters can now select spells on level-up
 - Fixed warlock spell slot progression
-- Automation for the Confusion condition and spell
-- Automated Harrying Blow
-- Fixed deadlinks in class progression charts
-- Added Animate Dead, Arms of Earth, and Burning Beam spells
+- Fixed dead links in class progression charts
+
+## Classes
+
+- Characters can now select spells on level-up
+- Expertise should no longer reference tools
+- Added small shields to starting equipment options for bards, rogues, and warlocks
+
+### [Bard](https://www.elkan5e.com/bard)
+
 - Bardic Inspiration split into two features (mechanically equivalent)
+
+### [Druid](https://www.elkan5e.com/druid)
+
 - Druid subclasses start at level 1 for the sake of their expanded spell list
+
+### [Monk](https://www.elkan5e.com/monk)
+
 - Monks now have a d10 hit die
 - Monk Stunning Strike progression unlinked from proficiency bonus
 - Monk Perfect Self now bonus action
+
+### [Paladin](https://www.elkan5e.com/paladin)
+
 - Paladin class progression changed to gain subclass features on 3/6/10/14/20 (but still compatible with old subclasses)
 - Paladin's Divine Sense is now a bonus action and 3/long rest
 - Paladin Channel Divinity renamed to Channel Conviction, each 1/short rest, gain one option at level 3, the other at level 10
 - Paladin: reworked Cleansing Touch as an extension of Lay on Hands, including moving some of the functions of Lay on Hands to Cleansing Touch
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
 - Rangers now have the same number of spells as paladins
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
 - Rogue reverted to always getting Thieves' Tools
-- Expertise should no longer reference tools
-- Added small shields to starting equipment options for bards, rogues, and warlocks
+
+## Feats
+
+- Automated Harrying Blow
+
+## Game Rules
+
+- Added Missing Conditions (Muted and Dazed)
+- Automation for the Confusion condition and spell
+
+## Spells
+
+- Added Animate Dead, Arms of Earth, and Burning Beam spells
+
+## Misc
+
+- Renamed file paths
 
 # v1.2.6
 
-- Added New Relationships with Modules
-- Added New Condition Types
+## Classes
+
+### [Paladin](https://www.elkan5e.com/paladin)
+
 - Paladin Update
+
+## Game Rules
+
+- Added New Condition Types
+
+## Settings
+
 - Added Elkan Settings to Foundry
     - Armor
-        - Conditions
-        - Features (Renaming Race Feature to Ancestry Feature)
-        - Languages
-        - Tools
-        - Weapons
+    - Conditions
+    - Features (Renaming Race Feature to Ancestry Feature)
+    - Languages
+    - Tools
+    - Weapons
+
+## Misc
+
+- Added New Relationships with Modules
 
 # v1.2.5
 
-### January 8, 2024
+This release collects the updates from August 13, 2023 to January 8, 2024.
+
+## Bug Fixes
 
 - Backgrounds now give the correct number of skills in all cases.
 - Superior Armor Training from the Forge-Bound background and the spells Longstrider and Static Charge now apply the correct automated effect.
@@ -3936,479 +4260,732 @@ Made subclass names consistent in formatting
 - Monks now properly gain proficiency in scimitars.
 - Wizards no longer gain all 'magical' languages by mistake
 - Fixed Mystic Trickster spellcasting being listed as an action.
-- Cleaned up redundant Extra Attack features.
-
-### December 18, 2023
-
-- A lot of minor formatting
-- Fighters now get one combat maneuver at levels 2, 7, and 15 instead of two.
-- Updated Fireball and Shield spells
-- Tieflings now count as Fiends, and Aasimar count as celestials
-- Backgrounds now grant a few items based on the proficiencies they grant
-- Added combat maneuver feats and integration with fighters
-- Classes and backgrounds now automatically grant items
-- Added all weapon descriptions
-- Added Changeling ancestry
-- Updated descriptions for tools
-- Added source URLs to all Foundry features etc.
-
-### December 4, 2023
-
-- Rebalanced weapons
-     - Darts now have a range of 30/90 instead of 20/60
-     - Greatclubs now deal 1d10 damage instead of 1d8
-     - Quarterstaffs are now two-handed weapons with a reach of 10 ft. that deal 1d8 damage, instead of versatile 1d6/1d8 weapons
-     - Spears now have a reach of 10 ft. when used as melee weapons
-     - Halberds can now deal either piercing or slashing damage (user's choice)
-     - Morningstars are now versatile 1d8/1d10 weapons instead of just 1d8
-     - The flail, trident, and war pick were removed for reasons we outline at the bottom of this [website](https://www.elkan5e.com/weapons)
-- Ancestry and Background features were updated to our new formatting (with no changes to their function)
-- Added descriptions to each class page, describing what the class is like.
-- The Ranger's natural explorer feature is simplified
-- Rage now functions in heavy armor
-- Re-sorted Ancestries and Backgrounds to be in one compendium folder, while their respective features share a different folder.
-    - Ancestries and Backgrounds are in Elkan 5e Ancestries/Backgrounds
-    - Ancestries and Backgrounds Feature went to Elkan 5e Ancestries/Backgrounds Features
 - Fixed the Laborer background giving all vehicle proficiencies.
-- Removed the placeholders for the Artificer and Psion classes, which are in development, from the live version of the module.
+- Fixed Fiend Patron expanded spell list
+- Fixed Dragonborn breath weapons to correctly list '1/long rest'
+- Fixed numerous issues with the Ranger class and its subclasses' features.
+- Resolved an issue where some cantrips did half damage on a successful saving throw.
+- Fixed Militant background
+- Fixed darts in the weapon chart and added Unarmed Strikes as a simple weapon
 
-### November 27, 2023
+## Ancestries
 
-- Added the Life Domain for [clerics](https://www.elkan5e.com/cleric)
-- Added the Evoker Tradition for [wizards](https://www.elkan5e.com/wizard)
-- Added an expanded spell list for the Circle of the Shifter druids.
-- Streamlined the proficiencies granted by backgrounds.
-- An extra tool option for rogues and druids was added.
-- Diamond Soul no longer applies to death-saving throws.
-- Druid class is now fully automated.
+- Tieflings now count as Fiends, and Aasimar count as celestials
+- Added Changeling ancestry
 - Updated ancestries to function with the new update. Now, you can drag-drop ancestries, and they will add their benefits to your characters.
+- Aasimar and Tiefling's ancestries are now properly complete.
+- New ancestries are available
+- Ancestries have speed abilities attached for ancestries with speeds other than 30
+- Ancestry and Background features were updated to our new formatting (with no changes to their function)
+
+## Background
+
+- Backgrounds now grant a few items based on the proficiencies they grant
+- Streamlined the proficiencies granted by backgrounds.
+- Backgrounds now automatically add spells where appropriate
+- Backgrounds give their spells if they are meant to provide spells
+- Improved the Wild and Maritime Backgrounds.
+
+## Classes
+
+- Cleaned up redundant Extra Attack features.
+- Classes and backgrounds now automatically grant items
+- Added descriptions to each class page, describing what the class is like.
 - Ancestries, Backgrounds, Classes, and Subclasses will automatically grant or allow you to choose skills, tools, and other proficiencies.
 - Default class proficiencies and features that previously granted vision types, speeds, damage resistances, etc., will now be much less cluttered and no longer take up space as passive features in your list.
 - Updated all class descriptions and progression charts to have current information.
-- Added a table to show spellcasting progression for Mystic Trickster and Spellsword.
-- Automated Signature Spell choices for high-level wizards.
-
-### November 20, 2023
-
-- Updated the Character Creation Guide, including ability score generation methods (Elkan 5e standard array, point buy, and rolling for stats)
-- The Distant Spell and Extended Spell metamagics were improved.
-- Eldritch Blast no longer counts as a spell at all, which allowed us to adjust some features to allow better integration with warlock spellcasting.
-- Mystic Tricksters and Spellswords can now choose Warlock as their spellcasting class.
-- Fixed Fiend Patron expanded spell list
-- Fixed Dragonborn breath weapons to correctly list '1/long rest'
-
-### November 13, 2023
-
-- Added the Circle of the Shifter druid subclass.
-- Added 7 Elkan-exclusive spells.
-- Spells that require a visible target now say 'visible creature' or somesuch in the target field at the top of spell descriptions.
-- Martial Command now targets a single ally and allows them to move up to their speed.
-- Silence no longer counts as a ritual spell.
-- The 'Spells by Class' journal entry contains links to each description.
-- Aasimar and Tiefling's ancestries are now properly complete.
-- Added the Bulwark fighter subclass (so all subclasses on the website are now in Foundry).
-- Fixed numerous issues with the Ranger class and its subclasses' features.
-- Resolved an issue where some cantrips did half damage on a successful saving throw.
-
-### November 6, 2023
-
-- Added the College of Jesters subclass to Bard
-- Added the College of Lore subclass to Bard
-- Revised Sorcerer to get subclass features at levels 1/6/10/14
 - Standardized capitalization for each class's proficiencies and items
-- Added an explanation of how to use recommended ability score arrays
-- Improved the Subtle Spell metamagic option
-- Removed unfinished monsters and items from compendiums (until completed)
-- Added the Restore Familiar feature for Pact of the Chain warlocks
-
-### October 30, 2023
-
-- Added a comprehensive list of changes to cantrips in the rules compendium.
-- Song of Rest now affects a maximum of 6 creatures.
-- Spells by School of Magic is now fully linked to individual spell descriptions.
-- Updated README
-
-### October 23, 2023
-
-- Cleaned up the spells page's design
-- Added Way of the Open Hand subclass for monks
-- Revised monk to get subclass features at levels 3/6/10/14
-- Revised wizard to get access to spells of their chosen school at level 1, moved Arcane Recovery to level 2 and moved their first Arcane Tradition feature(s) to level 3
-- Reformatted the sorcerer and monk pages
-- Added the expanded spell list for Fiend patron warlocks
-- Rogues can now choose not to have proficiency in thieves' tools
-- Replaced references to 'shield' with 'large shield' and added links for items on the cleric page
-- Replaced the level 10 Commander feature
-- Clarified lack of synergy between repelling blast and familiar's blast
-- Added all current feats except the Martial Maneuvers
-- Finished the Character Creation journal entries
-- Backgrounds now automatically add spells where appropriate
-- Added Familiar's Blast and Implant Suggestion warlock invocations
-- Properly automated the surprised condition
-- Made spells that apply the poisoned condition stack
-
-### October 15th, 2023
-
-- Icons for conditions should now be visible
-- New ancestries are available
-- Ancestries have speed abilities attached for ancestries with speeds other than 30
-- Backgrounds give their spells if they are meant to provide spells
-- The Fiend Patron and the Elkan Brute rogue, Duelist rogue, and Spellsword fighter have been added.
-- Half-cover and three-quarters-cover icons should now function
-- Finished Bard
-- Updated Cleric
-
-### August 27, 2023
-
-- Fixed Militant background
+- Added a table to show spellcasting progression for Mystic Trickster and Spellsword.
+- Mystic Tricksters and Spellswords can now choose Warlock as their spellcasting class.
+- An extra tool option for rogues and druids was added.
 - Added some instructions to automate the consumption of Ki and Sorcery Points for certain class features
-- Updated Commander
-- Updated College of Noise
-- Added an expanded spell list for Beastmasters
-- Improved the Wild and Maritime Backgrounds.
-- Fixed darts in the weapon chart and added Unarmed Strikes as a simple weapon
+- Reformatted the sorcerer and monk pages
+- Removed the placeholders for the Artificer and Psion classes, which are in development, from the live version of the module.
 
-### August 13, 2023
+### [Barbarian](https://www.elkan5e.com/barbarian)
+
+- Rage now functions in heavy armor
+
+### [Bard](https://www.elkan5e.com/bard)
+
+- Finished Bard
+- Song of Rest now affects a maximum of 6 creatures.
+- College of Jesters
+    - New subclass
+- College of Lore
+    - New subclass
+- College of Noise
+    - Updated
+
+### [Cleric](https://www.elkan5e.com/cleric)
+
+- Updated Cleric
+- Replaced references to 'shield' with 'large shield' and added links for items on the cleric page
+- Life Domain
+    - New subclass
+
+### [Druid](https://www.elkan5e.com/druid)
+
+- Druid class is now fully automated.
+- Circle of the Shifter
+    - New subclass
+    - Added an expanded spell list
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Fighters now get one combat maneuver at levels 2, 7, and 15 instead of two.
+- Added combat maneuver feats and integration with fighters
+- Bulwark
+    - New subclass (so all subclasses on the website are now in Foundry)
+- Commander
+    - Updated Commander
+    - Replaced the level 10 Commander feature
+    - Martial Command now targets a single ally and allows them to move up to their speed.
+- Spellsword
+    - New subclass
+
+### [Monk](https://www.elkan5e.com/monk)
+
+- Revised monk to get subclass features at levels 3/6/10/14
+- Diamond Soul no longer applies to death-saving throws.
+- Way of the Open Hand
+    - New subclass
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
+- The Ranger's natural explorer feature is simplified
+- Beastmaster
+    - Added an expanded spell list
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
+- Rogues can now choose not to have proficiency in thieves' tools
+- Brute
+    - New subclass
+- Duelist
+    - New subclass
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
+- Revised Sorcerer to get subclass features at levels 1/6/10/14
+- The Distant Spell and Extended Spell metamagics were improved.
+- Improved the Subtle Spell metamagic option
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
+- Eldritch Blast no longer counts as a spell at all, which allowed us to adjust some features to allow better integration with warlock spellcasting.
+- Added Familiar's Blast and Implant Suggestion warlock invocations
+- Clarified lack of synergy between repelling blast and familiar's blast
+- Added the Restore Familiar feature for Pact of the Chain warlocks
+- Fiend Patron
+    - New subclass
+    - Added the expanded spell list
+
+### [Wizard](https://www.elkan5e.com/wizard)
+
+- Revised wizard to get access to spells of their chosen school at level 1, moved Arcane Recovery to level 2 and moved their first Arcane Tradition feature(s) to level 3
+- Automated Signature Spell choices for high-level wizards.
+- Evoker Tradition
+    - New subclass
+
+## Equipment
 
 - Items Update
+- Rebalanced weapons
+    - Darts now have a range of 30/90 instead of 20/60
+    - Greatclubs now deal 1d10 damage instead of 1d8
+    - Quarterstaffs are now two-handed weapons with a reach of 10 ft. that deal 1d8 damage, instead of versatile 1d6/1d8 weapons
+    - Spears now have a reach of 10 ft. when used as melee weapons
+    - Halberds can now deal either piercing or slashing damage (user's choice)
+    - Morningstars are now versatile 1d8/1d10 weapons instead of just 1d8
+    - The flail, trident, and war pick were removed for reasons we outline at the bottom of this [website](https://www.elkan5e.com/weapons)
+- Added all weapon descriptions
+- Updated descriptions for tools
+
+## Feats
+
+- Added all current feats except the Martial Maneuvers
+
+## Game Rules
+
+- Properly automated the surprised condition
+- Made spells that apply the poisoned condition stack
+- Icons for conditions should now be visible
+- Half-cover and three-quarters-cover icons should now function
+
+## Rules References
+
+- Updated the Character Creation Guide, including ability score generation methods (Elkan 5e standard array, point buy, and rolling for stats)
+- Added an explanation of how to use recommended ability score arrays
+- Finished the Character Creation journal entries
+- Added a comprehensive list of changes to cantrips in the rules compendium.
+- Spells by School of Magic is now fully linked to individual spell descriptions.
+- The 'Spells by Class' journal entry contains links to each description.
+- Cleaned up the spells page's design
+
+## Spells
+
+- Added 7 Elkan-exclusive spells.
+- Updated Fireball and Shield spells
+- Spells that require a visible target now say 'visible creature' or somesuch in the target field at the top of spell descriptions.
+- Silence no longer counts as a ritual spell.
+
+## Misc
+
+- A lot of minor formatting
+- Added source URLs to all Foundry features etc.
+- Re-sorted Ancestries and Backgrounds to be in one compendium folder, while their respective features share a different folder.
+    - Ancestries and Backgrounds are in Elkan 5e Ancestries/Backgrounds
+    - Ancestries and Backgrounds Feature went to Elkan 5e Ancestries/Backgrounds Features
+- Removed unfinished monsters and items from compendiums (until completed)
+- Updated README
 
 # v1.2.4
 
+## Background
+
 - Backgrounds in Foundry with their features
+
+## Misc
+
 - Added Misc
 
 # v1.2.3
 
-- Cleaned up the code
+## Classes
+
 - Changed Elkan XXX Class or Elkan XXX Subclass to just be called the class or subclass
-    - Ex. Elkan Fighter became Fighter
+    - Ex. Elkan Fighter became Fighter
+
+## Misc
+
+- Cleaned up the code
 
 # v1.2.2
 
+## Bug Fixes
+
+- Fixed bug with the new Foundry Database so it can actually be used with GitHub
+
+## Misc
+
 - Added discord information for the Authors
 - Removed the old database system that Foundry used to use before V11
-- Fixed bug with the new Foundry Database so it can actually be used with GitHub
 
 # v1.2.1
 
-### June 2023
+This release collects the updates from May and June 2023.
+
+## Compatibility
 
 - Updated to Foundry V11
-- Reorganized module.json alphabetically
-- Created Character Creation Rules
 
-### May 2023
+## Classes
 
-- Readded Elkan Spells Compendium
-- Changed the Name of the Module from Elkan Dev to Elkan 5e
 - Updated Classes
-    - Elkan Barbarian
-    - Elkan Paladin
-    - Elkan Fighter
+    - Elkan Barbarian
+    - Elkan Fighter
+    - Elkan Paladin
 - Updated Subclasses
-    - Elkan Champion
+    - Elkan Champion
+
+## Equipment
+
 - Added Small Shield
 - Added Large Shield
 - Fixed Mundane Equipment
+
+## Rules References
+
+- Created Character Creation Rules
 - Added Spells by School of Magic
 - Added Class Spell Lists
+
+## Spells
+
+- Re-added Elkan Spells Compendium
 - Added Custom Spells
-    - Discorporate
-    - Minor Magic Missile
-    - Negative Energy Ray
-    - Rend Vigor
-    - Town Portal
-    - Well of Corruption
-    - Wrath of the Reaper
-- Updated Spell
-   - Animate Dead
-   - Fireball
+    - Discorporate
+    - Minor Magic Missile
+    - Negative Energy Ray
+    - Rend Vigor
+    - Town Portal
+    - Well of Corruption
+    - Wrath of the Reaper
+- Updated Spells
+    - Animate Dead
+    - Fireball
+
+## Misc
+
+- Changed the Name of the Module from Elkan Dev to Elkan 5e
+- Reorganized module.json alphabetically
 
 # v1.1.16
 
+## Classes
+
 - Updated Classes
-    - Elkan Barbarian
-    - Elkan Fighter
-    - Elklan Paladin
-    - Elkan Ranger
+    - Elkan Barbarian
+    - Elkan Fighter
+    - Elkan Paladin
+    - Elkan Ranger
 - Updated Subclasses
-    - Elkan Champion
-    - Commander
+    - Elkan Champion
+    - Commander
+
+## Game Rules
+
 - Added/Updated Roll Tables
-    - Wild Surge Table lv. 1-9
+    - Wild Surge Table lv. 1-9
 
 # v1.1.15
+
+## Background
 
 - Added Label to Elkan's Background
 - Added Elkan Background Features Compendium
 - Added/Updated Backgrounds
-    - Arcanist
-    - Cosmopolitan
-    - Devout
+    - Arcanist
+    - Cosmopolitan
+    - Devout
+
+## Classes
+
 - Updated Classes
-    - Elkan Ranger
-    - Elkan Wizard
+    - Elkan Ranger
+    - Elkan Wizard
 - Added/Updated Subclasses
-    - Commander
-    - Elkan Champion
+    - Commander
+    - Elkan Champion
+
+## Rules References
+
 - Added Weapon Property Rules
-    - Magic Weapon Property
-    - Adamantine/Cold Iron/Silver Property
+    - Magic Weapon Property
+    - Adamantine/Cold Iron/Silver Property
 - Updated Rules
-    - Armor
-    - Class Notes
-    - Tools
-    - Weapons
+    - Armor
+    - Class Notes
+    - Tools
+    - Weapons
 
 # v1.1.14
 
-- Updated Classes
-    - Elkan Warlock
-      - Added Missing Invocations
+## Classes
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
+- Added Missing Invocations
+
+## Rules References
+
 - Updated Religion notes
 
 # v1.1.13
 
+## Compatibility
+
+- Changed the module so that the minimum compatibility with Foundry was v10
+
+## Rules References
+
 - Added links to features, Elkan 5e rules, and weapons
-- Also changed the module so that the minimum compatibility with Foundry was v10
 
 # v1.1.12
 
-- Added Commander as a Fighter Subclass
+## Classes
+
 - Updated Features
-    - Adrenaline Surge
-    - Aura of Courage
-    - Aura of Protection
-    - Divine Sense
-    - Divine Smite
-    - Extra Attack
-    - Invocation: Thirsting Blade
-    - Keen Sight and Hearing
-    - Mark for Death
-    - Mark for Death (Damage)
-    - Rage
-    - Uncanny Dodge
+    - Adrenaline Surge
+    - Aura of Courage
+    - Aura of Protection
+    - Divine Sense
+    - Divine Smite
+    - Extra Attack
+    - Invocation: Thirsting Blade
+    - Keen Sight and Hearing
+    - Mark for Death
+    - Mark for Death (Damage)
+    - Rage
+    - Uncanny Dodge
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Commander
+    - New subclass
+
+## Equipment
+
 - Fixed some Magical Items
 - Fixed Mundane Item
-    - Notable Error Warhammer was in Magical Item; it has been moved to Mundane Items
+    - Notable Error Warhammer was in Magical Item; it has been moved to Mundane Items
 
 # v1.1.11
 
+## Ancestries
+
 - Changed Race Features Compendium to Ancestry Features
+- Updated Ancestry Features
+
+## Background
+
 - Added Background Compendium
 - Added Arcanist Background
+
+## Classes
+
 - Updated Classes
-    - Elkan Barbarian
-    - Elkan Bard
-    - Elkan Sorcerer
+    - Elkan Barbarian
+    - Elkan Bard
+    - Elkan Sorcerer
 - Updated Subclass
-    - Elkan Beastmaster
-- Updated Ancestry Features
+    - Elkan Beastmaster
+
+## Game Rules
+
 - Updated Roll Table Wild Surge Cantrip
 
 # v1.1.10
 
+## Compatibility
+
 - Actually updated to Foundry V10
-- Removed Elkan 5e Scene because it wasn't being used
+
+## Classes
+
 - Updated Classes
-    - Elkan Warlock
-      - Updated Invocations
-    - Elkan Barbarian
-    - Elkan Rogue
-    - Elkan Bard
-    - Elkan Monk
-    - Elkan Paladin
-    - Elkan Fighter
-    - Elkan Sorcerer
-    - Elkan Artificer (Shell Doesn't work)
-    - Elkan Wizard
-    - Elkan Ranger
+    - Elkan Artificer (Shell Doesn't work)
+    - Elkan Barbarian
+    - Elkan Bard
+    - Elkan Fighter
+    - Elkan Monk
+    - Elkan Paladin
+    - Elkan Ranger
+    - Elkan Rogue
+    - Elkan Sorcerer
+    - Elkan Warlock
+        - Updated Invocations
+    - Elkan Wizard
+- Updated Beastmaster
+
+## Equipment
+
+- Separated Non-Magical and Magical Items into two compendiums
+    - Non-magical went into a compendium called Elkan Mundane Items
+    - Magical went into a compendium called Elkan Magical Items
+
+## Game Rules
+
+- Added Wild Surge Table Lv. 1 to Elkan 5e Roll Table
+
+## Rules References
+
 - Added and Updated Conditions Rules
 - Updated Weapon Property Rules
-    - Reach
-    - Mounted
+    - Reach
+    - Mounted
 - Updated Class Notes
 - Added New Rules
-    - Tools
-    - Weapons
-    - Armor
-    - Skills
-- Updated Beastmaster
-- Separated Non-Magical and Magical Items into two compendiums
-    - Non-magical went into a compendium called Elkan Mundane Items
-    - Magical went into a compendium called Elkan Magical Items
-- Added Wild Surge Table Lv. 1 to Elkan 5e Roll Table
+    - Tools
+    - Weapons
+    - Armor
+    - Skills
+
+## Misc
+
+- Removed Elkan 5e Scene because it wasn't being used
 - Cleaned Up Compendiums
 
 # v1.1.9
 
+## Compatibility
+
 - Updated Module to Foundry V10
 - Redid module.json with the new required information
+
+## Classes
+
 - Updated Classes
-    - Elkan [Bard](https://www.elkan5e.com/bard)
+    - Elkan [Bard](https://www.elkan5e.com/bard)
 - Updated Subclasses
-    - Elkan [Hunter](https://www.elkan5e.com/ranger)
-    - [College of Noise](https://www.elkan5e.com/bard)
-    - [Elkan Beastmaster](https://www.elkan5e.com/ranger)
+    - Elkan [Hunter](https://www.elkan5e.com/ranger)
+    - [College of Noise](https://www.elkan5e.com/bard)
+    - [Elkan Beastmaster](https://www.elkan5e.com/ranger)
 
 # v1.1.8
 
+## Classes
+
 - Updated Classes
-    - Elkan Warlock
-      - Updated and Added Invocations
+    - Elkan Warlock
+        - Updated and Added Invocations
 - Created Classes
-    - Elkan [Bard](https://www.elkan5e.com/bard)
+    - Elkan [Bard](https://www.elkan5e.com/bard)
 - Created Subclasses
-    - College of Noise (Bard Subclass)
-    - Elkan Beastmaster
+    - College of Noise (Bard Subclass)
+    - Elkan Beastmaster
 
 # v1.1.7
 
-- Added Elkan [Warlock](https://www.elkan5e.com/warlock)
+## Classes
+
+### [Warlock](https://www.elkan5e.com/warlock)
+
+- Added Elkan Warlock
 - Added some Invocations
 - Spell slots for Warlock need to be manually done
 
 # v1.1.6
 
-- Added Elkan [Fighter](https://www.elkan5e.com/fighter)
-- Gave Elkan Fighter Default Save
+## Bug Fixes
+
+- Fixed bugs in items
+
+## Classes
+
 - Updated Features (not Elkan Fighter Based)
-    - Barbarian Default Proficiency
-    - Monastic Tradition
-    - Bardic Inspiration
-    - Elkan Paladin
-- Item Update
-    - Fixed Bugs
+    - Barbarian Default Proficiency
+    - Monastic Tradition
+    - Bardic Inspiration
+    - Elkan Paladin
+
+### [Fighter](https://www.elkan5e.com/fighter)
+
+- Added Elkan Fighter
+- Gave Elkan Fighter Default Save
+
+## Rules References
+
 - Notes Update
-      - Added Elkan Fighter Notes
-      - Updated Elkan Ranger Notes
-      - Updated Elkan Paladin Notes
-      - Updated Elkan Rogue Notes
+    - Added Elkan Fighter Notes
+    - Updated Elkan Ranger Notes
+    - Updated Elkan Paladin Notes
+    - Updated Elkan Rogue Notes
 
 # v1.1.5
 
-- Updated Classes:
-    - Elkan Sorcerer (Updated Default Save)
-    - Elkan Wizard
+## Classes
+
+- Updated Classes
+    - Elkan Sorcerer (Updated Default Save)
+    - Elkan Wizard
 - Updated Features
-    - Rage
-    - Divine Smite
+    - Rage
+    - Divine Smite
 
 # v1.1.4
 
+## Classes
+
 - Updated Classes by giving them their default saves. This had separate instances for if it is their original class or if it is a multiclass
-    - Elkan Barbarian
-    - Elkan Monk
-    - Elkan Paladin
-    - Elkan Ranger
-    - Elkan Rogue
-    - Elkan Sorcerer
-    - Elkan Wizard
+    - Elkan Barbarian
+    - Elkan Monk
+    - Elkan Paladin
+    - Elkan Ranger
+    - Elkan Rogue
+    - Elkan Sorcerer
+    - Elkan Wizard
 
 # v1.1.3
 
-- Updated module.json info
+## Bug Fixes
+
+- Fixed small issues everywhere
+
+## Compatibility
+
 - Set the system to be dnd5e only
 - Set each compendium to be dnd5e only
 - Added midi-qol and dae as dependencies
-- Fixed small issues everywhere
+
+## Misc
+
+- Updated module.json info
 
 # v1.1.2
 
+## Ancestries
+
+- Updated Elkan Race Features
+
+## Classes
+
 - Updated Elkan Classes
 - Updated Elkan Class Features
-- Updated Elkan Race Features
 
 # v1.1.1
 
+## Ancestries
+
 - Added Compendium Elkan5e Race Features
+
+## Classes
+
 - Updated Elkan Classes
 - Updated Elkan Class Features Compendium
+- Updated Hunter
+
+## Equipment
+
+- Added Weapons
+    - Magic Versions of those Weapons
+    - Adamantine Versions of those Weapons (Both Magical and not)
+    - Silvered Versions of those Weapons (Both Magical and not)
+
+## Rules References
+
 - Updated Elkan Notes
 - Updated Elkan Rules
+
+## Spells
+
 - Removed Spells
-- Updated Hunter
-- Added Weapons
-    - Magic Versions of those Weapons
-    - Adamantine Versions of those Weapons (Both Magical and not)
-    - Silvered Versions of those Weapons (Both Magical and not)
 
 # v1.1.0
 
+## Compatibility
+
 - Updated Elkan 5e in Foundry for DND 1.6.0
-- Updated Unrelenting Focus
+
+## Classes
+
 - Added Elkan 5e subclass compendium
-- Changed the compendium Elkan 5e Conditions to Elkan 5e Rules so that it becomes the area for all the Elkan 5e rules
-- Changed the backend of the notes to specifically reference Elkan 5e
 - Updated Classes
-      - Elkan Barbarian
-      - Elkan Monk
-      - Elkan Paladin
-      - Elkan Rogue
-      - Elkan Sorcerer
-      - Elkan Wizard
+    - Elkan Barbarian
+    - Elkan Monk
+    - Elkan Paladin
+    - Elkan Rogue
+    - Elkan Sorcerer
+    - Elkan Wizard
 - Updated Elkan Hunter
-- Added and Updated Notes
-      -  Elkan Condition Notes
-      -  Elkan Weapon Notes
-      -  Notes for the classes
+- Updated Unrelenting Focus
+
+## Game Rules
+
 - Added more rules to conditions
 - Added Elkan's Weapon Property Information
 - Added the lore of Elkan 5e languages
 - New division for languages (Trade Languages, Rare Languages, Magical Languages)
+
+## Rules References
+
+- Changed the compendium Elkan 5e Conditions to Elkan 5e Rules so that it becomes the area for all the Elkan 5e rules
+- Changed the backend of the notes to specifically reference Elkan 5e
+- Added and Updated Notes
+    - Elkan Condition Notes
+    - Elkan Weapon Notes
+    - Notes for the classes
 - Even more links
 
 # v1.0.9
 
-- Created Elkan 5e version of Barbarian
-     - Exceptions:
-        - Armored Defense
-        - Added images to Barbarian Abilities
+## Classes
+
 - Updated Martial Arts
 - Updated Bardic Inspiration
-- Cleaned Up some work
+
+### [Barbarian](https://www.elkan5e.com/barbarian)
+
+- Created Elkan 5e version of Barbarian
+    - Exceptions
+        - Armored Defense
+    - Added images to Barbarian Abilities
+
+## Rules References
+
 - Added the notes that are on the [website](https://www.elkan5e.com/) for the classes that exist
-- Added a lot of links to other pages  (ex., if an ability mentions grappled, there will be a link to the grappled page)
+- Added a lot of links to other pages (ex., if an ability mentions grappled, there will be a link to the grappled page)
+
+## Misc
+
+- Cleaned Up some work
 
 # v1.0.8
 
+## Classes
+
 - Added a shell of all the classes to Elkan 5e classes
+
+## Spells
+
 - Updated spells
 
 # v1.0.7
+
+## Spells
 
 - Updated broken spells
 
 # v1.0.6
 
+## Spells
+
+- Added Spells
+
+## Misc
+
 - Cleaned up redundant information in the compendium
 - Cleaned up databases to follow the same name trend
 - Replaced an image
-- Added Spells
 
 # v1.0.5
 
-- Updated module description
+## Classes
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
 - Updated Elkan 5e version of Ranger
-    - Updated Hunter's Mark
+    - Updated Hunter's Mark
+
+### [Sorcerer](https://www.elkan5e.com/sorcerer)
+
 - Added Elkan 5e version of Sorcerer
+
+## Misc
+
+- Updated module description
 
 # v1.0.4
 
+## Classes
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
 - Added Elkan Hunter
+
+### [Rogue](https://www.elkan5e.com/rogue)
+
 - Added Elkan Rogue
+
+## Rules References
+
 - Added the Elkan Religion information
 
 # v1.0.3
 
-- Named the compendium after Elkan folders
-- Updated Conditions
+## Classes
+
+### [Ranger](https://www.elkan5e.com/ranger)
+
 - Updated Elkan Ranger
 
+## Game Rules
+
+- Updated Conditions
+
+## Misc
+
+- Named the compendium after Elkan folders
+
 # v1.0.2
+
+## Misc
 
 - Released
 
 # v1.0.1
+
+## Misc
 
 - A local file
