@@ -1,5 +1,11 @@
 # Changelog
 
+# v14.6.2
+
+## Equipment
+
+- Thrown melee weapons (daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions) use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack. Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
+
 # v14.6.1
 
 ## Bug Fixes
