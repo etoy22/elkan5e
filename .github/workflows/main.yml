@@ -156,7 +156,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Download release notes artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-notes
           path: .
@@ -172,7 +172,7 @@ jobs:
         run: cat release-notes.md
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: elkan5e-build
           path: .
@@ -251,7 +251,7 @@ jobs:
       VERIFIED: ${{ needs.version-check.outputs.verified }}
     steps:
       - name: Download release notes artifact
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-notes
           path: .
