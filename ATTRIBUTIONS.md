@@ -14,23 +14,23 @@ The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International
 
 <details>
 
-- /icons/conditions/confused.svg - Misdirection icon
-- /icons/conditions/cover-half.svg - Broken wall icon
-- /icons/conditions/cover-three-quarters.svg - Brick wall icon
-- /icons/conditions/cover-full.svg - House icon
-- /icons/conditions/dazed.svg - Knocked out stars icon
-- /icons/conditions/goaded.svg - Sword brandish icon
-- /icons/conditions/hasted.svg and /icons/conditions/slowed.svg - Backward time icon
-- /icons/conditions/invisible.svg - Invisible icon
-- /icons/conditions/grappled.svg - Hand icon
-- /icons/conditions/incapacitated.svg - Back pain icon
-- /icons/conditions/obscured-lightly.svg - Fog icon
-- /icons/conditions/silenced.svg - Silenced icon
-- /icons/conditions/unconscious.svg - Night sleep icon
-- /icons/conditions/squeezing.svg - Spiked wall icon
-- /icons/hazards/dehydration.svg - Waterskin icon
-- /icons/hazards/suffocation.svg - Lungs icon
-- /icons/statuses/sleeping.svg - Night sleep icon
+- [/icons/conditions/confused.svg](icons/conditions/confused.svg) - Misdirection icon
+- [/icons/conditions/cover-half.svg](icons/conditions/cover-half.svg) - Broken wall icon
+- [/icons/conditions/cover-three-quarters.svg](icons/conditions/cover-three-quarters.svg) - Brick wall icon
+- [/icons/conditions/cover-full.svg](icons/conditions/cover-full.svg) - House icon
+- [/icons/conditions/dazed.svg](icons/conditions/dazed.svg) - Knocked out stars icon
+- [/icons/conditions/goaded.svg](icons/conditions/goaded.svg) - Sword brandish icon
+- [/icons/conditions/hasted.svg](icons/conditions/hasted.svg) and [/icons/conditions/slowed.svg](icons/conditions/slowed.svg) - Backward time icon
+- [/icons/conditions/invisible.svg](icons/conditions/invisible.svg) - Invisible icon
+- [/icons/conditions/grappled.svg](icons/conditions/grappled.svg) - Hand icon
+- [/icons/conditions/incapacitated.svg](icons/conditions/incapacitated.svg) - Back pain icon
+- [/icons/conditions/obscured-lightly.svg](icons/conditions/obscured-lightly.svg) - Fog icon
+- [/icons/conditions/silenced.svg](icons/conditions/silenced.svg) - Silenced icon
+- [/icons/conditions/unconscious.svg](icons/conditions/unconscious.svg) - Night sleep icon
+- [/icons/conditions/squeezing.svg](icons/conditions/squeezing.svg) - Spiked wall icon
+- [/icons/hazards/dehydration.svg](icons/hazards/dehydration.svg) - Waterskin icon
+- [/icons/hazards/suffocation.svg](icons/hazards/suffocation.svg) - Lungs icon
+- [/icons/statuses/sleeping.svg](icons/statuses/sleeping.svg) - Night sleep icon
 
 </details>
 
@@ -38,26 +38,26 @@ The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International
 
 <details>
 
-- /icons/conditions/diseased.svg - Biohazard icon
-- /icons/conditions/drained.svg - Droplets icon
-- /icons/conditions/frightened.svg - Terror icon
-- /icons/conditions/obscured-heavily.svg - Hidden icon
-- /icons/conditions/paralyzed.svg - Internal injury icon
-- /icons/conditions/petrified.svg - Stone block icon
-- /icons/conditions/poisoned.svg - Skull crossed bones icon
-- /icons/conditions/restrained.svg - Spider web icon
-- /icons/conditions/siphoned.svg - Dripping Star icon
-- /icons/conditions/stunned.svg - Unstable orb icon
-- /icons/conditions/surprised.svg - Surprised icon
-- /icons/conditions/weakened.svg - Shattered sword icon
-- /icons/conditions/cursed.svg - Voodoo doll icon
-- /icons/conditions/transformed.svg - Flat paw print icon
-- /icons/statuses/burrowing.svg - Spade icon
-- /icons/statuses/flying.svg - Feathered wing icon
-- /icons/statuses/hovering.svg - Wingfoot icon
-- /icons/statuses/ethereal.svg - Ghost Ally icon
-- /icons/hazards/falling.svg - Falling Boulder icon
-- /icons/properties/cold-iron.svg - Metal bar icon (<https://game-icons.net/1x1/lorc/metal-bar.html>)
+- [/icons/conditions/diseased.svg](icons/conditions/diseased.svg) - Biohazard icon
+- [/icons/conditions/drained.svg](icons/conditions/drained.svg) - Droplets icon
+- [/icons/conditions/frightened.svg](icons/conditions/frightened.svg) - Terror icon
+- [/icons/conditions/obscured-heavily.svg](icons/conditions/obscured-heavily.svg) - Hidden icon
+- [/icons/conditions/paralyzed.svg](icons/conditions/paralyzed.svg) - Internal injury icon
+- [/icons/conditions/petrified.svg](icons/conditions/petrified.svg) - Stone block icon
+- [/icons/conditions/poisoned.svg](icons/conditions/poisoned.svg) - Skull crossed bones icon
+- [/icons/conditions/restrained.svg](icons/conditions/restrained.svg) - Spider web icon
+- [/icons/conditions/siphoned.svg](icons/conditions/siphoned.svg) - Dripping Star icon
+- [/icons/conditions/stunned.svg](icons/conditions/stunned.svg) - Unstable orb icon
+- [/icons/conditions/surprised.svg](icons/conditions/surprised.svg) - Surprised icon
+- [/icons/conditions/weakened.svg](icons/conditions/weakened.svg) - Shattered sword icon
+- [/icons/conditions/cursed.svg](icons/conditions/cursed.svg) - Voodoo doll icon
+- [/icons/conditions/transformed.svg](icons/conditions/transformed.svg) - Flat paw print icon
+- [/icons/statuses/burrowing.svg](icons/statuses/burrowing.svg) - Spade icon
+- [/icons/statuses/flying.svg](icons/statuses/flying.svg) - Feathered wing icon
+- [/icons/statuses/hovering.svg](icons/statuses/hovering.svg) - Wingfoot icon
+- [/icons/statuses/ethereal.svg](icons/statuses/ethereal.svg) - Ghost Ally icon
+- [/icons/hazards/falling.svg](icons/hazards/falling.svg) - Falling Boulder icon
+- [/icons/properties/cold-iron.svg](icons/properties/cold-iron.svg) - Metal bar icon (<https://game-icons.net/1x1/lorc/metal-bar.html>)
 
 </details>
 
@@ -67,8 +67,8 @@ This work includes icons from mikiko.art under the Creative Commons Attribution-
 
 <details>
 
-- /icons/statuses/marked.svg - Target icon
-- /icons/statuses/bleeding.svg - Blood droplet icon
+- [/icons/statuses/marked.svg](icons/statuses/marked.svg) - Target icon
+- [/icons/statuses/bleeding.svg](icons/statuses/bleeding.svg) - Blood droplet icon
 
 </details>
 
@@ -76,9 +76,9 @@ This work includes icons from mikiko.art under the Creative Commons Attribution-
 
 <details>
 
-- /icons/conditions/blinded.svg - Sight disabled icon
-- /icons/conditions/charmed.svg - Hearts icon
-- /icons/conditions/deafened.svg - Hearing disabled icon
+- [/icons/conditions/blinded.svg](icons/conditions/blinded.svg) - Sight disabled icon
+- [/icons/conditions/charmed.svg](icons/conditions/charmed.svg) - Hearts icon
+- [/icons/conditions/deafened.svg](icons/conditions/deafened.svg) - Hearing disabled icon
 
 </details>
 
@@ -86,9 +86,9 @@ This work includes icons from mikiko.art under the Creative Commons Attribution-
 
 <details>
 
-- /icons/conditions/dead.svg - Death skull icon
-- /icons/conditions/prone.svg - Falling icon
-- /icons/hazards/burning.svg - Flamer icon
+- [/icons/conditions/dead.svg](icons/conditions/dead.svg) - Death skull icon
+- [/icons/conditions/prone.svg](icons/conditions/prone.svg) - Falling icon
+- [/icons/hazards/burning.svg](icons/hazards/burning.svg) - Flamer icon
 
 </details>
 
@@ -96,7 +96,7 @@ This work includes icons from mikiko.art under the Creative Commons Attribution-
 
 <details>
 
-- /icons/hazards/malnutrition.svg - Bowl of Rice icon
+- [/icons/hazards/malnutrition.svg](icons/hazards/malnutrition.svg) - Bowl of Rice icon
 
 </details>
 
@@ -112,6 +112,6 @@ This work includes icons from mikiko.art under the Creative Commons Attribution-
 
 These works are used with the artists' permission. They are not covered by the MIT License or the Creative Commons licenses above, and you may not reuse them without the artist's permission.
 
-Weapon icons by Ulisses Klysman: <https://www.instagram.com/klysman37/>
+Weapon icons by Ulisses Klysman: <https://www.instagram.com/klysman37/> ([/icons/weapons/lance1.png](icons/weapons/lance1.png), [/icons/weapons/lance1crop.png](icons/weapons/lance1crop.png), [/icons/weapons/lance2.png](icons/weapons/lance2.png), [/icons/weapons/lance2crop.png](icons/weapons/lance2crop.png), [/icons/weapons/rapier1.png](icons/weapons/rapier1.png), [/icons/weapons/rapier1crop.png](icons/weapons/rapier1crop.png), [/icons/weapons/rapier2.png](icons/weapons/rapier2.png), [/icons/weapons/rapier2crop.png](icons/weapons/rapier2crop.png))
 
-Title Card Art by Sleight: <https://www.artstation.com/sleightxyz>
+Title Card Art by Sleight: <https://www.artstation.com/sleightxyz> ([/images/cover-page.webp](images/cover-page.webp))
