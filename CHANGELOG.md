@@ -1,5 +1,12 @@
 # Changelog
 
+# v14.6.2
+
+## Bug Fixes
+
+- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest. This affects Mage Armor, Greater Mage Armor, Monk Unarmored Defense, and Draconic Toughness, plus the Enlightened Initiate's Unarmored Defense.
+- Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
+
 # v14.6.1
 
 ## Bug Fixes
