@@ -1,5 +1,19 @@
 # Changelog
 
+# v14.6.2
+
+## Bug Fixes
+
+- Effects now do what their item text says:
+    - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
+    - Robe of Stars gives its +1 bonus to saving throws.
+    - Ioun Stone of Fortitude raises Constitution instead of Strength.
+    - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30, so the cap can't be applied first.
+
+## Spells
+
+- Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
+
 # v14.6.1
 
 ## Bug Fixes
