@@ -16,10 +16,10 @@ including:
 - artwork in `images/` and any other original artwork created for Elkan 5e.
 
 Content does **not** include material owned by others. That material stays
-under its own licence, as listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). This
+under its own license, as listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md). This
 includes the SRD 5.1 and SRD 5.2 (CC BY 4.0), the third-party icons, and
 commissioned art used with permission. Nothing here restricts what those
-licences allow.
+licenses allow.
 
 ## What you may do
 
@@ -28,7 +28,7 @@ You may:
 - install and use the Content in Foundry VTT for personal, table, or
   community play;
 - share and redistribute the Content **unmodified and in full**, provided you
-  include this licence and credit "Elkan 5e (https://elkan5e.com)".
+  include this license and credit "Elkan 5e (<https://elkan5e.com>)".
 
 ## What you may not do
 
@@ -50,4 +50,4 @@ The Content is provided "as is", without warranty of any kind.
 
 ## Contact
 
-Permission requests: https://elkan5e.com or the Elkan 5e Discord.
+Permission requests: <https://elkan5e.com> or the Elkan 5e Discord.
