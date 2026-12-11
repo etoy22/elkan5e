@@ -1,5 +1,11 @@
 # Changelog
 
+# v14.6.2
+
+## Misc
+
+- In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+
 # v14.6.1
 
 ## Bug Fixes
