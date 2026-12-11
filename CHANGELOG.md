@@ -1,5 +1,11 @@
 # Changelog
 
+# v14.6.2
+
+## Bug Fixes
+
+- A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+
 # v14.6.1
 
 ## Bug Fixes
