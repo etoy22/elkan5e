@@ -134,9 +134,9 @@ import {
 	onPreUpdateActorDeathSaves,
 } from "./module/rules/death-saves.mjs";
 import {
-	onRenderShortRestDialog,
-	onShortRestCompleted,
-} from "./module/rules/short-rest-activations.mjs";
+	onRenderRestDialog,
+	onRestActivationsCompleted,
+} from "./module/rules/rest-activations.mjs";
 import { startDialog } from "./module/settings/dialog.mjs";
 import { gameSettingRegister, gameSettingsMigrate } from "./module/settings/game-settings.mjs";
 import {
@@ -238,14 +238,16 @@ function registerHooks() {
 			// Registers custom DAE effect fields for push resistance.
 			Hooks.on("dae.modifySpecials", registerDaeSpecials);
 
-			// Lets players opt in to using short-rest-triggered features from the Short Rest dialog.
-			Hooks.on("renderShortRestDialog", (app, html) => {
-				try {
-					onRenderShortRestDialog(app, html);
-				} catch (error) {
-					console.error("Elkan 5e | Error in renderShortRestDialog hook:", error);
-				}
-			});
+			// Lets players opt in to using rest-triggered features from the Short Rest and Long Rest dialogs.
+			for (const hook of ["renderShortRestDialog", "renderLongRestDialog"]) {
+				Hooks.on(hook, (app, html) => {
+					try {
+						onRenderRestDialog(app, html);
+					} catch (error) {
+						console.error(`Elkan 5e | Error in ${hook} hook:`, error);
+					}
+				});
+			}
 		} catch (error) {
 			console.error("Elkan 5e  |  Initialization Error:", error);
 		}
@@ -817,9 +819,9 @@ function registerHooks() {
 		}
 
 		try {
-			await onShortRestCompleted(actor, result, config);
+			await onRestActivationsCompleted(actor, result, config);
 		} catch (error) {
-			console.error("Elkan 5e | Error in restCompleted short rest activation hook:", error);
+			console.error("Elkan 5e | Error in restCompleted rest activation hook:", error);
 		}
 
 		try {

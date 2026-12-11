@@ -2,6 +2,9 @@
 
 # v14.6.2
 
+## Game Rules
+
+- The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog's Use on Short Rest section. It lists your features that are used at the end of a long rest. Check one to use it when the rest finishes.
 
 # v14.6.1
 
