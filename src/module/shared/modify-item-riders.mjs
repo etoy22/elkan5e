@@ -1,8 +1,8 @@
 /**
- * dnd5e 6.0's Modify Item advancement copies a feature's enchantment onto the items it modifies,
- * but doesn't apply the enchantment's activity riders yet (dnd5e issue #6357). Features such as
- * Cleansing Touch, Repelling Blast and Twin Currents rely on those riders to grant an activity to
- * the item they modify, so this module copies the rider activities across itself.
+ * dnd5e's Modify Item advancement copies a feature's enchantment onto the items it modifies. Since
+ * 6.1 it applies riders stored on the effect itself, but not riders stored on the Enchant
+ * activity's profile, which is where Cleansing Touch, Repelling Blast and Twin Currents keep the
+ * activity they grant, so this module copies those rider activities across itself.
  */
 
 const FLAG = "riderActivities";
@@ -46,6 +46,8 @@ export async function applyModifyItemRiders(effect) {
 	if (!riders) return;
 	const item = effect.parent;
 	if (!item.isOwner) return;
+	// dnd5e 6.1+ applies riders stored on the effect itself and marks them with dependentOn.
+	if (item.system.activities.some((a) => a.flags?.dnd5e?.dependentOn === effect.id)) return;
 
 	const updates = {};
 	const added = [];
