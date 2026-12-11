@@ -1,5 +1,15 @@
 # Changelog
 
+# v14.6.2
+
+## Compatibility
+
+- Midi-QOL 14.6.3 or later is now the minimum recommended version. It handles the area turn-end and area exit cases Elkan used to fix itself, so those fixes were removed.
+
+## Spells
+
+- Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
+
 # v14.6.1
 
 ## Bug Fixes
