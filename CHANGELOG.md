@@ -1,5 +1,12 @@
 # Changelog
 
+# v14.6.2
+
+## Compatibility
+
+- Bloodrager's origin spells are filled in correctly on dnd5e 6.x.
+- Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
+
 # v14.6.1
 
 ## Bug Fixes
