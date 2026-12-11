@@ -1,5 +1,12 @@
 # Changelog
 
+# v14.6.2
+
+## Classes
+
+- Ranger
+    - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
+
 # v14.6.1
 
 ## Bug Fixes
