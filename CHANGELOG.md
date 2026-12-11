@@ -1,5 +1,16 @@
 # Changelog
 
+# v14.6.2
+
+## Bug Fixes
+
+- Limited uses and recharges are now spent when used. Before, these could be used again and again:
+    - Creatures: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
+    - Equipment: Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web.
+    - Feats: Volley.
+- Potion of Mind Reading is used up when you drink it.
+- Empty Body and Ammunition of Slaying no longer show an empty uses counter.
+
 # v14.6.1
 
 ## Bug Fixes
