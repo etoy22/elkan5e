@@ -17,20 +17,20 @@ Search for **Elkan 5e** in Foundry's **Install Module** window.
 
 You can also install it by hand:
 
-- **Manifest URL**: paste this into the *Manifest URL* field at the bottom of the **Install Module** window:
+- **Manifest URL**: paste this into the _Manifest URL_ field at the bottom of the **Install Module** window:
 
-  ```text
-  https://github.com/etoy22/elkan5e/releases/latest/download/module.json
-  ```
+    ```text
+    https://github.com/etoy22/elkan5e/releases/latest/download/module.json
+    ```
 
 - **Direct download**: download [module.zip](https://github.com/etoy22/elkan5e/releases/latest/download/module.zip) and extract it into your Foundry `Data/modules` folder.
 
 ## Requirements
 
-| | Version |
-| --- | --- |
-| Foundry VTT | v14 |
-| dnd5e system | 6.x |
+|              | Version |
+| ------------ | ------- |
+| Foundry VTT  | v14     |
+| dnd5e system | 6.x     |
 
 ### Recommended Modules
 
