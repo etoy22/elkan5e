@@ -1,5 +1,19 @@
 # Changelog
 
+# v14.6.2
+
+## Equipment
+
+- Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
+- Boots of Speed spend their 1/Long Rest use when activated. Removed the outdated Foundry note about tracking seconds with its uses.
+- Staff of Thunder and Lightning: each property can now be used once per dawn on its own, instead of sharing one use. Thunderclap now shows its DC 17 Constitution save.
+- Nine Lives Stealer shows its full description instead of only the embedded reference, and Life Stealing no longer costs an action since it triggers on a critical hit.
+- Manacles: binding is DC 10 Sleight of Hand, unlocking without the key is DC 15 Sleight of Hand, and escaping is DC 30 Athletics or Acrobatics, matching the description. The activities are renamed Unlock Manacles and Escape Manacles.
+
+## Spells
+
+- Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
+
 # v14.6.1
 
 ## Bug Fixes
