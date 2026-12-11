@@ -39,4 +39,11 @@ export function armor() {
 	if (dragon) {
 		CONFIG.DND5E.armorClasses.draconic.formula = "13 + @abilities.cha.mod";
 	}
+
+	// Greater Mage Armor: like Mage Armor but 14 + Dexterity, only without armor.
+	CONFIG.DND5E.armorClasses["elkanGreaterMageArmor"] = {
+		label: "Greater Mage Armor",
+		formula: "14 + @abilities.dex.mod",
+		armored: false,
+	};
 }
