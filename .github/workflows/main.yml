@@ -29,7 +29,7 @@ jobs:
       verified: ${{ steps.get_version.outputs.verified }}
       maximum: ${{ steps.get_version.outputs.maximum }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - id: get_version
         name: Run get-version-info script
@@ -69,7 +69,7 @@ jobs:
     needs: version-check
     if: needs.version-check.outputs.should_continue == 'true' && (needs.version-check.outputs.test == 'true' || github.ref == 'refs/heads/main')
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Extract release notes from CHANGELOG.md
         env:
@@ -90,7 +90,7 @@ jobs:
     needs: version-check
     if: needs.version-check.outputs.should_continue == 'true' && (needs.version-check.outputs.test == 'true' || github.ref == 'refs/heads/main')
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Use Node.js ${{ env.NODE_VERSION }}
         uses: actions/setup-node@v7
@@ -153,7 +153,7 @@ jobs:
     env:
       DRY_RUN: ${{ needs.version-check.outputs.test }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Download release notes artifact
         uses: actions/download-artifact@v7
@@ -213,7 +213,7 @@ jobs:
     needs: [version-check, create-github-release]
     if: needs.version-check.outputs.should_continue == 'true' && needs.create-github-release.result == 'success' && needs.version-check.outputs.test != 'true' && needs.version-check.outputs.prerelease != 'true'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
