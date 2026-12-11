@@ -912,7 +912,7 @@
 							},
 							"flat": false,
 							"type": {
-								"value": "melee",
+								"value": "",
 								"classification": "weapon"
 							}
 						},
@@ -1093,8 +1093,14 @@
 					"license": ""
 				},
 				"uses": {
-					"max": "",
-					"recovery": [],
+					"max": "1",
+					"recovery": [
+						{
+							"period": "recharge",
+							"formula": "5",
+							"type": "recoverAll"
+						}
+					],
 					"spent": 0
 				},
 				"type": {
@@ -1122,7 +1128,17 @@
 								"allowed": false
 							},
 							"spellSlot": true,
-							"targets": []
+							"targets": [
+								{
+									"type": "itemUses",
+									"target": "",
+									"value": "1",
+									"scaling": {
+										"mode": "",
+										"formula": ""
+									}
+								}
+							]
 						},
 						"description": {
 							"chatFlavor": ""
