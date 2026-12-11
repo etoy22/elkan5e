@@ -1,8 +1,8 @@
 /**
- * Applies formating rule behavior.
+ * Applies formatting rule behavior.
  *
  */
-export function formating() {
+export function formatting() {
 	ruleType();
 	activation();
 	mats();
