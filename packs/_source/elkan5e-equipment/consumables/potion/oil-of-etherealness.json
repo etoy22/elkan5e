@@ -6,7 +6,7 @@
 	"img": "icons/consumables/potions/bottle-conical-corked-labeled-shell-cyan.webp",
 	"system": {
 		"description": {
-			"value": "<p><em>Beads of this cloudy, gray oil form on the outside of its container and quickly evaporate.</em></p><p><strong>10 Minutes</strong> - 1 Creature (Touch) - 8 Hour - Consumed on Use</p><p><span><strong>Utility</strong></span></p><p>Target must be Medium or Smaller.</p><ul><li><p>Target gain the effects of <em><em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.N5jLiiotmkXpx78j]{Etherealness}</em>.</em></p></li></ul>",
+			"value": "<p><em>Beads of this cloudy, gray oil form on the outside of its container and quickly evaporate.</em></p><p><strong>10 Minutes</strong> - 1 Creature (Touch) - 8 Hours - Consumed on Use</p><p><span><strong>Utility</strong></span></p><p>Target must be Medium or Smaller.</p><ul><li><p>Target gains the effects of <em><em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.N5jLiiotmkXpx78j]{Etherealness}</em>.</em></p></li></ul>",
 			"chat": ""
 		},
 		"identifier": "oil-of-etherealness",
@@ -60,15 +60,26 @@
 				"type": "cast",
 				"_id": "hUcEQz7u920a7ISA",
 				"activation": {
-					"type": "action",
-					"override": false
+					"type": "minute",
+					"override": false,
+					"value": 10
 				},
 				"consumption": {
 					"scaling": {
 						"allowed": false
 					},
 					"spellSlot": true,
-					"targets": []
+					"targets": [
+						{
+							"type": "itemUses",
+							"target": "",
+							"value": "1",
+							"scaling": {
+								"mode": "",
+								"formula": ""
+							}
+						}
+					]
 				},
 				"description": {
 					"chatFlavor": ""
