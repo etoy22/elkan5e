@@ -1,5 +1,11 @@
 # Changelog
 
+# v14.6.2
+
+## Game Rules
+
+- Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
+
 # v14.6.1
 
 ## Bug Fixes
