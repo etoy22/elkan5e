@@ -66,7 +66,6 @@
     - Champion's Improved Critical adds an extra damage die to melee critical hits again.
     - Empowered Evocation's Intelligence damage bonus is passive again, instead of an effect you had to apply to yourself.
 - Three wild surge results now apply their effect instead of linking to an effect that didn't exist: Charmed for 1 minute (level 3 table), Goaded for 1 round (level 5 table), and Confused for 1 minute (level 8 table).
-- Fixed Brawler's advancement so its damage upgrade applies to the standard unarmed strike, and renamed its attack activity to Improvised Attack.
 - The feat choice hints for Barbarian, Fighter, and Paladin now say you can pick your own class's feats instead of monk feats. Sorcerer now says sorcerer feats instead of wizard feats.
 - The Swarmhost's feature table was titled "The Slayer".
 - Arcane Sword's name no longer has a double space.
