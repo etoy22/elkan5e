@@ -2,6 +2,14 @@
 
 # v14.6.2
 
+## Features
+
+- The Compendium Browser now opens with only the Elkan 5e source selected, so you see Elkan content first. Untick Elkan 5e in the Source filter to see everything. You can turn this off in the module settings.
+
+## Bug Fixes
+
+- 527 Elkan items had no source book set, so they were missing from the Elkan 5e source filter. These include 14 spells (such as Ice Knife, Chromatic Orb and Mind Spike), most adventuring gear, potions and magic items, and some class features, classes and feats.
+
 
 # v14.6.1
 

@@ -125,6 +125,7 @@ import {
 } from "./module/rules/midi-fallback.mjs";
 import { refs } from "./module/rules/references.mjs";
 import { scroll } from "./module/rules/scroll.mjs";
+import { compendiumBrowser } from "./module/rules/compendium-browser.mjs";
 import { skills } from "./module/rules/skills.mjs";
 import { tools, updateToolTypes } from "./module/rules/tools.mjs";
 import { weapons } from "./module/rules/weapon.mjs";
@@ -203,6 +204,7 @@ function registerHooks() {
 			language();
 			formatting();
 			scroll();
+			compendiumBrowser();
 			skills();
 			refs();
 			speed();
