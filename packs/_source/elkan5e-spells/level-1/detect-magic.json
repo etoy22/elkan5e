@@ -23,9 +23,6 @@
 					"transfer": false,
 					"selfTarget": false,
 					"selfTargetAlways": false
-				},
-				"elkan5e": {
-					"endsOnRegionExit": true
 				}
 			},
 			"tint": "#ffffff",
@@ -215,8 +212,8 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectMagicAura"
+							"action": "applyEffect",
+							"targetId": "bhgxa3G06NV8jWNt"
 						}
 					]
 				}
@@ -291,88 +288,10 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectMagicAura"
+							"action": "applyEffect",
+							"targetId": "bhgxa3G06NV8jWNt"
 						}
 					]
-				}
-			},
-			"dmDetectMagic001": {
-				"type": "utility",
-				"activation": {
-					"type": "",
-					"value": null,
-					"override": true,
-					"condition": ""
-				},
-				"consumption": {
-					"targets": [],
-					"scaling": {
-						"allowed": false,
-						"max": ""
-					},
-					"spellSlot": false
-				},
-				"description": {
-					"chatFlavor": ""
-				},
-				"duration": {
-					"units": "inst",
-					"concentration": false,
-					"override": true
-				},
-				"effects": [
-					{
-						"_id": "bhgxa3G06NV8jWNt"
-					}
-				],
-				"range": {
-					"override": false
-				},
-				"target": {
-					"prompt": true,
-					"template": {
-						"contiguous": false,
-						"type": "",
-						"units": "ft",
-						"stationary": false
-					},
-					"affects": {
-						"type": "self"
-					},
-					"override": true
-				},
-				"uses": {
-					"spent": 0,
-					"recovery": [],
-					"max": ""
-				},
-				"_id": "dmDetectMagic001",
-				"name": "Detect Magic (Emanation)",
-				"img": "",
-				"appliedEffects": [
-					"bhgxa3G06NV8jWNt"
-				],
-				"visibility": {
-					"level": {
-						"min": null,
-						"max": null
-					}
-				},
-				"midiProperties": {
-					"identifier": "detectMagicAura",
-					"automationOnly": true,
-					"confirmTargets": "never"
-				},
-				"regionBehavior": {
-					"enabled": false,
-					"dispositionFilter": -1,
-					"excludeSource": true,
-					"oncePerTurn": true,
-					"wallRestriction": "none",
-					"regionVisibility": 2,
-					"attachToken": "default",
-					"rules": []
 				}
 			}
 		},

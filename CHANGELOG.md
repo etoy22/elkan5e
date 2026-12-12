@@ -2,6 +2,58 @@
 
 # v14.6.2
 
+## Bug Fixes
+
+- Effects now do what their item text says:
+    - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
+    - Robe of Stars gives its +1 bonus to saving throws.
+    - Ioun Stone of Fortitude raises Constitution instead of Strength.
+    - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30, so the cap can't be applied first.
+- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest. This affects Mage Armor, Greater Mage Armor, Monk Unarmored Defense, and Draconic Toughness, plus the Enlightened Initiate's Unarmored Defense.
+- Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
+- Limited uses and recharges are now spent when used. Before, these could be used again and again:
+    - Creatures: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
+    - Equipment: Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web.
+    - Feats: Volley.
+- Potion of Mind Reading is used up when you drink it.
+- Empty Body and Ammunition of Slaying no longer show an empty uses counter.
+- A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+
+## Classes
+
+- Monk
+    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier. Its automation also works while you hold a shield again, as the feature says.
+- Ranger
+    - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
+
+## Compatibility
+
+- Bloodrager's origin spells are filled in correctly on dnd5e 6.x.
+- Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
+- Midi-QOL 14.6.3 or later is now the minimum recommended version. It handles the area turn-end and area exit cases Elkan used to fix itself, so those fixes were removed.
+
+## Equipment
+
+- Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
+- Boots of Speed spend their 1/Long Rest use when activated. Removed the outdated Foundry note about tracking seconds with its uses.
+- Staff of Thunder and Lightning: each property can now be used once per dawn on its own, instead of sharing one use. Thunderclap now shows its DC 17 Constitution save.
+- Nine Lives Stealer shows its full description instead of only the embedded reference, and Life Stealing no longer costs an action since it triggers on a critical hit.
+- Manacles: binding is DC 10 Sleight of Hand, unlocking without the key is DC 15 Sleight of Hand, and escaping is DC 30 Athletics or Acrobatics, matching the description. The activities are renamed Unlock Manacles and Escape Manacles.
+- Thrown melee weapons (daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions) use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack. Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
+
+## Game Rules
+
+- Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
+
+## Misc
+
+- In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+
+## Spells
+
+- Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
+- Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
+- Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
 
 # v14.6.1
 
