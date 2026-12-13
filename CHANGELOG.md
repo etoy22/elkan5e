@@ -4,7 +4,6 @@
 
 ## Bug Fixes
 
-- Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you.
 - Effects now do what their item text says:
     - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
     - Robe of Stars gives its +1 bonus to saving throws.
@@ -49,6 +48,7 @@
 ## Misc
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+- Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you. Emanation sizes are now written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft."). Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
 
 ## Spells
 
