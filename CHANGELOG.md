@@ -4,6 +4,7 @@
 
 ## Bug Fixes
 
+- Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you.
 - Effects now do what their item text says:
     - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
     - Robe of Stars gives its +1 bonus to saving throws.
