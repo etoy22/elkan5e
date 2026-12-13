@@ -1,12 +1,13 @@
 /**
  * Updates armor and shield configuration for the armor setting, registers armored Barbarian's
- * Defense, sets the Monk's Unarmored Defense to 10 + the higher of Strength or Dexterity + Wisdom
- * (shields allowed), and optionally updates Draconic Toughness to 13 + Charisma.
+ * Defense, and optionally updates Draconic Toughness to 13 + Charisma and the Monk's Unarmored
+ * Defense to 10 + the higher of Strength or Dexterity + Wisdom.
  *
  */
 export function armor() {
 	const armor = game.settings.get("elkan5e", "armor");
 	const dragon = game.settings.get("elkan5e", "draconic-toughness");
+	const monk = game.settings.get("elkan5e", "monk-unarmored-defense");
 	console.log("Elkan 5e  |  Initializing Armor");
 
 	// Ensure CONFIG.DND5E.armorIds exists
@@ -37,15 +38,13 @@ export function armor() {
 		armored: true,
 	};
 
-	// Elkan monks add the higher of Strength or Dexterity and can still use a shield.
-	CONFIG.DND5E.armorClasses.unarmoredMonk = {
-		...CONFIG.DND5E.armorClasses.unarmoredMonk,
-		formula: "10 + max(@abilities.str.mod, @abilities.dex.mod) + @abilities.wis.mod",
-		armored: false,
-	};
-	delete CONFIG.DND5E.armorClasses.unarmoredMonk.shielded;
-
 	if (dragon) {
 		CONFIG.DND5E.armorClasses.draconic.formula = "13 + @abilities.cha.mod";
+	}
+
+	if (monk && CONFIG.DND5E.armorClasses.unarmoredMonk) {
+		// Elkan monks add the higher of Strength or Dexterity.
+		CONFIG.DND5E.armorClasses.unarmoredMonk.formula =
+			"10 + max(@abilities.str.mod, @abilities.dex.mod) + @abilities.wis.mod";
 	}
 }

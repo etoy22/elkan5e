@@ -120,6 +120,17 @@ export async function registerGameSettings() {
 		restricted: true,
 	});
 
+	game.settings.register(MODULE_ID, "monk-unarmored-defense", {
+		name: "elkan5e.monk-unarmored-defense.name",
+		hint: "elkan5e.monk-unarmored-defense.hint",
+		scope: "world",
+		config: true,
+		requiresReload: true,
+		default: true,
+		type: Boolean,
+		restricted: true,
+	});
+
 	game.settings.register(MODULE_ID, "scrollRules", {
 		name: "elkan5e.scrolls.name",
 		hint: "elkan5e.scrolls.hint",
@@ -253,6 +264,7 @@ const SETTING_GROUPS = [
 			"conditionsSettings",
 			"skillCriticalAdjustment",
 			"draconic-toughness",
+			"monk-unarmored-defense",
 			"scrollRules",
 		],
 	],

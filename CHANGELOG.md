@@ -22,7 +22,7 @@
 ## Classes
 
 - Monk
-    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier. Its automation also works while you hold a shield again, as the feature says.
+    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier. A new Monk Unarmored Defense setting, on by default, controls this. Turn it off to use the standard 10 + your Dexterity modifier + your Wisdom modifier.
 - Ranger
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
 
