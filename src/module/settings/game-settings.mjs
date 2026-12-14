@@ -137,16 +137,17 @@ export async function registerGameSettings() {
 		restricted: true,
 	});
 
-	game.settings.register(MODULE_ID, "encounterBuilding", {
-		name: "elkan5e.encounterBuilding.name",
-		hint: "elkan5e.encounterBuilding.hint",
-		scope: "world",
-		config: true,
-		requiresReload: true,
-		default: false,
-		type: Boolean,
-		restricted: true,
-	});
+	// Creature Level automation is disabled for now; see encounters() in rules/encounters.mjs.
+	// game.settings.register(MODULE_ID, "encounterBuilding", {
+	// 	name: "elkan5e.encounterBuilding.name",
+	// 	hint: "elkan5e.encounterBuilding.hint",
+	// 	scope: "world",
+	// 	config: true,
+	// 	requiresReload: true,
+	// 	default: false,
+	// 	type: Boolean,
+	// 	restricted: true,
+	// });
 
 	game.settings.register(MODULE_ID, "draconic-toughness", {
 		name: "elkan5e.draconic-toughness.name",

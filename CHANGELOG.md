@@ -23,11 +23,13 @@
 
 ## Settings
 
+<!-- Creature Level automation disabled for now.
 - New Encounter Building Rules setting (off by default):
     - NPC XP uses the Elkan creature level table. Elite creatures count as 2 monsters and Legendary creatures as 5.
     - Fractional CRs round up to the next creature level.
     - Encounter sheet difficulty treats one monster of the party's level per character as a Moderate encounter.
     - Challenge Rating (CR) is labeled Creature Level (CL).
+-->
 - When a world loads, the GM is asked once whether to update existing Legendary and Undead Fortitude creatures in that world so their automation works. Choosing Skip doesn't ask again; closing the dialog asks again next time. Worlds with no outdated creatures aren't asked.
 
 # v14.6.0.1

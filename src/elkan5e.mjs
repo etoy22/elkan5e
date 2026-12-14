@@ -120,7 +120,8 @@ import {
 } from "./module/rules/midi-fallback.mjs";
 import { refs } from "./module/rules/references.mjs";
 import { scroll } from "./module/rules/scroll.mjs";
-import { encounters, removeSecondTurn, syncSecondTurn } from "./module/rules/encounters.mjs";
+// Creature Level automation (encounters) is disabled for now.
+import { /* encounters, */ removeSecondTurn, syncSecondTurn } from "./module/rules/encounters.mjs";
 import { migrateCreatureFlags } from "./module/settings/creature-flags-migration.mjs";
 import { skills } from "./module/rules/skills.mjs";
 import { tools, updateToolTypes } from "./module/rules/tools.mjs";
@@ -199,7 +200,7 @@ function registerHooks() {
 			language();
 			formating();
 			scroll();
-			encounters();
+			// encounters(); // Creature Level automation disabled for now.
 			skills();
 			refs();
 			speed();
