@@ -6,7 +6,6 @@
 
 - Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
     - Mage Armor, Greater Mage Armor, Monk Unarmored Defense, Draconic Toughness, and the Enlightened Initiate's Unarmored Defense.
-- Removed the unused "During a Short Rest" and "During a Long Rest" activation types, which duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
 - 527 Elkan items now have a source book set, so they appear in the Elkan 5e source filter:
     - These include 14 spells (such as Ice Knife, Chromatic Orb, and Mind Spike), most adventuring gear, potions, and magic items, and some class features, classes, and feats.
@@ -102,6 +101,7 @@
     - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
     - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
 - Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
+- Removed the unused "During a Short Rest" and "During a Long Rest" activation types, which duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest").
 - Class features, feats, creature features, and ancestry features use the same formatting as spells:
     - Distances are written as "ft.", including header lines such as "1 Ally (60 ft.)".
