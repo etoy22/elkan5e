@@ -32,6 +32,10 @@
 - Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
 - Midi-QOL 14.6.3 or later is now the minimum recommended version. It handles the area turn-end and area exit cases Elkan used to fix itself, so those fixes were removed.
 
+## Creatures
+
+- Added 13 shared features to the Creature Features compendium, taken from the creatures that use them so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, Siege Monster, and Water Form.
+
 ## Equipment
 
 - Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
