@@ -18,6 +18,7 @@
 - Potion of Mind Reading is used up when you drink it.
 - Empty Body and Ammunition of Slaying no longer show an empty uses counter.
 - A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+- 527 Elkan items had no source book set, so they were missing from the Elkan 5e source filter. These include 14 spells (such as Ice Knife, Chromatic Orb and Mind Spike), most adventuring gear, potions and magic items, and some class features, classes and feats.
 
 ## Classes
 
@@ -44,10 +45,17 @@
 ## Game Rules
 
 - Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
+- The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog's Use on Short Rest section. It lists your features that are used at the end of a long rest. Check one to use it when the rest finishes.
+
+## Settings
+
+- The Compendium Browser now opens with only the Elkan 5e source selected, so you see Elkan content first. Untick Elkan 5e in the Source filter to see everything. You can turn this off in the module settings.
 
 ## Misc
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+- Class features, feats, creature features, and ancestry features use the same formatting as spells: distances are written as "ft." (including header lines such as "1 Ally (60 ft.)"), Channel Conviction: Howl of Terror, Judgement, and Lull of Death, Death Curse, and Inciting Remarks now show a clickable save roll, header labels are spaced consistently, "DM" is now "GM" in Swarm and Undead Nature, and typos were fixed in Blinding Smite ("radiant") and Merfolk Speed.
+- Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you. Emanation sizes are now written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft."). Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
 - Spell descriptions use the same formatting: "Utility Spell" is now "Utility" and "Control Spell" is now "Control", label colons sit inside the bold text, missing colons were added, and the Upcasting label is marked with * whenever upcasting changes a number such as damage, healing, radius, or range. Distances in spell text are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius"). Continual Flame, Fireball, Thundering Omen, and Wrath of the Reaper now show a clickable save roll. Jump now has the Buff label and Regenerate's Healing label matches other spells. Spirit Guardians' upcasting says "radiant" instead of "radient".
 - Spell categories now match what each spell does:
     - Utility: Detect Magic, Detect Evil and Good, Detect Poison and Disease, Speak with Animals, Clairvoyance, Scrying, Wall of Force, Wall of Stone.
