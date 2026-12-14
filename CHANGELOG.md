@@ -4,11 +4,6 @@
 
 ## Bug Fixes
 
-- Effects now do what their item text says:
-    - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
-    - Robe of Stars gives its +1 bonus to saving throws.
-    - Ioun Stone of Fortitude raises Constitution instead of Strength.
-    - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
 - Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
     - Mage Armor, Greater Mage Armor, Monk Unarmored Defense, Draconic Toughness, and the Enlightened Initiate's Unarmored Defense.
 - Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
@@ -40,6 +35,8 @@
     - Unarmored Defense's automation works again while you hold a shield, as the feature says.
 - Ranger
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
+- Rogue
+    - Thief: Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
 
 ## Compatibility
 
@@ -64,6 +61,9 @@
 
 ## Equipment
 
+- Robe of Stars gives its +1 bonus to saving throws.
+- Ioun Stone of Fortitude raises Constitution instead of Strength.
+- Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
 - Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
 - Boots of Speed spend their 1/Long Rest use when activated.
 - Removed the outdated Foundry note on Boots of Speed about tracking seconds with its uses.
