@@ -18,6 +18,7 @@
 - Potion of Mind Reading is used up when you drink it.
 - Empty Body and Ammunition of Slaying no longer show an empty uses counter.
 - A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+- 527 Elkan items had no source book set, so they were missing from the Elkan 5e source filter. These include 14 spells (such as Ice Knife, Chromatic Orb and Mind Spike), most adventuring gear, potions and magic items, and some class features, classes and feats.
 
 ## Classes
 
@@ -45,6 +46,10 @@
 
 - Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
 - The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog's Use on Short Rest section. It lists your features that are used at the end of a long rest. Check one to use it when the rest finishes.
+
+## Settings
+
+- The Compendium Browser now opens with only the Elkan 5e source selected, so you see Elkan content first. Untick Elkan 5e in the Source filter to see everything. You can turn this off in the module settings.
 
 ## Misc
 
