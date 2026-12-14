@@ -12,10 +12,14 @@
 
 ## Classes
 
+- Druid
+    - Wild Shape: Shifting Sands now says its area is an Emanation (Self) instead of a Radius, since it's centered on you.
 - Monk
     - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier.
     - Unarmored Defense's automation works again while you hold a shield, as the feature says.
     - Empty Body no longer shows an empty uses counter.
+- Paladin
+    - Paragon: Holy Nimbus now says its area is an Emanation (Self) instead of a Radius, since it's centered on you.
 - Ranger
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
 - Rogue
@@ -47,6 +51,7 @@
     - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier).
     - Traits now refer to the creature by name and use "ft.".
 - The Efreeti's Elemental Restoration now dissolves its body into ash, not dirt.
+- The Smoke Mephit and Smoke Wisp's Death Burst now says Radius instead of Emanation, since its area doesn't stay centered on the creature.
 - Zombie Plague Carrier's Death Burst is now a 15 ft. Emanation that affects every creature, instead of an area with no size limited to 15 enemies.
 - Attacks that grapple on a hit no longer grapple on a miss.
 - Zombie Brute's Slam now knocks the target prone only if it fails the DC 11 Strength save.
@@ -58,12 +63,13 @@
 
 ## Equipment
 
-- Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web now spend their limited uses when used, instead of being usable again and again.
+- Items now spend their limited uses when used, instead of being usable again and again.
 - Potion of Mind Reading is used up when you drink it.
 - Ammunition of Slaying no longer shows an empty uses counter.
 - Helm of Brilliance: a successful save now takes no damage, as the text says, instead of half.
 - Spellbook is now Gear.
 - Holy Scripture of the Kraken is now Gear.
+- Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, and Thunderous Greatclub now say Radius instead of Emanation, since their area doesn't stay centered on you.
 - Robe of Stars gives its +1 bonus to saving throws.
 - Ioun Stone of Fortitude raises Constitution instead of Strength.
 - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
@@ -119,10 +125,26 @@
     - Header labels are spaced consistently.
     - "DM" is now "GM" in Swarm and Undead Nature.
     - Fixed typos in Blinding Smite ("radiant") and Merfolk Speed.
-- Emanation and Radius are used consistently:
-    - Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you.
-    - Emanation sizes are written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft.").
-    - Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
+- Emanation sizes are written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft.").
+
+## Rules References
+
+- Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
+- Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
+- Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
+
+## Spells
+
+- Disintegrate: a successful save now takes no damage, as the text says, instead of half.
+- Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
+- Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
+- Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
+- Spell activities that had no name now have one, mostly Cast, as in dnd5e's spells.
+- Spells with a single activity use dnd5e's more specific name where it has one, for example Revivify's Revive Target and Suggestion's Speak Suggestion.
+- Area templates now match the spell text:
+    - Earthquake is a 100 ft. circle and Sunburst a 60 ft. sphere, both placed at a point within range instead of centered on you.
+    - Entangle is a 20 ft. sphere instead of a square.
+    - Arms of Earth is a single 30 ft. cube instead of one 5 ft. circle per spell level.
 - Spell descriptions use the same formatting:
     - "Utility Spell" is now "Utility" and "Control Spell" is now "Control".
     - Label colons sit inside the bold text, and missing colons were added.
@@ -145,25 +167,6 @@
     - "DM" is now "GM".
     - Material costs read "typically valued at X gold" instead of "worth at least X gp".
     - The materials on the spell sheet now match the description for Contingency, Magnificent Mansion, Simulacrum, and True Resurrection.
-
-## Rules References
-
-- Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
-- Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
-- Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
-
-## Spells
-
-- Disintegrate: a successful save now takes no damage, as the text says, instead of half.
-- Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
-- Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
-- Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
-- Spell activities that had no name now have one, mostly Cast, as in dnd5e's spells.
-- Spells with a single activity use dnd5e's more specific name where it has one, for example Revivify's Revive Target and Suggestion's Speak Suggestion.
-- Area templates now match the spell text:
-    - Earthquake is a 100 ft. circle and Sunburst a 60 ft. sphere, both placed at a point within range instead of centered on you.
-    - Entangle is a 20 ft. sphere instead of a square.
-    - Arms of Earth is a single 30 ft. cube instead of one 5 ft. circle per spell level.
 
 # v14.6.1
 
