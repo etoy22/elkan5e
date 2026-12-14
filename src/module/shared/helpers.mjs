@@ -271,25 +271,6 @@ export function hasSpecialTrait(actor, trait) {
 		dndDirectFlag ||
 		dndCaseInsensitive;
 
-	if (key === "powerful build") {
-		console.log(
-			`Elkan 5e | hasSpecialTrait("${key}") actor="${actor?.name ?? "Unknown"}" matched=${matched}`,
-			{
-				valueMatch,
-				customMatch,
-				elkanTraitFlag,
-				elkanDirectFlag,
-				elkanCaseInsensitive,
-				dndDirectFlag,
-				dndCaseInsensitive,
-				specialValues: values,
-				specialCustom: special?.custom ?? "",
-				traitsCustom: traits?.custom ?? "",
-				dnd5eFlagKeys: Object.keys(dnd5eFlags ?? {}),
-			},
-		);
-	}
-
 	return matched;
 }
 

@@ -60,6 +60,13 @@
     - Lesser Shifting keeps your own hit points, and only offers beasts without a flying speed.
     - Shifting Sands now says its area is an Emanation (Self) instead of a Radius, since it's centered on you.
 
+**[Fighter](https://www.elkan5e.com/fighter)**
+
+- The Fighter's copies of these combat maneuvers now match the feats:
+    - Dazing Blow (Fighter) is now Ringing Blow (Fighter).
+    - Ringing Blow, Bull Rush, and Opportunistic Strike are level 4 maneuvers instead of level 8.
+    - Opportunistic Strike is Once Per Turn and makes one opportunity attack without spending your Reaction, instead of any number each round.
+
 **[Monk](https://www.elkan5e.com/monk)**
 
 - Martial Arts is now called Monk's Focus, and Unarmored Defense is now Focused Defense.
@@ -146,6 +153,7 @@
 
 - Legendary creatures now take two turns in initiative. Once a Legendary creature rolls initiative, it gets a second turn at that roll −10, or +10 if that would be negative. The second turn moves if initiative changes, follows the creature's hidden and defeated state, and is removed when initiative is reset. Removing either turn from combat removes both.
 - Legendary's description now says five times as many hit points (it said four) and describes the second turn.
+- Huge Frame counts as Huge when grappling or being grappled. It still pushes as a Large creature.
 
 ## Creatures
 
@@ -232,6 +240,7 @@
 - Ringing Blow
     - The Dazing Blow combat maneuver is now called Ringing Blow.
     - It leaves the target deafened and unable to take Reactions, instead of dazed.
+    - Its effect now stops the target from taking Reactions, as well as deafening it.
 - Bull Rush and Ringing Blow are now level 4 maneuvers that need a Fighting Style, instead of level 8 maneuvers that need Extra Attack.
 - Fighting Style: Martial Arts
     - New Fighting Style that makes your unarmed strikes deal a d6 and count as light, and lets you make an off-hand unarmed strike when you take the Attack action.
@@ -241,6 +250,7 @@
 - The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype.
 - Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
 - The level 12 Extra Attack feat is now a feat instead of a class feature.
+- Powerful Build makes you count one size larger when grappling, being grappled, or shoving. Grapple and shove checked for a trait called "powerful build" and missed the feat's effect, so it never applied.
 
 ## Game Rules
 
@@ -295,6 +305,7 @@
     - _[Animate Objects](https://www.elkan5e.com/spells/animate-objects)_, _[Arcane Hand](https://www.elkan5e.com/spells/arcane-hand)_, and _[Wall of Stone](https://www.elkan5e.com/spells/wall-of-stone)_ add their extra hit points and damage when cast above 5th level.
 - Casting _[Polymorph](https://www.elkan5e.com/spells/polymorph)_ uses your action and a spell slot, and you concentrate on it.
 - _[Enlarge/Reduce](https://www.elkan5e.com/spells/enlarge-reduce)_ now doubles or halves the target's carrying capacity. It changed a field dnd5e no longer uses.
+- _[Floating Disk](https://www.elkan5e.com/spells/floating-disk)_'s Disk Platform activity places a 0 ft. Emanation on the disk. Any creature standing on the disk gets its 30 ft. hovering fly speed and loses it when it steps off, instead of one creature you target keeping it.
 - _[Blink](https://www.elkan5e.com/spells/blink)_ and _[Gaseous Form](https://www.elkan5e.com/spells/gaseous-form)_ change the token's opacity and image through Foundry itself instead of the Active Token Effects module.
 - _[Lightning Bolt](https://www.elkan5e.com/spells/lightning-bolt)_'s burning objects and _[Dimension Door](https://www.elkan5e.com/spells/dimension-door)_'s damage use damage links instead of plain dice rolls.
 - Removed leftover empty activities from _[Guidance](https://www.elkan5e.com/spells/guidance)_, _[Minor Magic Missile](https://www.elkan5e.com/spells/minor-magic-missile)_, _[Spare the Dying](https://www.elkan5e.com/spells/spare-the-dying)_, and _[Vine Lash](https://www.elkan5e.com/spells/vine-lash)_.
@@ -334,7 +345,7 @@
 - Active effects use dnd5e's current keys instead of deprecated ones: ability save and check bonuses, skill check bonuses, and concentration and death save bonuses.
 - Resistances, immunities, vulnerabilities, and condition immunities from about 40 items now apply through dnd5e itself, so they no longer need DAE.
 - Effects that drop your speed to 0, such as Bodyblock, the Bear Trap, Phantasmal Killer, and zombies' grabs, now set each speed to 0 through dnd5e itself instead of needing DAE.
-- Potion of Flying, Ring of Air Elemental Command, Floating Disk, Levitate, Gaseous Form, and the Efreeti set hover through dnd5e itself instead of needing DAE.
+- Potion of Flying, Ring of Air Elemental Command, Levitate, Gaseous Form, and the Efreeti set hover through dnd5e itself instead of needing DAE.
 - Advancements on about 150 classes, subclasses, ancestries, backgrounds, and feats are stored in dnd5e's current format (name, image, and spell casting method) instead of older fields dnd5e had to convert each time they loaded.
 - Scale values that had no identifier now have one set, so renaming one no longer breaks the formulas that use it.
 - Removed old enchantment fields dnd5e no longer uses: an empty identifier on 37 enchant activities, and leftover level settings on _[Flame Blade](https://www.elkan5e.com/spells/flame-blade)_ and _[Magic Weapon](https://www.elkan5e.com/spells/magic-weapon)_'s effects (Magic Weapon's were wrong, but the spell already used the correct ones).

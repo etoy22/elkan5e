@@ -227,15 +227,15 @@
 				"type": "utility",
 				"_id": "Yre4vAksLccREHBa",
 				"activation": {
-					"type": "action",
+					"type": "special",
 					"value": null,
-					"override": false
+					"override": true
 				},
 				"consumption": {
 					"scaling": {
 						"allowed": false
 					},
-					"spellSlot": true,
+					"spellSlot": false,
 					"targets": []
 				},
 				"description": {
@@ -246,25 +246,28 @@
 					"concentration": false,
 					"override": false
 				},
-				"effects": [
-					{
-						"_id": "CPUoy2cQlGyi2m8Z"
-					}
-				],
+				"effects": [],
 				"range": {
 					"override": false
 				},
 				"target": {
-					"affects": {
-						"type": "creature",
-						"count": 1
-					},
 					"template": {
-						"units": "ft",
-						"width": null
+						"count": "1",
+						"contiguous": false,
+						"type": "radius",
+						"size": "0",
+						"width": "",
+						"height": "",
+						"units": "ft"
 					},
-					"override": false,
-					"prompt": true
+					"affects": {
+						"count": "1",
+						"type": "creature",
+						"choice": false,
+						"special": "The floating disk"
+					},
+					"prompt": true,
+					"override": true
 				},
 				"uses": {
 					"spent": 0,
@@ -280,11 +283,43 @@
 				"useConditionText": "",
 				"forceDialog": false,
 				"effectConditionText": "",
-				"name": "Cast",
+				"name": "Disk Platform",
 				"img": "",
-				"appliedEffects": [
-					"CPUoy2cQlGyi2m8Z"
-				]
+				"behaviors": [
+					{
+						"name": "",
+						"_id": "fdPlatformAura01",
+						"type": "applyActiveEffect",
+						"config": {
+							"effects": [
+								"Compendium.elkan5e.elkan5e-spells.Item.SVQbo44OiMZ0fpCS.ActiveEffect.CPUoy2cQlGyi2m8Z"
+							],
+							"sizes": [],
+							"types": []
+						},
+						"level": {
+							"min": null,
+							"max": null
+						}
+					}
+				],
+				"regionBehavior": {
+					"attachToken": "target",
+					"enabled": true,
+					"dispositionFilter": 0,
+					"excludeSource": false,
+					"oncePerTurn": false,
+					"wallRestriction": "move",
+					"regionVisibility": 2,
+					"rules": []
+				},
+				"visibility": {
+					"level": {
+						"min": null,
+						"max": null
+					},
+					"identifier": ""
+				}
 			}
 		},
 		"identifier": "floating-disk"

@@ -1,11 +1,11 @@
 {
-	"folder": "arbeIFN3TOtTkIOz",
-	"name": "Dazing Blow (Fighter)",
+	"folder": "iibzWFAaPgRwaEzD",
+	"name": "Ringing Blow (Fighter)",
 	"type": "feat",
 	"img": "icons/skills/melee/strike-morningstar-gray.webp",
 	"system": {
 		"description": {
-			"value": "<p><em>Your attack scrambles your target's senses and leaves them slow to react.</em></p><p><strong>Once Per Turn</strong> - Melee/Ranged - 1 Creature - 1 Round - Uses Equal to Proficiency Bonus/Long Rest</p><p><em>Trigger: You damage a creature with a weapon.</em></p><p>You try to daze your target. Your DC for this ability equals 8 + your proficiency bonus + your STR or DEX modifier (your choice).</p><p><strong>[[/save con]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[dazed].</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
+			"value": "<p><em>Your attack scrambles your target's senses and leaves them slow to react.</em></p><p><strong>Once Per Turn</strong> - Melee/Ranged - 1 Creature - 1 Round - Uses Equal to Proficiency Bonus/Long Rest</p><p><em>Trigger: You damage a creature with a weapon.</em></p><p>Your DC for this ability equals 8 + your proficiency bonus + your STR or DEX modifier (your choice).</p><p><strong>[[/save constitution]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[deafened] and cannot use reactions.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 			"chat": ""
 		},
 		"source": {
@@ -30,43 +30,39 @@
 			"value": "feat",
 			"subtype": "manuevers"
 		},
-		"requirements": "Maneuver (Level 8)",
+		"requirements": "Maneuver (Level 4)",
 		"prerequisites": {
-			"level": 6
+			"level": 2
 		},
-		"properties": [],
 		"activities": {
-			"dnd5eactivity000": {
-				"_id": "dnd5eactivity000",
+			"OepESPynsoCm1EDN": {
 				"type": "save",
+				"_id": "OepESPynsoCm1EDN",
 				"activation": {
 					"type": "once",
-					"value": 1,
-					"condition": "",
-					"override": false
+					"value": null,
+					"override": false,
+					"condition": ""
 				},
 				"consumption": {
+					"scaling": {
+						"allowed": false
+					},
+					"spellSlot": true,
 					"targets": [
 						{
 							"type": "itemUses",
 							"value": "1",
 							"target": ""
 						}
-					],
-					"scaling": {
-						"allowed": false,
-						"max": ""
-					},
-					"spellSlot": true
+					]
 				},
 				"description": {
 					"chatFlavor": ""
 				},
 				"duration": {
-					"concentration": false,
-					"value": "",
 					"units": "inst",
-					"special": "",
+					"concentration": false,
 					"override": false
 				},
 				"effects": [
@@ -76,37 +72,32 @@
 					}
 				],
 				"range": {
+					"override": false,
 					"units": "self",
-					"special": "",
-					"override": false
+					"special": ""
 				},
 				"target": {
 					"template": {
-						"count": "",
 						"contiguous": false,
-						"type": "",
-						"size": "",
-						"width": "",
-						"height": "",
-						"units": ""
+						"units": "ft",
+						"type": ""
 					},
 					"affects": {
-						"count": "",
-						"type": "",
 						"choice": false,
-						"special": ""
+						"count": "",
+						"type": ""
 					},
-					"prompt": true,
-					"override": false
+					"override": false,
+					"prompt": true
 				},
 				"uses": {
 					"spent": 0,
-					"max": "",
-					"recovery": []
+					"recovery": [],
+					"max": ""
 				},
 				"damage": {
-					"onSave": "none",
-					"parts": []
+					"parts": [],
+					"onSave": "none"
 				},
 				"save": {
 					"ability": [
@@ -119,19 +110,20 @@
 				},
 				"name": "",
 				"img": "",
-				"effectConditionText": "!target.traits.ci.value.has('dazed')",
 				"appliedEffects": [
 					"d77AXyp8Re5GN0y4"
-				]
+				],
+				"effectConditionText": "!target.traits.ci.value.has('dazed')"
 			}
 		},
-		"identifier": "dazing-blow-fighter",
-		"enchant": {}
+		"identifier": "ringing-blow-fighter",
+		"enchant": {},
+		"properties": []
 	},
 	"effects": [
 		{
 			"statuses": [],
-			"name": "Dazing Blow",
+			"name": "Ringing Blow",
 			"description": "",
 			"duration": {
 				"value": 1,
@@ -156,7 +148,7 @@
 			},
 			"_id": "d77AXyp8Re5GN0y4",
 			"disabled": false,
-			"origin": "Compendium.elkan5e.elkan5e-feats.Item.ACnpE4RJYyX6El8Q",
+			"origin": "Compendium.elkan5e.elkan5e-class-features.Item.ACnpE4RJYyX6El8Q",
 			"transfer": false,
 			"tint": "#ffffff",
 			"img": "icons/skills/melee/strike-morningstar-gray.webp",
@@ -166,9 +158,18 @@
 					{
 						"key": "macro.StatusEffect",
 						"type": "custom",
-						"value": "dazed",
+						"value": "deafened",
 						"phase": "final",
-						"priority": 20
+						"priority": 20,
+						"_id": "am8se4PFzgiie5ak",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "flags.midi-qol.actions.reactionsMax",
+						"value": 0,
+						"priority": 20,
+						"type": "override"
 					}
 				]
 			},
