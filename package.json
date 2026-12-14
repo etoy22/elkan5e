@@ -10,18 +10,19 @@
     "unpack": "node ./scripts/packs.mjs package unpack && node ./scripts/sync-features.mjs && node ./scripts/sync-summoned.mjs && node ./scripts/update-spell-lists.mjs",
     "lint": "eslint \"src/**/*.mjs\" \"scripts/**/*.mjs\" \".github/workflows/scripts/*.js\"",
     "fix": "npm run lint -- --fix",
-    "test": "node --test scripts/tests.mjs"
+    "test": "node --test scripts/tests.mjs",
+    "check-features": "node ./scripts/check-feature-drift.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@foundryvtt/foundryvtt-cli": "^3.0.3",
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
     "eslint": "^10.3.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.5",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-prettier": "^5.5.7",
     "fancy-log": "^2.0.0",
     "globals": "^17.15.0",
-    "prettier": "^3.8.3",
-    "yargs": "^18.0.0"
+    "prettier": "^3.10.2",
+    "yargs": "^18.2.1"
   },
   "repository": {
     "type": "git",

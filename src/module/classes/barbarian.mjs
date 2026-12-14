@@ -62,23 +62,15 @@ function extractOriginSpells(subclassDoc) {
  */
 async function populateBloodragerSpellPools(bloodragerItem, originSpells, sorcLevels) {
 	const levels = sorcLevels ?? Object.keys(SORC_LEVEL_TO_ADV_ID).map(Number);
-	const advancements = bloodragerItem.system.advancement.map((a) => foundry.utils.deepClone(a));
-
-	let changed = false;
+	// dnd5e 6.x: advancements are a keyed collection; updateAdvancement also handles items whose
+	// source still holds the pre-5.3 array.
 	for (const sorcLevel of levels) {
 		const uuid = originSpells[sorcLevel];
 		const advId = SORC_LEVEL_TO_ADV_ID[sorcLevel];
-		if (!uuid || !advId) continue;
-
-		const idx = advancements.findIndex((a) => a._id === advId);
-		if (idx === -1) continue;
-
-		advancements[idx].configuration.pool = [{ uuid, optional: false }];
-		changed = true;
-	}
-
-	if (changed) {
-		await bloodragerItem.update({ "system.advancement": advancements });
+		if (!uuid || !advId || !bloodragerItem.system.advancement?.has(advId)) continue;
+		await bloodragerItem.updateAdvancement(advId, {
+			"configuration.pool": [{ uuid, optional: false }],
+		});
 	}
 }
 

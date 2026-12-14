@@ -883,8 +883,11 @@ export async function grapple(workflow, acr = false, skipRoll = false) {
 		});
 	};
 
+	// After an attack roll, only targets that were hit are grappled; a miss grapples nobody.
 	const resolvedTargets =
-		skipRoll && workflow?.hitTargets?.size ? workflow.hitTargets : workflow.targets;
+		skipRoll && (workflow?.attackRoll || workflow?.hitTargets?.size)
+			? (workflow.hitTargets ?? new Set())
+			: workflow.targets;
 	for (const targetToken of resolvedTargets) {
 		const targetActor = targetToken?.actor;
 		if (!targetActor) continue;
