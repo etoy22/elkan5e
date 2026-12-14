@@ -131,6 +131,17 @@ export async function registerGameSettings() {
 		restricted: true,
 	});
 
+	game.settings.register(MODULE_ID, "compendiumElkanSource", {
+		name: "elkan5e.compendiumElkanSource.name",
+		hint: "elkan5e.compendiumElkanSource.hint",
+		scope: "world",
+		config: true,
+		requiresReload: true,
+		default: true,
+		type: Boolean,
+		restricted: true,
+	});
+
 	game.settings.register(MODULE_ID, "languageSystem", {
 		name: "elkan5e.languageSystem.name",
 		hint: "elkan5e.languageSystem.hint",
