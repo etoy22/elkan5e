@@ -35,12 +35,6 @@
 						"type": "add"
 					},
 					{
-						"key": "system.ability",
-						"value": "wis",
-						"priority": null,
-						"type": "override"
-					},
-					{
 						"key": "system.damage.base.number",
 						"value": 1,
 						"priority": null,
@@ -79,6 +73,30 @@
 						],
 						"priority": null,
 						"type": "override"
+					},
+					{
+						"key": "activities[attack].attack.ability",
+						"value": "none",
+						"priority": null,
+						"type": "override"
+					},
+					{
+						"key": "activities[attack].attack.bonus",
+						"value": "max(@abilities.str.mod, @attributes.spell.mod)",
+						"priority": null,
+						"type": "add"
+					},
+					{
+						"key": "system.damage.base.bonus",
+						"value": "max(@abilities.str.mod, @attributes.spell.mod)",
+						"priority": null,
+						"type": "add"
+					},
+					{
+						"key": "system.damage.versatile.bonus",
+						"value": "max(@abilities.str.mod, @attributes.spell.mod)",
+						"priority": null,
+						"type": "add"
 					}
 				]
 			},

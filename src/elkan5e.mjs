@@ -116,6 +116,7 @@ import {
 } from "./module/shared/modify-item-riders.mjs";
 import { wildSurgeEffectEnded } from "./module/shared/wild-surge.mjs";
 import { formatting } from "./module/rules/format.mjs";
+import { asiWithoutFeat } from "./module/rules/ability-score-improvement.mjs";
 import { language } from "./module/rules/language.mjs";
 import {
 	registerMidiFallback,
@@ -200,6 +201,7 @@ function registerHooks() {
 			armor();
 			language();
 			formatting();
+			asiWithoutFeat();
 			scroll();
 			skills();
 			refs();

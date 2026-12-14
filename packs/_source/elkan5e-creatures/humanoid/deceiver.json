@@ -39,10 +39,10 @@
 					"system": {
 						"changes": [
 							{
-								"key": "system.attributes.ac.calc",
-								"value": "13 + @abilities.dex.mod",
-								"priority": 5,
-								"type": "override"
+								"key": "system.attributes.ac.calcs",
+								"value": "mage",
+								"priority": 20,
+								"type": "add"
 							}
 						],
 						"magical": true
@@ -157,7 +157,17 @@
 								"allowed": false
 							},
 							"spellSlot": true,
-							"targets": []
+							"targets": [
+								{
+									"type": "itemUses",
+									"target": "",
+									"value": "1",
+									"scaling": {
+										"mode": "",
+										"formula": ""
+									}
+								}
+							]
 						},
 						"description": {
 							"chatFlavor": ""
@@ -778,7 +788,17 @@
 							"override": false
 						},
 						"consumption": {
-							"targets": [],
+							"targets": [
+								{
+									"type": "itemUses",
+									"target": "",
+									"value": "1",
+									"scaling": {
+										"mode": "",
+										"formula": ""
+									}
+								}
+							],
 							"scaling": {
 								"allowed": false,
 								"max": ""
@@ -1217,7 +1237,7 @@
 							},
 							"flat": false,
 							"type": {
-								"value": "melee",
+								"value": "",
 								"classification": "weapon"
 							}
 						},
