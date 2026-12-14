@@ -18,6 +18,17 @@
 - Potion of Mind Reading is used up when you drink it.
 - Empty Body and Ammunition of Slaying no longer show an empty uses counter.
 - A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+- Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
+- The feat type list has dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again. Elkan 5e was hiding them.
+- Removed the "During a Short Rest" and "During a Long Rest" activation types. No feature used them, and they duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
+- In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
+- About 180 features had no type, so they didn't sort or filter properly in compendiums. They now have one:
+    - Creature and summoned creature features are Monster Features.
+    - Class and subclass features are Class Features or Subclass Features.
+    - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
+    - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
+- Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
+- Spellbook and Holy Scripture of the Kraken are now Gear.
 - 527 Elkan items had no source book set, so they were missing from the Elkan 5e source filter. These include 14 spells (such as Ice Knife, Chromatic Orb and Mind Spike), most adventuring gear, potions and magic items, and some class features, classes and feats.
 
 ## Classes
@@ -33,6 +44,14 @@
 - Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
 - Midi-QOL 14.6.3 or later is now the minimum recommended version. It handles the area turn-end and area exit cases Elkan used to fix itself, so those fixes were removed.
 
+## Creatures
+
+- Added 12 shared features to the Creature Features compendium, taken from the creatures that use them so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
+- Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets):
+    - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
+    - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier). Death Burst is now a 10 ft. Emanation around the zombie that affects every creature, instead of an area with no size limited to 15 enemies.
+    - Traits now refer to the creature by name and use "ft.": Beast of Burden, Bloodied Frenzy, Compression, Confer Fire Resistance, Elemental Restoration (the Efreeti's body now dissolves into ash, not dirt), Fire Absorption, Freeze, Illumination, Running Leap, and Water Susceptibility.
+
 ## Equipment
 
 - Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
@@ -41,6 +60,12 @@
 - Nine Lives Stealer shows its full description instead of only the embedded reference, and Life Stealing no longer costs an action since it triggers on a critical hit.
 - Manacles: binding is DC 10 Sleight of Hand, unlocking without the key is DC 15 Sleight of Hand, and escaping is DC 30 Athletics or Acrobatics, matching the description. The activities are renamed Unlock Manacles and Escape Manacles.
 - Thrown melee weapons (daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions) use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack. Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
+
+## Feats
+
+- New Class Feat and Ancestry Feat subtypes for class feats and ancestry feats.
+- The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype. Champion's Improved Fighting Style features do too, replacing the separate Improved Fighting Style subtype.
+- The level 12 Extra Attack feat is now a feat instead of a class feature.
 
 ## Game Rules
 
@@ -67,11 +92,17 @@
     - Heroes' Feast is now Summoning/Buff, Shadow Clone is Summoning/Illusory Image, and Mislead is Illusory Image/Buff.
 - 6th to 9th level spells follow the same layout as lower-level spells: the flavor text comes before Materials, stray line breaks and leftover formatting were removed, split lists were joined, "DM" is now "GM", and material costs read "typically valued at X gold" instead of "worth at least X gp". The materials shown on the spell sheet now match the description for Contingency, Magnificent Mansion, Simulacrum, and True Resurrection, which had older text.
 
+## Rules References
+
+- Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
+- Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
+
 ## Spells
 
 - Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
 - Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
 - Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
+- Spell activities that had no name now have one. Most are called Cast, as in dnd5e's spells. Spells with a single activity use dnd5e's name where it has a more specific one, for example Revivify's Revive Target and Suggestion's Speak Suggestion.
 - Area templates now match the spell text: Earthquake is a 100 ft. circle and Sunburst a 60 ft. sphere, both placed at a point within range instead of centered on you. Entangle is a 20 ft. sphere (it showed a square on the sheet), and Arms of Earth is a single 30 ft. cube instead of one 5 ft. circle per spell level.
 
 # v14.6.1
