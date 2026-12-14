@@ -104,8 +104,6 @@ import {
 	quenchBurning,
 } from "./module/rules/condition/burning.mjs";
 import { push } from "./module/rules/condition/push.mjs";
-import { fixRegionTurnEnd } from "./module/rules/region-turn-end.mjs";
-import { endEffectsOnRegionExit } from "./module/rules/region-exit.mjs";
 import {
 	clearEnvironmentRegion,
 	registerEnvironmentRegions,
@@ -135,9 +133,9 @@ import {
 	onPreUpdateActorDeathSaves,
 } from "./module/rules/death-saves.mjs";
 import {
-	onRenderShortRestDialog,
-	onShortRestCompleted,
-} from "./module/rules/short-rest-activations.mjs";
+	onRenderRestDialog,
+	onRestActivationsCompleted,
+} from "./module/rules/rest-activations.mjs";
 import { startDialog } from "./module/settings/dialog.mjs";
 import { gameSettingRegister, gameSettingsMigrate } from "./module/settings/game-settings.mjs";
 import {
@@ -240,14 +238,16 @@ function registerHooks() {
 			// Registers custom DAE effect fields for push resistance.
 			Hooks.on("dae.modifySpecials", registerDaeSpecials);
 
-			// Lets players opt in to using short-rest-triggered features from the Short Rest dialog.
-			Hooks.on("renderShortRestDialog", (app, html) => {
-				try {
-					onRenderShortRestDialog(app, html);
-				} catch (error) {
-					console.error("Elkan 5e | Error in renderShortRestDialog hook:", error);
-				}
-			});
+			// Lets players opt in to using rest-triggered features from the Short Rest and Long Rest dialogs.
+			for (const hook of ["renderShortRestDialog", "renderLongRestDialog"]) {
+				Hooks.on(hook, (app, html) => {
+					try {
+						onRenderRestDialog(app, html);
+					} catch (error) {
+						console.error(`Elkan 5e | Error in ${hook} hook:`, error);
+					}
+				});
+			}
 		} catch (error) {
 			console.error("Elkan 5e  |  Initialization Error:", error);
 		}
@@ -259,7 +259,6 @@ function registerHooks() {
 				await gameSettingsMigrate();
 				conditionsReady();
 				updateToolTypes();
-				fixRegionTurnEnd();
 				// Not awaited: the welcome dialog resolves only when the user closes it, and the
 				// remaining startup work shouldn't wait on that.
 				startDialog().catch((error) =>
@@ -675,15 +674,6 @@ function registerHooks() {
 		}
 	});
 
-	Hooks.on("updateToken", (tokenDoc, changes) => {
-		// Wait for the move to finish so the token's final position is used.
-		setTimeout(() => {
-			endEffectsOnRegionExit(tokenDoc, changes).catch((error) => {
-				console.error("Elkan 5e | Error in region exit hook:", error);
-			});
-		}, 500);
-	});
-
 	Hooks.on("createActiveEffect", async (effect, options, userId) => {
 		try {
 			await deathHazeEnterRage(effect, userId);
@@ -819,9 +809,9 @@ function registerHooks() {
 		}
 
 		try {
-			await onShortRestCompleted(actor, result, config);
+			await onRestActivationsCompleted(actor, result, config);
 		} catch (error) {
-			console.error("Elkan 5e | Error in restCompleted short rest activation hook:", error);
+			console.error("Elkan 5e | Error in restCompleted rest activation hook:", error);
 		}
 
 		try {

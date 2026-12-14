@@ -1,25 +1,38 @@
 /**
- * Adds a "Use on Short Rest" section to the Short Rest dialog listing every
- * activity on the actor whose activation type is "shortRest" (dnd5e's
- * built-in category for features usable during a short rest), letting the
- * player opt in to using them as part of the rest.
+ * Adds a "Use on Short Rest" or "Use on Long Rest" section to dnd5e's rest dialogs listing every
+ * activity on the actor whose activation type is dnd5e's matching rest activation
+ * ("End of a Short Rest" or "End of a Long Rest"), letting the player opt in to using them
+ * as part of the rest. Elkan 5e has no rest activation types of its own.
  */
 
-const FLAG_NAME = "shortRestActivations";
+const FLAG_NAME = "restActivations";
+
+/**
+ * dnd5e's activation type for each rest type in CONFIG.DND5E.restTypes.
+ * @type {Record<string, string>}
+ */
+const REST_ACTIVATION_TYPES = {
+	short: "shortRest",
+	long: "longRest",
+};
 
 /* -------------------------------------------- */
 
 /**
- * Collects activities on the actor usable during a short rest.
- * @param {Actor5e} actor
+ * Collects the actor's self-targeted activities that it can use at the end of the given rest.
+ * @param {Actor5e} actor - Actor taking the rest.
+ * @param {string} restType - dnd5e rest type, "short" or "long".
  * @returns {{activity: Activity, item: Item5e, hasUses: boolean, uses: {value: number, max: number}|null}[]}
  */
-function getShortRestActivities(actor) {
+function getRestActivities(actor, restType) {
+	const activationType = REST_ACTIVATION_TYPES[restType];
+	if (!activationType) return [];
+
 	const results = [];
 	for (const item of actor.items) {
 		for (const activity of item.system?.activities ?? []) {
 			if (
-				activity.activation?.type?.toLowerCase() === "shortrest" &&
+				activity.activation?.type === activationType &&
 				activity.canUse &&
 				activity.target?.affects?.type === "self"
 			) {
@@ -57,32 +70,32 @@ function getActivityUses(activity) {
 /* -------------------------------------------- */
 
 /**
- * Hook callback for "renderShortRestDialog". Injects a checkbox per
- * short-rest-usable activity so the player can choose to trigger it as
- * part of the rest.
+ * Hook callback for "renderShortRestDialog" and "renderLongRestDialog". Injects a checkbox per
+ * activity usable at the end of that rest so the player can choose to trigger it as part of the rest.
  *
- * @param {Application} app
- * @param {HTMLElement|jQuery} html
+ * @param {Application} app - The rest dialog; `app.config.type` is the rest type.
+ * @param {HTMLElement|jQuery} html - The dialog's rendered element.
  */
-export function onRenderShortRestDialog(app, html) {
+export function onRenderRestDialog(app, html) {
 	try {
 		const actor = app.actor;
-		if (!actor) return;
+		const restType = app.config?.type;
+		if (!actor || !restType) return;
 
-		const activities = getShortRestActivities(actor);
+		const activities = getRestActivities(actor, restType);
 		if (!activities.length) return;
 
 		const root = html instanceof HTMLElement ? html : html[0];
 		if (!root) return;
 
 		const form = root.querySelector("form") ?? root;
-		if (form.querySelector("[data-elkan5e-short-rest-activations]")) return;
+		if (form.querySelector("[data-elkan5e-rest-activations]")) return;
 
 		const fieldset = document.createElement("fieldset");
-		fieldset.dataset.elkan5eShortRestActivations = "true";
+		fieldset.dataset.elkan5eRestActivations = "true";
 
 		const legend = document.createElement("legend");
-		legend.textContent = "Use on Short Rest";
+		legend.textContent = game.i18n.localize(`elkan5e.restActivations.legend.${restType}`);
 		fieldset.appendChild(legend);
 
 		for (const { activity, item, hasUses, uses } of activities) {
@@ -105,7 +118,11 @@ export function onRenderShortRestDialog(app, html) {
 			if (uses) {
 				const hint = document.createElement("p");
 				hint.className = "hint";
-				hint.textContent = hasUses ? `${uses.value} available.` : "Unavailable.";
+				hint.textContent = hasUses
+					? game.i18n.format("elkan5e.restActivations.available", {
+							count: uses.value,
+						})
+					: game.i18n.localize("elkan5e.restActivations.unavailable");
 				formGroup.appendChild(hint);
 			}
 
@@ -119,25 +136,26 @@ export function onRenderShortRestDialog(app, html) {
 			form.appendChild(fieldset);
 		}
 	} catch (error) {
-		console.error("Elkan 5e | Error adding short rest activation checkboxes:", error);
+		console.error("Elkan 5e | Error adding rest activation checkboxes:", error);
 	}
 }
 
 /* -------------------------------------------- */
 
 /**
- * Called from dnd5e.restCompleted. Triggers any short-rest activities the
- * player checked in the Short Rest dialog.
+ * Called from dnd5e.restCompleted. Triggers any rest activities the
+ * player checked in the Short Rest or Long Rest dialog.
  *
- * @param {Actor5e} actor
+ * @param {Actor5e} actor - Actor that finished the rest.
  * @param {object} _result
- * @param {object} config - RestConfiguration, carries the dialog's form data.
+ * @param {object} config - RestConfiguration; carries the rest type and the dialog's form data.
+ * @returns {Promise<void>}
  */
-export async function onShortRestCompleted(actor, _result, config) {
+export async function onRestActivationsCompleted(actor, _result, config) {
 	const selections = config?.flags?.elkan5e?.[FLAG_NAME];
 	if (!selections) return;
 
-	const activities = getShortRestActivities(actor);
+	const activities = getRestActivities(actor, config.type);
 	for (const { activity, hasUses } of activities) {
 		if (!selections[activity.id] || !hasUses) continue;
 
@@ -145,7 +163,7 @@ export async function onShortRestCompleted(actor, _result, config) {
 			// Skip the usage configuration dialog so uses/consumption are spent immediately.
 			await activity.use({}, { configure: false });
 		} catch (error) {
-			console.error(`Elkan 5e | Error using short rest activity ${activity.name}:`, error);
+			console.error(`Elkan 5e | Error using rest activity ${activity.name}:`, error);
 		}
 	}
 }
