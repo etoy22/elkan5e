@@ -5,7 +5,7 @@
 ## Bug Fixes
 
 - Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
-    - Mage Armor, Greater Mage Armor, Monk Unarmored Defense, Draconic Toughness, and the Enlightened Initiate's Unarmored Defense.
+    - Mage Armor, Greater Mage Armor, Monk Focused Defense, and Draconic Toughness.
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
 - 527 Elkan items now have a source book set, so they appear in the Elkan 5e source filter:
     - These include 14 spells (such as Ice Knife, Chromatic Orb, and Mind Spike), most adventuring gear, potions, and magic items, and some class features, classes, and feats.
@@ -13,13 +13,16 @@
 ## Classes
 
 - Monk
-    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier.
-    - Unarmored Defense's automation works again while you hold a shield, as the feature says.
+    - Martial Arts is now called Monk's Focus, Unarmed Strike (Monk) is now Martial Arts Strike, and Unarmored Defense is now Focused Defense.
+    - Focused Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier.
+    - Focused Defense's automation works again while you hold a shield, as the feature says.
     - Empty Body no longer shows an empty uses counter.
 - Ranger
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
 - Rogue
     - Thief: Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
+- Warlock
+    - Hellcaller is now called Flamecaller.
 - Wizard
     - Abjurer: Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
 
@@ -32,8 +35,8 @@
 
 ## Creatures
 
+- Green Slime is now called Cyanoslime, Mutant Warrior is now Toxic Mutant Warrior, and Mutant Wizard is now Toxic Mutant Wizard.
 - Limited uses and recharges are now spent when used, instead of being usable again and again:
-    - Abbot's Beacon of Hope
     - Bullywug Champion's Pinning Strike
     - Bullywug Hunter's Hamstring Strike (now Recharge 5)
     - Deceiver's Mage Armor and Greater Invisibility
@@ -43,7 +46,7 @@
 - Rock Golem: a successful save now takes no damage, as the text says, instead of half.
 - Added 12 shared features to the Creature Features compendium so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
 - Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets):
-    - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
+    - Actions: Cunning Action (Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
     - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier).
     - Traits now refer to the creature by name and use "ft.".
 - The Efreeti's Elemental Restoration now dissolves its body into ash, not dirt.
@@ -51,10 +54,9 @@
 - Attacks that grapple on a hit no longer grapple on a miss.
 - Zombie Brute's Slam now knocks the target prone only if it fails the DC 11 Strength save.
 - Zombie Plague Carrier's save to end Noxious Breath's poison is now DC 13, matching the breath.
-- Zombie Plague Carrier's Plague Cloud now damages creatures that start their turn within 5 ft. of it, instead of being a Bonus Action.
 - Zombie Plague Carrier's Death Burst and Noxious Breath now say that they poison the target.
 - Undead Fortitude now rolls its save automatically for the Zombie, Zombie Brute, Swarm of Zombies, and Cadaverous Graveguard.
-- Zombie Slam attacks now use the Elkan format, and Zombie Brute's Slam says bludgeoning instead of piercing.
+- Zombie Brute's Slam says bludgeoning instead of piercing.
 
 ## Equipment
 
@@ -81,12 +83,13 @@
     - The activities are renamed Unlock Manacles and Escape Manacles.
 - Thrown melee weapons use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack:
     - Daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions.
-    - Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
+    - Creatures that use these weapons, such as the Bandits, are updated too.
 
 ## Feats
 
 - The feat type list shows dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again, which Elkan 5e was hiding.
 - Volley now spends its limited uses when used, instead of being usable again and again.
+- The Dazing Blow combat maneuver is now called Ringing Blow.
 - New Class Feat and Ancestry Feat subtypes for class feats and ancestry feats.
 - The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype.
 - Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
@@ -121,7 +124,7 @@
 - Emanation and Radius are used consistently:
     - Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you.
     - Emanation sizes are written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft.").
-    - Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
+    - Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit's Death Burst.
 - Spell descriptions use the same formatting:
     - "Utility Spell" is now "Utility" and "Control Spell" is now "Control".
     - Label colons sit inside the bold text, and missing colons were added.
