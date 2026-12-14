@@ -6,24 +6,8 @@
 
 - Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
     - Mage Armor, Greater Mage Armor, Monk Unarmored Defense, Draconic Toughness, and the Enlightened Initiate's Unarmored Defense.
-- Limited uses and recharges are now spent when used, instead of being usable again and again:
-    - Creatures: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
-    - Equipment: Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web.
-    - Feats: Volley.
-- Potion of Mind Reading is used up when you drink it.
-- Empty Body and Ammunition of Slaying no longer show an empty uses counter.
-- Disintegrate, Helm of Brilliance, and the Rock Golem now deal no damage on a successful save, as the text says, instead of half.
-- Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
-- The feat type list shows dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again, which Elkan 5e was hiding.
 - Removed the unused "During a Short Rest" and "During a Long Rest" activation types, which duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
-- About 180 features that had no type now have one, so they sort and filter properly in compendiums:
-    - Creature and summoned creature features are Monster Features.
-    - Class and subclass features are Class Features or Subclass Features.
-    - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
-    - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
-- Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
-- Spellbook and Holy Scripture of the Kraken are now Gear.
 - 527 Elkan items now have a source book set, so they appear in the Elkan 5e source filter:
     - These include 14 spells (such as Ice Knife, Chromatic Orb, and Mind Spike), most adventuring gear, potions, and magic items, and some class features, classes, and feats.
 
@@ -32,6 +16,7 @@
 - Monk
     - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier.
     - Unarmored Defense's automation works again while you hold a shield, as the feature says.
+    - Empty Body no longer shows an empty uses counter.
 - Ranger
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
 - Rogue
@@ -48,6 +33,8 @@
 
 ## Creatures
 
+- Limited uses and recharges are now spent when used, instead of being usable again and again: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
+- Rock Golem: a successful save now takes no damage, as the text says, instead of half.
 - Added 12 shared features to the Creature Features compendium so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
 - Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets):
     - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
@@ -62,6 +49,10 @@
 
 ## Equipment
 
+- Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web now spend their limited uses when used, instead of being usable again and again.
+- Potion of Mind Reading is used up when you drink it.
+- Ammunition of Slaying no longer shows an empty uses counter.
+- Helm of Brilliance: a successful save now takes no damage, as the text says, instead of half.
 - Robe of Stars gives its +1 bonus to saving throws.
 - Ioun Stone of Fortitude raises Constitution instead of Strength.
 - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
@@ -83,6 +74,8 @@
 
 ## Feats
 
+- The feat type list shows dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again, which Elkan 5e was hiding.
+- Volley now spends its limited uses when used, instead of being usable again and again.
 - New Class Feat and Ancestry Feat subtypes for class feats and ancestry feats.
 - The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype.
 - Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
@@ -101,6 +94,13 @@
 
 ## Misc
 
+- About 180 features that had no type now have one, so they sort and filter properly in compendiums:
+    - Creature and summoned creature features are Monster Features.
+    - Class and subclass features are Class Features or Subclass Features.
+    - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
+    - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
+- Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
+- Spellbook and Holy Scripture of the Kraken are now Gear.
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest").
 - Class features, feats, creature features, and ancestry features use the same formatting as spells:
     - Distances are written as "ft.", including header lines such as "1 Ally (60 ft.)".
@@ -137,11 +137,13 @@
 
 ## Rules References
 
+- Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
 - Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
 - Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
 
 ## Spells
 
+- Disintegrate: a successful save now takes no damage, as the text says, instead of half.
 - Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
 - Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
 - Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
