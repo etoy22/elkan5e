@@ -37,7 +37,7 @@
 - Added 12 shared features to the Creature Features compendium, taken from the creatures that use them so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
 - Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets):
     - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
-    - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier).
+    - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier). Death Burst is now a 10 ft. Emanation around the zombie that affects every creature, instead of an area with no size limited to 15 enemies.
     - Traits now refer to the creature by name and use "ft.": Beast of Burden, Bloodied Frenzy, Compression, Confer Fire Resistance, Elemental Restoration (the Efreeti's body now dissolves into ash, not dirt), Fire Absorption, Freeze, Illumination, Running Leap, and Water Susceptibility.
 
 ## Equipment
