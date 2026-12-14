@@ -4,54 +4,6 @@
 	"img": "icons/equipment/hand/gauntlet-tooled-leather-brown.webp",
 	"effects": [
 		{
-			"_id": "F0Bh4n8Tu1ZZnwSr",
-			"disabled": false,
-			"duration": {
-				"value": null,
-				"units": "seconds",
-				"expiry": null,
-				"expired": false
-			},
-			"origin": "Item.SDsWYh0xtS6nWuH8",
-			"tint": "#ffffff",
-			"transfer": true,
-			"name": "Fighting Style: Archery",
-			"img": "icons/weapons/bows/shortbow-recurve-yellow.webp",
-			"type": "base",
-			"system": {
-				"changes": [
-					{
-						"key": "system.rolls.attack.rwak.bonus",
-						"value": "+2",
-						"priority": null,
-						"type": "add",
-						"phase": "initial",
-						"_id": "S1x6Ij9nALbgmcfh",
-						"conditions": "{}",
-						"replacement": ""
-					}
-				],
-				"origin": {
-					"actor": null,
-					"behavior": null,
-					"effect": null,
-					"item": null,
-					"message": null
-				},
-				"conditions": "{}",
-				"magical": false,
-				"rider": {
-					"statuses": []
-				}
-			},
-			"description": "",
-			"statuses": [],
-			"start": null,
-			"showIcon": 1,
-			"folder": null,
-			"_key": "!items.effects!NE2vykyNlKvVswH7.F0Bh4n8Tu1ZZnwSr"
-		},
-		{
 			"name": "Fighting Style: Martial Arts",
 			"img": "icons/equipment/hand/gauntlet-tooled-leather-brown.webp",
 			"type": "enchantment",
@@ -60,11 +12,42 @@
 				"magical": false,
 				"changes": [
 					{
-						"key": "",
-						"type": "add",
-						"value": "",
+						"key": "system.description.value",
+						"type": "override",
+						"value": "{}<p><strong>Martial Arts.</strong> You roll a d6 instead of a d4 in place of the normal damage dice of this unarmed strike. It counts as having the &amp;reference[light weapon] property.</p>",
 						"phase": "initial",
+						"priority": null,
 						"_id": "46eCmvaIjKegjKLo",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.number",
+						"type": "override",
+						"value": 1,
+						"phase": "initial",
+						"priority": null,
+						"_id": "Mf7kQ2sLx9RtBn4c",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.denomination",
+						"type": "override",
+						"value": 6,
+						"phase": "initial",
+						"priority": null,
+						"_id": "Pz3vH8wJd1YcGe6a",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "lgt",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Tq5nW2kRb7XuLm0s",
 						"conditions": "{}",
 						"replacement": ""
 					}
@@ -176,21 +159,23 @@
 		],
 		"advancement": {
 			"W1KHFnlo27QJEHgQ": {
-				"name": "Improved Unarmed Strike",
-				"type": "ItemGrant",
+				"name": "",
+				"type": "ModifyItem",
 				"_id": "W1KHFnlo27QJEHgQ",
 				"configuration": {
-					"items": [
+					"changes": [
 						{
-							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.aaftAEUfyNoAbFS3",
-							"optional": false
+							"_id": "ciFlvKccirPA8qmr",
+							"uuid": null,
+							"identifiers": [
+								"unarmed-strike"
+							]
 						}
-					],
-					"optional": false,
-					"sorting": "m",
-					"spell": null
+					]
 				},
-				"value": {},
+				"value": {
+					"modified": []
+				},
 				"level": 0,
 				"hint": ""
 			}

@@ -40,16 +40,6 @@ Most automation works with dnd5e alone. These modules add more:
 - [Dynamic Active Effects (DAE)](https://foundryvtt.com/packages/dae): advanced effect handling
 - [socketlib](https://foundryvtt.com/packages/socketlib): lets players' features change creatures they don't own
 
-## Version Numbers
-
-Each release number shows which Foundry and dnd5e versions it's built for. For example, **v14.6.0** means:
-
-- **14**: Foundry VTT v14
-- **6**: dnd5e 6.x
-- **0**: the Elkan 5e release
-
-See the [changelog](CHANGELOG.md) for what's changed in each release.
-
 ## Community
 
 Come say hi, ask questions, share your games, or tell us what you'd like to see next.
