@@ -48,6 +48,7 @@
 ## Misc
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
+- Class features, feats, creature features, and ancestry features use the same formatting as spells: distances are written as "ft." (including header lines such as "1 Ally (60 ft.)"), Channel Conviction: Howl of Terror, Judgement, and Lull of Death, Death Curse, and Inciting Remarks now show a clickable save roll, header labels are spaced consistently, "DM" is now "GM" in Swarm and Undead Nature, and typos were fixed in Blinding Smite ("radiant") and Merfolk Speed.
 
 ## Spells
 
