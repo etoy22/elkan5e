@@ -44,6 +44,7 @@
 ## Game Rules
 
 - Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
+- The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog's Use on Short Rest section. It lists your features that are used at the end of a long rest. Check one to use it when the rest finishes.
 
 ## Misc
 
