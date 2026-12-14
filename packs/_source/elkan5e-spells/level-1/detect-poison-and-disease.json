@@ -74,9 +74,6 @@
 					"expiryMode": "default",
 					"combatActorOverride": "source",
 					"phaseStamped": true
-				},
-				"elkan5e": {
-					"endsOnRegionExit": true
 				}
 			},
 			"tint": "#ffffff",
@@ -275,8 +272,8 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectPoisonDisease"
+							"action": "applyEffect",
+							"targetId": "PqX7nRvTm3ZcWkYb"
 						}
 					]
 				}
@@ -358,88 +355,10 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectPoisonDisease"
+							"action": "applyEffect",
+							"targetId": "PqX7nRvTm3ZcWkYb"
 						}
 					]
-				}
-			},
-			"pdDetectPnD00001": {
-				"type": "utility",
-				"activation": {
-					"type": "",
-					"value": null,
-					"override": true,
-					"condition": ""
-				},
-				"consumption": {
-					"targets": [],
-					"scaling": {
-						"allowed": false,
-						"max": ""
-					},
-					"spellSlot": false
-				},
-				"description": {
-					"chatFlavor": ""
-				},
-				"duration": {
-					"units": "inst",
-					"concentration": false,
-					"override": true
-				},
-				"effects": [
-					{
-						"_id": "PqX7nRvTm3ZcWkYb"
-					}
-				],
-				"range": {
-					"override": false
-				},
-				"target": {
-					"prompt": true,
-					"template": {
-						"contiguous": false,
-						"type": "",
-						"units": "ft",
-						"stationary": false
-					},
-					"affects": {
-						"type": "self"
-					},
-					"override": true
-				},
-				"uses": {
-					"spent": 0,
-					"recovery": [],
-					"max": ""
-				},
-				"_id": "pdDetectPnD00001",
-				"name": "Detect Poison/Disease (Emanation)",
-				"img": "",
-				"appliedEffects": [
-					"PqX7nRvTm3ZcWkYb"
-				],
-				"visibility": {
-					"level": {
-						"min": null,
-						"max": null
-					}
-				},
-				"midiProperties": {
-					"identifier": "detectPoisonDisease",
-					"automationOnly": true,
-					"confirmTargets": "never"
-				},
-				"regionBehavior": {
-					"enabled": false,
-					"dispositionFilter": -1,
-					"excludeSource": true,
-					"oncePerTurn": true,
-					"wallRestriction": "none",
-					"regionVisibility": 2,
-					"attachToken": "default",
-					"rules": []
 				}
 			}
 		},
