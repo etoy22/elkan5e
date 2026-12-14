@@ -8,33 +8,36 @@
     - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
     - Robe of Stars gives its +1 bonus to saving throws.
     - Ioun Stone of Fortitude raises Constitution instead of Strength.
-    - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30, so the cap can't be applied first.
-- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest. This affects Mage Armor, Greater Mage Armor, Monk Unarmored Defense, and Draconic Toughness, plus the Enlightened Initiate's Unarmored Defense.
+    - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
+- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
+    - Mage Armor, Greater Mage Armor, Monk Unarmored Defense, Draconic Toughness, and the Enlightened Initiate's Unarmored Defense.
 - Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
-- Limited uses and recharges are now spent when used. Before, these could be used again and again:
+- Limited uses and recharges are now spent when used, instead of being usable again and again:
     - Creatures: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
     - Equipment: Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web.
     - Feats: Volley.
 - Potion of Mind Reading is used up when you drink it.
 - Empty Body and Ammunition of Slaying no longer show an empty uses counter.
-- A successful save now takes no damage, as the text says, for Disintegrate, Helm of Brilliance, and the Rock Golem. Before, they took half damage.
+- Disintegrate, Helm of Brilliance, and the Rock Golem now deal no damage on a successful save, as the text says, instead of half.
 - Links to Deep Water, Extreme Heat, Frigid Water, High Altitude, and Rubble or Rocks now show their tooltip when you hover over them.
-- The feat type list has dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again. Elkan 5e was hiding them.
-- Removed the "During a Short Rest" and "During a Long Rest" activation types. No feature used them, and they duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
+- The feat type list shows dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again, which Elkan 5e was hiding.
+- Removed the unused "During a Short Rest" and "During a Long Rest" activation types, which duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
-- About 180 features had no type, so they didn't sort or filter properly in compendiums. They now have one:
+- About 180 features that had no type now have one, so they sort and filter properly in compendiums:
     - Creature and summoned creature features are Monster Features.
     - Class and subclass features are Class Features or Subclass Features.
     - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
     - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
 - Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
 - Spellbook and Holy Scripture of the Kraken are now Gear.
-- 527 Elkan items had no source book set, so they were missing from the Elkan 5e source filter. These include 14 spells (such as Ice Knife, Chromatic Orb and Mind Spike), most adventuring gear, potions and magic items, and some class features, classes and feats.
+- 527 Elkan items now have a source book set, so they appear in the Elkan 5e source filter:
+    - These include 14 spells (such as Ice Knife, Chromatic Orb, and Mind Spike), most adventuring gear, potions, and magic items, and some class features, classes, and feats.
 
 ## Classes
 
 - Monk
-    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier. Its automation also works while you hold a shield again, as the feature says.
+    - Unarmored Defense is now 10 + your Strength or Dexterity modifier (whichever is higher) + your Wisdom modifier.
+    - Unarmored Defense's automation works again while you hold a shield, as the feature says.
 - Ranger
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
 
@@ -42,58 +45,94 @@
 
 - Bloodrager's origin spells are filled in correctly on dnd5e 6.x.
 - Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
-- Midi-QOL 14.6.3 or later is now the minimum recommended version. It handles the area turn-end and area exit cases Elkan used to fix itself, so those fixes were removed.
+- Midi-QOL 14.6.3 or later is now the minimum recommended version.
+- Removed Elkan's own fixes for area turn-end and area exit, since Midi-QOL 14.6.3 handles them.
 
 ## Creatures
 
-- Added 12 shared features to the Creature Features compendium, taken from the creatures that use them so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
+- Added 12 shared features to the Creature Features compendium so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
 - Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets):
     - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
-    - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier). Death Burst is now a 10 ft. Emanation around the zombie that affects every creature, instead of an area with no size limited to 15 enemies.
-    - Traits now refer to the creature by name and use "ft.": Beast of Burden, Bloodied Frenzy, Compression, Confer Fire Resistance, Elemental Restoration (the Efreeti's body now dissolves into ash, not dirt), Fire Absorption, Freeze, Illumination, Running Leap, and Water Susceptibility.
-- Attacks that grapple on a hit no longer grapple when they miss. This affects Slam (Zombie, Zombie Plague Carrier, Swarm of Zombies), Bite (Crocodile, Malakai Hound), Pincer (Scorpion), Flailing Limbs (Malakai Crawler), and Slimy Pseudopod (Green Slime).
-- Zombie Brute's Slam no longer knocks the target prone on every hit. The target now makes the DC 11 Strength save first.
-- Zombie Plague Carrier: the save to end Noxious Breath's poison is DC 13, matching the breath, instead of using a spell save DC the zombie doesn't have.
+    - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier).
+    - Traits now refer to the creature by name and use "ft.": Beast of Burden, Bloodied Frenzy, Compression, Confer Fire Resistance, Elemental Restoration, Fire Absorption, Freeze, Illumination, Running Leap, and Water Susceptibility.
+- The Efreeti's Elemental Restoration now dissolves its body into ash, not dirt.
+- Zombie Plague Carrier's Death Burst is now a 10 ft. Emanation that affects every creature, instead of an area with no size limited to 15 enemies.
+- Attacks that grapple on a hit no longer grapple on a miss:
+    - Slam (Zombie, Zombie Plague Carrier, Swarm of Zombies), Bite (Crocodile, Malakai Hound), Pincer (Scorpion), Flailing Limbs (Malakai Crawler), and Slimy Pseudopod (Green Slime).
+- Zombie Brute's Slam now knocks the target prone only if it fails the DC 11 Strength save.
+- Zombie Plague Carrier's save to end Noxious Breath's poison is now DC 13, matching the breath.
 
 ## Equipment
 
 - Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
-- Boots of Speed spend their 1/Long Rest use when activated. Removed the outdated Foundry note about tracking seconds with its uses.
-- Staff of Thunder and Lightning: each property can now be used once per dawn on its own, instead of sharing one use. Thunderclap now shows its DC 17 Constitution save.
-- Nine Lives Stealer shows its full description instead of only the embedded reference, and Life Stealing no longer costs an action since it triggers on a critical hit.
-- Manacles: binding is DC 10 Sleight of Hand, unlocking without the key is DC 15 Sleight of Hand, and escaping is DC 30 Athletics or Acrobatics, matching the description. The activities are renamed Unlock Manacles and Escape Manacles.
-- Thrown melee weapons (daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions) use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack. Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
+- Boots of Speed spend their 1/Long Rest use when activated.
+- Removed the outdated Foundry note on Boots of Speed about tracking seconds with its uses.
+- Staff of Thunder and Lightning: each property can now be used once per dawn on its own, instead of sharing one use.
+- Staff of Thunder and Lightning's Thunderclap now shows its DC 17 Constitution save.
+- Nine Lives Stealer shows its full description instead of only the embedded reference.
+- Nine Lives Stealer's Life Stealing no longer costs an action, since it triggers on a critical hit.
+- Manacles now match their description:
+    - Binding is DC 10 Sleight of Hand.
+    - Unlocking without the key is DC 15 Sleight of Hand.
+    - Escaping is DC 30 Athletics or Acrobatics.
+    - The activities are renamed Unlock Manacles and Escape Manacles.
+- Thrown melee weapons use the Default attack type, so they can be thrown as a ranged attack instead of always making a melee attack:
+    - Daggers, handaxes, javelins, light hammers, and spears, including their adamantine, cold iron, and silver versions.
+    - Creatures that use these weapons, such as the Assassin and the Bandits, are updated too.
 
 ## Feats
 
 - New Class Feat and Ancestry Feat subtypes for class feats and ancestry feats.
-- The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype. Champion's Improved Fighting Style features do too, replacing the separate Improved Fighting Style subtype.
+- The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype.
+- Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
 - The level 12 Extra Attack feat is now a feat instead of a class feature.
 
 ## Game Rules
 
-- Languages: with the language setting on, Elkan's language groups now reuse dnd5e's language entries instead of replacing them, so language names are translated. Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
-- The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog's Use on Short Rest section. It lists your features that are used at the end of a long rest. Check one to use it when the rest finishes.
+- With the language setting on, Elkan's language groups now reuse dnd5e's language entries, so language names are translated.
+- Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
+- The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog, where you can check features to use when the rest finishes.
 
 ## Settings
 
-- The Compendium Browser now opens with only the Elkan 5e source selected, so you see Elkan content first. Untick Elkan 5e in the Source filter to see everything. You can turn this off in the module settings.
+- The Compendium Browser now opens with only the Elkan 5e source selected, so you see Elkan content first.
+- To see everything, untick Elkan 5e in the Source filter or turn this off in the module settings.
 
 ## Misc
 
-- In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
-- Class features, feats, creature features, and ancestry features use the same formatting as spells: distances are written as "ft." (including header lines such as "1 Ally (60 ft.)"), Channel Conviction: Howl of Terror, Judgement, and Lull of Death, Death Curse, and Inciting Remarks now show a clickable save roll, header labels are spaced consistently, "DM" is now "GM" in Swarm and Undead Nature, and typos were fixed in Blinding Smite ("radiant") and Merfolk Speed.
-- Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you. Emanation sizes are now written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft."). Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
-- Spell descriptions use the same formatting: "Utility Spell" is now "Utility" and "Control Spell" is now "Control", label colons sit inside the bold text, missing colons were added, and the Upcasting label is marked with * whenever upcasting changes a number such as damage, healing, radius, or range. Distances in spell text are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius"). Continual Flame, Fireball, Thundering Omen, and Wrath of the Reaper now show a clickable save roll. Jump now has the Buff label and Regenerate's Healing label matches other spells. Spirit Guardians' upcasting says "radiant" instead of "radient".
+- In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest").
+- Class features, feats, creature features, and ancestry features use the same formatting as spells:
+    - Distances are written as "ft.", including header lines such as "1 Ally (60 ft.)".
+    - Channel Conviction: Howl of Terror, Judgement, and Lull of Death, Death Curse, and Inciting Remarks now show a clickable save roll.
+    - Header labels are spaced consistently.
+    - "DM" is now "GM" in Swarm and Undead Nature.
+    - Fixed typos in Blinding Smite ("radiant") and Merfolk Speed.
+- Emanation and Radius are used consistently:
+    - Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you.
+    - Emanation sizes are written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft.").
+    - Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
+- Spell descriptions use the same formatting:
+    - "Utility Spell" is now "Utility" and "Control Spell" is now "Control".
+    - Label colons sit inside the bold text, and missing colons were added.
+    - The Upcasting label is marked with * whenever upcasting changes a number such as damage, healing, radius, or range.
+    - Distances are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius").
+    - Continual Flame, Fireball, Thundering Omen, and Wrath of the Reaper now show a clickable save roll.
+    - Jump now has the Buff label, and Regenerate's Healing label matches other spells.
+    - Spirit Guardians' upcasting says "radiant" instead of "radient".
 - Spell categories now match what each spell does:
     - Utility: Detect Magic, Detect Evil and Good, Detect Poison and Disease, Speak with Animals, Clairvoyance, Scrying, Wall of Force, Wall of Stone.
     - Buff: Nondetection, Protection from Curses, Holy Aura.
     - Buff/Utility: Alter Self, Animal Shapes, Shapechange.
-    - Enchant Item: Shillelagh, Flame Blade, Explosive Runes. Instant Summons is now Utility/Enchant Item.
-    - Teleportation: Teleportation Circle, Transport via Plants, Tree Stride, Word of Recall. Shadow Strike is now Teleportation/Buff, and Gate is Teleportation/Summoning.
-    - Area Hazard: Fog Cloud, Silence, Plant Growth, Earthquake. Hallow is now Utility/Area Hazard.
+    - Enchant Item: Shillelagh, Flame Blade, and Explosive Runes, with Instant Summons now Utility/Enchant Item.
+    - Teleportation: Teleportation Circle, Transport via Plants, Tree Stride, and Word of Recall, with Shadow Strike now Teleportation/Buff and Gate Teleportation/Summoning.
+    - Area Hazard: Fog Cloud, Silence, Plant Growth, and Earthquake, with Hallow now Utility/Area Hazard.
     - Heroes' Feast is now Summoning/Buff, Shadow Clone is Summoning/Illusory Image, and Mislead is Illusory Image/Buff.
-- 6th to 9th level spells follow the same layout as lower-level spells: the flavor text comes before Materials, stray line breaks and leftover formatting were removed, split lists were joined, "DM" is now "GM", and material costs read "typically valued at X gold" instead of "worth at least X gp". The materials shown on the spell sheet now match the description for Contingency, Magnificent Mansion, Simulacrum, and True Resurrection, which had older text.
+- 6th to 9th level spells follow the same layout as lower-level spells:
+    - The flavor text comes before Materials.
+    - Stray line breaks and leftover formatting were removed, and split lists were joined.
+    - "DM" is now "GM".
+    - Material costs read "typically valued at X gold" instead of "worth at least X gp".
+    - The materials on the spell sheet now match the description for Contingency, Magnificent Mansion, Simulacrum, and True Resurrection.
 
 ## Rules References
 
@@ -105,8 +144,12 @@
 - Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
 - Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
 - Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
-- Spell activities that had no name now have one. Most are called Cast, as in dnd5e's spells. Spells with a single activity use dnd5e's name where it has a more specific one, for example Revivify's Revive Target and Suggestion's Speak Suggestion.
-- Area templates now match the spell text: Earthquake is a 100 ft. circle and Sunburst a 60 ft. sphere, both placed at a point within range instead of centered on you. Entangle is a 20 ft. sphere (it showed a square on the sheet), and Arms of Earth is a single 30 ft. cube instead of one 5 ft. circle per spell level.
+- Spell activities that had no name now have one, mostly Cast, as in dnd5e's spells.
+- Spells with a single activity use dnd5e's more specific name where it has one, for example Revivify's Revive Target and Suggestion's Speak Suggestion.
+- Area templates now match the spell text:
+    - Earthquake is a 100 ft. circle and Sunburst a 60 ft. sphere, both placed at a point within range instead of centered on you.
+    - Entangle is a 20 ft. sphere instead of a square.
+    - Arms of Earth is a single 30 ft. cube instead of one 5 ft. circle per spell level.
 
 # v14.6.1
 
