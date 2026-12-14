@@ -33,7 +33,17 @@
 			"img": "icons/magic/light/hand-sparks-smoke-teal.webp",
 			"type": "base",
 			"system": {
-				"changes": []
+				"changes": [
+					{
+						"key": "healing",
+						"type": "dnd5e.bonus",
+						"value": "2 + @item.level",
+						"phase": "initial",
+						"priority": null,
+						"conditions": "[{\"k\":\"roll.properties\",\"o\":\"has\",\"v\":\"spell\"},{\"k\":\"item.level\",\"o\":\"gte\",\"v\":1}]",
+						"replacement": ""
+					}
+				]
 			},
 			"start": null,
 			"showIcon": 1,

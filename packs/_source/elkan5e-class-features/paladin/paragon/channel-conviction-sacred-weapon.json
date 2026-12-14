@@ -160,23 +160,23 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.attack.weapon.bonus",
-						"type": "add",
-						"value": "+max(1,@abilities.cha.mod)",
+						"key": "attack",
+						"type": "dnd5e.bonus",
+						"value": "max(1, @abilities.cha.mod)",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "CrOMwGN0JgOMnUFS",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"v\":\"weapon\"}]",
 						"replacement": ""
 					},
 					{
-						"key": "system.rolls.damage.weapon.bonus",
-						"type": "add",
-						"value": "+max(1,@abilities.cha.mod)[Radiant]",
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "max(1, @abilities.cha.mod)[radiant]",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "N4LlgJPGvQiBgIqx",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"v\":\"weapon\"}]",
 						"replacement": ""
 					},
 					{

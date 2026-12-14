@@ -12,7 +12,6 @@ import {
 import { swarmDamage } from "./module/creatures/swarm.mjs";
 import { undeadFortitude } from "./module/creatures/undead.mjs";
 import {
-	blessedHealing,
 	healingOverflow,
 	infusedHealer,
 	shadowRefuge,
@@ -177,7 +176,7 @@ const Spells = {
  *
  */
 function registerHooks() {
-	// Must come before the other preRollDamageV2 handlers below.
+	// Must come before the other preRollDamage handlers below.
 	registerMidiFallbackDamageHook();
 
 	Hooks.once("socketlib.ready", () => {
@@ -283,11 +282,11 @@ function registerHooks() {
 		})();
 	});
 
-	Hooks.on("dnd5e.preRollHitDieV2", (config) => {
+	Hooks.on("dnd5e.preRollHitDie", (config) => {
 		try {
 			undeadNature(config);
 		} catch (error) {
-			console.error("Elkan 5e | Error in preRollHitDieV2 hook:", error);
+			console.error("Elkan 5e | Error in preRollHitDie hook:", error);
 		}
 	});
 
@@ -430,24 +429,19 @@ function registerHooks() {
 		}
 	});
 
-	Hooks.on("dnd5e.preRollDamageV2", (rollConfig) => {
+	Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
 		try {
 			improvedCriticalDamage(rollConfig);
 		} catch (error) {
-			console.error("Elkan 5e | Error in Improved Critical preRollDamageV2 hook:", error);
-		}
-		try {
-			blessedHealing(rollConfig);
-		} catch (error) {
-			console.error("Elkan 5e | Error in Blessed Healing preRollDamageV2 hook:", error);
+			console.error("Elkan 5e | Error in Improved Critical preRollDamage hook:", error);
 		}
 	});
 
-	Hooks.on("dnd5e.preRollDamageV2", async (rollConfig) => {
+	Hooks.on("dnd5e.preRollDamage", async (rollConfig) => {
 		try {
 			await overchannelOnDamageRoll(rollConfig);
 		} catch (error) {
-			console.error("Elkan 5e | Error in Overchannel preRollDamageV2 hook:", error);
+			console.error("Elkan 5e | Error in Overchannel preRollDamage hook:", error);
 		}
 	});
 
@@ -464,7 +458,7 @@ function registerHooks() {
 		}
 	});
 
-	Hooks.on("dnd5e.preRollAttackV2", (config) => {
+	Hooks.on("dnd5e.preRollAttack", (config) => {
 		try {
 			marksmanCover(config);
 		} catch (error) {

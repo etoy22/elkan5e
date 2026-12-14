@@ -1230,7 +1230,7 @@
 			"type": "weapon",
 			"system": {
 				"description": {
-					"value": "<p><span> <em>The creature attacks with its bite.</em></span></p><p><span> <strong>Attack</strong> - 1 Creature (5 ft.)</span></p><ul><li><p><span> <strong>Hit:</strong> <a>1d8+3</a> bludgeoning damage, and the target is &Reference[&amp;reference[grappled apply=false]{grappled}].</span></p></li></ul>",
+					"value": "<p><span> <em>The creature attacks with its bite.</em></span></p><p><span> <strong>Attack</strong> - 1 Creature (5 ft.)</span></p><ul><li><p><span> <strong>Hit:</strong> <a>1d8+3</a> bludgeoning damage, and the target is &amp;reference[grappled apply=false]{grappled}.</span></p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -1439,10 +1439,34 @@
 					"system": {
 						"changes": [
 							{
-								"key": "system.attributes.movement.all",
-								"value": 0,
+								"key": "system.attributes.movement.speeds.walk",
+								"value": "0",
 								"priority": 50,
-								"type": "custom"
+								"type": "override"
+							},
+							{
+								"key": "system.attributes.movement.speeds.burrow",
+								"value": "0",
+								"priority": 50,
+								"type": "override"
+							},
+							{
+								"key": "system.attributes.movement.speeds.climb",
+								"value": "0",
+								"priority": 50,
+								"type": "override"
+							},
+							{
+								"key": "system.attributes.movement.speeds.fly",
+								"value": "0",
+								"priority": 50,
+								"type": "override"
+							},
+							{
+								"key": "system.attributes.movement.speeds.swim",
+								"value": "0",
+								"priority": 50,
+								"type": "override"
 							}
 						]
 					},

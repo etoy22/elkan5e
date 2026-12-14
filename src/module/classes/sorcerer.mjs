@@ -504,7 +504,7 @@ export async function elementalInfusion(workflow, activity, _config, dialog) {
 	const original = parts.map((p) => p.types);
 	for (const part of parts) part.types = new Set([type]);
 	// The activity is the item's own prepared data, so put its types back once this roll is made.
-	Hooks.once("dnd5e.rollDamageV2", () => parts.forEach((p, i) => (p.types = original[i])));
+	Hooks.once("dnd5e.rollDamage", () => parts.forEach((p, i) => (p.types = original[i])));
 	if (dialog) dialog.configure = false;
 }
 

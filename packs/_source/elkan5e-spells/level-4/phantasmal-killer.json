@@ -41,17 +41,45 @@
 					{
 						"key": "flags.midi-qol.OverTime",
 						"type": "add",
-						"value": "turn=end, label=Phantasmal Killer, saveAbility=wis, saveDC=@attributes.spell.dc, damageRoll=(@spell.level)d10, damageType=psychic",
+						"value": "turn=end, label=Phantasmal Killer, saveAbility=wis, saveDC=@attributes.spell.dc, damageRoll=(@spellLevel)d10, damageType=psychic",
 						"phase": "initial",
 						"priority": 20,
 						"replacement": "origin"
 					},
 					{
-						"key": "system.attributes.movement.all",
-						"type": "custom",
-						"value": 0,
-						"phase": "final",
-						"priority": 20
+						"key": "system.attributes.movement.speeds.walk",
+						"value": "0",
+						"priority": 50,
+						"type": "override",
+						"phase": "final"
+					},
+					{
+						"key": "system.attributes.movement.speeds.burrow",
+						"value": "0",
+						"priority": 50,
+						"type": "override",
+						"phase": "final"
+					},
+					{
+						"key": "system.attributes.movement.speeds.climb",
+						"value": "0",
+						"priority": 50,
+						"type": "override",
+						"phase": "final"
+					},
+					{
+						"key": "system.attributes.movement.speeds.fly",
+						"value": "0",
+						"priority": 50,
+						"type": "override",
+						"phase": "final"
+					},
+					{
+						"key": "system.attributes.movement.speeds.swim",
+						"value": "0",
+						"priority": 50,
+						"type": "override",
+						"phase": "final"
 					},
 					{
 						"key": "macro.StatusEffect",

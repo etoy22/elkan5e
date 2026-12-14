@@ -1,4 +1,5 @@
 import {
+	advancementName,
 	buildIndex,
 	carryAdvancementValues,
 	describeBuildChanges,
@@ -405,7 +406,7 @@ function carryOverActorState(oldItem, newData) {
 		for (const old of oldList) {
 			const isLost = kept.some(
 				(l) =>
-					l.title === (old.title ?? "") &&
+					l.title === advancementName(old) &&
 					l.level === (old.level ?? old.configuration?.level ?? null),
 			);
 			if (

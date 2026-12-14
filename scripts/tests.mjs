@@ -223,7 +223,7 @@ test("Brawler upgrades the existing unarmed strike", () => {
 	assert.ok(modification);
 
 	const unarmedStrike = modification.configuration.changes.find((change) =>
-		change.identifiers.includes("unarmed-strike"),
+		change.identifiers.includes("weapon:unarmed-strike"),
 	);
 	assert.ok(unarmedStrike);
 
@@ -263,5 +263,32 @@ test("class saving-throw grants are not preselected", () => {
 			[],
 			`${classItem.name} saves should apply initially`,
 		);
+	}
+});
+
+test("class and subclass spell lists are registered in the manifest", () => {
+	const manifest = JSON.parse(readFileSync(resolve(__dirname, "../module.json"), "utf8"));
+	const registered = new Set(manifest.flags.dnd5e.spellLists);
+	const identifiers = new Set(
+		walkJsonFiles(join(packsRoot, "elkan5e-class"))
+			.map((filePath) => JSON.parse(readFileSync(filePath, "utf8")))
+			.filter((item) => ["class", "subclass"].includes(item.type))
+			.map((item) => `${item.type}:${item.system.identifier}`),
+	);
+
+	const pages = new Map();
+	for (const filePath of walkJsonFiles(join(packsRoot, "elkan5e-rules/spell-lists"))) {
+		const entry = JSON.parse(readFileSync(filePath, "utf8"));
+		for (const page of entry.pages ?? []) {
+			if (page.type !== "spells") continue;
+			const uuid = `Compendium.elkan5e.elkan5e-rules.JournalEntry.${entry._id}.JournalEntryPage.${page._id}`;
+			pages.set(uuid, page);
+		}
+	}
+
+	for (const uuid of registered) assert.ok(pages.has(uuid), `${uuid} should be a spell list page`);
+	for (const [uuid, page] of pages) {
+		const key = `${page.system.type}:${page.system.identifier}`;
+		if (identifiers.has(key)) assert.ok(registered.has(uuid), `${page.name} (${key}) should be registered`);
 	}
 });

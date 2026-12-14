@@ -41,13 +41,13 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.damage.spell.bonus",
-						"type": "add",
-						"value": "+@abilities.int.mod",
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "@abilities.int.mod",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "31z0XBzSAtoK5XNb",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"item.level\",\"o\":\"gte\",\"v\":0}]",
 						"replacement": ""
 					}
 				],

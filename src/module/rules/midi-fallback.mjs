@@ -5,9 +5,9 @@
 // Without Midi there's no single workflow per use: attacks, saves and damage are separate rolls,
 // often made by different users. So each feature runs at the dnd5e step it depends on:
 //   targeting       -> dnd5e.preUseActivity (stops the use, runs the prompts, then uses it again)
-//   attack modifiers -> dnd5e.preRollAttackV2, results -> dnd5e.rollAttackV2
-//   save modifiers  -> dnd5e.preRollSavingThrowV2, failed saves -> createChatMessage (caster's client)
-//   damage changes  -> dnd5e.preRollDamageV2 (stops the roll, runs the prompts, then rolls again)
+//   attack modifiers -> dnd5e.preRollAttack, results -> dnd5e.rollAttack
+//   save modifiers  -> dnd5e.preRollSavingThrow, failed saves -> createChatMessage (caster's client)
+//   damage changes  -> dnd5e.preRollDamage (stops the roll, runs the prompts, then rolls again)
 //   damage dealt    -> dnd5e.applyDamage (client applying the damage)
 
 import { infusedHealer } from "../classes/cleric.mjs";
@@ -494,12 +494,12 @@ function onApplyDamage(actor, amount, options) {
 let fallbackActive = false;
 
 /**
- * Registers the fallback's damage-roll hook ahead of the module's other preRollDamageV2 handlers,
+ * Registers the fallback's damage-roll hook ahead of the module's other preRollDamage handlers,
  * so the roll it stops doesn't run them and the replacement roll runs them once.
  * Called at load, before those handlers are registered; does nothing until the fallback is active.
  */
 export function registerMidiFallbackDamageHook() {
-	Hooks.on("dnd5e.preRollDamageV2", (config, dialog, message) =>
+	Hooks.on("dnd5e.preRollDamage", (config, dialog, message) =>
 		fallbackActive ? onPreRollDamage(config, dialog, message) : undefined,
 	);
 }
@@ -514,10 +514,10 @@ export function registerMidiFallback() {
 	console.log("Elkan 5e | Midi-QOL isn't active; running automation from dnd5e hooks.");
 	Hooks.on("dnd5e.preUseActivity", onPreUseActivity);
 	Hooks.on("dnd5e.postUseActivity", onPostUseActivity);
-	Hooks.on("dnd5e.preRollAttackV2", onPreRollAttack);
-	Hooks.on("dnd5e.rollAttackV2", onRollAttack);
-	Hooks.on("dnd5e.preRollSavingThrowV2", onPreRollSavingThrow);
+	Hooks.on("dnd5e.preRollAttack", onPreRollAttack);
+	Hooks.on("dnd5e.rollAttack", onRollAttack);
+	Hooks.on("dnd5e.preRollSavingThrow", onPreRollSavingThrow);
 	Hooks.on("createChatMessage", onSaveMessage);
-	Hooks.on("dnd5e.rollDamageV2", onRollDamage);
+	Hooks.on("dnd5e.rollDamage", onRollDamage);
 	Hooks.on("dnd5e.applyDamage", onApplyDamage);
 }

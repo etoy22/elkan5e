@@ -129,8 +129,7 @@
 					"max": ""
 				},
 				"enchant": {
-					"self": false,
-					"identifier": ""
+					"self": false
 				},
 				"restrictions": {
 					"allowMagical": true,
@@ -207,8 +206,13 @@
 			"system": {
 				"changes": [
 					{
-						"key": "activities[damage].damage.parts",
-						"value": "+1d4 [Poison]",
+						"key": "system.damage.parts",
+						"value": [
+							[
+								"1d4",
+								"poison"
+							]
+						],
 						"priority": 20,
 						"type": "add"
 					},
@@ -216,7 +220,7 @@
 						"key": "activities[attack].name",
 						"value": "Basic Poison, {}",
 						"priority": 20,
-						"type": "add"
+						"type": "override"
 					}
 				]
 			},

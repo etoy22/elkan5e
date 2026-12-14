@@ -2,7 +2,57 @@
 	"name": "Polymorph",
 	"type": "spell",
 	"img": "icons/creatures/mammals/livestock-sheep-green.webp",
-	"effects": [],
+	"effects": [
+		{
+			"_id": "TN73pYYfXfMUVHLZ",
+			"flags": {
+				"dae": {
+					"transfer": false,
+					"stackable": "none",
+					"specialDuration": [],
+					"macroRepeat": "none",
+					"durationExpression": "",
+					"selfTarget": false,
+					"selfTargetAlways": false,
+					"disableIncapacitated": false,
+					"dontApply": false,
+					"enableCondition": "",
+					"disableCondition": ""
+				}
+			},
+			"disabled": false,
+			"duration": {
+				"value": 3600,
+				"units": "seconds",
+				"expiry": "turnStart",
+				"expired": false
+			},
+			"tint": "#ffffff",
+			"transfer": false,
+			"origin": null,
+			"name": "Polymorph",
+			"description": "<p>Stores the temporary hit points this creature gains when it is transformed: 10, plus 10 for each spell level above 4th.</p>",
+			"statuses": [],
+			"img": "icons/creatures/mammals/livestock-sheep-green.webp",
+			"type": "base",
+			"system": {
+				"changes": [
+					{
+						"key": "flags.elkan5e.polymorph.tempHp",
+						"value": "max(10, (@spellLevel - 3) * 10)",
+						"priority": 20,
+						"type": "override",
+						"replacement": "origin"
+					}
+				],
+				"magical": true
+			},
+			"start": null,
+			"showIcon": 1,
+			"folder": null,
+			"_key": "!items.effects!wfPXFotkHWY7laah.TN73pYYfXfMUVHLZ"
+		}
+	],
 	"folder": "90eJtrVwLFIxcWJw",
 	"flags": {
 		"midi-qol": {
@@ -108,16 +158,16 @@
 				"type": "save",
 				"_id": "QPmxDActxcn7wEtl",
 				"activation": {
-					"type": "",
-					"value": null,
-					"override": true,
+					"type": "action",
+					"value": 1,
+					"override": false,
 					"condition": ""
 				},
 				"consumption": {
 					"scaling": {
 						"allowed": false
 					},
-					"spellSlot": false,
+					"spellSlot": true,
 					"targets": []
 				},
 				"description": {
@@ -126,9 +176,14 @@
 				"duration": {
 					"units": "inst",
 					"concentration": false,
-					"override": true
+					"override": false
 				},
-				"effects": [],
+				"effects": [
+					{
+						"_id": "TN73pYYfXfMUVHLZ",
+						"onSave": false
+					}
+				],
 				"range": {
 					"override": false
 				},
@@ -284,7 +339,7 @@
 						"type",
 						"hp"
 					],
-					"tempFormula": "(@item.level - 3) * 10",
+					"tempFormula": "@flags.elkan5e.polymorph.tempHp",
 					"preset": "polymorph",
 					"merge": [],
 					"other": [],

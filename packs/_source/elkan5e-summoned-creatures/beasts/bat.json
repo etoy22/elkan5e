@@ -778,7 +778,33 @@
 				"advancement": [],
 				"crewed": false
 			},
-			"effects": [],
+			"effects": [
+				{
+					"_id": "Zp3mHc8YfJ1sVa6N",
+					"name": "Echolocation",
+					"img": "icons/magic/control/hypnosis-mesmerism-eye.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.attributes.senses.ranges.blindsight",
+								"type": "override",
+								"value": "0",
+								"phase": "initial",
+								"priority": null,
+								"conditions": "{\"k\":\"statuses.deafened\",\"v\":1}",
+								"replacement": ""
+							}
+						]
+					},
+					"disabled": false,
+					"transfer": true,
+					"description": "<p>You can't use your &amp;reference[blindsight] while &amp;reference[deafened apply=false].</p>",
+					"statuses": [],
+					"tint": "#ffffff",
+					"_key": "!actors.items.effects!bY30MRA9VZYVASHz.2dM4yaG6AOnX2Emq.Zp3mHc8YfJ1sVa6N"
+				}
+			],
 			"folder": null,
 			"_key": "!actors.items!bY30MRA9VZYVASHz.2dM4yaG6AOnX2Emq"
 		},

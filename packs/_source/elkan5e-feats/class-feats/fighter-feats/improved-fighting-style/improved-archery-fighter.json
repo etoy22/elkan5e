@@ -34,10 +34,13 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.damage.rwak.bonus",
-						"value": "+2",
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "2",
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"k\":\"roll.attack.type\",\"v\":\"ranged\"},{\"k\":\"roll.attack.classification\",\"v\":\"weapon\"}]",
+						"replacement": ""
 					}
 				]
 			},

@@ -11,7 +11,7 @@
 			"max": ""
 		},
 		"description": {
-			"value": "<p><em>Wondrous Item - Uncommon (Requires Attunement)</em></p><p>While wearing these bracers, you have proficiency with the @UUID[Compendium.elkan5e.elkan5e-equipment.Item.u9OIgbETWimkeEx5]{Longbow} and @UUID[Compendium.elkan5e.elkan5e-equipment.Item.uHNpC0W5EdHCOnP6]{Shortbow}, and you gain a +2 bonus to damage rolls made with such weapons.</p><section id=\"foundry-secret-1\" class=\"secret\"><p><strong>Foundry Note</strong></p><p>The <strong>Bonus Damage: Bows</strong> passive effect applies the damage bonus to <em>all</em> ranged weapon damage rolls and should be disabled before rolling damage for weapons other than a Longbow or Shortbow.</p></section>",
+			"value": "<p><em>Wondrous Item - Uncommon (Requires Attunement)</em></p><p>While wearing these bracers, you have proficiency with the @UUID[Compendium.elkan5e.elkan5e-equipment.Item.u9OIgbETWimkeEx5]{Longbow} and @UUID[Compendium.elkan5e.elkan5e-equipment.Item.uHNpC0W5EdHCOnP6]{Shortbow}, and you gain a +2 bonus to damage rolls made with such weapons.</p>",
 			"chat": ""
 		},
 		"identifier": "bracers-of-archery",
@@ -86,10 +86,13 @@
 						"type": "add"
 					},
 					{
-						"key": "system.rolls.damage.rwak.bonus",
-						"value": 2,
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "2",
+						"phase": "initial",
 						"priority": 20,
-						"type": "add"
+						"conditions": "[{\"k\":\"item.type.baseItem\",\"o\":\"in\",\"v\":[\"longbow\",\"shortbow\"]}]",
+						"replacement": ""
 					}
 				],
 				"magical": true

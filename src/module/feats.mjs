@@ -88,7 +88,7 @@ function marksmanAttack(activity, target) {
  * flag (set by the feat) already removes half cover from ranged weapon attacks; this adds the rest
  * to the attack roll: 3 against three-quarters cover, and 2 against half cover on thrown attacks.
  *
- * @param {object} config - Attack roll configuration from dnd5e.preRollAttackV2.
+ * @param {object} config - Attack roll configuration from dnd5e.preRollAttack.
  */
 export function marksmanCover(config) {
 	const target = game.user.targets.first();
