@@ -6,7 +6,6 @@
 
 - Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
     - Mage Armor, Greater Mage Armor, Monk Unarmored Defense, Draconic Toughness, and the Enlightened Initiate's Unarmored Defense.
-- Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
 - Limited uses and recharges are now spent when used, instead of being usable again and again:
     - Creatures: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
     - Equipment: Basic Poison, Potion of Longevity, Cape of the Mountebank, Wand of Polymorph, and Wand of Web.
@@ -37,6 +36,8 @@
     - Spellbreaker: Spell Shield's effect now applies to your character instead of staying on the item.
 - Rogue
     - Thief: Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
+- Wizard
+    - Abjurer: Greater Mage Armor (14 + Dexterity modifier) is now its own AC option.
 
 ## Compatibility
 
