@@ -48,8 +48,6 @@
 ## Misc
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
-
-## Spells
 - Spell descriptions use the same formatting: "Utility Spell" is now "Utility" and "Control Spell" is now "Control", label colons sit inside the bold text, missing colons were added, and the Upcasting label is marked with * whenever upcasting changes a number such as damage, healing, radius, or range. Distances in spell text are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius"). Continual Flame, Fireball, Thundering Omen, and Wrath of the Reaper now show a clickable save roll. Jump now has the Buff label and Regenerate's Healing label matches other spells. Spirit Guardians' upcasting says "radiant" instead of "radient".
 - Spell categories now match what each spell does:
     - Utility: Detect Magic, Detect Evil and Good, Detect Poison and Disease, Speak with Animals, Clairvoyance, Scrying, Wall of Force, Wall of Stone.
@@ -60,6 +58,9 @@
     - Area Hazard: Fog Cloud, Silence, Plant Growth, Earthquake. Hallow is now Utility/Area Hazard.
     - Heroes' Feast is now Summoning/Buff, Shadow Clone is Summoning/Illusory Image, and Mislead is Illusory Image/Buff.
 - 6th to 9th level spells follow the same layout as lower-level spells: the flavor text comes before Materials, stray line breaks and leftover formatting were removed, split lists were joined, "DM" is now "GM", and material costs read "typically valued at X gold" instead of "worth at least X gp". The materials shown on the spell sheet now match the description for Contingency, Magnificent Mansion, Simulacrum, and True Resurrection, which had older text.
+
+## Spells
+
 - Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
 - Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
 - Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
