@@ -53,6 +53,8 @@
 - Potion of Mind Reading is used up when you drink it.
 - Ammunition of Slaying no longer shows an empty uses counter.
 - Helm of Brilliance: a successful save now takes no damage, as the text says, instead of half.
+- Spellbook is now Gear.
+- Holy Scripture of the Kraken is now Gear.
 - Robe of Stars gives its +1 bonus to saving throws.
 - Ioun Stone of Fortitude raises Constitution instead of Strength.
 - Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
@@ -100,7 +102,6 @@
     - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
     - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
 - Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
-- Spellbook and Holy Scripture of the Kraken are now Gear.
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest").
 - Class features, feats, creature features, and ancestry features use the same formatting as spells:
     - Distances are written as "ft.", including header lines such as "1 Ally (60 ft.)".
