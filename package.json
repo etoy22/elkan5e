@@ -10,7 +10,8 @@
     "unpack": "node ./scripts/packs.mjs package unpack && node ./scripts/sync-features.mjs && node ./scripts/sync-summoned.mjs && node ./scripts/update-spell-lists.mjs",
     "lint": "eslint \"src/**/*.mjs\" \"scripts/**/*.mjs\" \".github/workflows/scripts/*.js\"",
     "fix": "npm run lint -- --fix",
-    "test": "node --test scripts/tests.mjs"
+    "test": "node --test scripts/tests.mjs",
+    "check-features": "node ./scripts/check-feature-drift.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

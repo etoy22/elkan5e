@@ -818,7 +818,7 @@
 			},
 			"system": {
 				"description": {
-					"value": "<p>When the plague bearer dies, it explodes, dealing damage centered on itself.</p>",
+					"value": "<p><em>Trigger: the [[lookup @name lowercase]] dies.</em></p><p>The [[lookup @name lowercase]] explodes. Each creature in a 10 ft. Emanation originating from the [[lookup @name lowercase]] is affected.</p><p><strong>[[/save con]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage]] damage.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -880,20 +880,20 @@
 							"template": {
 								"count": "",
 								"contiguous": false,
-								"type": "",
-								"size": "",
+								"type": "radius",
+								"size": "10",
 								"width": "",
 								"height": "",
 								"units": "ft"
 							},
 							"affects": {
-								"count": "15",
-								"type": "enemy",
+								"count": "",
+								"type": "creature",
 								"choice": false,
 								"special": ""
 							},
 							"prompt": true,
-							"override": false
+							"override": true
 						},
 						"uses": {
 							"spent": 0,
