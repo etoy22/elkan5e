@@ -17,20 +17,20 @@ Search for **Elkan 5e** in Foundry's **Install Module** window.
 
 You can also install it by hand:
 
-- **Manifest URL**: paste this into the *Manifest URL* field at the bottom of the **Install Module** window:
+- **Manifest URL**: paste this into the _Manifest URL_ field at the bottom of the **Install Module** window:
 
-  ```
-  https://github.com/etoy22/elkan5e/releases/latest/download/module.json
-  ```
+    ```text
+    https://github.com/etoy22/elkan5e/releases/latest/download/module.json
+    ```
 
 - **Direct download**: download [module.zip](https://github.com/etoy22/elkan5e/releases/latest/download/module.zip) and extract it into your Foundry `Data/modules` folder.
 
 ## Requirements
 
-| | Version |
-| --- | --- |
-| Foundry VTT | v14 |
-| dnd5e system | 6.x |
+|              | Version |
+| ------------ | ------- |
+| Foundry VTT  | v14     |
+| dnd5e system | 6.x     |
 
 ### Recommended Modules
 
@@ -39,16 +39,6 @@ Most automation works with dnd5e alone. These modules add more:
 - [Midi-QOL](https://foundryvtt.com/packages/midi-qol): fuller attack, save, and reaction automation
 - [Dynamic Active Effects (DAE)](https://foundryvtt.com/packages/dae): advanced effect handling
 - [socketlib](https://foundryvtt.com/packages/socketlib): lets players' features change creatures they don't own
-
-## Version Numbers
-
-Each release number shows which Foundry and dnd5e versions it's built for. For example, **v14.6.0** means:
-
-- **14**: Foundry VTT v14
-- **6**: dnd5e 6.x
-- **0**: the Elkan 5e release
-
-See the [changelog](CHANGELOG.md) for what's changed in each release.
 
 ## Community
 
@@ -64,4 +54,9 @@ Elkan 5e is free to use. If you'd like to help us keep building it, you can supp
 
 ## Credits and License
 
-This module includes material from other sources, licensed to us under Creative Commons and other licenses. See [LICENCE.md](LICENCE.md) for the full list of credits and sources.
+Copyright © Lore Leider and DM Staley.
+
+- **Code** (the JavaScript, CSS and build scripts) is licensed under the [MIT License](LICENSE). You may use, modify and share it for any purpose, including in your own modules, as long as you keep the copyright notice and license text.
+- **Game content** (Elkan 5e rules text, compendium entries, lore, and original artwork) is licensed under the [Elkan 5e Content License](LICENSE-CONTENT.md). You may use it in Foundry VTT and share it unmodified and in full, with the license text included and credit to Elkan 5e (<https://elkan5e.com>). You may not modify it, create derivative works, or sell it. Add-on modules that reference the content without copying it are fine.
+
+This module also includes material from other sources, such as the D&D SRD and icons from various artists, which keep their own licenses. Commissioned art is used with permission and is not covered by either license above. See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the full list of credits and sources.

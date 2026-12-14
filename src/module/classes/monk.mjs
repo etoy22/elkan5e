@@ -3,6 +3,7 @@ import {
 	deleteEffectRemoveEffect,
 	deleteEffects,
 	t,
+	tHTML,
 } from "../shared/helpers.mjs";
 
 const DialogV2 = foundry.applications.api.DialogV2;
@@ -126,7 +127,7 @@ export async function stillnessOfMindTurnStart(combat) {
 
 	const confirmed = await DialogV2.confirm({
 		window: { title: item.name },
-		content: `<p>${t("elkan5e.monk.stillnessOfMindPrompt", {
+		content: `<p>${tHTML("elkan5e.monk.stillnessOfMindPrompt", {
 			name: actor.name,
 			effects: effects.map((e) => e.name).join(", "),
 		})}</p>`,

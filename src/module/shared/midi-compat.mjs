@@ -1,7 +1,7 @@
 // Wrappers around the Midi-QOL API calls the module makes. Each one uses Midi-QOL when it's active
 // and falls back to plain dnd5e when it isn't, so automation keeps working without Midi.
 
-import { applyDamageAsGM, measureRangeDistance, rollSkillForOwner, t } from "./helpers.mjs";
+import { applyDamageAsGM, measureRangeDistance, rollSkillForOwner, tHTML } from "./helpers.mjs";
 
 /**
  * Whether Midi-QOL is active and its API is loaded.
@@ -179,7 +179,7 @@ export async function contestedRoll(config) {
 	if (displayResults) {
 		await ChatMessage.create({
 			speaker: ChatMessage.getSpeaker({ token: source.token.document }),
-			content: `<p>${t(won ? "elkan5e.contest.won" : "elkan5e.contest.lost", {
+			content: `<p>${tHTML(won ? "elkan5e.contest.won" : "elkan5e.contest.lost", {
 				source: source.token.name,
 				target: target.token.name,
 				sourceTotal,

@@ -36,7 +36,7 @@
 			},
 			"system": {
 				"description": {
-					"value": "<p><span> <em>The creature attacks with its slam.</em></span></p><p><strong>Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Hit:</strong> [[/r 2d6+3]] bludgeoning damage</p></li></ul>",
+					"value": "<p><span> <em>The creature attacks with its slam.</em></span></p><p><strong>Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Hit:</strong> [[/damage 2d6+3 bludgeoning]] damage</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -238,7 +238,7 @@
 					"recovery": []
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
@@ -318,7 +318,7 @@
 					"recovery": []
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
@@ -343,7 +343,7 @@
 			"folder": null,
 			"system": {
 				"description": {
-					"value": "<p>Whenever the golem is subjected to <strong> <em>fire damage</em></strong> , it takes no damage and instead regains a number of <strong> hit points</strong> equal to the <strong> <em>fire damage</em> dealt</strong> .</p>",
+					"value": "<p>Whenever the [[lookup @name lowercase]] is subjected to &amp;reference[fire] damage, it takes no damage and instead regains a number of Hit Points equal to the fire damage dealt.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -358,7 +358,7 @@
 					"recovery": []
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
@@ -419,7 +419,7 @@
 					"spent": 0
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
@@ -742,7 +742,7 @@
 					"spent": 0
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
@@ -1001,7 +1001,7 @@
 				"custom": ""
 			},
 			"environment": "",
-			"cr": 4,
+			"cr": 12,
 			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",
@@ -1020,10 +1020,14 @@
 			},
 			"dr": {
 				"value": [
+					"bludgeoning",
 					"necrotic",
-					"adamant"
+					"piercing",
+					"slashing"
 				],
-				"bypasses": [],
+				"bypasses": [
+					"ada"
+				],
 				"custom": ""
 			},
 			"dv": {

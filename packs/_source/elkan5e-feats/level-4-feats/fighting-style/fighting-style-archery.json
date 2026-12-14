@@ -24,10 +24,13 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.attack.rwak.bonus",
-						"value": "+2",
+						"key": "attack",
+						"type": "dnd5e.bonus",
+						"value": "2",
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"k\":\"roll.attack.type\",\"v\":\"ranged\"},{\"k\":\"roll.attack.classification\",\"v\":\"weapon\"}]",
+						"replacement": ""
 					}
 				]
 			},
@@ -85,7 +88,7 @@
 		},
 		"type": {
 			"value": "feat",
-			"subtype": ""
+			"subtype": "fightingStyle"
 		},
 		"requirements": "Feat (Level 4)",
 		"prerequisites": {

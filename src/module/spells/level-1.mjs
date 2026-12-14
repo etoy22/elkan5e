@@ -8,6 +8,7 @@ import {
 	removeStatuses,
 	SIZE_ORDER,
 	t,
+	tHTML,
 } from "../shared/helpers.mjs";
 import { createGoodberryDurationEffect } from "../shared/effect-factories.mjs";
 
@@ -497,7 +498,7 @@ export async function shield(workflow) {
 	);
 	if (level === 1) return;
 
-	// Spell bonus: Just the bonnus from the spell level
+	// Spell bonus: Just the bonus from the spell level
 	const spellBonus = Math.min(level - 1, 2);
 
 	// Find equipped shield
@@ -711,7 +712,7 @@ export async function hideousLaughterDamaged({ token, args } = {}) {
 	await deleteEffects(actor, [effect]);
 	await ChatMessage.create({
 		speaker: ChatMessage.getSpeaker({ actor }),
-		content: t("elkan5e.spells.hideousLaughterShaken", { name: actor.name }),
+		content: tHTML("elkan5e.spells.hideousLaughterShaken", { name: actor.name }),
 	});
 }
 

@@ -12,7 +12,7 @@
 		"abilities": {
 			"str": {
 				"value": 22,
-				"proficient": 0,
+				"proficient": 1,
 				"max": null,
 				"bonuses": {
 					"check": "",
@@ -22,14 +22,21 @@
 					"roll": {
 						"min": null,
 						"max": null,
-						"mode": 0
+						"mode": 0,
+						"bonus": ""
 					}
 				},
 				"save": {
 					"roll": {
 						"min": null,
 						"max": null,
-						"mode": 0
+						"mode": 0,
+						"bonus": ""
+					}
+				},
+				"attack": {
+					"roll": {
+						"bonus": ""
 					}
 				}
 			},
@@ -58,7 +65,7 @@
 			},
 			"con": {
 				"value": 16,
-				"proficient": 0,
+				"proficient": 1,
 				"max": null,
 				"bonuses": {
 					"check": "",
@@ -68,19 +75,26 @@
 					"roll": {
 						"min": null,
 						"max": null,
-						"mode": 0
+						"mode": 0,
+						"bonus": ""
 					}
 				},
 				"save": {
 					"roll": {
 						"min": null,
 						"max": null,
-						"mode": 0
+						"mode": 0,
+						"bonus": ""
+					}
+				},
+				"attack": {
+					"roll": {
+						"bonus": ""
 					}
 				}
 			},
 			"int": {
-				"value": 3,
+				"value": 4,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -103,7 +117,7 @@
 				}
 			},
 			"wis": {
-				"value": 10,
+				"value": 16,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -126,7 +140,7 @@
 				}
 			},
 			"cha": {
-				"value": 6,
+				"value": 12,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -261,7 +275,7 @@
 					"max": null,
 					"mode": 0
 				},
-				"value": 0,
+				"value": 1,
 				"bonuses": {
 					"check": "",
 					"passive": ""
@@ -378,7 +392,7 @@
 					"max": null,
 					"mode": 0
 				},
-				"value": 0,
+				"value": 1,
 				"bonuses": {
 					"check": "",
 					"passive": ""
@@ -482,11 +496,11 @@
 			"senses": {
 				"ranges": {
 					"darkvision": null,
-					"blindsight": null,
-					"tremorsense": null,
+					"blindsight": 60,
+					"tremorsense": 90,
 					"truesight": null
 				},
-				"units": null,
+				"units": "ft",
 				"special": ""
 			},
 			"spellcasting": "str",
@@ -504,8 +518,11 @@
 				"limit": 1
 			},
 			"ac": {
-				"flat": null,
-				"calc": "default"
+				"flat": 14,
+				"calc": "default",
+				"calcs": [
+					"natural"
+				]
 			},
 			"hd": {
 				"spent": 0
@@ -549,7 +566,7 @@
 			"type": {
 				"value": "beast"
 			},
-			"cr": 2,
+			"cr": 14,
 			"habitat": {
 				"value": [
 					{
@@ -615,24 +632,44 @@
 			},
 			"important": false
 		},
-		"identifier": "elephant"
+		"identifier": "elephant",
+		"rolls": {
+			"ability": {
+				"check": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"save": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			}
+		}
 	},
-	"img": "systems/dnd5e/tokens/beast/Elephant.webp",
+	"img": "icons/commodities/bones/horn-worn-simple-white.webp",
 	"prototypeToken": {
 		"name": "Elephant",
-		"displayName": 0,
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 3,
 		"height": 3,
 		"texture": {
-			"src": "systems/dnd5e/tokens/beast/Elephant.webp",
+			"src": "icons/commodities/bones/horn-worn-simple-white.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 1.2,
-			"scaleY": 1.2,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -640,7 +677,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -693,7 +730,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 2,
 				"texture": null
@@ -1014,7 +1051,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Bonus Action</strong> - 1 Creature (5 ft.)</p><p><em>Trigger: Only able to target a &amp;reference[prone apply=false] creatures.</em></p><p><strong>[[/save dex 16]]{Dexterity Save (DC 16)}</strong></p><ul><li><p><strong>Failure:</strong> [[/damage]] damage.</p></li><li><p><strong>Success:</strong> Half Damage.</p></li></ul>",
+					"value": "<p><strong>Bonus Action</strong> - 1 Creature (5 ft.)</p><p><em>This ability can only target &amp;reference[prone apply=false] creatures, &amp;reference[restrained apply=false] creatures, and stationary vehicles or objects.</em></p><p><strong>[[/save dex 16]]{Dexterity Save (DC 16)}</strong></p><ul><li><p><strong>Failure:</strong> [[/damage]] damage.</p></li><li><p><strong>Success:</strong> Half Damage.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "trample",
@@ -1186,7 +1223,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage.</p></li></ul><p>If the Elephant moved at least 20 ft. before this attack, the target must make a save:</p><p><strong>Strength Save</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[Prone]. The elephant can use @UUID[Compendium.elkan5e.elkan5e-creatures.Actor.dyBoENFQQJWQfD81.Item.mmTrample0000000]{Trample}.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "gore",
@@ -1272,160 +1309,131 @@
 			"_key": "!actors.items!IY8B6pPTigwxbeNK.mmGore0000000000"
 		},
 		{
-			"name": "Charge",
+			"name": "Keen Smell",
 			"type": "feat",
-			"img": "icons/creatures/abilities/cougar-pounce-stalk-black.webp",
+			"img": "icons/creatures/abilities/wolf-howl-moon-white.webp",
+			"effects": [
+				{
+					"transfer": true,
+					"_id": "LWHLArqPtzqymV0F",
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"origin": null,
+					"tint": "#ffffff",
+					"flags": {
+						"dae": {
+							"selfTarget": false,
+							"selfTargetAlways": false,
+							"stackable": "none",
+							"durationExpression": "",
+							"specialDuration": [],
+							"disableIncapacitated": false,
+							"dontApply": false,
+							"macroRepeat": "none"
+						}
+					},
+					"name": "Keen Smell",
+					"description": "",
+					"statuses": [],
+					"img": "icons/creatures/abilities/wolf-howl-moon-white.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.skills.prc.roll.mode",
+								"value": 1,
+								"priority": 20,
+								"type": "add",
+								"phase": "initial",
+								"_id": "LPfT1VPscam3TTuu",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!actors.items.effects!IY8B6pPTigwxbeNK.RLqpB6saFAmquYVs.LWHLArqPtzqymV0F"
+				}
+			],
+			"folder": "Omb39b8uQV9RHg1y",
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				}
+			},
 			"system": {
 				"description": {
-					"value": "<p>If a target is a Huge or smaller and the creature moved 20+ feet straight toward it immediately before the attack, the target becomes &amp;reference[Prone].</p>",
-					"chat": "<p>If the elephant moves at least <strong>20 ft.</strong> straight toward a creature and then hits it with a gore attack on the same turn, that target must succeed on a Strength &amp;reference[savingthrow]{saving throw}.</p>"
+					"value": "<p>This creature can smell most creatures within 100 ft. of them, which means that for the sake of &amp;reference[perception] checks and their &amp;reference[passive perception], invisible creatures and otherwise obscured creatures gain no benefit against them. They have &amp;reference[advantage] on &amp;reference[perception] checks, except where they cannot use smell. Note that when they have advantage, their &amp;reference[passive perception] increases by 5.</p>",
+					"chat": ""
 				},
 				"source": {
-					"custom": "",
+					"custom": "Elkan 5e",
+					"rules": "",
+					"revision": 1,
 					"book": "Elkan 5e",
 					"page": "",
-					"license": "",
-					"rules": "",
-					"revision": 1
+					"license": ""
 				},
 				"uses": {
 					"max": "",
-					"recovery": [],
-					"spent": 0
+					"spent": 0,
+					"recovery": []
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
-				"properties": [],
-				"activities": {
-					"BSqKdNvFpP1f7WHX": {
-						"type": "utility",
-						"_id": "BSqKdNvFpP1f7WHX",
-						"activation": {
-							"type": "action",
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
-							},
-							"spellSlot": true,
-							"targets": []
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [
-							{
-								"_id": "KXhdo3oP4iREMOTE",
-								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000"
-							}
-						],
-						"range": {
-							"units": "spec",
-							"override": false,
-							"special": ""
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"count": "1",
-								"type": "creature",
-								"special": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"roll": {
-							"prompt": false,
-							"visible": false,
-							"formula": "",
-							"name": ""
-						},
-						"useConditionText": "",
-						"useConditionReason": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false,
-							"idm": false
-						},
-						"midiProperties": {
-							"ignoreTraits": [],
-							"triggeredActivityId": "none",
-							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "targets",
-							"triggeredActivityRollAs": "self",
-							"autoConsume": false,
-							"forceConsumeDialog": "default",
-							"forceRollDialog": "default",
-							"forceDamageDialog": "default",
-							"confirmTargets": "default",
-							"autoTargetType": "any",
-							"autoTargetAction": "default",
-							"automationOnly": false,
-							"otherActivityCompatible": true,
-							"otherActivityAsParentType": true,
-							"displayActivityName": false,
-							"rollMode": "default",
-							"chooseEffects": false,
-							"toggleEffect": false,
-							"ignoreFullCover": false,
-							"removeChatButtons": "default",
-							"magicEffect": false,
-							"magicDamage": false,
-							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
-						},
-						"isOverTimeFlag": false,
-						"overTimeProperties": {
-							"saveRemoves": true,
-							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
-						},
-						"otherActivityId": "none",
-						"otherActivityAsParentType": true,
-						"name": ""
-					}
-				},
+				"identifier": "keen-smell",
+				"activities": {},
 				"enchant": {},
 				"prerequisites": {
 					"level": null,
 					"items": [],
 					"repeatable": false
 				},
-				"identifier": "charge",
-				"advancement": [],
+				"properties": [
+					"trait"
+				],
+				"advancement": {},
 				"crewed": false
 			},
-			"effects": [],
-			"folder": null,
-			"_id": "lYqVBPciMRfi8RIX",
-			"_key": "!actors.items!IY8B6pPTigwxbeNK.lYqVBPciMRfi8RIX"
+			"_id": "RLqpB6saFAmquYVs",
+			"_key": "!actors.items!IY8B6pPTigwxbeNK.RLqpB6saFAmquYVs"
 		}
 	],
 	"effects": [],

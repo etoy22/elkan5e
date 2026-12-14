@@ -1,4 +1,4 @@
-import { createEffectsAsGM, removeStatuses, t } from "./helpers.mjs";
+import { createEffectsAsGM, removeStatuses, tHTML } from "./helpers.mjs";
 
 /**
  * Wild Surge table IDs in the elkan5e-roll-tables compendium, indexed by surge table level.
@@ -306,7 +306,7 @@ async function regainSorceryPoints(actor, amount) {
 	if (excess > 0) {
 		await ChatMessage.create({
 			speaker: ChatMessage.getSpeaker({ actor }),
-			content: `<p>${t("elkan5e.wildSurge.sorceryPointsExcess", { name: actor.name, excess })}</p>`,
+			content: `<p>${tHTML("elkan5e.wildSurge.sorceryPointsExcess", { name: actor.name, excess })}</p>`,
 		});
 	}
 }
@@ -325,7 +325,7 @@ async function toggleLearnedSpell(actor, uuid) {
 		await learned.delete();
 		await ChatMessage.create({
 			speaker: ChatMessage.getSpeaker({ actor }),
-			content: `<p>${t("elkan5e.wildSurge.spellForgotten", { name: actor.name, spell: learned.name })}</p>`,
+			content: `<p>${tHTML("elkan5e.wildSurge.spellForgotten", { name: actor.name, spell: learned.name })}</p>`,
 		});
 		return;
 	}
@@ -351,7 +351,7 @@ async function toggleLearnedSpell(actor, uuid) {
 	await actor.createEmbeddedDocuments("Item", [data]);
 	await ChatMessage.create({
 		speaker: ChatMessage.getSpeaker({ actor }),
-		content: `<p>${t("elkan5e.wildSurge.spellLearned", { name: actor.name, spell: data.name })}</p>`,
+		content: `<p>${tHTML("elkan5e.wildSurge.spellLearned", { name: actor.name, spell: data.name })}</p>`,
 	});
 }
 
@@ -369,7 +369,7 @@ async function refundRage(actor) {
 
 	await ChatMessage.create({
 		speaker: ChatMessage.getSpeaker({ actor }),
-		content: `<p>${t(
+		content: `<p>${tHTML(
 			regained ? "elkan5e.wildSurge.rageRefund" : "elkan5e.wildSurge.rageRefundFull",
 			{ name: actor.name },
 		)}</p>`,

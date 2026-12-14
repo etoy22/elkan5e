@@ -46,7 +46,8 @@ export async function sailorVigilance(message, userId) {
 	const current = combatant.initiative;
 	const used = await offerItemUse(
 		item,
-		t("elkan5e.background.sailorsVigilancePrompt", { name: actor.name, total: current }),
+		"elkan5e.background.sailorsVigilancePrompt",
+		{ name: actor.name, total: current },
 		{ reaction: true },
 	);
 	if (!used) return;

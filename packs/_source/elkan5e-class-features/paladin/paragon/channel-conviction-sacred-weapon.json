@@ -6,7 +6,7 @@
 	"img": "icons/weapons/swords/sword-winged-pink.webp",
 	"system": {
 		"description": {
-			"value": "<p><em>You imbue the weapons you are holding with radiant energy.</em></p><p><strong>Bonus Action</strong> - Self - 1 Minute - 1/Short Rest - Magical</p><p><strong>Buff</strong></p><ul><li><p>You add your charisma modifier to your &amp;reference[attackrolls]{attack rolls} with weapons, and deal extra radiant damage equal to your charisma modifier.</p></li><li><p>Any weapon you are wielding glows, shedding &amp;reference[dim light] in a 40 ft. radius and &amp;reference[bright light] in a 20 ft. radius.</p></li></ul>",
+			"value": "<p><em>You imbue the weapons you are holding with radiant energy.</em></p><p><strong>Bonus Action</strong> - Self - 1 Minute - Magical - 1/Short Rest</p><p><strong>Buff</strong></p><ul><li><p>You add your charisma modifier to your &amp;reference[attackrolls]{attack rolls} with weapons, and deal extra radiant damage equal to your charisma modifier.</p></li><li><p>Any weapon you are wielding glows, shedding &amp;reference[dim light] in a 40 ft. radius and &amp;reference[bright light] in a 20 ft. radius.</p></li></ul>",
 			"chat": ""
 		},
 		"source": {
@@ -160,23 +160,23 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.attack.weapon.bonus",
-						"type": "add",
-						"value": "+max(1,@abilities.cha.mod)",
+						"key": "attack",
+						"type": "dnd5e.bonus",
+						"value": "max(1, @abilities.cha.mod)",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "CrOMwGN0JgOMnUFS",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"v\":\"weapon\"}]",
 						"replacement": ""
 					},
 					{
-						"key": "system.rolls.damage.weapon.bonus",
-						"type": "add",
-						"value": "+max(1,@abilities.cha.mod)[Radiant]",
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "max(1, @abilities.cha.mod)[radiant]",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "N4LlgJPGvQiBgIqx",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"v\":\"weapon\"}]",
 						"replacement": ""
 					},
 					{

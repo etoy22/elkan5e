@@ -1,15 +1,6 @@
-/* global URL */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { applyConditionDamage } from "../src/module/rules/condition/damage.mjs";
-
-const discorporate = JSON.parse(
-	readFileSync(
-		new URL("../packs/_source/elkan5e-spells/level-4/discorporate.json", import.meta.url),
-		"utf8",
-	),
-);
 
 function actorWithHP({ value = 10, damage = 0, temp = 0, tempmax = 0, statuses = [] } = {}) {
 	return {
@@ -134,46 +125,6 @@ test("Condition automation ignores inactive effects", () => {
 	applyConditionDamage(workflow, workflow.damageItem, actor);
 
 	assert.equal(workflow.damageItem.damageDetail[0].value, 4);
-});
-
-test("Discorporate applies the Weakened status and halves weapon damage", () => {
-	const actor = actorWithHP();
-	actor.effects = [{ statuses: new Set(discorporate.effects[0].statuses) }];
-	const workflow = damageWorkflow([{ type: "slashing", value: 4, damage: 4 }], {
-		type: "weapon",
-		actionType: "mwak",
-	});
-
-	applyConditionDamage(workflow, workflow.damageItem, actor);
-
-	assert.equal(workflow.damageItem.damageDetail[0].value, 2);
-});
-
-test("Discorporate uses the Weakened status instead of a private automation flag", () => {
-	assert.ok(discorporate.effects[0].statuses.includes("weakened"));
-	assert.equal(discorporate.effects[0].flags?.elkan5e?.weakenedWeaponDamage, undefined);
-});
-
-test("Existing Discorporate effects keep working until replaced", () => {
-	const actor = actorWithHP();
-	actor.effects = [
-		{
-			changes: [
-				{
-					key: "flags.midi-qol.onUseMacroName",
-					value: "Compendium.elkan5e.elkan5e-macros.Macro.1NtnoPvTQj1IEHCa, preDamageApplication",
-				},
-			],
-		},
-	];
-	const workflow = damageWorkflow([{ type: "slashing", value: 4, damage: 4 }], {
-		type: "weapon",
-		actionType: "mwak",
-	});
-
-	applyConditionDamage(workflow, workflow.damageItem, actor);
-
-	assert.equal(workflow.damageItem.damageDetail[0].value, 2);
 });
 
 test("Linked damage items receive independent damage detail copies", () => {

@@ -12,7 +12,6 @@ import {
 import { swarmDamage } from "./module/creatures/swarm.mjs";
 import { undeadFortitude } from "./module/creatures/undead.mjs";
 import {
-	blessedHealing,
 	healingOverflow,
 	infusedHealer,
 	shadowRefuge,
@@ -81,6 +80,7 @@ import { sailorVigilance } from "./module/origin/background.mjs";
 import { armor } from "./module/rules/armor.mjs";
 import { speed } from "./module/rules/speed.mjs";
 import {
+	capSuffocationExhaustion,
 	conditions,
 	conditionsReady,
 	handleHazardExhaustion,
@@ -103,8 +103,10 @@ import {
 	quenchBurning,
 } from "./module/rules/condition/burning.mjs";
 import { push } from "./module/rules/condition/push.mjs";
-import { fixRegionTurnEnd } from "./module/rules/region-turn-end.mjs";
-import { endEffectsOnRegionExit } from "./module/rules/region-exit.mjs";
+import {
+	clearEnvironmentRegion,
+	registerEnvironmentRegions,
+} from "./module/rules/environment-regions.mjs";
 import {
 	applyActorModifyItemRiders,
 	applyModifyItemRiders,
@@ -112,7 +114,8 @@ import {
 	removeModifyItemRiders,
 } from "./module/shared/modify-item-riders.mjs";
 import { wildSurgeEffectEnded } from "./module/shared/wild-surge.mjs";
-import { formating } from "./module/rules/format.mjs";
+import { formatting } from "./module/rules/format.mjs";
+import { asiWithoutFeat } from "./module/rules/ability-score-improvement.mjs";
 import { language } from "./module/rules/language.mjs";
 import {
 	registerMidiFallback,
@@ -120,6 +123,7 @@ import {
 } from "./module/rules/midi-fallback.mjs";
 import { refs } from "./module/rules/references.mjs";
 import { scroll } from "./module/rules/scroll.mjs";
+import { compendiumBrowser } from "./module/rules/compendium-browser.mjs";
 // Creature Level automation (encounters) is disabled for now.
 import { /* encounters, */ removeSecondTurn, syncSecondTurn } from "./module/rules/encounters.mjs";
 import { migrateCreatureFlags } from "./module/settings/creature-flags-migration.mjs";
@@ -132,9 +136,9 @@ import {
 	onPreUpdateActorDeathSaves,
 } from "./module/rules/death-saves.mjs";
 import {
-	onRenderShortRestDialog,
-	onShortRestCompleted,
-} from "./module/rules/short-rest-activations.mjs";
+	onRenderRestDialog,
+	onRestActivationsCompleted,
+} from "./module/rules/rest-activations.mjs";
 import { startDialog } from "./module/settings/dialog.mjs";
 import { gameSettingRegister, gameSettingsMigrate } from "./module/settings/game-settings.mjs";
 import {
@@ -175,7 +179,7 @@ const Spells = {
  *
  */
 function registerHooks() {
-	// Must come before the other preRollDamageV2 handlers below.
+	// Must come before the other preRollDamage handlers below.
 	registerMidiFallbackDamageHook();
 
 	Hooks.once("socketlib.ready", () => {
@@ -194,12 +198,15 @@ function registerHooks() {
 			registerSeeThroughDarkness();
 
 			conditions();
+			registerEnvironmentRegions();
 			tools();
 			weapons();
 			armor();
 			language();
-			formating();
+			formatting();
+			asiWithoutFeat();
 			scroll();
+			compendiumBrowser();
 			// encounters(); // Creature Level automation disabled for now.
 			skills();
 			refs();
@@ -236,14 +243,16 @@ function registerHooks() {
 			// Registers custom DAE effect fields for push resistance.
 			Hooks.on("dae.modifySpecials", registerDaeSpecials);
 
-			// Lets players opt in to using short-rest-triggered features from the Short Rest dialog.
-			Hooks.on("renderShortRestDialog", (app, html) => {
-				try {
-					onRenderShortRestDialog(app, html);
-				} catch (error) {
-					console.error("Elkan 5e | Error in renderShortRestDialog hook:", error);
-				}
-			});
+			// Lets players opt in to using rest-triggered features from the Short Rest and Long Rest dialogs.
+			for (const hook of ["renderShortRestDialog", "renderLongRestDialog"]) {
+				Hooks.on(hook, (app, html) => {
+					try {
+						onRenderRestDialog(app, html);
+					} catch (error) {
+						console.error(`Elkan 5e | Error in ${hook} hook:`, error);
+					}
+				});
+			}
 		} catch (error) {
 			console.error("Elkan 5e  |  Initialization Error:", error);
 		}
@@ -255,8 +264,11 @@ function registerHooks() {
 				await gameSettingsMigrate();
 				conditionsReady();
 				updateToolTypes();
-				fixRegionTurnEnd();
-				await startDialog();
+				// Not awaited: the welcome dialog resolves only when the user closes it, and the
+				// remaining startup work shouldn't wait on that.
+				startDialog().catch((error) =>
+					console.error("Elkan 5e | Welcome dialog error:", error),
+				);
 				await backfillModifyItemRiders();
 				await migrateWarlockSpellMethod();
 				await migrateCreatureFlags();
@@ -276,11 +288,11 @@ function registerHooks() {
 		})();
 	});
 
-	Hooks.on("dnd5e.preRollHitDieV2", (config) => {
+	Hooks.on("dnd5e.preRollHitDie", (config) => {
 		try {
 			undeadNature(config);
 		} catch (error) {
-			console.error("Elkan 5e | Error in preRollHitDieV2 hook:", error);
+			console.error("Elkan 5e | Error in preRollHitDie hook:", error);
 		}
 	});
 
@@ -423,24 +435,19 @@ function registerHooks() {
 		}
 	});
 
-	Hooks.on("dnd5e.preRollDamageV2", (rollConfig) => {
+	Hooks.on("dnd5e.preRollDamage", (rollConfig) => {
 		try {
 			improvedCriticalDamage(rollConfig);
 		} catch (error) {
-			console.error("Elkan 5e | Error in Improved Critical preRollDamageV2 hook:", error);
-		}
-		try {
-			blessedHealing(rollConfig);
-		} catch (error) {
-			console.error("Elkan 5e | Error in Blessed Healing preRollDamageV2 hook:", error);
+			console.error("Elkan 5e | Error in Improved Critical preRollDamage hook:", error);
 		}
 	});
 
-	Hooks.on("dnd5e.preRollDamageV2", async (rollConfig) => {
+	Hooks.on("dnd5e.preRollDamage", async (rollConfig) => {
 		try {
 			await overchannelOnDamageRoll(rollConfig);
 		} catch (error) {
-			console.error("Elkan 5e | Error in Overchannel preRollDamageV2 hook:", error);
+			console.error("Elkan 5e | Error in Overchannel preRollDamage hook:", error);
 		}
 	});
 
@@ -457,7 +464,7 @@ function registerHooks() {
 		}
 	});
 
-	Hooks.on("dnd5e.preRollAttackV2", (config) => {
+	Hooks.on("dnd5e.preRollAttack", (config) => {
 		try {
 			marksmanCover(config);
 		} catch (error) {
@@ -669,15 +676,6 @@ function registerHooks() {
 		}
 	});
 
-	Hooks.on("updateToken", (tokenDoc, changes) => {
-		// Wait for the move to finish so the token's final position is used.
-		setTimeout(() => {
-			endEffectsOnRegionExit(tokenDoc, changes).catch((error) => {
-				console.error("Elkan 5e | Error in region exit hook:", error);
-			});
-		}, 500);
-	});
-
 	Hooks.on("createActiveEffect", async (effect, options, userId) => {
 		try {
 			await deathHazeEnterRage(effect, userId);
@@ -813,9 +811,9 @@ function registerHooks() {
 		}
 
 		try {
-			await onShortRestCompleted(actor, result, config);
+			await onRestActivationsCompleted(actor, result, config);
 		} catch (error) {
-			console.error("Elkan 5e | Error in restCompleted short rest activation hook:", error);
+			console.error("Elkan 5e | Error in restCompleted rest activation hook:", error);
 		}
 
 		try {
@@ -836,6 +834,12 @@ function registerHooks() {
 			await updateBloodragerOnLevelup(actor, changes);
 		} catch (error) {
 			console.error("Elkan 5e | Error in Bloodrager level-up spell pool hook:", error);
+		}
+
+		try {
+			await capSuffocationExhaustion(actor, changes);
+		} catch (error) {
+			console.error("Elkan 5e | Error in suffocation exhaustion hook:", error);
 		}
 	});
 
@@ -920,6 +924,11 @@ function registerHooks() {
 			await deleteRegionLights(region);
 		} catch (error) {
 			console.error("Elkan 5e | Error in deleteRegion light cleanup hook:", error);
+		}
+		try {
+			await clearEnvironmentRegion(region);
+		} catch (error) {
+			console.error("Elkan 5e | Error in deleteRegion environment cleanup hook:", error);
 		}
 	});
 

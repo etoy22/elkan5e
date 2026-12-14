@@ -277,22 +277,3 @@ export function shadowRefuge(activity, usageConfig) {
 		}),
 	);
 }
-
-/**
- * Runs Blessed Healing at dnd5e.preRollDamageV2: healing spells of 1st level or higher restore
- * an extra 2 + the cast level on the first healing roll. Mutates the roll configuration.
- *
- * @param {object} rollConfig - Damage roll configuration.
- */
-export function blessedHealing(rollConfig) {
-	const activity = rollConfig?.subject;
-	if (activity?.type !== "heal") return;
-	const item = activity.item;
-	const roll = rollConfig.rolls?.[0];
-	if (!roll || item?.type !== "spell") return;
-	// The roll data has the level the spell was cast at.
-	const level = Number(roll.data?.item?.level ?? item.system?.level ?? 0);
-	if (level < 1) return;
-	if (!activity.actor?.items.some((i) => i.system?.identifier === "blessed-healing")) return;
-	roll.parts = [...(roll.parts ?? []), String(2 + level)];
-}

@@ -1,5 +1,5 @@
 const DialogV2 = foundry.applications.api.DialogV2;
-import { t } from "../shared/helpers.mjs";
+import { t, tHTML } from "../shared/helpers.mjs";
 
 /**
  * Attack bonus and save DC used when casting a scroll spell that isn't on your list.
@@ -194,7 +194,7 @@ async function rollScrollCheck(actor, lists, level, spellName) {
 	if (skills.length > 1) {
 		skill = await DialogV2.wait({
 			window: { title: t("elkan5e.scrolls.checkTitle") },
-			content: `<p>${t("elkan5e.scrolls.checkPrompt", { spell: spellName, dc })}</p>`,
+			content: `<p>${tHTML("elkan5e.scrolls.checkPrompt", { spell: spellName, dc })}</p>`,
 			buttons: skills.map((key, index) => ({
 				action: key,
 				label: CONFIG.DND5E.skills[key]?.label ?? key,
@@ -212,7 +212,7 @@ async function rollScrollCheck(actor, lists, level, spellName) {
 
 	ChatMessage.create({
 		speaker: ChatMessage.getSpeaker({ actor }),
-		content: `<p>${t("elkan5e.scrolls.checkFailed", { name: actor.name, spell: spellName })}</p>`,
+		content: `<p>${tHTML("elkan5e.scrolls.checkFailed", { name: actor.name, spell: spellName })}</p>`,
 	});
 	return false;
 }

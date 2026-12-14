@@ -2,6 +2,7 @@ import {
 	conditionSources,
 	deleteEffects,
 	drainedEffect,
+	esc,
 	forEachDamagedTarget,
 	removeStatuses,
 	restoreDrainedMaxHP,
@@ -86,7 +87,7 @@ export async function greaterRestoration(workflow) {
 		}
 
 		await ChatMessage.create({
-			content: `<p><strong>Greater Restoration</strong> removes the following from <strong>${actor.name}</strong>: <em>${removed.join(", ")}</em>.</p>`,
+			content: `<p><strong>Greater Restoration</strong> removes the following from <strong>${esc(actor.name)}</strong>: <em>${esc(removed.join(", "))}</em>.</p>`,
 			speaker: ChatMessage.getSpeaker({ actor: workflow.actor }),
 		});
 	} catch (err) {
@@ -173,7 +174,7 @@ export async function breakEnchantment(workflow) {
 
 		const chosen = await foundry.applications.api.DialogV2.wait({
 			window: { title: "Break Enchantment" },
-			content: `<p>What do you want to remove from <strong>${actor.name}</strong>?</p>`,
+			content: `<p>What do you want to remove from <strong>${esc(actor.name)}</strong>?</p>`,
 			buttons: [...options, { label: "Cancel", action: "cancel" }],
 			default: options[0].action,
 			rejectClose: false,

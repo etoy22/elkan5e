@@ -1,4 +1,4 @@
-import { conditionSources, drainedEffect } from "../shared/helpers.mjs";
+import { conditionSources, drainedEffect, esc } from "../shared/helpers.mjs";
 
 const DialogV2 = foundry.applications.api.DialogV2;
 
@@ -183,7 +183,7 @@ export async function necromanticSurge(workflow) {
 		// Build one button per present condition, plus Cancel.
 		const chosen = await DialogV2.wait({
 			window: { title: "Necromantic Surge" },
-			content: `<p>Which condition on <strong>${actor.name}</strong> do you want to remove?</p>`,
+			content: `<p>Which condition on <strong>${esc(actor.name)}</strong> do you want to remove?</p>`,
 			buttons: [
 				...present.map((cond) => ({ label: cond.label, action: cond.id })),
 				{ label: "Cancel", action: "cancel" },
@@ -204,7 +204,7 @@ export async function necromanticSurge(workflow) {
 
 		const label = present.find((c) => c.id === chosen)?.label ?? chosen;
 		await ChatMessage.create({
-			content: `<p><strong>Necromantic Surge</strong> removes <em>${label}</em> from <strong>${actor.name}</strong>.</p>`,
+			content: `<p><strong>Necromantic Surge</strong> removes <em>${label}</em> from <strong>${esc(actor.name)}</strong>.</p>`,
 			speaker: ChatMessage.getSpeaker({ actor }),
 		});
 	} catch (err) {

@@ -35,12 +35,6 @@
 						"type": "add"
 					},
 					{
-						"key": "system.ability",
-						"value": "wis",
-						"priority": null,
-						"type": "override"
-					},
-					{
 						"key": "system.damage.base.number",
 						"value": 1,
 						"priority": null,
@@ -79,6 +73,30 @@
 						],
 						"priority": null,
 						"type": "override"
+					},
+					{
+						"key": "activities[attack].attack.ability",
+						"value": "none",
+						"priority": null,
+						"type": "override"
+					},
+					{
+						"key": "activities[attack].attack.bonus",
+						"value": "max(@abilities.str.mod, @attributes.spell.mod)",
+						"priority": null,
+						"type": "add"
+					},
+					{
+						"key": "system.damage.base.bonus",
+						"value": "max(@abilities.str.mod, @attributes.spell.mod)",
+						"priority": null,
+						"type": "add"
+					},
+					{
+						"key": "system.damage.versatile.bonus",
+						"value": "max(@abilities.str.mod, @attributes.spell.mod)",
+						"priority": null,
+						"type": "add"
 					}
 				]
 			},
@@ -160,7 +178,7 @@
 	},
 	"system": {
 		"description": {
-			"value": "<p><em>You touch a wooden @UUID[Compendium.elkan5e.elkan5e-equipment.Item.Xq5GOTmI51WGTB2i]{club}, @UUID[Compendium.elkan5e.elkan5e-equipment.Item.yWjRA9RARTDSbAfU]{greatclub}, or @UUID[Compendium.elkan5e.elkan5e-equipment.Item.qpOD3sz47K9lnNgt]{quarterstaff} you are carrying. The wood is enchanted with your magical power, allowing you to wield it with ease and strike powerful creatures deadly blows.</em></p><p><strong>Utility</strong></p><ul><li><p>Your chosen weapon now deals &amp;reference[magic weapon]{magical} bludgeoning damage. You can use your &amp;reference[abilityspells]{spellcasting ability} instead of &amp;reference[Strength] for attack and damage rolls, and the weapon's damage die becomes a d8 if wielded one handed, and a d10 if wielded two-handed. The spell ends if you cast it again or if you let go of the weapon.</p></li></ul>",
+			"value": "<p><em>You touch a wooden @UUID[Compendium.elkan5e.elkan5e-equipment.Item.Xq5GOTmI51WGTB2i]{club}, @UUID[Compendium.elkan5e.elkan5e-equipment.Item.yWjRA9RARTDSbAfU]{greatclub}, or @UUID[Compendium.elkan5e.elkan5e-equipment.Item.qpOD3sz47K9lnNgt]{quarterstaff} you are carrying. The wood is enchanted with your magical power, allowing you to wield it with ease and strike powerful creatures deadly blows.</em></p><p><strong>Enchant Item</strong></p><ul><li><p>Your chosen weapon now deals &amp;reference[magic weapon]{magical} bludgeoning damage. You can use your &amp;reference[abilityspells]{spellcasting ability} instead of &amp;reference[Strength] for attack and damage rolls, and the weapon's damage die becomes a d8 if wielded one handed, and a d10 if wielded two-handed. The spell ends if you cast it again or if you let go of the weapon.</p></li></ul>",
 			"chat": ""
 		},
 		"source": {
@@ -206,7 +224,7 @@
 		"level": 0,
 		"school": "trs",
 		"materials": {
-			"value": "",
+			"value": "mistletoe",
 			"consumed": false,
 			"cost": 0,
 			"supply": 0
@@ -279,9 +297,7 @@
 					"max": "",
 					"recovery": []
 				},
-				"enchant": {
-					"identifier": ""
-				},
+				"enchant": {},
 				"restrictions": {
 					"allowMagical": true,
 					"type": "weapon",
@@ -290,7 +306,7 @@
 					],
 					"properties": []
 				},
-				"name": "",
+				"name": "Imbue Weapon",
 				"img": "",
 				"appliedEffects": [
 					"WAz2KeNm0Do9ykPj"

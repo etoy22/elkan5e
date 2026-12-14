@@ -220,16 +220,19 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.attack.spell.bonus",
-						"value": "+2",
+						"key": "attack",
+						"type": "dnd5e.bonus",
+						"value": "2",
+						"phase": "initial",
 						"priority": 20,
-						"type": "add"
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"v\":\"spell\"}]",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.ci.value",
 						"value": "exhaustion",
 						"priority": 20,
-						"type": "custom"
+						"type": "add"
 					}
 				],
 				"magical": true

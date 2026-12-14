@@ -120,9 +120,9 @@
 						"choice": true
 					},
 					"template": {
-						"type": "circle",
-						"size": "5",
-						"count": "@item.level"
+						"type": "cube",
+						"size": "30",
+						"count": ""
 					}
 				},
 				"uses": {
@@ -160,7 +160,7 @@
 						"formula": ""
 					}
 				},
-				"name": "",
+				"name": "Cast",
 				"img": "",
 				"visibility": {
 					"level": {
@@ -238,7 +238,7 @@
 					{
 						"key": "flags.midi-qol.OverTime",
 						"type": "override",
-						"value": "turn=end,\nsaveAbility=str,\nsaveDC=@attributes.spell.dc,\ndamageRoll= (1+@spell.level)d6,\nsaveDamage=halfdamage,\ndamageType=bludgeoning,\nsaveMagic=true,\nlabel=Arms of Earth",
+						"value": "turn=end,\nsaveAbility=str,\nsaveDC=@attributes.spell.dc,\ndamageRoll= (1+@spellLevel)d6,\nsaveDamage=halfdamage,\ndamageType=bludgeoning,\nsaveMagic=true,\nlabel=Arms of Earth",
 						"priority": 50,
 						"phase": "initial",
 						"replacement": "origin"

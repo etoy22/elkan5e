@@ -3,6 +3,7 @@ import {
 	removeStatuses,
 	t,
 	targetedActors,
+	tHTML,
 	updateActorAsGM,
 } from "../shared/helpers.mjs";
 
@@ -111,7 +112,7 @@ export async function strickeningGazePrompt(workflow) {
 
 	const chosen = await DialogV2.wait({
 		window: { title: gaze.name },
-		content: `<p>${t("elkan5e.paladin.strickeningGazePrompt", {
+		content: `<p>${tHTML("elkan5e.paladin.strickeningGazePrompt", {
 			targets: targets.map((token) => token.name).join(", "),
 			item: item.name,
 			uses,

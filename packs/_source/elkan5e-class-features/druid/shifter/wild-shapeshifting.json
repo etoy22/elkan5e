@@ -90,7 +90,8 @@
 						"uuid": "",
 						"sizes": [],
 						"types": [
-							"beast"
+							"beast",
+							"elemental"
 						],
 						"movement": [],
 						"level": {
@@ -112,7 +113,10 @@
 						"mental",
 						"class",
 						"feats",
-						"bio"
+						"bio",
+						"hp",
+						"spells",
+						"languages"
 					],
 					"merge": [
 						"saves",
@@ -123,7 +127,7 @@
 					"preset": "wildshape",
 					"other": [],
 					"transformTokens": true,
-					"tempFormula": "@scale.shifter.durable-form"
+					"tempFormula": "(5 + @classes.druid.levels) * sign(max(0, @subclasses.shifter.levels - 9))"
 				},
 				"transform": {
 					"customize": true,
