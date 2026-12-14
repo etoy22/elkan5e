@@ -51,6 +51,9 @@
     - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
     - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier). Death Burst is now a 10 ft. Emanation around the zombie that affects every creature, instead of an area with no size limited to 15 enemies.
     - Traits now refer to the creature by name and use "ft.": Beast of Burden, Bloodied Frenzy, Compression, Confer Fire Resistance, Elemental Restoration (the Efreeti's body now dissolves into ash, not dirt), Fire Absorption, Freeze, Illumination, Running Leap, and Water Susceptibility.
+- Attacks that grapple on a hit no longer grapple when they miss. This affects Slam (Zombie, Zombie Plague Carrier, Swarm of Zombies), Bite (Crocodile, Malakai Hound), Pincer (Scorpion), Flailing Limbs (Malakai Crawler), and Slimy Pseudopod (Green Slime).
+- Zombie Brute's Slam no longer knocks the target prone on every hit. The target now makes the DC 11 Strength save first.
+- Zombie Plague Carrier: the save to end Noxious Breath's poison is DC 13, matching the breath, instead of using a spell save DC the zombie doesn't have.
 
 ## Equipment
 
