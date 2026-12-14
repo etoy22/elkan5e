@@ -144,6 +144,11 @@
 - [Abjurer](https://www.elkan5e.com/classes/wizard/abjurer)
     - [Greater Mage Armor](https://www.elkan5e.com/classes/wizard/abjurer#abjurer-greater-mage-armor) (14 + Dexterity modifier) is now its own AC option.
 
+## Creature Features
+
+- Legendary creatures now take two turns in initiative. Once a Legendary creature rolls initiative, it gets a second turn at that roll −10, or +10 if that would be negative. The second turn moves if initiative changes, follows the creature's hidden and defeated state, and is removed when initiative is reset. Removing either turn from combat removes both.
+- Legendary's description now says five times as many hit points (it said four) and describes the second turn.
+
 ## Creatures
 
 - Green Slime is now called Cyanoslime
@@ -162,7 +167,7 @@
     - Death Burst is now a 15 ft. Emanation that affects every creature, instead of an area with no size limited to 15 enemies.
     - The save to end Noxious Breath's poison is now DC 13, matching the breath.
     - Death Burst and Noxious Breath now say that they poison the target.
-- Undead Fortitude now rolls its save automatically for the Zombie, Zombie Brute, Swarm of Zombies, and Cadaverous Graveguard.
+- Undead Fortitude now rolls its save automatically for the Zombie, Zombie Brute, Swarm of Zombies, Cadaverous Graveguard, and summoned Zombie.
 - The Deceiver's, Kobold Shaman's, and Toxic Mutant Wizard's spells now list their material components on the spell sheet.
 - Condition effects from several creature features now always show their icon on the token.
 
@@ -228,6 +233,23 @@
 - Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
 - Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
 - The Spells by Subclass page lists the new Dreamweaver, Flamecaller, and Radiant Servant spells.
+- New Second Turn special trait (Elkan Rules section of Special Traits). It sets the initiative offset of a creature's second turn, so any creature can have one. The Legendary feature sets it to 10.
+- Undead Fortitude's special trait name and description can now be translated.
+
+## Rules References
+
+- Added the Building Combat Encounters journal from elkan5e.com.
+
+## Settings
+
+<!-- Creature Level automation disabled for now.
+- New Encounter Building Rules setting (off by default):
+    - NPC XP uses the Elkan creature level table. Elite creatures count as 2 monsters and Legendary creatures as 5.
+    - Fractional CRs round up to the next creature level.
+    - Encounter sheet difficulty treats one monster of the party's level per character as a Moderate encounter.
+    - Challenge Rating (CR) is labeled Creature Level (CL).
+-->
+- When a world loads, the GM is asked once whether to update existing Legendary and Undead Fortitude creatures in that world so their automation works. Choosing Skip doesn't ask again; closing the dialog asks again next time. Worlds with no outdated creatures aren't asked.
 
 ## Spells
 
