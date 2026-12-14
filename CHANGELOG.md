@@ -32,19 +32,29 @@
 
 ## Creatures
 
-- Limited uses and recharges are now spent when used, instead of being usable again and again: Abbot's Beacon of Hope, Bullywug Champion's Pinning Strike, Bullywug Hunter's Hamstring Strike (now Recharge 5), Deceiver's Mage Armor and Greater Invisibility, Griffenfly's Stinging Spit, Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud, and Ogre Mage's Haste.
+- Limited uses and recharges are now spent when used, instead of being usable again and again:
+    - Abbot's Beacon of Hope
+    - Bullywug Champion's Pinning Strike
+    - Bullywug Hunter's Hamstring Strike (now Recharge 5)
+    - Deceiver's Mage Armor and Greater Invisibility
+    - Griffenfly's Stinging Spit
+    - Kobold Shaman's Gust of Wind, Healing Word, and Fog Cloud
+    - Ogre Mage's Haste
 - Rock Golem: a successful save now takes no damage, as the text says, instead of half.
 - Added 12 shared features to the Creature Features compendium so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
 - Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets):
     - Actions: Cunning Action (Assassin, Bandit Knife-thrower), Ethereal Stride (Nightmare), Heart Sight (Sprite), Pounce (Sabercat), Roar (Lion), Scare (Quasit), Web (Giant Spitting Spider), Whelm (Water Elemental), and Whirlwind (Air Elemental).
     - Triggers: Trampling Charge (Spirit Steed) and Death Burst (Zombie Plague Carrier).
-    - Traits now refer to the creature by name and use "ft.": Beast of Burden, Bloodied Frenzy, Compression, Confer Fire Resistance, Elemental Restoration, Fire Absorption, Freeze, Illumination, Running Leap, and Water Susceptibility.
+    - Traits now refer to the creature by name and use "ft.".
 - The Efreeti's Elemental Restoration now dissolves its body into ash, not dirt.
-- Zombie Plague Carrier's Death Burst is now a 10 ft. Emanation that affects every creature, instead of an area with no size limited to 15 enemies.
-- Attacks that grapple on a hit no longer grapple on a miss:
-    - Slam (Zombie, Zombie Plague Carrier, Swarm of Zombies), Bite (Crocodile, Malakai Hound), Pincer (Scorpion), Flailing Limbs (Malakai Crawler), and Slimy Pseudopod (Green Slime).
+- Zombie Plague Carrier's Death Burst is now a 15 ft. Emanation that affects every creature, instead of an area with no size limited to 15 enemies.
+- Attacks that grapple on a hit no longer grapple on a miss.
 - Zombie Brute's Slam now knocks the target prone only if it fails the DC 11 Strength save.
 - Zombie Plague Carrier's save to end Noxious Breath's poison is now DC 13, matching the breath.
+- Zombie Plague Carrier's Plague Cloud now damages creatures that start their turn within 5 ft. of it, instead of being a Bonus Action.
+- Zombie Plague Carrier's Death Burst and Noxious Breath now say that they poison the target.
+- Undead Fortitude now rolls its save automatically for the Zombie, Zombie Brute, Swarm of Zombies, and Cadaverous Graveguard.
+- Zombie Slam attacks now use the Elkan format, and Zombie Brute's Slam says bludgeoning instead of piercing.
 
 ## Equipment
 

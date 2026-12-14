@@ -634,7 +634,7 @@
 			"folder": null,
 			"system": {
 				"description": {
-					"value": "<p>The plague bearer emenates an aura of disease, dealing damage to all creatures within 5 ft.</p>",
+					"value": "<p>Any creature that starts its turn in a 5 ft. Emanation originating from the [[lookup @name lowercase]] is affected.</p><ul><li><p><strong>Effect:</strong> The target takes [[/damage]] damage.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -658,8 +658,8 @@
 						"_id": "dnd5eactivity000",
 						"type": "damage",
 						"activation": {
-							"type": "bonus",
-							"value": 1,
+							"type": "",
+							"value": null,
 							"condition": "",
 							"override": false
 						},
@@ -683,8 +683,8 @@
 						},
 						"effects": [],
 						"range": {
-							"value": "5",
-							"units": "ft",
+							"value": "",
+							"units": "self",
 							"special": "",
 							"override": false
 						},
@@ -692,11 +692,11 @@
 							"template": {
 								"count": "",
 								"contiguous": false,
-								"type": "",
-								"size": "",
+								"type": "radius",
+								"size": "5",
 								"width": "",
 								"height": "",
-								"units": "any"
+								"units": "ft"
 							},
 							"affects": {
 								"count": "",
@@ -705,7 +705,7 @@
 								"special": ""
 							},
 							"prompt": true,
-							"override": false
+							"override": true
 						},
 						"uses": {
 							"spent": 0,
@@ -818,7 +818,7 @@
 			},
 			"system": {
 				"description": {
-					"value": "<p><em>Trigger: the [[lookup @name lowercase]] dies.</em></p><p>The [[lookup @name lowercase]] explodes. Each creature in a 10 ft. Emanation originating from the [[lookup @name lowercase]] is affected.</p><p><strong>[[/save con]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage]] damage.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul>",
+					"value": "<p><em>Trigger: the [[lookup @name lowercase]] dies.</em></p><p>The [[lookup @name lowercase]] explodes. Each creature in a 15 ft. Emanation originating from the [[lookup @name lowercase]] is affected.</p><p><strong>[[/save con]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage]] damage and has the &amp;reference[poisoned] condition for 1 minute.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -881,7 +881,7 @@
 								"count": "",
 								"contiguous": false,
 								"type": "radius",
-								"size": "10",
+								"size": "15",
 								"width": "",
 								"height": "",
 								"units": "ft"
@@ -1016,7 +1016,7 @@
 			},
 			"system": {
 				"description": {
-					"value": "<p>The plague bearer exhales noxious fumes in a 15 ft. cone.</p>",
+					"value": "<p><strong>Action</strong> - 15 ft. Cone (Self) - Recharge 6</p><p><strong>[[/save con]]{Constitution Save (DC 13)}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage]] damage and has the &amp;reference[poisoned] condition. Target repeats the save at the end of each of its turns, ending the effect on a success.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -1102,7 +1102,7 @@
 							},
 							"affects": {
 								"count": "",
-								"type": "",
+								"type": "creature",
 								"choice": false,
 								"special": ""
 							},
@@ -1163,7 +1163,7 @@
 			"img": "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
 			"system": {
 				"description": {
-					"value": "<section><p><em>Melee Weapon Attack:</em> <strong>+3 to hit,</strong> , <strong>5 ft.,</strong> one target. Hit: <strong>4 (1d6 + 1) </strong> <em> <strong>bludgeoning damage</strong></em> .</p></section><p>The Zombie attacks with its Slam. On a hit, the target is &amp;reference[grappled apply=false]{grappled}.</p>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]], and the target is &amp;reference[grappled].</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
