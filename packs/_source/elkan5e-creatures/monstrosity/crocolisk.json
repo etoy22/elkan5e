@@ -555,7 +555,7 @@
 				"subtype": "",
 				"swarm": ""
 			},
-			"cr": 9,
+			"cr": 7,
 			"habitat": {
 				"value": [
 					{
@@ -1060,10 +1060,13 @@
 						},
 						"effects": [
 							{
-								"onSave": false,
-								"level": {},
 								"_id": "SrxIyP6uKBREMOTE",
-								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000"
+								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000",
+								"onSave": false,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -1102,7 +1105,8 @@
 									},
 									"number": 2,
 									"denomination": 10,
-									"bonus": "",
+									"bonus": "3",
+									"modifiers": [],
 									"types": [
 										"piercing"
 									],
@@ -1119,7 +1123,8 @@
 							"dc": {
 								"calculation": "",
 								"formula": "15"
-							}
+							},
+							"bonus": ""
 						},
 						"useConditionText": "",
 						"useConditionReason": "",
@@ -1177,12 +1182,16 @@
 						"otherActivityAsParentType": true,
 						"friendlySave": "default",
 						"name": "",
-						"img": null,
+						"img": "",
 						"visibility": {
-							"level": {},
+							"level": {
+								"min": null,
+								"max": null
+							},
 							"requireAttunement": false,
 							"requireIdentification": false,
-							"requireMagic": false
+							"requireMagic": false,
+							"identifier": ""
 						},
 						"regionBehavior": {
 							"enabled": false,
@@ -1240,7 +1249,7 @@
 				"damage": {
 					"base": {
 						"denomination": 10,
-						"bonus": "",
+						"bonus": "3",
 						"number": 2,
 						"types": [
 							"piercing"
@@ -1250,7 +1259,8 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1819,6 +1829,134 @@
 			"effects": [],
 			"folder": null,
 			"_key": "!actors.items!tvCR3DayOO77AZIp.3G7dDXhJCu9MkJlq"
+		},
+		{
+			"name": "Elite",
+			"type": "feat",
+			"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+			"effects": [
+				{
+					"_id": "xvgdbskjzi8vtfi5",
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"origin": "Scene.3T2wHyISkVY8QnUv.Token.QDVHh3UJnRAGPYbT.Item.0ocy1a80k4aximla",
+					"transfer": true,
+					"flags": {
+						"core": {
+							"statusId": "yes"
+						},
+						"dae": {
+							"stackable": "none",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": [],
+							"transfer": true,
+							"selfTarget": false
+						}
+					},
+					"tint": "#ffffff",
+					"name": "Elite",
+					"description": "",
+					"statuses": [],
+					"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.rolls.ability.save.bonus",
+								"value": "+2",
+								"priority": 20,
+								"type": "add",
+								"phase": "initial",
+								"_id": "k1Cy1RQwWnmrcNUU",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!actors.items.effects!tvCR3DayOO77AZIp.zkSUzTHLRQzzu04R.xvgdbskjzi8vtfi5"
+				}
+			],
+			"folder": null,
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p>An Elite creature counts as two monsters of a given level for the purposes of XP and encounter difficulty.</p><p>It has</p><ul><li><p>+2 to all saves.</p></li><li><p>Higher primary ability scores (~+2).</p></li><li><p>Twice as many hit points.</p></li><li><p>Twice as much damage as a typical monster of its level, often using area of effect abilities.</p></li></ul>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "Elkan 5e",
+					"rules": "",
+					"revision": 1,
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				},
+				"requirements": "",
+				"identifier": "elite",
+				"activities": {},
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"items": [],
+					"repeatable": false
+				},
+				"properties": [
+					"trait"
+				],
+				"advancement": {},
+				"crewed": false
+			},
+			"_id": "zkSUzTHLRQzzu04R",
+			"_key": "!actors.items!tvCR3DayOO77AZIp.zkSUzTHLRQzzu04R"
 		}
 	],
 	"effects": [],

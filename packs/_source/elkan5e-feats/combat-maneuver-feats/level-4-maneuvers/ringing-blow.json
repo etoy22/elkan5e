@@ -1,11 +1,11 @@
 {
-	"folder": "arbeIFN3TOtTkIOz",
-	"name": "Dazing Blow",
+	"folder": "iibzWFAaPgRwaEzD",
+	"name": "Ringing Blow",
 	"type": "feat",
 	"img": "icons/skills/melee/strike-morningstar-gray.webp",
 	"system": {
 		"description": {
-			"value": "<p><em>Your attack scrambles your target's senses and leaves them slow to react.</em></p><p><strong>Once Per Turn</strong> - Melee/Ranged - 1 Creature - 1 Round - Uses Equal to Proficiency Bonus/Long Rest</p><p><em>Trigger: You damage a creature with a weapon.</em></p><p>You try to daze your target. Your DC for this ability equals 8 + your proficiency bonus + your STR or DEX modifier (your choice).</p><p><strong>[[/save constitution]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[dazed].</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
+			"value": "<p><em>Your attack scrambles your target's senses and leaves them slow to react.</em></p><p><strong>Once Per Turn</strong> - Melee/Ranged - 1 Creature - 1 Round - Uses Equal to Proficiency Bonus/Long Rest</p><p><em>Trigger: You damage a creature with a weapon.</em></p><p>Your DC for this ability equals 8 + your proficiency bonus + your STR or DEX modifier (your choice).</p><p><strong>[[/save constitution]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[deafened] and cannot use reactions.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 			"chat": ""
 		},
 		"source": {
@@ -30,14 +30,18 @@
 			"value": "feat",
 			"subtype": "manuevers"
 		},
-		"requirements": "Feat (Level 8)",
+		"requirements": "Feat (Level 4)",
 		"prerequisites": {
-			"level": 8,
+			"level": 4,
 			"items": [
-				"extra-attack",
-				"extra-attack-3-attacks",
-				"extra-attack-4-attacks",
-				"extra-attack-warrior"
+				"fighting-style",
+				"fighting-style-archery",
+				"fighting-style-defense",
+				"fighting-style-mounted-combat",
+				"fighting-style-protection",
+				"fighting-style-single-weapon-fighting",
+				"fighting-style-two-weapon-fighting",
+				"fighting-style-martial-arts"
 			]
 		},
 		"activities": {
@@ -122,7 +126,7 @@
 				"effectConditionText": "!target.traits.ci.value.has('dazed')"
 			}
 		},
-		"identifier": "dazing-blow",
+		"identifier": "ringing-blow",
 		"enchant": {},
 		"properties": [],
 		"advancement": []
@@ -165,9 +169,12 @@
 					{
 						"key": "macro.StatusEffect",
 						"type": "custom",
-						"value": "dazed",
+						"value": "deafened",
 						"phase": "final",
-						"priority": 20
+						"priority": 20,
+						"_id": "am8se4PFzgiie5ak",
+						"conditions": "{}",
+						"replacement": ""
 					}
 				]
 			},

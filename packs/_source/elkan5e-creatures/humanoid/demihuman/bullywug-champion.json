@@ -1,7 +1,7 @@
 {
-	"name": "Bullywug Hunter",
+	"name": "Bullywug Champion",
 	"type": "npc",
-	"img": "systems/dnd5e/icons/svg/actors/npc.svg",
+	"img": "icons/environment/creatures/frog-spotted-green.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -12,7 +12,7 @@
 		},
 		"abilities": {
 			"str": {
-				"value": 14,
+				"value": 16,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -35,7 +35,7 @@
 				}
 			},
 			"dex": {
-				"value": 12,
+				"value": 14,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -104,7 +104,7 @@
 				}
 			},
 			"wis": {
-				"value": 10,
+				"value": 12,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -127,7 +127,7 @@
 				}
 			},
 			"cha": {
-				"value": 8,
+				"value": 12,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -223,7 +223,7 @@
 					"max": null,
 					"mode": 0
 				},
-				"value": 0,
+				"value": 1,
 				"bonuses": {
 					"check": "",
 					"passive": ""
@@ -392,7 +392,7 @@
 					"max": null,
 					"mode": 0
 				},
-				"value": 1,
+				"value": 2,
 				"bonuses": {
 					"check": "",
 					"passive": ""
@@ -405,7 +405,7 @@
 					"max": null,
 					"mode": 0
 				},
-				"value": 1,
+				"value": 0,
 				"bonuses": {
 					"check": "",
 					"passive": ""
@@ -467,16 +467,18 @@
 			},
 			"movement": {
 				"speeds": {
-					"walk": 25,
-					"burrow": null,
-					"climb": null,
-					"fly": null,
-					"swim": 30
+					"walk": "20",
+					"burrow": "",
+					"climb": "",
+					"fly": "",
+					"swim": 30,
+					"crawl": ""
 				},
 				"units": "ft",
 				"hover": false,
 				"ignoredDifficultTerrain": [],
-				"special": ""
+				"special": "",
+				"bonus": ""
 			},
 			"attunement": {
 				"max": 3
@@ -513,11 +515,11 @@
 				"spent": 0
 			},
 			"hp": {
-				"value": 9,
-				"max": 9,
+				"value": 27,
+				"max": 27,
 				"temp": null,
 				"tempmax": null,
-				"formula": "2d8"
+				"formula": "6d8"
 			},
 			"death": {
 				"roll": {
@@ -590,7 +592,7 @@
 			"license": "Unlicensed"
 		},
 		"traits": {
-			"size": "med",
+			"size": "sm",
 			"di": {
 				"bypasses": [],
 				"value": [],
@@ -626,18 +628,18 @@
 			},
 			"important": false
 		},
-		"identifier": "bullywug-hunter"
+		"identifier": "bullywug-champion"
 	},
 	"prototypeToken": {
-		"name": "Bullywug Warrior",
-		"displayName": 0,
+		"name": "Bullywug Champion",
+		"displayName": 50,
 		"actorLink": false,
 		"appendNumber": false,
 		"prependAdjective": false,
 		"width": 1,
 		"height": 1,
 		"texture": {
-			"src": "systems/dnd5e/icons/svg/actors/npc.svg",
+			"src": "icons/environment/creatures/frog-spotted-green.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -650,7 +652,7 @@
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
-		"displayBars": 0,
+		"displayBars": 50,
 		"bar1": {
 			"attribute": "attributes.hp"
 		},
@@ -703,7 +705,7 @@
 				"ring": null,
 				"background": null
 			},
-			"effects": 1,
+			"effects": 0,
 			"subject": {
 				"scale": 1,
 				"texture": null
@@ -767,7 +769,7 @@
 					"page": "",
 					"license": ""
 				},
-				"quantity": 1,
+				"quantity": 6,
 				"weight": {
 					"value": 3,
 					"units": "lb"
@@ -784,7 +786,8 @@
 				"range": {
 					"value": 20,
 					"units": "",
-					"long": 60
+					"long": 60,
+					"reach": null
 				},
 				"uses": {
 					"max": "",
@@ -808,7 +811,7 @@
 					},
 					"base": {
 						"number": 1,
-						"denomination": 6,
+						"denomination": 8,
 						"bonus": "",
 						"types": [
 							"piercing"
@@ -821,7 +824,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					}
 				},
 				"armor": {
@@ -989,356 +993,10 @@
 			},
 			"folder": "MOTIBBOBycuJqtPv",
 			"_id": "PiR66DktZDiWvm8A",
-			"_key": "!actors.items!7RXY9cV3IQDmW7l3.PiR66DktZDiWvm8A"
+			"_key": "!actors.items!29qJuTccfWfmjNUE.PiR66DktZDiWvm8A"
 		},
 		{
-			"name": "Hamstring Strike",
-			"type": "feat",
-			"img": "icons/skills/melee/strike-blade-blood-red.webp",
-			"effects": [
-				{
-					"origin": "Compendium.elkan5e.elkan5e-class-features.Item.c1EHOsBmEepJ1Xyz",
-					"duration": {
-						"value": 7,
-						"units": "seconds",
-						"expiry": "sourceEnd",
-						"expired": false
-					},
-					"disabled": false,
-					"name": "Hamstring Strike",
-					"_id": "uzspA9O1tO57yMzt",
-					"description": "",
-					"transfer": false,
-					"statuses": [],
-					"flags": {
-						"dae": {
-							"disableIncapacitated": false,
-							"selfTarget": false,
-							"selfTargetAlways": false,
-							"dontApply": false,
-							"stackable": "noneName",
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"specialDuration": [],
-							"enableCondition": "",
-							"disableCondition": ""
-						}
-					},
-					"tint": "#ffffff",
-					"img": "icons/skills/melee/strike-blade-blood-red.webp",
-					"type": "base",
-					"system": {
-						"changes": [
-							{
-								"key": "system.attributes.movement.multiplier",
-								"value": 0.5,
-								"priority": 50,
-								"type": "multiply"
-							}
-						]
-					},
-					"start": null,
-					"showIcon": 1,
-					"folder": null,
-					"_key": "!actors.items.effects!7RXY9cV3IQDmW7l3.XSFg5oaGN4x3EUNJ.uzspA9O1tO57yMzt"
-				}
-			],
-			"folder": "g6svgOX6AsUIjZW3",
-			"flags": {
-				"midi-qol": {
-					"effectActivation": false,
-					"onUseMacroName": "",
-					"rollAttackPerTarget": "default",
-					"removeAttackDamageButtons": "default",
-					"itemCondition": "",
-					"effectCondition": "",
-					"reactionCondition": "",
-					"otherCondition": ""
-				},
-				"midiProperties": {
-					"nodam": false,
-					"fulldam": false,
-					"halfdam": false,
-					"rollOther": false,
-					"critOther": false,
-					"magicdam": false,
-					"magiceffect": false,
-					"concentration": false,
-					"toggleEffect": false,
-					"autoFailFriendly": false,
-					"autoSaveFriendly": false,
-					"offHandWeapon": false,
-					"ignoreTotalCover": false,
-					"confirmTargets": "default",
-					"noConcentrationCheck": false,
-					"saveDamage": "fulldam",
-					"bonusSaveDamage": "default",
-					"idr": false,
-					"idi": false,
-					"idv": false,
-					"ida": false
-				}
-			},
-			"system": {
-				"description": {
-					"value": "<p><strong>Melee/Thrown Attack</strong> - 1 Creature (20 ft.) - 1 Round - Recharge 5-6</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li></ul><ul><li><p><strong>Hit:</strong>. [[/damage]] damage. Target's speed is halved.</p></li></ul>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e",
-					"page": "",
-					"license": ""
-				},
-				"uses": {
-					"max": "1",
-					"recovery": [
-						{
-							"period": "recharge",
-							"formula": "5",
-							"type": "recoverAll"
-						}
-					],
-					"spent": 0
-				},
-				"type": {
-					"value": "monster",
-					"subtype": "precision"
-				},
-				"requirements": "",
-				"properties": [],
-				"prerequisites": {
-					"level": null,
-					"items": [],
-					"repeatable": false
-				},
-				"activities": {
-					"leXf8ipbLCrezUu8": {
-						"type": "attack",
-						"_id": "leXf8ipbLCrezUu8",
-						"activation": {
-							"type": "action",
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
-							},
-							"spellSlot": true,
-							"targets": [
-								{
-									"type": "itemUses",
-									"target": "",
-									"value": "1",
-									"scaling": {
-										"mode": "",
-										"formula": ""
-									}
-								}
-							]
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [
-							{
-								"_id": "uzspA9O1tO57yMzt"
-							}
-						],
-						"range": {
-							"units": "ft",
-							"override": false,
-							"special": "",
-							"value": "20"
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"type": "creature",
-								"count": "1",
-								"special": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"attack": {
-							"critical": {
-								"threshold": null
-							},
-							"flat": false,
-							"type": {
-								"value": "",
-								"classification": ""
-							},
-							"ability": "",
-							"bonus": ""
-						},
-						"damage": {
-							"critical": {
-								"bonus": ""
-							},
-							"includeBase": true,
-							"parts": [
-								{
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"number": 1,
-									"denomination": 8,
-									"bonus": "2",
-									"types": [
-										"slashing"
-									]
-								},
-								{
-									"custom": {
-										"enabled": false,
-										"formula": ""
-									},
-									"number": 1,
-									"denomination": 4,
-									"bonus": "",
-									"types": [
-										"poison"
-									]
-								}
-							]
-						},
-						"useConditionText": "",
-						"useConditionReason": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false,
-							"idm": false
-						},
-						"midiProperties": {
-							"ignoreTraits": [],
-							"triggeredActivityId": "none",
-							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "targets",
-							"triggeredActivityRollAs": "self",
-							"autoConsume": false,
-							"forceConsumeDialog": "default",
-							"forceRollDialog": "default",
-							"forceDamageDialog": "default",
-							"confirmTargets": "default",
-							"autoTargetType": "any",
-							"autoTargetAction": "default",
-							"automationOnly": false,
-							"otherActivityCompatible": true,
-							"otherActivityAsParentType": true,
-							"displayActivityName": false,
-							"rollMode": "default",
-							"chooseEffects": false,
-							"toggleEffect": false,
-							"ignoreFullCover": false,
-							"removeChatButtons": "default",
-							"magicEffect": false,
-							"magicDamage": false,
-							"noConcentrationCheck": false,
-							"autoCEEffects": "default"
-						},
-						"isOverTimeFlag": false,
-						"overTimeProperties": {
-							"saveRemoves": true,
-							"preRemoveConditionText": "",
-							"postRemoveConditionText": ""
-						},
-						"otherActivityId": "",
-						"otherActivityAsParentType": true,
-						"attackMode": "",
-						"ammunition": "",
-						"otherActivityUuid": "",
-						"attackRollPerTarget": "default",
-						"fumbleThreshold": 1,
-						"name": "",
-						"img": "",
-						"appliedEffects": [
-							"uzspA9O1tO57yMzt"
-						]
-					}
-				},
-				"identifier": "hamstring-strike",
-				"enchant": {},
-				"advancement": [],
-				"crewed": false
-			},
-			"_id": "XSFg5oaGN4x3EUNJ",
-			"_key": "!actors.items!7RXY9cV3IQDmW7l3.XSFg5oaGN4x3EUNJ"
-		},
-		{
-			"name": "Amphibious",
-			"type": "feat",
-			"system": {
-				"type": {
-					"value": "monster",
-					"subtype": ""
-				},
-				"activities": {},
-				"uses": {
-					"spent": 0,
-					"recovery": [],
-					"max": ""
-				},
-				"description": {
-					"value": "<p>The [[lookup @name lowercase]] can breathe air and water.</p>",
-					"chat": ""
-				},
-				"identifier": "amphibious",
-				"source": {
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e",
-					"license": "Unlicensed"
-				},
-				"enchant": {},
-				"prerequisites": {
-					"level": null,
-					"repeatable": false,
-					"items": []
-				},
-				"properties": [
-					"trait"
-				],
-				"requirements": "",
-				"advancement": [],
-				"cover": null,
-				"crewed": false
-			},
-			"folder": null,
-			"img": "icons/creatures/amphibians/bullfrog-glass-teal.webp",
-			"effects": [],
-			"_id": "Cmpj4Ic99ndxlmk4",
-			"_key": "!actors.items!7RXY9cV3IQDmW7l3.Cmpj4Ic99ndxlmk4"
-		},
-		{
-			"_id": "8nGTNYOTuVyOUqTW",
+			"_id": "sXgRt1oL0kb99DmL",
 			"name": "Leap",
 			"type": "feat",
 			"system": {
@@ -1489,12 +1147,57 @@
 			"folder": "4T18pEvubPMQLzvD",
 			"img": "icons/skills/movement/arrows-up-trio-red.webp",
 			"effects": [],
-			"_key": "!actors.items!7RXY9cV3IQDmW7l3.8nGTNYOTuVyOUqTW"
+			"_key": "!actors.items!29qJuTccfWfmjNUE.sXgRt1oL0kb99DmL"
 		},
 		{
-			"name": "Hide Armor",
+			"name": "Amphibious",
+			"type": "feat",
+			"system": {
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				},
+				"activities": {},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"description": {
+					"value": "<p>The [[lookup @name lowercase]] can breathe air and water.</p>",
+					"chat": ""
+				},
+				"identifier": "amphibious",
+				"source": {
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"license": "Unlicensed"
+				},
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"repeatable": false,
+					"items": []
+				},
+				"properties": [
+					"trait"
+				],
+				"requirements": "",
+				"advancement": [],
+				"cover": null,
+				"crewed": false
+			},
+			"folder": null,
+			"img": "icons/creatures/amphibians/bullfrog-glass-teal.webp",
+			"effects": [],
+			"_id": "cwsGI2x2cGQggRGV",
+			"_key": "!actors.items!29qJuTccfWfmjNUE.cwsGI2x2cGQggRGV"
+		},
+		{
+			"name": "Chain Shirt",
 			"type": "equipment",
-			"img": "icons/equipment/chest/vest-cloth-tattered-tan.webp",
+			"img": "icons/equipment/chest/breastplate-scale-grey.webp",
 			"effects": [],
 			"flags": {
 				"midiProperties": {
@@ -1505,6 +1208,7 @@
 					"offHandWeapon": false,
 					"magicdam": false,
 					"magiceffect": false,
+					"concentration": false,
 					"noConcentrationCheck": false,
 					"toggleEffect": false,
 					"ignoreTotalCover": false
@@ -1512,15 +1216,12 @@
 				"midi-qol": {
 					"rollAttackPerTarget": "default",
 					"itemCondition": "",
-					"effectCondition": "",
-					"removeAttackDamageButtons": "default",
-					"reactionCondition": "",
-					"otherCondition": ""
+					"effectCondition": ""
 				}
 			},
 			"system": {
 				"description": {
-					"value": "<p>Hide armor consists of thick furs, pelts, and other animal skins that have been layered thick. Unlike leather armor, this armor is heavy, harder to maneuver in, and significantly cheaper. It is usually worn by hunters, druids, or groups without access to better armor.</p>",
+					"value": "<p>A chain shirt is a partial suit of chain mail, meant to be afford protection to the wearer's vitals without slowing them down as much as a full suit of mail would. This shirt is made of interlocking metal rings, and is usually worn underneath an outer layer of clothing.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1529,15 +1230,15 @@
 					"book": "Elkan 5e",
 					"page": "",
 					"license": "",
-					"custom": "elkan5e.com/items/hide-armor"
+					"custom": "elkan5e.com/items/chain-shirt"
 				},
 				"quantity": 1,
 				"weight": {
-					"value": 12,
+					"value": 20,
 					"units": "lb"
 				},
 				"price": {
-					"value": 10,
+					"value": 50,
 					"denomination": "gp"
 				},
 				"attunement": "",
@@ -1551,7 +1252,7 @@
 					"recovery": []
 				},
 				"armor": {
-					"value": 12,
+					"value": 13,
 					"dex": 2,
 					"magicalBonus": null
 				},
@@ -1567,13 +1268,13 @@
 				},
 				"strength": null,
 				"proficient": null,
-				"identifier": "hide-armor",
+				"identifier": "chain-shirt",
 				"unidentified": {
 					"description": "<p><em>This armor is unusually strong and well-crafted. It is most likely magic, though you can't identify the specific enchantment.</em></p>"
 				},
 				"type": {
 					"value": "medium",
-					"baseItem": "hide"
+					"baseItem": "chainshirt"
 				},
 				"activities": {},
 				"container": null,
@@ -1582,12 +1283,598 @@
 				"equipped": true
 			},
 			"folder": "yoatIpUeYdrA4oWK",
-			"_id": "x4sbcXwSH4c1qV6r",
-			"_key": "!actors.items!7RXY9cV3IQDmW7l3.x4sbcXwSH4c1qV6r"
+			"_id": "qpScRt59r5hmn1I5",
+			"_key": "!actors.items!29qJuTccfWfmjNUE.qpScRt59r5hmn1I5"
+		},
+		{
+			"name": "Pinning Strike",
+			"type": "feat",
+			"system": {
+				"activities": {
+					"tmExexCcVAokwuC6": {
+						"type": "attack",
+						"_id": "tmExexCcVAokwuC6",
+						"activation": {
+							"type": "action",
+							"override": false,
+							"condition": ""
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": [
+								{
+									"type": "itemUses",
+									"target": "",
+									"value": "1",
+									"scaling": {
+										"mode": "",
+										"formula": ""
+									}
+								}
+							]
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [
+							{
+								"_id": "SBmgp4NDoYHaoEur"
+							}
+						],
+						"range": {
+							"units": "self",
+							"override": false,
+							"special": ""
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"units": "ft",
+								"type": ""
+							},
+							"affects": {
+								"choice": false,
+								"type": ""
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"attack": {
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "",
+								"classification": ""
+							},
+							"ability": "",
+							"bonus": ""
+						},
+						"damage": {
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 1,
+									"denomination": 8,
+									"bonus": "3",
+									"types": [
+										"slashing"
+									]
+								},
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 1,
+									"denomination": 4,
+									"bonus": "",
+									"types": [
+										"poison"
+									]
+								}
+							]
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"autoCEEffects": "default"
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"otherActivityId": "",
+						"otherActivityAsParentType": true,
+						"attackMode": "",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"fumbleThreshold": 1,
+						"name": "",
+						"img": "",
+						"appliedEffects": []
+					}
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [
+						{
+							"period": "recharge",
+							"formula": "5",
+							"type": "recoverAll"
+						}
+					],
+					"max": "1"
+				},
+				"advancement": [],
+				"description": {
+					"value": "<p><strong>Melee/Thrown Attack</strong> - 1 Creature (20 ft.) - 1 Round - Recharge 5-6</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]] damage. The target is &amp;reference[grappled] by the spear (Escape DC 13).</p></li></ul>",
+					"chat": ""
+				},
+				"identifier": "pinning-strike",
+				"source": {
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e"
+				},
+				"crewed": false,
+				"enchant": {},
+				"prerequisites": {
+					"items": [],
+					"repeatable": false,
+					"level": null
+				},
+				"properties": [],
+				"requirements": "",
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				}
+			},
+			"_id": "3z4AxsKQMBvYRYKQ",
+			"img": "icons/skills/melee/strike-polearm-light-orange.webp",
+			"effects": [
+				{
+					"name": "Pinning Strike",
+					"img": "icons/skills/melee/strike-polearm-light-orange.webp",
+					"origin": "Compendium.elkan5e.elkan5e-creatures.Actor.29qJuTccfWfmjNUE.Item.3z4AxsKQMBvYRYKQ",
+					"transfer": false,
+					"_id": "SBmgp4NDoYHaoEur",
+					"type": "base",
+					"system": {
+						"changes": []
+					},
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"description": "",
+					"tint": "#ffffff",
+					"statuses": [],
+					"flags": {
+						"dae": {
+							"enableCondition": "",
+							"disableCondition": "",
+							"stackable": "noneName",
+							"disableIncapacitated": false,
+							"selfTarget": false,
+							"selfTargetAlways": false,
+							"dontApply": false,
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": []
+						}
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!actors.items.effects!29qJuTccfWfmjNUE.3z4AxsKQMBvYRYKQ.SBmgp4NDoYHaoEur"
+				}
+			],
+			"folder": null,
+			"_key": "!actors.items!29qJuTccfWfmjNUE.3z4AxsKQMBvYRYKQ"
+		},
+		{
+			"name": "Multiattack",
+			"type": "feat",
+			"img": "icons/magic/death/skull-trio-badge-purple.webp",
+			"effects": [],
+			"folder": null,
+			"system": {
+				"description": {
+					"value": "<p>The Bullywug makes two weapon attacks, one of which can be Pinning Strike if it's available.</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e"
+				},
+				"uses": {
+					"max": "",
+					"recovery": [],
+					"spent": 0
+				},
+				"type": {
+					"value": "",
+					"subtype": ""
+				},
+				"requirements": "",
+				"activities": {
+					"dnd5eactivity000": {
+						"_id": "dnd5eactivity000",
+						"type": "utility",
+						"activation": {
+							"type": "action",
+							"value": 1,
+							"condition": "",
+							"override": false
+						},
+						"consumption": {
+							"targets": [],
+							"scaling": {
+								"allowed": false,
+								"max": ""
+							},
+							"spellSlot": true
+						},
+						"description": {
+							"chatFlavor": "",
+							"value": ""
+						},
+						"duration": {
+							"concentration": false,
+							"value": "",
+							"units": "inst",
+							"special": "",
+							"override": false,
+							"expiry": null
+						},
+						"effects": [],
+						"range": {
+							"units": "self",
+							"special": "",
+							"override": false
+						},
+						"target": {
+							"template": {
+								"count": "",
+								"contiguous": false,
+								"type": "",
+								"size": "",
+								"width": "",
+								"height": "",
+								"units": "ft",
+								"stationary": false
+							},
+							"affects": {
+								"count": "",
+								"type": "",
+								"choice": false,
+								"special": ""
+							},
+							"prompt": true,
+							"override": false
+						},
+						"uses": {
+							"spent": 0,
+							"max": "",
+							"recovery": []
+						},
+						"roll": {
+							"formula": "",
+							"name": "",
+							"prompt": false,
+							"visible": false
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true
+					}
+				},
+				"identifier": "multiattack",
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"items": [],
+					"repeatable": false
+				},
+				"properties": [],
+				"advancement": {},
+				"crewed": false
+			},
+			"_id": "imVKUusDn4A7ZsPi",
+			"_key": "!actors.items!29qJuTccfWfmjNUE.imVKUusDn4A7ZsPi"
+		},
+		{
+			"name": "Elite",
+			"type": "feat",
+			"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+			"effects": [
+				{
+					"_id": "xvgdbskjzi8vtfi5",
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"origin": "Scene.3T2wHyISkVY8QnUv.Token.QDVHh3UJnRAGPYbT.Item.0ocy1a80k4aximla",
+					"transfer": true,
+					"flags": {
+						"core": {
+							"statusId": "yes"
+						},
+						"dae": {
+							"stackable": "none",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": [],
+							"transfer": true,
+							"selfTarget": false
+						}
+					},
+					"tint": "#ffffff",
+					"name": "Elite",
+					"description": "",
+					"statuses": [],
+					"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.rolls.ability.save.bonus",
+								"value": "+2",
+								"priority": 20,
+								"type": "add",
+								"phase": "initial",
+								"_id": "oSIs5IwuG0W803p2",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!actors.items.effects!29qJuTccfWfmjNUE.hODYZ63u0LWmE7Ro.xvgdbskjzi8vtfi5"
+				}
+			],
+			"folder": null,
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p>An Elite creature counts as two monsters of a given level for the purposes of XP and encounter difficulty.</p><p>It has</p><ul><li><p>+2 to all saves.</p></li><li><p>Higher primary ability scores (~+2).</p></li><li><p>Twice as many hit points.</p></li><li><p>Twice as much damage as a typical monster of its level, often using area of effect abilities.</p></li></ul>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "Elkan 5e",
+					"rules": "",
+					"revision": 1,
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				},
+				"requirements": "",
+				"identifier": "elite",
+				"activities": {},
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"items": [],
+					"repeatable": false
+				},
+				"properties": [
+					"trait"
+				],
+				"advancement": {},
+				"crewed": false
+			},
+			"_id": "hODYZ63u0LWmE7Ro",
+			"_key": "!actors.items!29qJuTccfWfmjNUE.hODYZ63u0LWmE7Ro"
 		}
 	],
 	"effects": [],
-	"folder": "7CxetSc3gdsUyFOc",
-	"_id": "7RXY9cV3IQDmW7l3",
-	"_key": "!actors!7RXY9cV3IQDmW7l3"
+	"folder": "vcd0YO1rfiFztrBH",
+	"flags": {
+		"tidy5e-sheet": {
+			"skillsExpanded": true
+		}
+	},
+	"_id": "29qJuTccfWfmjNUE",
+	"_key": "!actors!29qJuTccfWfmjNUE"
 }

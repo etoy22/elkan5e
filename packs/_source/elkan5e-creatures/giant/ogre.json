@@ -264,7 +264,24 @@
 						},
 						"damage": {
 							"onSave": "half",
-							"parts": []
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 2,
+									"denomination": 8,
+									"bonus": "4",
+									"modifiers": [],
+									"types": [
+										"bludgeoning"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							]
 						},
 						"save": {
 							"ability": [
@@ -273,8 +290,19 @@
 							"dc": {
 								"calculation": "str",
 								"formula": ""
-							}
-						}
+							},
+							"bonus": ""
+						},
+						"name": "",
+						"img": "",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						},
+						"otherActivityId": ""
 					}
 				},
 				"identifier": "ogre-greatclub",
@@ -287,7 +315,7 @@
 		},
 		{
 			"_id": "L2WjJVGbSq07lSwf",
-			"name": "Ogre Greatclub (Large or Greater)",
+			"name": "Ogre Greatclub (Against Large or Bigger)",
 			"type": "weapon",
 			"img": "icons/weapons/staves/staff-simple-knotted.webp",
 			"effects": [],
@@ -338,14 +366,14 @@
 					"units": "lb"
 				},
 				"price": {
-					"value": 0.2,
+					"value": 20,
 					"denomination": "gp"
 				},
 				"attunement": "",
 				"equipped": true,
 				"rarity": "common",
 				"identified": true,
-				"cover": null,
+				"cover": 0,
 				"crewed": false,
 				"range": {
 					"value": 10,
@@ -413,9 +441,8 @@
 					"baseItem": ""
 				},
 				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "save",
+					"Chh8DVFDEDlvzjFt": {
+						"type": "attack",
 						"activation": {
 							"type": "action",
 							"value": 1,
@@ -431,18 +458,19 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
-							"value": "",
-							"units": "",
+							"value": "0",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
-							"value": "10",
 							"units": "ft",
 							"special": "",
 							"override": false
@@ -455,10 +483,11 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": "ft"
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
-								"count": "5",
+								"count": "0",
 								"type": "",
 								"choice": false,
 								"special": ""
@@ -471,26 +500,140 @@
 							"max": "",
 							"recovery": []
 						},
+						"attack": {
+							"ability": "str",
+							"bonus": "",
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "melee",
+								"classification": "weapon"
+							}
+						},
 						"damage": {
-							"onSave": "half",
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
 							"parts": []
 						},
-						"save": {
-							"ability": [
-								"dex"
-							],
-							"dc": {
-								"calculation": "str",
-								"formula": ""
-							}
-						}
+						"img": "",
+						"behaviors": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": "",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"attackMode": "",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"ammunitionPerTarget": "default",
+						"fumbleThreshold": 1,
+						"_id": "Chh8DVFDEDlvzjFt",
+						"name": ""
 					}
 				},
 				"identifier": "ogre-greatclub-(large-or-greater)",
 				"container": null,
 				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null
+				"magicalBonus": null,
+				"mastery": "",
+				"crew": {
+					"max": null
+				}
 			},
 			"_key": "!actors.items!HLP2Y8WkwC7TM2gp.L2WjJVGbSq07lSwf"
 		}
@@ -674,7 +817,7 @@
 				"custom": ""
 			},
 			"environment": "",
-			"cr": 2,
+			"cr": 7,
 			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",

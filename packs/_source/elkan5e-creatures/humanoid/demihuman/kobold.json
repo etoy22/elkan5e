@@ -1,11 +1,11 @@
 {
-	"name": "Kobold Tunneler",
+	"name": "Kobold",
 	"type": "npc",
 	"img": "icons/creatures/reptiles/lizard-mouth-glowing-red.webp",
 	"system": {
 		"abilities": {
 			"str": {
-				"value": 12,
+				"value": 8,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -23,7 +23,7 @@
 				}
 			},
 			"con": {
-				"value": 12,
+				"value": 9,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -41,7 +41,7 @@
 				}
 			},
 			"wis": {
-				"value": 12,
+				"value": 9,
 				"proficient": 0,
 				"max": null,
 				"bonuses": {
@@ -66,11 +66,11 @@
 				"formula": ""
 			},
 			"hp": {
-				"value": 14,
-				"max": 14,
+				"value": 5,
+				"max": 5,
 				"temp": null,
 				"tempmax": null,
-				"formula": "3d6+3"
+				"formula": "2d6 - 2"
 			},
 			"init": {
 				"ability": "",
@@ -99,7 +99,7 @@
 				"ranges": {
 					"darkvision": 60,
 					"blindsight": 0,
-					"tremorsense": 20,
+					"tremorsense": 0,
 					"truesight": 0
 				},
 				"units": "ft",
@@ -147,7 +147,7 @@
 				"custom": ""
 			},
 			"environment": "Forest",
-			"cr": 3,
+			"cr": 2,
 			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",
@@ -338,7 +338,7 @@
 				}
 			},
 			"prc": {
-				"value": 1,
+				"value": 0,
 				"ability": "wis",
 				"bonuses": {
 					"check": "",
@@ -524,7 +524,7 @@
 			"page": "",
 			"license": ""
 		},
-		"identifier": "kobold-tunneler"
+		"identifier": "kobold"
 	},
 	"prototypeToken": {
 		"name": "Kobold",
@@ -600,12 +600,7 @@
 			"saturation": -1,
 			"contrast": 0
 		},
-		"detectionModes": {
-			"feelTremor": {
-				"range": 20,
-				"enabled": true
-			}
-		},
+		"detectionModes": {},
 		"appendNumber": false,
 		"prependAdjective": false,
 		"occludable": {
@@ -671,7 +666,7 @@
 			},
 			"effects": [],
 			"folder": null,
-			"_key": "!actors.items!EgiGUsiwzU85jxUd.pZLDhUyfsObRKMpP"
+			"_key": "!actors.items!UxCGMlhwmhdSAlSK.pZLDhUyfsObRKMpP"
 		},
 		{
 			"name": "Topple",
@@ -727,7 +722,7 @@
 						},
 						"effects": [
 							{
-								"_id": "DM6X3uYU6m0Rs3V7",
+								"_id": "2nApwqU0LmyjZFpc",
 								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkanprone000000",
 								"onSave": false,
 								"level": {
@@ -792,184 +787,12 @@
 			"img": "icons/magic/earth/projectile-stone-landslide.webp",
 			"effects": [],
 			"folder": null,
-			"_key": "!actors.items!EgiGUsiwzU85jxUd.h18X0oC91vhevgL8"
+			"_key": "!actors.items!UxCGMlhwmhdSAlSK.h18X0oC91vhevgL8"
 		},
 		{
-			"name": "Multiattack",
-			"type": "feat",
-			"img": "icons/magic/death/skull-trio-badge-purple.webp",
-			"effects": [],
-			"folder": null,
-			"system": {
-				"description": {
-					"value": "<p>The tunneller uses Topple and then makes a dagger attack against the same target, striking from beneath the earth.</p>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e"
-				},
-				"uses": {
-					"max": "",
-					"recovery": [],
-					"spent": 0
-				},
-				"type": {
-					"value": "monster",
-					"subtype": ""
-				},
-				"requirements": "",
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "utility",
-						"activation": {
-							"type": "action",
-							"value": 1,
-							"condition": "",
-							"override": false
-						},
-						"consumption": {
-							"targets": [],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"concentration": false,
-							"value": "",
-							"units": "",
-							"special": "",
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"units": "",
-							"special": "",
-							"override": false
-						},
-						"target": {
-							"template": {
-								"count": "",
-								"contiguous": false,
-								"type": "",
-								"size": "",
-								"width": "",
-								"height": "",
-								"units": ""
-							},
-							"affects": {
-								"count": "",
-								"type": "",
-								"choice": false,
-								"special": ""
-							},
-							"prompt": true,
-							"override": false
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"roll": {
-							"formula": "",
-							"name": "",
-							"prompt": false,
-							"visible": false
-						}
-					}
-				},
-				"identifier": "multiattack",
-				"enchant": {},
-				"prerequisites": {
-					"level": null
-				},
-				"properties": []
-			},
-			"_id": "k78o7bUMdJ6Lo4SC",
-			"_key": "!actors.items!EgiGUsiwzU85jxUd.k78o7bUMdJ6Lo4SC"
-		},
-		{
-			"name": "Kobold Rags",
-			"type": "equipment",
-			"img": "icons/equipment/chest/vest-cloth-tattered-orange.webp",
-			"effects": [],
-			"system": {
-				"description": {
-					"value": "<p>This crude armor consists of thick furs and pelts. It is commonly worn by barbarian tribes, evil humanoids, and other folk who lack access to the tools and materials needed to create better armor.</p>",
-					"chat": ""
-				},
-				"source": {
-					"rules": "",
-					"revision": 1,
-					"book": "Elkan 5e"
-				},
-				"quantity": 1,
-				"weight": {
-					"value": 6,
-					"units": "lb"
-				},
-				"price": {
-					"value": 1,
-					"denomination": "gp"
-				},
-				"attunement": "",
-				"equipped": true,
-				"rarity": "common",
-				"identified": true,
-				"cover": null,
-				"crewed": false,
-				"uses": {
-					"max": "",
-					"spent": 0,
-					"recovery": []
-				},
-				"armor": {
-					"value": 11,
-					"dex": 2,
-					"magicalBonus": null
-				},
-				"hp": {
-					"value": 0,
-					"max": 0,
-					"dt": null,
-					"conditions": ""
-				},
-				"speed": {
-					"value": null,
-					"conditions": ""
-				},
-				"strength": null,
-				"proficient": 1,
-				"identifier": "kobold-rags",
-				"unidentified": {
-					"description": ""
-				},
-				"type": {
-					"value": "medium",
-					"baseItem": "hide"
-				},
-				"activities": {},
-				"container": null,
-				"attuned": false,
-				"properties": []
-			},
-			"folder": null,
-			"_id": "9XDtkT2Gj1deovBj",
-			"_key": "!actors.items!EgiGUsiwzU85jxUd.9XDtkT2Gj1deovBj"
-		},
-		{
-			"name": "Shortsword",
+			"name": "Dart",
 			"type": "weapon",
-			"img": "icons/weapons/swords/sword-guard-brown.webp",
+			"img": "icons/weapons/ammunition/arrows-war-red.webp",
 			"effects": [],
 			"flags": {
 				"midi-qol": {
@@ -994,228 +817,13 @@
 					"offHandWeapon": false,
 					"ignoreTotalCover": false,
 					"autoSaveFriendly": false,
-					"noConcentrationCheck": false,
-					"confirmTargets": "never"
-				}
-			},
-			"system": {
-				"description": {
-					"value": "<p><em>Shortswords can work as main hand or off-hand weapons, and are meant for stabbing attacks.</em></p><p>Properties:</p><p>&amp;reference[Finesse], &amp;reference[light weapon]</p>",
-					"chat": ""
-				},
-				"source": {
-					"custom": "elkan5e.com/weapons",
-					"revision": 1,
-					"rules": "",
-					"book": "Elkan 5e"
-				},
-				"quantity": 1,
-				"weight": {
-					"value": 2,
-					"units": "lb"
-				},
-				"price": {
-					"value": 10,
-					"denomination": "gp"
-				},
-				"attunement": "",
-				"rarity": "common",
-				"identified": true,
-				"cover": null,
-				"crewed": false,
-				"range": {
-					"value": null,
-					"long": null,
-					"units": "ft",
-					"reach": null
-				},
-				"uses": {
-					"max": "",
-					"recovery": [],
-					"spent": 0
-				},
-				"damage": {
-					"versatile": {
-						"number": null,
-						"denomination": null,
-						"bonus": "",
-						"types": [],
-						"custom": {
-							"enabled": false,
-							"formula": ""
-						},
-						"scaling": {
-							"mode": "",
-							"number": null,
-							"formula": ""
-						}
-					},
-					"base": {
-						"number": 1,
-						"denomination": 6,
-						"bonus": "",
-						"types": [
-							"piercing"
-						],
-						"custom": {
-							"enabled": false,
-							"formula": ""
-						},
-						"scaling": {
-							"mode": "",
-							"number": null,
-							"formula": ""
-						}
-					}
-				},
-				"armor": {
-					"value": 10
-				},
-				"hp": {
-					"value": 0,
-					"max": 0,
-					"dt": null,
-					"conditions": ""
-				},
-				"properties": [
-					"fin",
-					"lgt"
-				],
-				"unidentified": {
-					"description": ""
-				},
-				"type": {
-					"value": "martialM",
-					"baseItem": "shortsword"
-				},
-				"container": null,
-				"equipped": true,
-				"proficient": null,
-				"activities": {
-					"dnd5eactivity000": {
-						"_id": "dnd5eactivity000",
-						"type": "attack",
-						"activation": {
-							"type": "action",
-							"value": 1,
-							"condition": "",
-							"override": false
-						},
-						"consumption": {
-							"targets": [],
-							"scaling": {
-								"allowed": false,
-								"max": ""
-							},
-							"spellSlot": true
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"concentration": false,
-							"value": "",
-							"units": "",
-							"special": "",
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"units": "ft",
-							"special": "",
-							"override": false
-						},
-						"target": {
-							"template": {
-								"count": "",
-								"contiguous": false,
-								"type": "",
-								"size": "",
-								"width": "",
-								"height": "",
-								"units": ""
-							},
-							"affects": {
-								"count": "",
-								"type": "",
-								"choice": false,
-								"special": ""
-							},
-							"prompt": true,
-							"override": false
-						},
-						"uses": {
-							"spent": 0,
-							"max": "",
-							"recovery": []
-						},
-						"attack": {
-							"ability": "",
-							"bonus": "",
-							"critical": {
-								"threshold": null
-							},
-							"flat": false,
-							"type": {
-								"value": "melee",
-								"classification": "weapon"
-							}
-						},
-						"damage": {
-							"critical": {
-								"bonus": ""
-							},
-							"includeBase": true,
-							"parts": []
-						}
-					}
-				},
-				"identifier": "shortsword",
-				"attuned": false,
-				"ammunition": {},
-				"magicalBonus": null
-			},
-			"folder": "l4LrhKIKQ5ca1N2r",
-			"_id": "miDI4Z5nzfjif1Ha",
-			"_key": "!actors.items!EgiGUsiwzU85jxUd.miDI4Z5nzfjif1Ha"
-		},
-		{
-			"name": "Sling",
-			"type": "weapon",
-			"img": "icons/weapons/slings/slingshot-wood.webp",
-			"effects": [],
-			"flags": {
-				"midi-qol": {
-					"effectActivation": false,
-					"fumbleThreshold": null,
-					"removeAttackDamageButtons": "default",
-					"itemCondition": "",
-					"reactionCondition": "",
-					"otherCondition": "",
-					"effectCondition": "",
-					"rollAttackPerTarget": "default"
-				},
-				"midiProperties": {
-					"nodam": false,
-					"fulldam": false,
-					"halfdam": false,
-					"rollOther": false,
-					"critOther": false,
-					"magicdam": false,
-					"magiceffect": false,
-					"concentration": false,
-					"toggleEffect": false,
-					"autoFailFriendly": false,
-					"offHandWeapon": false,
-					"ignoreTotalCover": false,
 					"confirmTargets": "never",
-					"autoSaveFriendly": false,
 					"noConcentrationCheck": false
 				}
 			},
 			"system": {
 				"description": {
-					"value": "<p><em>Wrapped around your hand, this sling can fling smooth stones called bullets at great speeds. It uses bullets as ammunition.</em></p><p>Properties:</p><p>&amp;reference[Ammunition]</p>",
+					"value": "<p><em>Darts are pointed throwing weapons larger than the sort you would throw at a dart board in a tavern. They can also be used for stabbing at close range, but do not function well enough to be an off-hand side arm like a dagger. A small thrown implement crafted with a short wooden shaft and crossed feathers with a sharp wooden or metal tip. Darts can be thrown with sufficient force to puncture the skin.</em></p><p>Properties:</p><p>&amp;reference[Finesse], &amp;reference[Thrown]</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1224,13 +832,13 @@
 					"rules": "",
 					"book": "Elkan 5e"
 				},
-				"quantity": 1,
+				"quantity": 10,
 				"weight": {
-					"value": 0,
+					"value": 0.25,
 					"units": "lb"
 				},
 				"price": {
-					"value": 0.1,
+					"value": 0.05,
 					"denomination": "gp"
 				},
 				"attunement": "",
@@ -1240,7 +848,7 @@
 				"crewed": false,
 				"range": {
 					"value": 30,
-					"long": 120,
+					"long": 90,
 					"units": "ft",
 					"reach": null
 				},
@@ -1270,7 +878,7 @@
 						"denomination": 4,
 						"bonus": "",
 						"types": [
-							"bludgeoning"
+							"piercing"
 						],
 						"custom": {
 							"enabled": false,
@@ -1293,14 +901,15 @@
 					"conditions": ""
 				},
 				"properties": [
-					"amm"
+					"fin",
+					"thr"
 				],
 				"unidentified": {
 					"description": ""
 				},
 				"type": {
 					"value": "simpleR",
-					"baseItem": "sling"
+					"baseItem": "dart"
 				},
 				"container": null,
 				"equipped": true,
@@ -1351,7 +960,7 @@
 								"units": ""
 							},
 							"affects": {
-								"count": "",
+								"count": "0",
 								"type": "",
 								"choice": false,
 								"special": ""
@@ -1385,14 +994,229 @@
 						}
 					}
 				},
-				"identifier": "sling",
+				"identifier": "dart",
 				"attuned": false,
 				"ammunition": {},
 				"magicalBonus": null
 			},
 			"folder": "MOTIBBOBycuJqtPv",
-			"_id": "YMvZiIIi6GLkHKTs",
-			"_key": "!actors.items!EgiGUsiwzU85jxUd.YMvZiIIi6GLkHKTs"
+			"_id": "4UY2D2kvBrpJZaCc",
+			"_key": "!actors.items!UxCGMlhwmhdSAlSK.4UY2D2kvBrpJZaCc"
+		},
+		{
+			"name": "Dagger",
+			"type": "weapon",
+			"img": "icons/weapons/daggers/dagger-jeweled-purple.webp",
+			"effects": [],
+			"flags": {
+				"midi-qol": {
+					"effectActivation": false,
+					"fumbleThreshold": null,
+					"removeAttackDamageButtons": "default",
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"rollOther": false,
+					"critOther": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"autoFailFriendly": false,
+					"offHandWeapon": false,
+					"ignoreTotalCover": false,
+					"confirmTargets": "never",
+					"autoSaveFriendly": false,
+					"noConcentrationCheck": false
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p><em>A dagger is a short blade balanced both for thrusting and throwing. Daggers, as opposed to common knives, were made for combat. Many improvised weapons use the statistics of a dagger.</em></p><p>Properties:</p><p>&amp;reference[Finesse], &amp;reference[light weapon], &amp;reference[Thrown]</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/weapons",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e"
+				},
+				"quantity": 1,
+				"weight": {
+					"value": 1,
+					"units": "lb"
+				},
+				"price": {
+					"value": 2,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"rarity": "common",
+				"identified": true,
+				"cover": null,
+				"crewed": false,
+				"range": {
+					"value": 20,
+					"long": 60,
+					"units": "ft",
+					"reach": null
+				},
+				"uses": {
+					"max": "",
+					"recovery": [],
+					"spent": 0
+				},
+				"damage": {
+					"versatile": {
+						"number": null,
+						"denomination": null,
+						"bonus": "",
+						"types": [],
+						"custom": {
+							"enabled": false,
+							"formula": ""
+						},
+						"scaling": {
+							"mode": "",
+							"number": null,
+							"formula": ""
+						}
+					},
+					"base": {
+						"number": 1,
+						"denomination": 4,
+						"bonus": "",
+						"types": [
+							"piercing"
+						],
+						"custom": {
+							"enabled": false,
+							"formula": ""
+						},
+						"scaling": {
+							"mode": "",
+							"number": null,
+							"formula": ""
+						}
+					}
+				},
+				"armor": {
+					"value": 10
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"properties": [
+					"fin",
+					"lgt",
+					"thr"
+				],
+				"unidentified": {
+					"description": ""
+				},
+				"type": {
+					"value": "simpleM",
+					"baseItem": "dagger"
+				},
+				"container": null,
+				"equipped": true,
+				"proficient": null,
+				"activities": {
+					"dnd5eactivity000": {
+						"_id": "dnd5eactivity000",
+						"type": "attack",
+						"activation": {
+							"type": "action",
+							"value": 1,
+							"condition": "",
+							"override": false
+						},
+						"consumption": {
+							"targets": [],
+							"scaling": {
+								"allowed": false,
+								"max": ""
+							},
+							"spellSlot": true
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"concentration": false,
+							"value": "",
+							"units": "",
+							"special": "",
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"value": "20",
+							"units": "ft",
+							"special": "",
+							"override": false
+						},
+						"target": {
+							"template": {
+								"count": "",
+								"contiguous": false,
+								"type": "",
+								"size": "",
+								"width": "",
+								"height": "",
+								"units": ""
+							},
+							"affects": {
+								"count": "0",
+								"type": "",
+								"choice": false,
+								"special": ""
+							},
+							"prompt": true,
+							"override": false
+						},
+						"uses": {
+							"spent": 0,
+							"max": "",
+							"recovery": []
+						},
+						"attack": {
+							"ability": "",
+							"bonus": "",
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "",
+								"classification": "weapon"
+							}
+						},
+						"damage": {
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
+							"parts": []
+						}
+					}
+				},
+				"identifier": "dagger",
+				"attuned": false,
+				"ammunition": {},
+				"magicalBonus": null
+			},
+			"folder": "MOTIBBOBycuJqtPv",
+			"_id": "1iHRsl4lJa9594hu",
+			"_key": "!actors.items!UxCGMlhwmhdSAlSK.1iHRsl4lJa9594hu"
 		}
 	],
 	"effects": [],
@@ -1428,7 +1252,7 @@
 			}
 		}
 	},
-	"folder": "7CxetSc3gdsUyFOc",
-	"_id": "EgiGUsiwzU85jxUd",
-	"_key": "!actors!EgiGUsiwzU85jxUd"
+	"folder": "vcd0YO1rfiFztrBH",
+	"_id": "UxCGMlhwmhdSAlSK",
+	"_key": "!actors!UxCGMlhwmhdSAlSK"
 }
