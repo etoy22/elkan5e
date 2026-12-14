@@ -55,6 +55,7 @@
 
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest"), so every description uses the same order.
 - Class features, feats, creature features, and ancestry features use the same formatting as spells: distances are written as "ft." (including header lines such as "1 Ally (60 ft.)"), Channel Conviction: Howl of Terror, Judgement, and Lull of Death, Death Curse, and Inciting Remarks now show a clickable save roll, header labels are spaced consistently, "DM" is now "GM" in Swarm and Undead Nature, and typos were fixed in Blinding Smite ("radiant") and Merfolk Speed.
+- Shifting Sands and Holy Nimbus now say their area is an Emanation (Self) instead of a Radius, since both are centered on you. Emanation sizes are now written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft."). Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit and Smoke Wisp's Death Burst.
 
 ## Spells
 
