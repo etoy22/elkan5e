@@ -76,6 +76,7 @@
 - Shillelagh: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
 - Fixed typos in Spirit Link, Vitriolic Sphere, and Guards and Wards.
 - Detect Magic and Detect Poison and Disease apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
+- Spell activities that had no name now have one. Most are called Cast, as in dnd5e's spells. Spells with a single activity use dnd5e's name where it has a more specific one, for example Revivify's Revive Target and Suggestion's Speak Suggestion.
 
 # v14.6.1
 

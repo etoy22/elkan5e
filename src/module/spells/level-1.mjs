@@ -498,7 +498,7 @@ export async function shield(workflow) {
 	);
 	if (level === 1) return;
 
-	// Spell bonus: Just the bonnus from the spell level
+	// Spell bonus: Just the bonus from the spell level
 	const spellBonus = Math.min(level - 1, 2);
 
 	// Find equipped shield

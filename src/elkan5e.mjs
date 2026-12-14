@@ -104,8 +104,6 @@ import {
 	quenchBurning,
 } from "./module/rules/condition/burning.mjs";
 import { push } from "./module/rules/condition/push.mjs";
-import { fixRegionTurnEnd } from "./module/rules/region-turn-end.mjs";
-import { endEffectsOnRegionExit } from "./module/rules/region-exit.mjs";
 import {
 	clearEnvironmentRegion,
 	registerEnvironmentRegions,
@@ -259,7 +257,6 @@ function registerHooks() {
 				await gameSettingsMigrate();
 				conditionsReady();
 				updateToolTypes();
-				fixRegionTurnEnd();
 				// Not awaited: the welcome dialog resolves only when the user closes it, and the
 				// remaining startup work shouldn't wait on that.
 				startDialog().catch((error) =>
@@ -673,15 +670,6 @@ function registerHooks() {
 		} catch (error) {
 			console.error("Elkan 5e | Error adding Modify Item rider activities:", error);
 		}
-	});
-
-	Hooks.on("updateToken", (tokenDoc, changes) => {
-		// Wait for the move to finish so the token's final position is used.
-		setTimeout(() => {
-			endEffectsOnRegionExit(tokenDoc, changes).catch((error) => {
-				console.error("Elkan 5e | Error in region exit hook:", error);
-			});
-		}, 500);
 	});
 
 	Hooks.on("createActiveEffect", async (effect, options, userId) => {
