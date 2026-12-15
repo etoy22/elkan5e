@@ -58,7 +58,9 @@ function applySkillCriticalAdjustment(roll) {
 		roll.options.flavor = [roll.options.flavor, notice].filter(Boolean).join(" — ");
 
 		// Append the adjustment as visible terms so it appears in the roll breakdown.
-		const operator = new foundry.dice.terms.OperatorTerm({ operator: sign });
+		const operator = new foundry.dice.terms.OperatorTerm({
+			operator: sign,
+		});
 		const bonus = new foundry.dice.terms.NumericTerm({
 			number: Math.abs(adjustment),
 			options: { flavor },

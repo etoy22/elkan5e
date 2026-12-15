@@ -6,7 +6,7 @@
 	"img": "icons/magic/control/buff-strength-muscle-damage-red.webp",
 	"system": {
 		"description": {
-			"value": "<p><span>You gain an extra number of hit points equal to your level. When you level up, you gain an extra hit point each time. Also, when you roll hit dice to regain hit points as part of a &amp;reference[short rest], you regain an extra hit point her hit die.</span></p>",
+			"value": "<p><span>You gain an extra number of hit points equal to your level. When you level up, you gain an extra hit point each time. Also, when you roll hit dice to regain hit points as part of a &amp;reference[shortrest], you regain an extra hit point per hit die.</span></p>",
 			"chat": ""
 		},
 		"source": {
@@ -74,6 +74,16 @@
 						"value": "+1",
 						"priority": 20,
 						"type": "add"
+					},
+					{
+						"key": "hitDie",
+						"type": "dnd5e.bonus",
+						"value": "1",
+						"phase": "initial",
+						"priority": 20,
+						"_id": "CZvotGwKQEV6YXdh",
+						"conditions": "",
+						"replacement": ""
 					}
 				]
 			},
