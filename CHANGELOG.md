@@ -218,6 +218,9 @@
 - The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype.
 - Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
 - The level 12 Extra Attack feat is now a feat instead of a class feature.
+- Tough now adds 1 to each hit die you roll to regain hit points, and its Short Rest link works.
+- Escape Artist gives advantage on Strength and Dexterity saves against effects that grapple, restrain, slow, or reduce your speed.
+- Shifty gives opportunity attacks against you disadvantage. This needs midi-qol's attack of opportunity tracking.
 
 ## Game Rules
 

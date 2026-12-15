@@ -12,7 +12,8 @@ const OFF_LIST_VALUES = { bonus: 5, dc: 13 };
 const RESOLVED_FLAG = "elkan5eScrollResolved";
 
 /**
- * Registers Elkan scroll compendium IDs. When scroll rules are enabled, sets default scroll
+ * Registers Elkan scroll compendium IDs and keeps cast-spell cards drawable after their item is
+ * used up. When scroll rules are enabled, sets default scroll
  * values to +5 attack / DC 13 and installs character scroll-use interception hooks.
  *
  */
@@ -38,6 +39,14 @@ export function scroll() {
 
 	SCROLLS.forEach((id, index) => {
 		CONFIG.DND5E.spellScrollIds[index] = `Compendium.elkan5e.elkan5e-equipment.Item.${id}`;
+	});
+
+	// Using the last scroll deletes it and the spell copy its Cast activity made, and dnd5e only
+	// snapshots the scroll. Snapshot the spell too so its card can still be drawn afterwards.
+	Hooks.on("dnd5e.preCreateUsageMessage", (activity, messageConfig) => {
+		const spell = activity?.item;
+		if (!spell?.getFlag("dnd5e", "cachedFor") || !messageConfig?.data) return;
+		foundry.utils.setProperty(messageConfig.data, "flags.dnd5e.item.data", spell.toObject());
 	});
 
 	if (!game.settings.get("elkan5e", "scrollRules")) return;
@@ -248,7 +257,9 @@ async function applyScrollValues(item, activityId, values) {
 		// dnd5e refreshes the cached spell after the update without waiting, so do it here.
 		const updated = item.system.activities.get(activityId);
 		const enchantment = updated?.cachedSpell?.effects.get(updated.constructor.ENCHANTMENT_ID);
-		await enchantment?.update({ "system.changes": updated.getSpellChanges() });
+		await enchantment?.update({
+			"system.changes": updated.getSpellChanges(),
+		});
 		return;
 	}
 
