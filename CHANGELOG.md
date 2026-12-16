@@ -7,6 +7,8 @@
 - Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
     - _[Mage Armor](https://www.elkan5e.com/spells/mage-armor)_, Greater Mage Armor, Monk Focused Defense, and Draconic Toughness.
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
+- The Ancestry Feature option in a feature's Feature Type drop-down shows its name again instead of raw text.
+- Worlds using the 2014 rules no longer show "Race" in place of "Ancestry", or call Elkan's Rare Languages "Exotic Languages".
 - 558 Elkan items now have a source book set, so they appear in the Elkan 5e source filter
 - [Rage](https://www.elkan5e.com/barbarian#rage)'s damage bonus now applies when you throw a melee weapon, as the feature says.
 - Fighting Style: Archery and Improved Archery now apply to thrown weapons, as the features say.
@@ -302,7 +304,6 @@
     - Distances are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius").
     - _[Continual Flame](https://www.elkan5e.com/spells/continual-flame)_, _[Fireball](https://www.elkan5e.com/spells/fireball)_, _[Thundering Omen](https://www.elkan5e.com/spells/thundering-omen)_, and _[Wrath of the Reaper](https://www.elkan5e.com/spells/wrath-of-the-reaper)_ now show a clickable save roll.
     - _[Jump](https://www.elkan5e.com/spells/jump)_ now has the Buff label, and _[Regenerate](https://www.elkan5e.com/spells/regenerate)_'s Healing label matches other spells.
-    - _[Spirit Guardians](https://www.elkan5e.com/spells/spirit-guardians)_' upcasting says "radiant" instead of "radient".
 - Spell categories now match what each spell does:
     - Utility: _[Detect Magic](https://www.elkan5e.com/spells/detect-magic)_, _[Detect Evil and Good](https://www.elkan5e.com/spells/detect-evil-and-good)_, _[Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease)_, _[Speak with Animals](https://www.elkan5e.com/spells/speak-with-animals)_, _[Clairvoyance](https://www.elkan5e.com/spells/clairvoyance)_, _[Scrying](https://www.elkan5e.com/spells/scrying)_, _[Wall of Force](https://www.elkan5e.com/spells/wall-of-force)_, _[Wall of Stone](https://www.elkan5e.com/spells/wall-of-stone)_.
     - Buff: _[Nondetection](https://www.elkan5e.com/spells/nondetection)_, _[Protection from Curses](https://www.elkan5e.com/spells/protection-from-curses)_, _[Holy Aura](https://www.elkan5e.com/spells/holy-aura)_.
