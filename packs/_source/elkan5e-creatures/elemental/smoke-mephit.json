@@ -1,7 +1,7 @@
 {
 	"name": "Smoke Mephit",
 	"type": "npc",
-	"img": "icons/magic/unholy/hand-claw-fire-blue.webp",
+	"img": "icons/magic/light/hand-sparks-glow-yellow.webp",
 	"system": {
 		"currency": {
 			"pp": 0,
@@ -470,7 +470,7 @@
 					"walk": "",
 					"burrow": "",
 					"climb": "",
-					"fly": "60",
+					"fly": "40",
 					"swim": "",
 					"crawl": ""
 				},
@@ -553,7 +553,7 @@
 			"type": {
 				"value": "elemental",
 				"custom": "",
-				"subtype": "Air and Fire Elemental",
+				"subtype": "Air, Fire",
 				"swarm": ""
 			},
 			"cr": 4,
@@ -600,7 +600,8 @@
 				"value": [
 					"fire",
 					"necrotic",
-					"poison"
+					"poison",
+					"radiant"
 				],
 				"custom": ""
 			},
@@ -631,7 +632,12 @@
 				"value": [
 					"blinded",
 					"exhaustion",
-					"poisoned"
+					"grappled",
+					"paralyzed",
+					"petrified",
+					"poisoned",
+					"prone",
+					"restrained"
 				],
 				"custom": ""
 			},
@@ -656,7 +662,7 @@
 		"width": 1,
 		"height": 1,
 		"texture": {
-			"src": "icons/magic/unholy/hand-claw-fire-blue.webp",
+			"src": "icons/magic/light/hand-sparks-glow-yellow.webp",
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
@@ -944,7 +950,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><span><strong>Reaction</strong> - 10 ft. Radius (Self)</span></p><p><span><em>Trigger: the </em></span><em>[[lookup @name ]] </em><span><em>is reduced to 0 hit points</em></span></p><p><span><strong>[[/save con]]{Constitution Save (DC 10)}</strong></span></p><ul><li><p><span><strong>Failure:</strong> Target takes[[/damage]] damage and is &amp;reference[blinded] for 1 round.</span></p></li><li><p><span><strong>Success:</strong> Half damage, no other effect.</span></p></li></ul>",
+					"value": "<p><span><strong>Reaction</strong> - 10 ft. Radius (Self) - Magical</span></p><p><span><em>Trigger: the </em></span><em>[[lookup @name ]] </em><span><em>is reduced to 0 hit points</em></span></p><p><span><strong>[[/save con]]{Constitution Save (DC 10)}</strong></span></p><ul><li><p><span><strong>Failure:</strong> Target takes[[/damage]] damage and is &amp;reference[blinded] for 1 round.</span></p></li><li><p><span><strong>Success:</strong> Half damage, no other effect.</span></p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "death-burst",
@@ -963,9 +969,9 @@
 					"items": []
 				},
 				"properties": [
-					"trait"
+					"mgc"
 				],
-				"requirements": "When it dies",
+				"requirements": "",
 				"advancement": [],
 				"cover": null,
 				"crewed": false
@@ -1182,7 +1188,7 @@
 				"damage": {
 					"base": {
 						"number": 1,
-						"denomination": 6,
+						"denomination": 8,
 						"types": [
 							"fire"
 						],
@@ -1192,7 +1198,8 @@
 						"scaling": {
 							"number": 1
 						},
-						"bonus": "2"
+						"bonus": "",
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1220,7 +1227,7 @@
 				"mastery": ""
 			},
 			"folder": "pSCWWdqMX9eUATRJ",
-			"img": "icons/skills/melee/blood-slash-foam-red.webp",
+			"img": "icons/magic/light/hand-sparks-glow-yellow.webp",
 			"effects": [],
 			"_key": "!actors.items!LM3XXXtJ2LxuaW8D.mmClaw0000000000"
 		}

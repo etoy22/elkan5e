@@ -1,0 +1,2726 @@
+{
+	"name": "Bandit Hedge-Mage",
+	"type": "npc",
+	"img": "icons/weapons/staves/staff-simple-carved.webp",
+	"items": [
+		{
+			"type": "feat",
+			"name": "Ambush Tactics",
+			"_id": "6fLfZJS69RF0FxHm",
+			"img": "icons/equipment/head/hood-purple-mask.webp",
+			"system": {
+				"activities": {},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"advancement": {},
+				"description": {
+					"value": "<p>Bandits have advantage on initiative rolls.</p>",
+					"chat": ""
+				},
+				"identifier": "new-feature",
+				"source": {
+					"revision": 1,
+					"rules": "2024"
+				},
+				"crewed": false,
+				"enchant": {},
+				"prerequisites": {
+					"items": [],
+					"repeatable": false,
+					"level": null
+				},
+				"properties": [],
+				"requirements": "Bandit",
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				}
+			},
+			"effects": [
+				{
+					"name": "Ambush Tactics",
+					"img": "icons/equipment/head/hood-purple-mask.webp",
+					"system": {
+						"magical": false,
+						"origin": {
+							"item": "Actor.04Xcn1Gi2UgGhvGX.Item.2gwHP0xPZcNp2wdT",
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"message": null
+						},
+						"changes": [
+							{
+								"key": "system.attributes.init.roll.mode",
+								"type": "add",
+								"value": 1,
+								"phase": "initial",
+								"_id": "YYGigr3h3lLkFUXq",
+								"conditions": "{}",
+								"replacement": "",
+								"priority": null
+							}
+						],
+						"conditions": "{}",
+						"rider": {
+							"statuses": []
+						}
+					},
+					"type": "base",
+					"_id": "2cRy0HoeqdiDh5mT",
+					"disabled": false,
+					"start": null,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"description": "",
+					"origin": "Actor.04Xcn1Gi2UgGhvGX.Item.2gwHP0xPZcNp2wdT",
+					"tint": "#ffffff",
+					"transfer": true,
+					"statuses": [],
+					"showIcon": 1,
+					"folder": null,
+					"flags": {
+						"dae": {
+							"disableCondition": "",
+							"stackable": "noneName",
+							"expiryMode": "default",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"disableIncapacitated": false,
+							"specialDuration": []
+						}
+					},
+					"_key": "!actors.items.effects!AHpzN8l0NMKYYkB5.6fLfZJS69RF0FxHm.2cRy0HoeqdiDh5mT"
+				}
+			],
+			"folder": null,
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.6fLfZJS69RF0FxHm"
+		},
+		{
+			"type": "feat",
+			"name": "Hedge Mage's Ambush",
+			"_id": "olB0kqae7C4CVXAV",
+			"img": "icons/weapons/staves/staff-simple-carved.webp",
+			"system": {
+				"activities": {
+					"g6094TywqzbF0RRo": {
+						"type": "utility",
+						"name": "",
+						"_id": "g6094TywqzbF0RRo",
+						"img": "",
+						"activation": {
+							"type": "once",
+							"override": false,
+							"condition": ""
+						},
+						"behaviors": [],
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"value": "",
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"expiry": null,
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"units": "ft",
+							"override": false,
+							"value": "60",
+							"special": ""
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"stationary": false,
+								"units": "ft",
+								"type": ""
+							},
+							"affects": {
+								"choice": false,
+								"count": "1",
+								"type": "ally",
+								"special": ""
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"roll": {
+							"prompt": false,
+							"visible": false,
+							"formula": "",
+							"name": ""
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": "none",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true
+					}
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"advancement": {},
+				"description": {
+					"value": "<p><strong>Once Per Turn </strong>- 1 Creature (60 ft.)</p><p><em>Trigger: The hedge-mage damages a creature that has not acted in combat.</em></p><ul><li><p>The Hedge Mage casts <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.CmSMaOFx3F2fa4gg]{Spook}</em>.</p></li></ul>",
+					"chat": ""
+				},
+				"identifier": "",
+				"source": {
+					"revision": 1,
+					"rules": "2024"
+				},
+				"crewed": false,
+				"enchant": {},
+				"prerequisites": {
+					"items": [],
+					"repeatable": false,
+					"level": null
+				},
+				"properties": [],
+				"requirements": "",
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				}
+			},
+			"effects": [],
+			"folder": null,
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.olB0kqae7C4CVXAV"
+		},
+		{
+			"name": "Padded Armor",
+			"type": "equipment",
+			"img": "icons/equipment/chest/breastplate-quilted-brown.webp",
+			"effects": [],
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p>Padded armor usually consists of thick quilted layers and cloth. This is the cheapest form of armor, and is usually worn by infantry in large armies or by adventurers at the beginning of their career. It may also be worn as a fashion choice for those wishing to look like a warrior while off the battlefield.</p>",
+					"chat": ""
+				},
+				"source": {
+					"rules": "",
+					"revision": 1,
+					"book": "Elkan 5e",
+					"page": "",
+					"license": "",
+					"custom": "elkan5e.com/items/padded-armor"
+				},
+				"quantity": 1,
+				"weight": {
+					"value": 10,
+					"units": "lb"
+				},
+				"price": {
+					"value": 10,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"identified": true,
+				"cover": null,
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"armor": {
+					"value": 11,
+					"dex": null
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"speed": {
+					"value": null,
+					"conditions": "",
+					"units": "ft"
+				},
+				"strength": null,
+				"proficient": null,
+				"identifier": "padded-armor",
+				"unidentified": {
+					"description": "<p><em><strong>Unidentified</strong></em></p><p>Padded armor usually consists of thick quilted layers and cloth. This is the cheapest form of armor, and is usually worn by infantry in large armies or by adventurers at the beginning of their career. It may also be worn as a fashion choice for those wishing to look like a warrior while off the battlefield.</p>",
+					"name": "Unidentified Padded Armor"
+				},
+				"type": {
+					"value": "light",
+					"baseItem": "leather"
+				},
+				"activities": {},
+				"container": null,
+				"properties": [
+					"gear"
+				],
+				"rarities": [
+					"common"
+				],
+				"crew": {
+					"value": []
+				},
+				"attuned": false,
+				"equipped": true
+			},
+			"_id": "LG6LssVmLemTa4Bm",
+			"folder": "91alEkQ2jZImItKu",
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.LG6LssVmLemTa4Bm"
+		},
+		{
+			"name": "Acid Arrow",
+			"type": "spell",
+			"img": "icons/weapons/ammunition/arrow-broadhead-bent-teal.webp",
+			"effects": [
+				{
+					"name": "Acid Arrow",
+					"img": "icons/weapons/ammunition/arrow-broadhead-bent-teal.webp",
+					"origin": "Compendium.elkan5e.elkan5e-spells.Item.xZu2pzKegvWyGnKo",
+					"transfer": false,
+					"_id": "WBIvDzj1NiSog2Ys",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "flags.midi-qol.ActivityOverTime",
+								"value": "damage-(end-of-target's-turn)",
+								"priority": 20,
+								"type": "add",
+								"phase": "initial",
+								"_id": "bZzJrrtGjjl0ZYI6",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"magical": true,
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"rider": {
+							"statuses": []
+						}
+					},
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"description": "",
+					"tint": "#ffffff",
+					"statuses": [],
+					"flags": {
+						"dae": {
+							"enableCondition": "",
+							"disableCondition": "",
+							"stackable": "noneName",
+							"durationExpression": "",
+							"specialDuration": [],
+							"disableIncapacitated": false,
+							"selfTarget": false,
+							"selfTargetAlways": false,
+							"dontApply": false,
+							"macroRepeat": "none"
+						}
+					},
+					"start": null,
+					"showIcon": 2,
+					"folder": null,
+					"_key": "!actors.items.effects!AHpzN8l0NMKYYkB5.XdAazlkhCoDVJTvi.WBIvDzj1NiSog2Ys"
+				}
+			],
+			"folder": "6J3i75lfD1J0xYwA",
+			"flags": {
+				"midi-qol": {
+					"effectActivation": false,
+					"forceCEOn": false,
+					"forceCEOff": false,
+					"fumbleThreshold": null,
+					"removeAttackDamageButtons": "default",
+					"itemCondition": "",
+					"reactionCondition": "",
+					"otherCondition": "",
+					"effectCondition": "",
+					"rollAttackPerTarget": "default",
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default"
+				},
+				"midiProperties": {
+					"nodam": false,
+					"halfdam": true,
+					"fulldam": false,
+					"rollOther": false,
+					"critOther": false,
+					"concentration": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"offHandWeapon": false,
+					"noConcentrationCheck": false,
+					"confirmTargets": "default",
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p><em>Saying a command phrase, you dab your hand on a wet adder's stomach stuffed with rhubarb leaves. A shimmering green arrow streaks toward your target and bursts in a spray of acid.</em></p><p><strong>Ranged Spell Attack</strong></p><ul><li><p><strong>Hit:</strong> Target takes [[/damage 4d4 acid]] damage* immediately and [[/damage 4d4 acid]] damage* at the end of their next turn.</p></li><li><p><strong>Miss:</strong> [[/damage 2d4 acid]] initial damage, no damage on your next turn.</p></li></ul><p><strong>*Upcasting:</strong> Increase initial damage and damage on target's next turn by [[/damage 1d4 acid]] for each spell level above 2nd.</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/spells/acid-arrow",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
+				},
+				"duration": {
+					"value": "",
+					"units": "inst"
+				},
+				"target": {
+					"affects": {
+						"special": "",
+						"type": "creature",
+						"count": "1",
+						"choice": false
+					},
+					"template": {
+						"type": "",
+						"units": "",
+						"contiguous": false
+					}
+				},
+				"range": {
+					"value": "90",
+					"units": "ft",
+					"special": ""
+				},
+				"uses": {
+					"max": "1",
+					"recovery": [
+						{
+							"period": "lr",
+							"type": "recoverAll"
+						}
+					],
+					"spent": 0
+				},
+				"ability": "",
+				"level": 2,
+				"school": "evo",
+				"materials": {
+					"value": "powdered rhubarb leaf",
+					"consumed": false,
+					"cost": 0,
+					"supply": 0
+				},
+				"preparation": {
+					"mode": "prepared",
+					"prepared": true
+				},
+				"properties": [
+					"vocal",
+					"somatic",
+					"material"
+				],
+				"activities": {
+					"qQMmBmz5yS6t8eZ6": {
+						"type": "attack",
+						"_id": "qQMmBmz5yS6t8eZ6",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": [
+								{
+									"type": "itemUses",
+									"value": "1",
+									"scaling": {}
+								}
+							]
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [
+							{
+								"_id": "WBIvDzj1NiSog2Ys",
+								"level": {
+									"min": null,
+									"max": null
+								}
+							}
+						],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": 1
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"attack": {
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "ranged",
+								"classification": ""
+							},
+							"ability": "",
+							"bonus": ""
+						},
+						"damage": {
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 4,
+									"denomination": 4,
+									"bonus": "",
+									"types": [
+										"acid"
+									],
+									"scaling": {
+										"mode": "whole",
+										"number": 1,
+										"formula": ""
+									}
+								}
+							]
+						},
+						"name": "Cast",
+						"img": "",
+						"attackMode": "",
+						"otherActivityId": "none",
+						"appliedEffects": [
+							"WBIvDzj1NiSog2Ys"
+						],
+						"midiProperties": {
+							"magicDamage": false,
+							"triggeredActivityId": "missed-damage",
+							"triggeredActivityTargets": "missedTargets"
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"turnChoice": "end",
+							"saveRemoves": false,
+							"postRemoveConditionText": "true"
+						},
+						"otherActivityAsParentType": true,
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							}
+						}
+					},
+					"7rpm5ijXMVnwjx8v": {
+						"type": "damage",
+						"name": "Damage (End of Target's Turn)",
+						"_id": "7rpm5ijXMVnwjx8v",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": false,
+							"targets": []
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": 1
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"damage": {
+							"critical": {
+								"allow": false
+							},
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 4,
+									"denomination": 4,
+									"bonus": "",
+									"types": [
+										"acid"
+									],
+									"scaling": {
+										"mode": "whole",
+										"number": 1,
+										"formula": ""
+									}
+								}
+							]
+						},
+						"img": "",
+						"appliedEffects": [],
+						"midiProperties": {
+							"otherActivityCompatible": false
+						},
+						"isOverTimeFlag": true,
+						"overTimeProperties": {
+							"turnChoice": "end",
+							"preRemoveConditionText": "false",
+							"postRemoveConditionText": "true"
+						}
+					},
+					"Oigwuq6k8SPZIqNz": {
+						"type": "damage",
+						"activation": {
+							"type": "special",
+							"value": null,
+							"override": true,
+							"condition": ""
+						},
+						"consumption": {
+							"targets": [],
+							"scaling": {
+								"allowed": false,
+								"max": ""
+							},
+							"spellSlot": false
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"override": false,
+							"units": "self"
+						},
+						"target": {
+							"prompt": true,
+							"template": {
+								"contiguous": false,
+								"units": "ft"
+							},
+							"affects": {
+								"choice": false
+							},
+							"override": false
+						},
+						"damage": {
+							"critical": {
+								"allow": false,
+								"bonus": ""
+							},
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 2,
+									"denomination": 4,
+									"bonus": "",
+									"types": [
+										"acid"
+									],
+									"scaling": {
+										"mode": "whole",
+										"number": 1,
+										"formula": ""
+									}
+								}
+							]
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"useConditionText": "",
+						"effectConditionText": "",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"confirmTargets": "never",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": true,
+							"otherActivityCompatible": false,
+							"displayActivityName": true,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"otherActivityAsParentType": true,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"autoCEEffects": "default"
+						},
+						"name": "Missed Damage",
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"turnChoice": "start",
+							"saveRemoves": true,
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"useConditionReason": "",
+						"_id": "Oigwuq6k8SPZIqNz"
+					}
+				},
+				"identifier": "acid-arrow"
+			},
+			"_id": "XdAazlkhCoDVJTvi",
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.XdAazlkhCoDVJTvi"
+		},
+		{
+			"name": "Charm",
+			"type": "spell",
+			"img": "icons/magic/life/heart-shadow-red.webp",
+			"effects": [
+				{
+					"_id": "nXYPxrpmwiZIH4CV",
+					"flags": {
+						"dae": {
+							"stackable": "none",
+							"transfer": false,
+							"macroRepeat": "none",
+							"specialDuration": [
+								"isAttacked",
+								"isDamaged"
+							],
+							"selfTarget": false,
+							"selfTargetAlways": false,
+							"dontApply": false,
+							"durationExpression": "",
+							"disableIncapacitated": false,
+							"enableCondition": "",
+							"disableCondition": ""
+						}
+					},
+					"disabled": false,
+					"duration": {
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart",
+						"expired": false
+					},
+					"tint": "#ffffff",
+					"transfer": false,
+					"origin": null,
+					"name": "Charm",
+					"description": "",
+					"statuses": [],
+					"img": "icons/magic/life/heart-shadow-red.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "macro.StatusEffect",
+								"type": "custom",
+								"value": "charmed",
+								"phase": "final",
+								"priority": 20,
+								"_id": "EBGBlBUpIUkX2VUF",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"magical": true,
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"rider": {
+							"statuses": []
+						}
+					},
+					"showIcon": 0,
+					"start": null,
+					"folder": null,
+					"_key": "!actors.items.effects!AHpzN8l0NMKYYkB5.KUo7uGP1SHVyUgqR.nXYPxrpmwiZIH4CV"
+				}
+			],
+			"folder": "U0k4VGG6bziqf3oH",
+			"flags": {
+				"dynamiceffects": {
+					"effects": [
+						{
+							"modSpecKey": "flags.dnd5e.conditions",
+							"value": "Charmed",
+							"mode": "+",
+							"targetSpecific": false,
+							"id": 1,
+							"itemId": "uPKtziB4BMD9uNh9",
+							"active": true,
+							"_targets": []
+						}
+					],
+					"equipActive": true,
+					"alwaysActive": false
+				},
+				"midi-qol": {
+					"onUseMacroName": "",
+					"effectActivation": false,
+					"itemCondition": "",
+					"reactionCondition": "",
+					"otherCondition": "",
+					"effectCondition": "",
+					"rollAttackPerTarget": "default",
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default",
+					"removeAttackDamageButtons": "default"
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"rollOther": false,
+					"critOther": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"offHandWeapon": false,
+					"noConcentrationCheck": false,
+					"confirmTargets": "default",
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p><em>You smile at a creature, say something friendly, and make a welcoming or beckoning gesture, magically influencing their mind to see you as a friendly face.</em></p><p><strong>[[/save wis]]{Wisdom Save}</strong></p><ul><li><p><strong>Failure:</strong> The target is &amp;reference[Charmed] by you. The target views you as a friendly aquaintance, and cannot harm you, but is not compelled to do as you say.</p><p>If you or one of your allies do anything harmful to the target, the spell ends. When the spell ends, the creature knows it was charmed by you.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul><p><strong>Upcasting:</strong> Target one additional creature for each spell level above 1st.</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/spells/charm",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
+				},
+				"duration": {
+					"value": "1",
+					"units": "hour"
+				},
+				"target": {
+					"affects": {
+						"special": "",
+						"type": "creature",
+						"count": "@item.level",
+						"choice": false
+					},
+					"template": {
+						"type": "",
+						"units": "",
+						"contiguous": false
+					}
+				},
+				"range": {
+					"value": "30",
+					"units": "ft",
+					"special": ""
+				},
+				"uses": {
+					"max": "1",
+					"recovery": [
+						{
+							"period": "lr",
+							"type": "recoverAll"
+						}
+					],
+					"spent": 0
+				},
+				"ability": "",
+				"level": 1,
+				"school": "enc",
+				"materials": {
+					"value": "",
+					"consumed": false,
+					"cost": 0,
+					"supply": 0
+				},
+				"preparation": {
+					"mode": "prepared",
+					"prepared": true
+				},
+				"properties": [
+					"vocal",
+					"somatic"
+				],
+				"activities": {
+					"ppePajvtDVxcNGyy": {
+						"type": "save",
+						"_id": "ppePajvtDVxcNGyy",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": [
+								{
+									"type": "itemUses",
+									"value": "1",
+									"scaling": {}
+								}
+							]
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [
+							{
+								"_id": "nXYPxrpmwiZIH4CV",
+								"onSave": false
+							}
+						],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": 1
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"damage": {
+							"parts": [],
+							"onSave": "none"
+						},
+						"save": {
+							"ability": [
+								"wis"
+							],
+							"dc": {
+								"calculation": "spellcasting",
+								"formula": ""
+							}
+						},
+						"name": "Cast",
+						"img": "",
+						"effectConditionText": "!target.traits.ci.value.has('charmed')",
+						"appliedEffects": [
+							"nXYPxrpmwiZIH4CV"
+						]
+					}
+				},
+				"identifier": "charm"
+			},
+			"_id": "KUo7uGP1SHVyUgqR",
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.KUo7uGP1SHVyUgqR"
+		},
+		{
+			"folder": "U0k4VGG6bziqf3oH",
+			"name": "Ball Lightning",
+			"type": "spell",
+			"img": "icons/magic/lightning/orb-ball-blue.webp",
+			"system": {
+				"description": {
+					"value": "<p><em>You call the power of the storm, electrifying a small ball of crumbled metal foil. A congruent ball of lightning appears in your hand, which you fling, bouncing, at an enemy.</em></p><p><strong>[[/save dexterity]]{Dexterity Save}</strong></p><p>This spell can affect 2 creatures* within 15 ft. of each other. The first must be within 30 ft. of you.</p><ul><li><p><strong>Failure:</strong> Target takes [[/damage 2d8 lightning]] damage.</p></li><li><p><strong>Success:</strong> Half damage.</p></li></ul><p><strong>*Upcasting:</strong> The ball can bounce to an additional target within 15 ft. of your last target for each spell level above 1st.</p>",
+					"chat": ""
+				},
+				"source": {
+					"book": "Elkan 5e",
+					"page": "",
+					"custom": "elkan5e.com/spells/ball-lightning",
+					"license": "",
+					"revision": 1,
+					"rules": ""
+				},
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
+				},
+				"duration": {
+					"value": "",
+					"units": "inst"
+				},
+				"target": {
+					"affects": {
+						"special": "Must be within 15 ft. of each other",
+						"type": "creature",
+						"count": "@item.level + 1",
+						"choice": false
+					},
+					"template": {
+						"type": "",
+						"units": "",
+						"contiguous": false
+					}
+				},
+				"range": {
+					"value": "30",
+					"units": "ft",
+					"special": ""
+				},
+				"uses": {
+					"max": "1",
+					"recovery": [
+						{
+							"period": "lr",
+							"type": "recoverAll"
+						}
+					],
+					"spent": 0
+				},
+				"ability": "",
+				"level": 1,
+				"school": "evo",
+				"materials": {
+					"value": "",
+					"consumed": false,
+					"cost": 0,
+					"supply": 0
+				},
+				"preparation": {
+					"mode": "prepared",
+					"prepared": true
+				},
+				"properties": [
+					"vocal",
+					"somatic",
+					"material"
+				],
+				"activities": {
+					"blBw4SAynlMIsLUw": {
+						"type": "save",
+						"_id": "blBw4SAynlMIsLUw",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": [
+								{
+									"type": "itemUses",
+									"value": "1",
+									"scaling": {}
+								}
+							]
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": "@item.level + 1"
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": true,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"damage": {
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 2,
+									"denomination": "8",
+									"bonus": "",
+									"types": [
+										"lightning"
+									],
+									"scaling": {
+										"mode": ""
+									}
+								}
+							],
+							"onSave": "half"
+						},
+						"save": {
+							"ability": [
+								"dex"
+							],
+							"dc": {
+								"calculation": "spellcasting",
+								"formula": ""
+							}
+						},
+						"name": "Cast",
+						"img": "",
+						"appliedEffects": []
+					}
+				},
+				"identifier": "ball-lightning"
+			},
+			"effects": [],
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"saveDamage": "default",
+					"bonusSaveDamage": "default",
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"effectActivation": false,
+					"itemCondition": "",
+					"reactionCondition": "",
+					"otherCondition": "",
+					"effectCondition": "",
+					"removeAttackDamageButtons": "default",
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default"
+				}
+			},
+			"_id": "cqTrHNXTPI249FA7",
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.cqTrHNXTPI249FA7"
+		},
+		{
+			"name": "Ray of Frost",
+			"type": "spell",
+			"img": "icons/magic/light/beam-rays-blue.webp",
+			"effects": [
+				{
+					"_id": "dNFOxJA3UGDHtSmJ",
+					"flags": {
+						"dae": {
+							"transfer": false,
+							"stackable": "none",
+							"selfTarget": false,
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": [],
+							"selfTargetAlways": false,
+							"enableCondition": "",
+							"disableCondition": "",
+							"expiryMode": "default",
+							"disableIncapacitated": false,
+							"dontApply": false
+						}
+					},
+					"disabled": false,
+					"duration": {
+						"value": 1,
+						"units": "rounds",
+						"expiry": "sourceEnd",
+						"expired": false
+					},
+					"tint": "#ffffff",
+					"transfer": false,
+					"origin": null,
+					"name": "Ray of Frost",
+					"description": "",
+					"statuses": [],
+					"img": "icons/magic/light/beam-rays-blue.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.attributes.movement.speeds.walk",
+								"value": -10,
+								"priority": 20,
+								"type": "add"
+							}
+						],
+						"magical": true
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!items.effects!3wT0BXLrGDEtFkUP.dNFOxJA3UGDHtSmJ"
+				}
+			],
+			"folder": "SjVk5lAwzIpqSBbH",
+			"flags": {
+				"dynamiceffects": {
+					"effects": [
+						{
+							"modSpecKey": "macro.execute",
+							"value": "\"Ray of Frost\" @target",
+							"mode": "+",
+							"targetSpecific": false,
+							"id": 1,
+							"itemId": "6Oqiqd9OC1K8G9es",
+							"active": true,
+							"_targets": []
+						}
+					],
+					"equipActive": true,
+					"alwaysActive": false
+				},
+				"midi-qol": {
+					"effectActivation": false,
+					"removeAttackDamageButtons": "default",
+					"itemCondition": "",
+					"reactionCondition": "",
+					"otherCondition": "",
+					"effectCondition": "",
+					"rollAttackPerTarget": "default",
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default"
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"rollOther": false,
+					"critOther": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"offHandWeapon": false,
+					"confirmTargets": "default",
+					"noConcentrationCheck": false,
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p><em>Pointing at a creature you can see, a beam of frigid air strikes out towards your target.</em></p><p><strong>Ranged Spell Attack</strong></p><ul><li><p><strong>Hit:</strong> [[/damage 1d8 cold]] damage* and target's speeds are reduced by 10.</p></li><li><p>You can also freeze a 5 ft. cube of water with this spell. If a creature is inside the cube, the ice fails to form.</p></li></ul><p><strong>*At Higher Levels:</strong> This spell's damage increases by [[/damage 1d8 cold]] when you reach a total character or creature level of 5th level ([[/damage 2d8 cold]]), 11th level ([[/damage 3d8 cold]]), and 17th level ([[/damage 4d8 cold]] ).</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/spells/ray-of-frost",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
+				},
+				"duration": {
+					"value": "1",
+					"units": "round",
+					"special": ""
+				},
+				"target": {
+					"affects": {
+						"special": "",
+						"type": "creature",
+						"count": "1",
+						"choice": false
+					},
+					"template": {
+						"type": "",
+						"units": "",
+						"contiguous": false
+					}
+				},
+				"range": {
+					"value": "60",
+					"units": "ft",
+					"special": ""
+				},
+				"uses": {
+					"max": "",
+					"recovery": [],
+					"spent": 0
+				},
+				"ability": "",
+				"level": 0,
+				"school": "evo",
+				"materials": {
+					"value": "",
+					"consumed": false,
+					"cost": 0,
+					"supply": 0
+				},
+				"preparation": {
+					"mode": "always",
+					"prepared": true
+				},
+				"properties": [
+					"vocal",
+					"somatic",
+					"mgc"
+				],
+				"activities": {
+					"dnd5eactivity000": {
+						"_id": "dnd5eactivity000",
+						"type": "attack",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"targets": [],
+							"scaling": {
+								"allowed": false,
+								"max": ""
+							},
+							"spellSlot": true
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [
+							{
+								"_id": "dNFOxJA3UGDHtSmJ"
+							}
+						],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": 1
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"max": "",
+							"recovery": []
+						},
+						"attack": {
+							"ability": "",
+							"bonus": "",
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "ranged",
+								"classification": "spell"
+							}
+						},
+						"damage": {
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
+							"parts": [
+								{
+									"number": 1,
+									"denomination": 8,
+									"bonus": "",
+									"types": [
+										"cold"
+									],
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"scaling": {
+										"mode": "whole",
+										"number": 1,
+										"formula": ""
+									}
+								}
+							]
+						},
+						"name": "Cast"
+					}
+				},
+				"identifier": "ray-of-frost"
+			},
+			"_id": "L6HSs4vtiSC3S3ED",
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.L6HSs4vtiSC3S3ED"
+		},
+		{
+			"name": "Spook",
+			"type": "spell",
+			"img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
+			"system": {
+				"description": {
+					"value": "<p><em>You shout or make a loud noise, projecting your voice towards your target. Your magic creates a terrible illusion to startle your target and disrupt their focus.</em></p><p><strong>[[/save wisdom]]{Wisdom Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[frightened]. While they are frightened in this way, they have disadvantage on &amp;reference[concentration] saves.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul><p><strong>Upcasting:</strong> Target one additional creature for each spell level above 1st.</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/spells/spook",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"activation": {
+					"type": "action",
+					"condition": "",
+					"value": 1
+				},
+				"duration": {
+					"value": "1",
+					"units": "round",
+					"special": ""
+				},
+				"target": {
+					"affects": {
+						"special": "",
+						"type": "creature",
+						"count": "1",
+						"choice": false
+					},
+					"template": {
+						"type": "",
+						"units": "",
+						"contiguous": false
+					}
+				},
+				"range": {
+					"value": "60",
+					"units": "ft",
+					"special": ""
+				},
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"level": 0,
+				"school": "ill",
+				"properties": [
+					"vocal",
+					"somatic"
+				],
+				"materials": {
+					"value": "",
+					"consumed": false,
+					"cost": 0,
+					"supply": 0
+				},
+				"preparation": {
+					"mode": "prepared",
+					"prepared": true
+				},
+				"activities": {
+					"KeF1VpGrpJy0aDtD": {
+						"type": "save",
+						"_id": "KeF1VpGrpJy0aDtD",
+						"activation": {
+							"type": "action",
+							"value": null,
+							"override": false
+						},
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"concentration": false,
+							"override": false
+						},
+						"effects": [
+							{
+								"_id": "5SuoRBUBfu3ron2h",
+								"onSave": false
+							}
+						],
+						"range": {
+							"override": false
+						},
+						"target": {
+							"affects": {
+								"type": "creature",
+								"count": 1
+							},
+							"template": {
+								"units": "ft",
+								"width": null
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"damage": {
+							"parts": [],
+							"onSave": "none"
+						},
+						"save": {
+							"ability": [
+								"wis"
+							],
+							"dc": {
+								"calculation": "spellcasting",
+								"formula": ""
+							}
+						},
+						"name": "Cast",
+						"img": "",
+						"effectConditionText": "!target.traits.ci.value.has('frightened')",
+						"appliedEffects": [
+							"5SuoRBUBfu3ron2h"
+						]
+					}
+				},
+				"identifier": "spook"
+			},
+			"effects": [
+				{
+					"name": "Spook",
+					"origin": "Compendium.elkan5e.elkan5e-spells.Item.CmSMaOFx3F2fa4gg",
+					"transfer": false,
+					"flags": {
+						"dae": {
+							"itemName": "Spook",
+							"disableCondition": "",
+							"disableIncapacitated": false,
+							"stackable": "multi",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": [],
+							"enableCondition": "",
+							"selfTarget": false,
+							"selfTargetAlways": false,
+							"dontApply": false,
+							"expiryMode": "default"
+						}
+					},
+					"img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
+					"_id": "5SuoRBUBfu3ron2h",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.attributes.concentration.roll.mode",
+								"value": -1,
+								"priority": 20,
+								"type": "add"
+							},
+							{
+								"key": "macro.StatusEffect",
+								"type": "custom",
+								"value": "frightened",
+								"phase": "final",
+								"priority": 20
+							}
+						],
+						"magical": true
+					},
+					"disabled": false,
+					"duration": {
+						"value": 1,
+						"units": "rounds",
+						"expiry": "sourceEnd",
+						"expired": false
+					},
+					"description": "",
+					"tint": "#ffffff",
+					"statuses": [],
+					"showIcon": 2,
+					"start": null,
+					"folder": null,
+					"_key": "!items.effects!CmSMaOFx3F2fa4gg.5SuoRBUBfu3ron2h"
+				}
+			],
+			"folder": "SjVk5lAwzIpqSBbH",
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false,
+					"idr": false,
+					"idi": false,
+					"idv": false,
+					"ida": false,
+					"saveDamage": "default",
+					"bonusSaveDamage": "default"
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": "",
+					"removeAttackDamageButtons": "default",
+					"reactionCondition": "",
+					"AoETargetType": "any",
+					"AoETargetTypeIncludeSelf": true,
+					"autoTarget": "default",
+					"otherCondition": ""
+				}
+			},
+			"_id": "KknqDiKLJ2HvvTus",
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.KknqDiKLJ2HvvTus"
+		}
+	],
+	"effects": [],
+	"flags": {
+		"tidy5e-sheet": {
+			"allow-edit": true,
+			"death": {
+				"success": 0,
+				"failure": 0
+			},
+			"maxPreparedSpells": null,
+			"gender": "",
+			"age": "",
+			"height": "",
+			"weight": "",
+			"eyes": "",
+			"skin": "",
+			"hair": "",
+			"notes1": {
+				"name": ""
+			},
+			"notes2": {
+				"name": ""
+			},
+			"notes3": {
+				"name": ""
+			},
+			"notes4": {
+				"name": ""
+			},
+			"traitsExpanded": true,
+			"skillsExpanded": true
+		}
+	},
+	"system": {
+		"abilities": {
+			"str": {
+				"value": 8,
+				"proficient": 1,
+				"max": null,
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				}
+			},
+			"dex": {
+				"value": 12,
+				"proficient": 0,
+				"max": null,
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				}
+			},
+			"con": {
+				"value": 14,
+				"proficient": 0,
+				"max": null,
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null,
+						"bonus": ""
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null,
+						"bonus": ""
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null,
+						"bonus": ""
+					}
+				}
+			},
+			"int": {
+				"value": 14,
+				"proficient": 0,
+				"max": null,
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				}
+			},
+			"wis": {
+				"value": 8,
+				"proficient": 0,
+				"max": null,
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				}
+			},
+			"cha": {
+				"value": 8,
+				"proficient": 0,
+				"max": null,
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				}
+			}
+		},
+		"attributes": {
+			"ac": {
+				"flat": 12,
+				"calcs": [
+					"unarmored",
+					"armored"
+				],
+				"formulas": [],
+				"override": null
+			},
+			"hp": {
+				"value": 33,
+				"max": 33,
+				"temp": null,
+				"tempmax": null,
+				"formula": "6d6+12",
+				"dt": null
+			},
+			"init": {
+				"ability": "",
+				"roll": {
+					"bonus": "0",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"movement": {
+				"speeds": {
+					"walk": "30",
+					"burrow": "0",
+					"climb": "0",
+					"fly": "0",
+					"swim": "0"
+				},
+				"units": "ft",
+				"hover": false,
+				"bonus": "",
+				"special": "",
+				"ignoredDifficultTerrain": []
+			},
+			"attunement": {
+				"max": 3
+			},
+			"senses": {
+				"ranges": {
+					"darkvision": 0,
+					"blindsight": 0,
+					"tremorsense": 0,
+					"truesight": 0
+				},
+				"units": "ft",
+				"special": ""
+			},
+			"spellcasting": "int",
+			"exhaustion": 0,
+			"concentration": {
+				"ability": "",
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"limit": 1
+			},
+			"hd": {
+				"spent": 0
+			},
+			"death": {
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"success": 0,
+				"failure": 0
+			},
+			"spell": {
+				"level": 0
+			},
+			"loyalty": {},
+			"price": {
+				"value": null,
+				"denomination": "gp"
+			}
+		},
+		"details": {
+			"biography": {
+				"value": "",
+				"public": ""
+			},
+			"alignment": "",
+			"race": null,
+			"type": {
+				"value": "humanoid",
+				"subtype": "",
+				"swarm": "",
+				"custom": ""
+			},
+			"cr": 7,
+			"ideal": "",
+			"bond": "",
+			"flaw": "",
+			"habitat": {
+				"custom": "",
+				"value": []
+			},
+			"treasure": {
+				"value": []
+			}
+		},
+		"traits": {
+			"size": "med",
+			"di": {
+				"value": [],
+				"bypasses": [],
+				"custom": ""
+			},
+			"dr": {
+				"value": [],
+				"bypasses": [],
+				"custom": ""
+			},
+			"dv": {
+				"value": [],
+				"bypasses": [],
+				"custom": ""
+			},
+			"ci": {
+				"value": [],
+				"custom": ""
+			},
+			"languages": {
+				"value": [
+					"common"
+				],
+				"custom": "",
+				"communication": {}
+			},
+			"dm": {
+				"amount": {},
+				"bypasses": []
+			},
+			"important": false,
+			"da": {
+				"value": [],
+				"custom": "",
+				"bypasses": []
+			}
+		},
+		"currency": {
+			"pp": 0,
+			"gp": 0,
+			"ep": 0,
+			"sp": 0,
+			"cp": 0
+		},
+		"skills": {
+			"acr": {
+				"value": 0,
+				"ability": "dex",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"ani": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"arc": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"ath": {
+				"value": 1,
+				"ability": "str",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"dec": {
+				"value": 0,
+				"ability": "cha",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"his": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"ins": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"itm": {
+				"value": 1,
+				"ability": "cha",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"inv": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"med": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"nat": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"prc": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"prf": {
+				"value": 0,
+				"ability": "cha",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"per": {
+				"value": 0,
+				"ability": "cha",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"rel": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"slt": {
+				"value": 0,
+				"ability": "dex",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"ste": {
+				"value": 1,
+				"ability": "dex",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			},
+			"sur": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			}
+		},
+		"tools": {},
+		"spells": {
+			"spell1": {
+				"value": 0,
+				"override": null
+			},
+			"spell2": {
+				"value": 0,
+				"override": null
+			},
+			"spell3": {
+				"value": 0,
+				"override": null
+			},
+			"spell4": {
+				"value": 0,
+				"override": null
+			},
+			"spell5": {
+				"value": 0,
+				"override": null
+			},
+			"spell6": {
+				"value": 0,
+				"override": null
+			},
+			"spell7": {
+				"value": 0,
+				"override": null
+			},
+			"spell8": {
+				"value": 0,
+				"override": null
+			},
+			"spell9": {
+				"value": 0,
+				"override": null
+			},
+			"pact": {
+				"value": 0,
+				"override": null
+			},
+			"spell0": {
+				"value": 0,
+				"override": null
+			}
+		},
+		"bonuses": {
+			"spell": {
+				"dc": ""
+			}
+		},
+		"resources": {
+			"legact": {
+				"max": 0,
+				"spent": 0
+			},
+			"legres": {
+				"max": 0,
+				"spent": 0
+			},
+			"lair": {
+				"value": false,
+				"initiative": 0,
+				"inside": false
+			}
+		},
+		"source": {
+			"custom": "Elkan 5e",
+			"revision": 1,
+			"rules": "",
+			"book": "Elkan 5e",
+			"page": "",
+			"license": ""
+		},
+		"identifier": "bandit-lord",
+		"rolls": {
+			"ability": {
+				"check": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				},
+				"save": {
+					"bonus": "",
+					"min": null,
+					"max": null,
+					"mode": 0,
+					"fail": null,
+					"success": null
+				}
+			}
+		}
+	},
+	"prototypeToken": {
+		"flags": {
+			"token-z": {
+				"zIndex": 0
+			},
+			"perfect-vision": {
+				"light": {
+					"resolution": 1
+				}
+			}
+		},
+		"name": "Hedge-Mage",
+		"displayName": 50,
+		"width": 1,
+		"height": 1,
+		"rotation": 0,
+		"lockRotation": true,
+		"actorLink": false,
+		"disposition": -1,
+		"displayBars": 50,
+		"bar1": {
+			"attribute": "attributes.hp"
+		},
+		"bar2": {
+			"attribute": null
+		},
+		"randomImg": false,
+		"alpha": 1,
+		"light": {
+			"alpha": 1,
+			"angle": 360,
+			"bright": 0,
+			"coloration": 1,
+			"dim": 0,
+			"luminosity": 0.5,
+			"saturation": 0,
+			"contrast": 0,
+			"shadows": 0,
+			"animation": {
+				"speed": 5,
+				"intensity": 5,
+				"type": null,
+				"reverse": false
+			},
+			"darkness": {
+				"min": 0,
+				"max": 1
+			},
+			"attenuation": 0.5,
+			"color": null,
+			"negative": false,
+			"priority": 0
+		},
+		"texture": {
+			"src": "icons/weapons/staves/staff-simple-carved.webp",
+			"tint": "#ffffff",
+			"scaleX": 1,
+			"scaleY": 1,
+			"anchorX": 0.5,
+			"anchorY": 0.5,
+			"fit": "contain",
+			"alphaThreshold": 0.75
+		},
+		"sight": {
+			"angle": 360,
+			"enabled": true,
+			"range": 0,
+			"brightness": 1,
+			"visionMode": "basic",
+			"color": null,
+			"attenuation": 0.1,
+			"saturation": 0,
+			"contrast": 0
+		},
+		"detectionModes": {},
+		"appendNumber": false,
+		"prependAdjective": false,
+		"occludable": {
+			"radius": 0
+		},
+		"ring": {
+			"enabled": true,
+			"colors": {
+				"ring": null,
+				"background": null
+			},
+			"effects": 0,
+			"subject": {
+				"scale": 1,
+				"texture": null
+			}
+		},
+		"turnMarker": {
+			"mode": 1,
+			"animation": null,
+			"src": null,
+			"disposition": false
+		},
+		"movementAction": null,
+		"depth": 1
+	},
+	"folder": "LSbul8xx2nTzmGIU",
+	"_id": "AHpzN8l0NMKYYkB5",
+	"_key": "!actors!AHpzN8l0NMKYYkB5"
+}

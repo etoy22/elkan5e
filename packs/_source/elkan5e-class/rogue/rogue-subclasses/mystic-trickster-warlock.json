@@ -5,7 +5,7 @@
 	"img": "icons/weapons/daggers/dagger-crooked-ice-blue.webp",
 	"system": {
 		"description": {
-			"value": "<p><em>Mystic Tricksters wield magic alongside their roguish talents. They know how to strike with spells just as effectively as weapons, and can use magic to distract their opponents. Rather than developing their own system of magic, they dabble in the spells used by more dedicated spellcasters, picking what simple spells will integrate with their martial skills.</em></p><table><caption><p>The Mystic Trickster</p></caption><thead><tr><th scope=\"col\"><p>Level</p></th><th scope=\"col\"><p>Features</p></th></tr></thead><tbody><tr><td><p>3</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J]{Mystic Trickster Spellcasting},<br>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA]{Devastating Cantrips}</p></td></tr><tr><td><p>6</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.18SE6ew12R312LCV]{Magic Trickery}</p></td></tr><tr><td><p>10</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.ZqgiSUDq1KDntJLa]{Devastating Spells}</p></td></tr><tr><td><p>14</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.3hnzj18kvWBnicVF]{Master Trickster}</p></td></tr></tbody></table>",
+			"value": "<p><em>Mystic Tricksters wield magic alongside their roguish talents. They know how to strike with spells just as effectively as weapons, and can use magic to distract their opponents. Rather than developing their own system of magic, they dabble in the spells used by more dedicated spellcasters, picking what simple spells will integrate with their martial skills.</em></p><table><caption><p>The Mystic Trickster</p></caption><thead><tr><th scope=\"col\"><p>Level</p></th><th scope=\"col\"><p>Features</p></th></tr></thead><tbody><tr><td><p>3</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J]{Mystic Trickster Spellcasting},<br><em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.VAn6kqpftI8yLkit]{Minor Illusion}</em>, @UUID[Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA]{Devastating Cantrips}</p></td></tr><tr><td><p>6</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.18SE6ew12R312LCV]{Magic Trickery}</p></td></tr><tr><td><p>10</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.ZqgiSUDq1KDntJLa]{Devastating Spells}</p></td></tr><tr><td><p>14</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.3hnzj18kvWBnicVF]{Master Trickster}</p></td></tr></tbody></table>",
 			"chat": ""
 		},
 		"source": {
@@ -76,16 +76,29 @@
 				"configuration": {
 					"items": [
 						{
-							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J",
-							"optional": false
+							"optional": false,
+							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J"
 						},
 						{
-							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA",
+							"optional": false,
+							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA"
+						},
+						{
+							"uuid": "Compendium.elkan5e.elkan5e-spells.Item.VAn6kqpftI8yLkit",
 							"optional": false
 						}
 					],
 					"optional": false,
-					"spell": null
+					"spell": {
+						"ability": [],
+						"method": "spell",
+						"uses": {
+							"max": "",
+							"per": "",
+							"requireSlot": false
+						},
+						"prepared": 2
+					}
 				},
 				"value": {},
 				"level": 3,
