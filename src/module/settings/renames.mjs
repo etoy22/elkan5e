@@ -38,8 +38,6 @@ export const RENAMED_IDENTIFIERS = {
 	// "Martial Arts is now called Monk's Focus, and Unarmored Defense is now Focused Defense."
 	"martial-arts": "monks-focus",
 	"unarmored-defense-monk": "focused-defense",
-	// Martial Arts Strike kept the identifier from before its rename
-	"unarmed-strike-martial-arts": "martial-arts-strike",
 	// "Hellcaller is now called Flamecaller."
 	hellcaller: "flamecaller",
 	// "The Dazing Blow combat maneuver is now called Ringing Blow."

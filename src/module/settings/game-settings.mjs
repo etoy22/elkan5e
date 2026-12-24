@@ -120,6 +120,17 @@ export async function registerGameSettings() {
 		restricted: true,
 	});
 
+	game.settings.register(MODULE_ID, "mage-armor", {
+		name: "elkan5e.mage-armor.name",
+		hint: "elkan5e.mage-armor.hint",
+		scope: "world",
+		config: true,
+		requiresReload: true,
+		default: true,
+		type: Boolean,
+		restricted: true,
+	});
+
 	game.settings.register(MODULE_ID, "scrollRules", {
 		name: "elkan5e.scrolls.name",
 		hint: "elkan5e.scrolls.hint",
@@ -264,6 +275,7 @@ const SETTING_GROUPS = [
 			"conditionsSettings",
 			"skillCriticalAdjustment",
 			"draconic-toughness",
+			"mage-armor",
 			"scrollRules",
 		],
 	],

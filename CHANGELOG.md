@@ -108,7 +108,7 @@
 - [Elementalist](https://www.elkan5e.com/classes/monk/elementalist)
     - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) is one attack that uses the higher of your Dexterity or Wisdom modifier, instead of separate Dexterity and Wisdom attacks.
     - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) counts as a Focus Weapon attack, and its ranged version reaches 30 ft. instead of 60 ft.
-    - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) with Air Attunement deals lightning damage instead of thunder.
+    - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) with Air Attunement deals electric damage instead of sonic.
 - [Windwalker](https://www.elkan5e.com/classes/monk/windwalker)
     - [Draw Energy](https://www.elkan5e.com/classes/monk/windwalker#windwalker-draw-energy)'s healing now rolls three Focus Dice correctly.
     - [Quivering Palm](https://www.elkan5e.com/classes/monk/windwalker#windwalker-quivering-palm) and Draw Energy refer to Focus Weapons and the Focus Die.
@@ -144,7 +144,7 @@
 **[Wizard](https://www.elkan5e.com/wizard)**
 
 - [Abjurer](https://www.elkan5e.com/classes/wizard/abjurer)
-    - [Greater Mage Armor](https://www.elkan5e.com/classes/wizard/abjurer#abjurer-greater-mage-armor) (14 + Dexterity modifier) is now its own AC option.
+    - [Greater Mage Armor](https://www.elkan5e.com/classes/wizard/abjurer#abjurer-greater-mage-armor) is changed and now its own AC option, and sets your Armor Class to a flat 16.
 
 ## Creatures
 
@@ -223,6 +223,9 @@
 - Tough now adds 1 to each hit die you roll to regain hit points, and its Short Rest link works.
 - Escape Artist gives advantage on Strength and Dexterity saves against effects that grapple, restrain, slow, or reduce your speed.
 - Shifty gives opportunity attacks against you disadvantage. This needs midi-qol's attack of opportunity tracking.
+- [Plated Body](https://www.elkan5e.com/feats/plated-body)
+    - New feat for Animalfolk, Constructs, Earth Genasi, and Dragonborn.
+    - Without armor, your Armor Class is 16, and you still benefit from a shield. With armor, your Armor Class increases by 1.
 
 ## Game Rules
 
@@ -236,6 +239,7 @@
 
 ## Spells
 
+- _[Mage Armor](https://www.elkan5e.com/spells/mage-armor)_ updated and now sets your Armor Class to a flat 14 instead of 13 + your Dexterity modifier, and doesn't work while you use a shield. To use the standard 13 + Dexterity, turn off the Mage Armor setting in the module settings.
 - _[Disintegrate](https://www.elkan5e.com/spells/disintegrate)_: a successful save now takes no damage, as the text says, instead of half.
 - _[Vicious Mockery](https://www.elkan5e.com/spells/vicious-mockery)_ is now a Charisma save instead of Wisdom.
 - _[Mending](https://www.elkan5e.com/spells/mending)_ says that a reattached organic body part doesn't work, instead of any body part.
