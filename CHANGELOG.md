@@ -1,13 +1,5 @@
 # Changelog
 
-<!-- Creature Level automation disabled for now.
-- New Encounter Building Rules setting (off by default):
-    - NPC XP uses the Elkan creature level table. Elite creatures count as 2 monsters and Legendary creatures as 5.
-    - Fractional CRs round up to the next creature level.
-    - Encounter sheet difficulty treats one monster of the party's level per character as a Moderate encounter.
-    - Challenge Rating (CR) is labeled Creature Level (CL).
--->
-
 # v14.6.2
 
 ## Bug Fixes
