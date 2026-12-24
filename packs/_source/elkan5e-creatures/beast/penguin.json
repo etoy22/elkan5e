@@ -1072,7 +1072,20 @@
 			"folder": "pSCWWdqMX9eUATRJ",
 			"img": "icons/commodities/bones/beak-hooked-red.webp",
 			"effects": [],
-			"_key": "!actors.items!mbq8dlfJ0FJzCCkX.mmBeak0000000000"
+			"_key": "!actors.items!mbq8dlfJ0FJzCCkX.mmBeak0000000000",
+			"flags": {
+				"midi-qol": {
+					"onUseMacroName": "[postActiveEffects]ItemMacro"
+				},
+				"dae": {
+					"macro": {
+						"name": "Beak",
+						"type": "script",
+						"scope": "global",
+						"command": "const hitTargets = new Set([...(workflow.hitTargets ?? [])].filter((t) => t.actor?.system.traits?.size === \"tiny\")); if (!hitTargets.size) return; await elkan5e.macros.features.grapple({ actor: workflow.actor, token: workflow.token, item: workflow.item, activity: workflow.activity, targets: hitTargets, hitTargets }, false, true);"
+					}
+				}
+			}
 		},
 		{
 			"type": "feat",
@@ -1088,7 +1101,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p>A Penguin's speed is doubled while it can slide downwards on a slope or shore or when diving in water.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster}'s speed is doubled while it can slide downwards on a slope or shore or when diving in water.</p>",
 					"chat": ""
 				},
 				"identifier": "new-feature",

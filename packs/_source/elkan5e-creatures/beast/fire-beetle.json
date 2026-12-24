@@ -346,7 +346,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]] sheds &amp;reference[brightlight]{Bright Light} in a 30 ft. radius and &amp;reference[dimlight]{Dim Light} for an additional 30 ft.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} sheds &amp;reference[brightlight]{Bright Light} in a 30 ft. radius and &amp;reference[dimlight]{Dim Light} for an additional 30 ft.</p>",
 					"chat": ""
 				},
 				"identifier": "illumination",
@@ -398,7 +398,17 @@
 								"allowed": false
 							},
 							"spellSlot": true,
-							"targets": []
+							"targets": [
+								{
+									"type": "itemUses",
+									"target": "",
+									"value": "1",
+									"scaling": {
+										"mode": "",
+										"formula": ""
+									}
+								}
+							]
 						},
 						"description": {
 							"value": "",

@@ -1010,7 +1010,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p><strong>No Action Cost</strong> - Self - 1 Round</p><p><em>Trigger: The infantry ends their turn within 5 ft. of another infantry, or another infantry ends their turn next to this one.</em></p><ul><li><p>The infantry has &amp;reference[halfcover].</p></li><li><p>The infantry has advantage on wisdom and charisma saving throws.</p></li><li><p>This effect ends early if the infantry is no longer within 5 ft. of another infantry.</p></li></ul>",
+					"value": "<p><strong>No Action Cost</strong> - Self - 1 Round</p><p><em>Trigger: The [[lookup @name lowercase]]{monster} ends their turn within 5 ft. of another infantry, or another infantry ends their turn next to this one.</em></p><ul><li><p>The [[lookup @name lowercase]]{monster} has &amp;reference[halfcover].</p></li><li><p>The [[lookup @name lowercase]]{monster} has advantage on wisdom and charisma saving throws.</p></li><li><p>This effect ends early if the [[lookup @name lowercase]]{monster} is no longer within 5 ft. of another infantry.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "",
@@ -1198,7 +1198,7 @@
 							"formula": "",
 							"name": ""
 						},
-						"useConditionText": "",
+						"useConditionText": "false",
 						"useConditionReason": "",
 						"effectConditionText": "",
 						"otherActivityId": "none",
@@ -1291,7 +1291,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p><strong>Reaction</strong> - 1 Creature (10 ft.)</p><p><em>Trigger: An enemy creature moves to a location within 10 ft. of the infantry.</em></p><ul><li><p>The infantry makes an attack of opportunity against the approaching creature.</p></li></ul>",
+					"value": "<p><strong>Reaction</strong> - 1 Creature (10 ft.)</p><p><em>Trigger: An enemy creature moves to a location within 10 ft. of the [[lookup @name lowercase]]{monster}.</em></p><ul><li><p>The [[lookup @name lowercase]]{monster} makes an attack of opportunity against the approaching creature.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "",
@@ -1319,7 +1319,20 @@
 			},
 			"effects": [],
 			"folder": null,
-			"_key": "!actors.items!ltbvODGMMBBwv7VA.gwREYk8U1r3t9mUk"
+			"_key": "!actors.items!ltbvODGMMBBwv7VA.gwREYk8U1r3t9mUk",
+			"flags": {
+				"midi-qol": {
+					"onUseMacroName": "[postActiveEffects]ItemMacro"
+				},
+				"dae": {
+					"macro": {
+						"name": "Braced Strike",
+						"type": "script",
+						"scope": "global",
+						"command": "const weapons = workflow.actor.items.filter((w) => w.type === \"weapon\" && [\"simpleM\", \"martialM\"].includes(w.system.type.value)); const targetUuids = [...workflow.targets].map((t) => t.document.uuid); if (!weapons.length || !targetUuids.length) return; let id = weapons[0].id; if (weapons.length > 1) id = await foundry.applications.api.DialogV2.wait({ window: { title: workflow.item.name }, buttons: weapons.map((w) => ({ action: w.id, label: w.name })), rejectClose: false }); const attack = workflow.actor.items.get(id)?.system.activities.find((a) => a.type === \"attack\"); if (!attack) return; await MidiQOL.completeActivityUse(attack, { midiOptions: { targetUuids, ignoreUserTargets: true } }, { configure: false });"
+					}
+				}
+			}
 		},
 		{
 			"name": "Halberd",
