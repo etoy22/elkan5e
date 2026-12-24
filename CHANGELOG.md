@@ -5,6 +5,29 @@
 ## Bug Fixes
 
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
+- The Ancestry Feature option in a feature's Feature Type drop-down shows its name again instead of raw text.
+- Worlds using the 2014 rules no longer show "Race" in place of "Ancestry", or call Elkan's Rare Languages "Exotic Languages".
+- 558 Elkan items now have a source book set, so they appear in the Elkan 5e source filter
+- [Rage](https://www.elkan5e.com/barbarian#rage)'s damage bonus now applies when you throw a melee weapon, as the feature says.
+- Fighting Style: Archery and Improved Archery now apply to thrown weapons, as the features say.
+- Bracers of Archery's +2 damage now applies only to longbows and shortbows, so you no longer need to turn its effect off for other ranged weapons.
+- Defender's attack and damage penalty, when you move its bonus to your Armor Class, now applies only to attacks with the Defender instead of all your melee attacks.
+- These bonuses never applied, because their effects pointed at roll bonuses that don't exist in dnd5e. They work now:
+    - [Warchant](https://www.elkan5e.com/classes/bard/warchanter) and Herald of Glory: your Bardic Inspiration die on weapon attack rolls, and the Warchanter's Warchant Damage Dice on weapon damage rolls.
+    - Channel Conviction: Sacred Weapon: your Charisma modifier on weapon attack rolls and as radiant damage.
+    - Empowered Evocation: your Intelligence modifier on spell damage.
+    - Samar Quarterstaff and Staff of Truth +1: their bonus to spell attack rolls.
+- Warchanter's Warchant Damage Dice is 2d12 at level 15 instead of 1d12, keeping the two dice it gains at level 10.
+- Echoes in the Dark's Wisdom save now uses your spell save DC. It had no DC set.
+- Fighting Style: Defense and Improved Defense only add to your Armor Class while you wear armor, as the features say.
+- Bracers of Defense only add to your Armor Class while you wear no armor and use no shield, so you no longer need to turn the effect off.
+- Robe of the Archmagi's 15 + Dexterity Armor Class only applies while you wear no armor, and your sheet uses it only when it's higher than your other options.
+- Familiars from Find Familiar and Pact of the Chain have an Armor Class of 10 + your proficiency bonus, as the features say, instead of keeping their stat block's AC when it's higher.
+- A Beast Master's animal companion's Armor Class of 10 + your proficiency bonus now works with bonuses such as _[Shield of Faith](https://www.elkan5e.com/spells/shield-of-faith)_ and with _[Barkskin](https://www.elkan5e.com/spells/barkskin)_, instead of acting as a floor that replaced them.
+- Lifedrinker no longer adds your Charisma modifier as force damage to every weapon attack. That was left over from an older version; its 1d6 damage activity is what the feature describes.
+- Lifedrinker's Expend Hit Die to Heal rolls your warlock hit die again. It pointed at a field dnd5e no longer has.
+- Searing Blast deals its damage again. Its formula pointed at the wrong subclass, so it rolled nothing.
+- Dragonborn Breath Weapon uses the Draconic sorcerer's doubled breath weapon dice when they're higher. Its formula pointed at the wrong subclass, so they never applied.
 - Update Items matches a re-created advancement by name again, so your choices on it carry over. It read a field dnd5e renamed.
 - Links that showed as raw text or led nowhere now work:
     - "Heavily obscured" on the Octopus, _[Wall of Ice](https://www.elkan5e.com/spells/wall-of-ice)_, and the Vision rules' Darkness.
@@ -89,7 +112,7 @@
 - [Elementalist](https://www.elkan5e.com/classes/monk/elementalist)
     - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) is one attack that uses the higher of your Dexterity or Wisdom modifier, instead of separate Dexterity and Wisdom attacks.
     - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) counts as a Focus Weapon attack, and its ranged version reaches 30 ft. instead of 60 ft.
-    - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) with Air Attunement deals lightning damage instead of sonic.
+    - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) with Air Attunement deals electric damage instead of sonic.
 - [Windwalker](https://www.elkan5e.com/classes/monk/windwalker)
     - Twin Currents no longer adds its activity to an item twice on dnd5e 6.1 and later.
     - [Draw Energy](https://www.elkan5e.com/classes/monk/windwalker#windwalker-draw-energy)'s healing now rolls three Focus Dice correctly.
@@ -145,7 +168,7 @@
 **[Wizard](https://www.elkan5e.com/wizard)**
 
 - [Abjurer](https://www.elkan5e.com/classes/wizard/abjurer)
-    - [Greater Mage Armor](https://www.elkan5e.com/classes/wizard/abjurer#abjurer-greater-mage-armor) (14 + Dexterity modifier) is now its own AC option.
+    - [Greater Mage Armor](https://www.elkan5e.com/classes/wizard/abjurer#abjurer-greater-mage-armor) is changed and now its own AC option, and sets your Armor Class to a flat 16.
 - [Evoker](https://www.elkan5e.com/classes/wizard/evoker)
     - [Empowered Evocation](https://www.elkan5e.com/classes/wizard/evoker#evoker-empowered-evocation) now adds your Intelligence modifier to spell damage. Its effect pointed at a roll bonus that doesn't exist in dnd5e, so it never applied.
 
@@ -251,6 +274,12 @@
 - Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
 - The level 12 Extra Attack feat is now a feat instead of a class feature.
 - Powerful Build makes you count one size larger when grappling, being grappled, or shoving. Grapple and shove checked for a trait called "powerful build" and missed the feat's effect, so it never applied.
+- Tough now adds 1 to each hit die you roll to regain hit points, and its Short Rest link works.
+- Escape Artist gives advantage on Strength and Dexterity saves against effects that grapple, restrain, slow, or reduce your speed.
+- Shifty gives opportunity attacks against you disadvantage. This needs midi-qol's attack of opportunity tracking.
+- [Plated Body](https://www.elkan5e.com/feats/plated-body)
+    - New feat for Animalfolk, Constructs, Earth Genasi, and Dragonborn.
+    - Without armor, your Armor Class is 16, and you still benefit from a shield. With armor, your Armor Class increases by 1.
 
 ## Game Rules
 
@@ -283,6 +312,7 @@
 
 ## Spells
 
+- _[Mage Armor](https://www.elkan5e.com/spells/mage-armor)_ updated and now sets your Armor Class to a flat 14 instead of 13 + your Dexterity modifier, and doesn't work while you use a shield. To use the standard 13 + Dexterity, turn off the Mage Armor setting in the module settings.
 - _[Disintegrate](https://www.elkan5e.com/spells/disintegrate)_: a successful save now takes no damage, as the text says, instead of half.
 - _[Vicious Mockery](https://www.elkan5e.com/spells/vicious-mockery)_ is now a Charisma save instead of Wisdom.
 - _[Mending](https://www.elkan5e.com/spells/mending)_ says that a reattached organic body part doesn't work, instead of any body part.
@@ -371,6 +401,26 @@
 - Emanation and Radius are used consistently:
     - Emanation sizes are written the same way everywhere, as "X ft. Emanation" (some said "-foot", "ft" without a period, or "Emanation 5 ft.").
     - Areas that don't stay centered on you now say Radius instead of Emanation: Dust of Disappearance, Dust of Sneezing and Choking, Eversmoking Bottle, Shield of the Cavalier, Staff of Power, Staff of the Magi, Staff of the Woodlands, Staff of Swarming Insects, Thunderous Greatclub, and the Smoke Mephit's Death Burst.
+- Spell descriptions use the same formatting:
+    - "Utility Spell" is now "Utility" and "Control Spell" is now "Control".
+    - Label colons sit inside the bold text, and missing colons were added.
+    - The Upcasting label is marked with \* whenever upcasting changes a number such as damage, healing, radius, or range.
+    - Distances are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius").
+    - _[Continual Flame](https://www.elkan5e.com/spells/continual-flame)_, _[Fireball](https://www.elkan5e.com/spells/fireball)_, _[Thundering Omen](https://www.elkan5e.com/spells/thundering-omen)_, and _[Wrath of the Reaper](https://www.elkan5e.com/spells/wrath-of-the-reaper)_ now show a clickable save roll.
+    - _[Jump](https://www.elkan5e.com/spells/jump)_ now has the Buff label, and _[Regenerate](https://www.elkan5e.com/spells/regenerate)_'s Healing label matches other spells.
+- Spell categories now match what each spell does:
+    - Utility: _[Detect Magic](https://www.elkan5e.com/spells/detect-magic)_, _[Detect Evil and Good](https://www.elkan5e.com/spells/detect-evil-and-good)_, _[Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease)_, _[Speak with Animals](https://www.elkan5e.com/spells/speak-with-animals)_, _[Clairvoyance](https://www.elkan5e.com/spells/clairvoyance)_, _[Scrying](https://www.elkan5e.com/spells/scrying)_, _[Wall of Force](https://www.elkan5e.com/spells/wall-of-force)_, _[Wall of Stone](https://www.elkan5e.com/spells/wall-of-stone)_.
+    - Buff: _[Nondetection](https://www.elkan5e.com/spells/nondetection)_, _[Protection from Curses](https://www.elkan5e.com/spells/protection-from-curses)_, _[Holy Aura](https://www.elkan5e.com/spells/holy-aura)_.
+    - Buff/Utility: _[Alter Self](https://www.elkan5e.com/spells/alter-self)_, _[Animal Shapes](https://www.elkan5e.com/spells/animal-shapes)_, _[Shapechange](https://www.elkan5e.com/spells/shapechange)_.
+    - Enchant Item: _[Shillelagh](https://www.elkan5e.com/spells/shillelagh)_, _[Flame Blade](https://www.elkan5e.com/spells/flame-blade)_, and _[Explosive Runes](https://www.elkan5e.com/spells/explosive-runes)_, with _[Instant Summons](https://www.elkan5e.com/spells/instant-summons)_ now Utility/Enchant Item.
+    - Teleportation: _[Teleportation Circle](https://www.elkan5e.com/spells/teleportation-circle)_, _[Transport via Plants](https://www.elkan5e.com/spells/transport-via-plants)_, _[Tree Stride](https://www.elkan5e.com/spells/tree-stride)_, and _[Word of Recall](https://www.elkan5e.com/spells/word-of-recall)_, with _[Shadow Strike](https://www.elkan5e.com/spells/shadow-strike)_ now Teleportation/Buff and _[Gate](https://www.elkan5e.com/spells/gate)_ Teleportation/Summoning.
+    - Area Hazard: _[Fog Cloud](https://www.elkan5e.com/spells/fog-cloud)_, _[Silence](https://www.elkan5e.com/spells/silence)_, _[Plant Growth](https://www.elkan5e.com/spells/plant-growth)_, and _[Earthquake](https://www.elkan5e.com/spells/earthquake)_, with _[Hallow](https://www.elkan5e.com/spells/hallow)_ now Utility/Area Hazard.
+    - _[Heroes' Feast](https://www.elkan5e.com/spells/heroes-feast)_ is now Summoning/Buff, _[Shadow Clone](https://www.elkan5e.com/spells/shadow-clone)_ is Summoning/Illusory Image, and _[Mislead](https://www.elkan5e.com/spells/mislead)_ is Illusory Image/Buff.
+- 6th to 9th level spells follow the same layout as lower-level spells:
+    - The flavor text comes before Materials.
+    - Stray line breaks and leftover formatting were removed, and split lists were joined.
+    - Material costs read "typically valued at X gold" instead of "worth at least X gp".
+    - The materials on the spell sheet now match the description for _[Contingency](https://www.elkan5e.com/spells/contingency)_, _[Magnificent Mansion](https://www.elkan5e.com/spells/magnificent-mansion)_, _[Simulacrum](https://www.elkan5e.com/spells/simulacrum)_, and _[True Resurrection](https://www.elkan5e.com/spells/true-resurrection)_.
 
 # v14.6.1
 

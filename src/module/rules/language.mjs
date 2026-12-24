@@ -43,12 +43,10 @@ export function language() {
 		),
 	});
 
-	// Undercommon is a standard language. Elkan keeps its own "under" key so existing
-	// actors keep their language.
 	take("undercommon");
 	standard.under = "DND5E.Language.Language.Undercommon";
 
-	const rare = group("DND5E.Language.Category.Rare", {
+	const rare = group("elkan5e.LanguageRare", {
 		draconic: "Draconic",
 		giant: "Giant",
 		gnomish: "Gnomish",
