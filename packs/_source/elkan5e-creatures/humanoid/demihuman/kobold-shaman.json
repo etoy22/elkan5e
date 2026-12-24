@@ -756,7 +756,7 @@
 			"_id": "APXKmz8guBwZBVku",
 			"system": {
 				"description": {
-					"value": "<p><em>You exhale, pushing all the air in your lungs forward in the direction of your outstretched hand. Your breath becomes a strong gust that throws objects and creatures around.</em></p><p>Candles, torches, and similar unprotected flames in range of the wind are extinguished.</p><p><strong>[[/save str]]{Strength Save}</strong></p><ul><li><p><strong>Failure:</strong> Targets are pushed 15 feet away from you in a direction following the line.</p></li><li><p><strong>Success:</strong> Nothing</p></li><li><p><strong>Area Hazard:</strong> Any movement going towards you against the direction of the latest gust of wind counts as movement through &amp;reference[difficultterrain].</p></li><li><p><strong>&amp;reference[concentration]{Concentration}:</strong> On each of your subsequent turns, you can use a bonus action to both change the direction of the wind and have the spell occur again.</p></li></ul>",
+					"value": "<p><em>You exhale, pushing all the air in your lungs forward in the direction of your outstretched hand. Your breath becomes a strong gust that throws objects and creatures around.</em></p><p>Candles, torches, and similar unprotected flames in range of the wind are extinguished.</p><p><strong>[[/save str]]{Strength Save}</strong></p><ul><li><p><strong>Failure:</strong> Targets are pushed 15 ft. away from you in a direction following the line.</p></li><li><p><strong>Success:</strong> Nothing</p></li><li><p><strong>Area Hazard:</strong> Any movement going towards you against the direction of the latest gust of wind counts as movement through &amp;reference[difficultterrain].</p></li><li><p><strong>&amp;reference[concentration]{Concentration}:</strong> On each of your subsequent turns, you can use a bonus action to both change the direction of the wind and have the spell occur again.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -900,7 +900,7 @@
 						"useConditionText": "",
 						"forceDialog": false,
 						"effectConditionText": "",
-						"name": "",
+						"name": "Cast",
 						"img": "",
 						"visibility": {
 							"level": {
@@ -1156,7 +1156,8 @@
 							"name": "",
 							"prompt": false,
 							"visible": false
-						}
+						},
+						"name": "Cast"
 					}
 				},
 				"identifier": "thaumaturgy"
@@ -1238,7 +1239,7 @@
 			"_id": "BszXOnyfaE8R4xex",
 			"system": {
 				"description": {
-					"value": "<p><em>You place two lodestones on either side of a broken object, then hold the broken object or its pieces together as you chant your spell, slowly joining the object back together.</em></p><p><strong>Utility</strong></p><ul><li><p>This spell repairs a single break or tear in an object you touch, such as broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 foot in any dimension, and you have all the pieces, you mend it, leaving no trace of the former damage.</p></li></ul><p><em>This spell cannot otherwise restore hit points to a &amp;reference[construct]{construct}, vehicle, or object, and can only repair physical damage (&amp;reference[bludgeoning], &amp;reference[piercing], or &amp;reference[slashing] damage). If used to reattach an organic body part, the body part is non-functional, as if the nervous system or circulatory system failed to connect properly.</em></p><p><em>You could put a shredded piece of paper back together, but you couldn't restore a burned note.</em></p>",
+					"value": "<p><em>You place two lodestones on either side of a broken object, then hold the broken object or its pieces together as you chant your spell, slowly joining the object back together.</em></p><p><strong>Utility</strong></p><ul><li><p>This spell repairs a single break or tear in an object you touch, such as broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 ft. in any dimension, and you have all the pieces, you mend it, leaving no trace of the former damage.</p></li><li><p>If targeting a <em>&amp;reference[construct]{construct}</em>, vehicle, or object with hit points, you restore 1 hit point, to a maximum of 5 hit points.</p></li></ul><p><em>This spell cannot otherwise restore hit points, and can only put things back together if you have all the pieces. If used to reattach an organic body part, the body part is non-functional, as if the nervous system or circulatory system failed to connect properly.</em></p><p><em>You could put a shredded piece of paper back together, but you couldn't restore a burned note.</em></p>",
 					"chat": ""
 				},
 				"source": {
@@ -1250,7 +1251,7 @@
 					"license": ""
 				},
 				"activation": {
-					"type": "minute",
+					"type": "action",
 					"condition": "",
 					"value": 1
 				},
@@ -1349,6 +1350,170 @@
 							"name": "",
 							"prompt": false,
 							"visible": false
+						},
+						"name": "Cast"
+					},
+					"HCb2w6BuA8iti1Ug": {
+						"type": "heal",
+						"name": "Heal Construct",
+						"_id": "HCb2w6BuA8iti1Ug",
+						"img": "",
+						"activation": {
+							"type": "action",
+							"override": false
+						},
+						"behaviors": [],
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"value": "",
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"expiry": null,
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"units": "self",
+							"override": false
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"stationary": false,
+								"units": "ft",
+								"type": ""
+							},
+							"affects": {
+								"choice": false,
+								"type": "creature",
+								"count": "1",
+								"special": ""
+							},
+							"override": true,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"healing": {
+							"types": [
+								"healing"
+							],
+							"custom": {
+								"enabled": true,
+								"formula": "1"
+							},
+							"modifiers": [],
+							"scaling": {
+								"number": 1,
+								"mode": ""
+							},
+							"number": null,
+							"denomination": null,
+							"bonus": ""
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": "none",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
 						}
 					}
 				},
@@ -1673,7 +1838,7 @@
 							},
 							"bonus": "@mod"
 						},
-						"name": "",
+						"name": "Cast",
 						"img": "",
 						"appliedEffects": [],
 						"effectConditionText": "",
@@ -1698,7 +1863,7 @@
 			"_id": "V9xsdbnMPG4XQYrU",
 			"system": {
 				"description": {
-					"value": "<p><em>You call upon the power of water, forming a fog cloud where you reach out your hand.</em></p><p><strong>Utility</strong></p><ul><li><p>You create a 20-foot-radius sphere of fog centered on a point within range. The sphere spreads around corners.</p></li><li><p><strong>Area Hazard:</strong> The area is &amp;reference[heavilyobscured]. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. This spell also doesn't function underwater.</p></li></ul><p><strong>Upcasting:</strong> The radius of the spell increases by 20 ft. for each spell level above 1st level.</p>",
+					"value": "<p><em>You call upon the power of water, forming a fog cloud where you reach out your hand.</em></p><p><strong>Area Hazard</strong></p><ul><li><p>You create a 20 ft. radius sphere of fog centered on a point within range. The sphere spreads around corners.</p></li><li><p><strong>Area Hazard:</strong> The area is &amp;reference[heavilyobscured]. It lasts for the duration or until a wind of moderate or greater speed (at least 10 miles per hour) disperses it. This spell also doesn't function underwater.</p></li></ul><p><strong>*Upcasting:</strong> The radius of the spell increases by 20 ft. for each spell level above 1st level.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1828,7 +1993,7 @@
 							"name": "",
 							"formula": ""
 						},
-						"name": "",
+						"name": "Cast",
 						"img": "",
 						"appliedEffects": [],
 						"visibility": {

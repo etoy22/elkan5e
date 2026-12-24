@@ -1,4 +1,5 @@
 import "./condition-damage-tests.mjs";
+import "./encounter-tests.mjs";
 import "./match-items-tests.mjs";
 import "./skill-critical-tests.mjs";
 import { test } from "node:test";

@@ -38,7 +38,7 @@
 	},
 	"system": {
 		"description": {
-			"value": "<p><em>You place two lodestones on either side of a broken object, then hold the broken object or its pieces together as you chant your spell, slowly joining the object back together.</em></p><p><strong>Utility</strong></p><ul><li><p>This spell repairs a single break or tear in an object you touch, such as broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 ft. in any dimension, and you have all the pieces, you mend it, leaving no trace of the former damage.</p></li></ul><p><em>This spell cannot otherwise restore hit points to a &amp;reference[construct]{construct}, vehicle, or object, and can only repair physical damage (&amp;reference[bludgeoning], &amp;reference[piercing], or &amp;reference[slashing] damage). If used to reattach an organic body part, the body part is non-functional, as if the nervous system or circulatory system failed to connect properly.</em></p><p><em>You could put a shredded piece of paper back together, but you couldn't restore a burned note.</em></p>",
+			"value": "<p><em>You place two lodestones on either side of a broken object, then hold the broken object or its pieces together as you chant your spell, slowly joining the object back together.</em></p><p><strong>Utility</strong></p><ul><li><p>This spell repairs a single break or tear in an object you touch, such as broken chain link, two halves of a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no larger than 1 ft. in any dimension, and you have all the pieces, you mend it, leaving no trace of the former damage.</p></li><li><p>If targeting a <em>&amp;reference[construct]{construct}</em>, vehicle, or object with hit points, you restore 1 hit point, to a maximum of 5 hit points.</p></li></ul><p><em>This spell cannot otherwise restore hit points, and can only put things back together if you have all the pieces. If used to reattach an organic body part, the body part is non-functional, as if the nervous system or circulatory system failed to connect properly.</em></p><p><em>You could put a shredded piece of paper back together, but you couldn't restore a burned note.</em></p>",
 			"chat": ""
 		},
 		"source": {
@@ -50,7 +50,7 @@
 			"license": ""
 		},
 		"activation": {
-			"type": "minute",
+			"type": "action",
 			"condition": "",
 			"value": 1
 		},
@@ -151,6 +151,169 @@
 					"visible": false
 				},
 				"name": "Cast"
+			},
+			"HCb2w6BuA8iti1Ug": {
+				"type": "heal",
+				"name": "Heal Construct",
+				"_id": "HCb2w6BuA8iti1Ug",
+				"img": "",
+				"activation": {
+					"type": "action",
+					"override": false
+				},
+				"behaviors": [],
+				"consumption": {
+					"scaling": {
+						"allowed": false
+					},
+					"spellSlot": true,
+					"targets": []
+				},
+				"description": {
+					"value": "",
+					"chatFlavor": ""
+				},
+				"duration": {
+					"units": "inst",
+					"expiry": null,
+					"concentration": false,
+					"override": false
+				},
+				"effects": [],
+				"range": {
+					"units": "self",
+					"override": false
+				},
+				"target": {
+					"template": {
+						"contiguous": false,
+						"stationary": false,
+						"units": "ft",
+						"type": ""
+					},
+					"affects": {
+						"choice": false,
+						"type": "creature",
+						"count": "1",
+						"special": ""
+					},
+					"override": true,
+					"prompt": true
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"visibility": {
+					"level": {
+						"min": null,
+						"max": null
+					},
+					"requireAttunement": false,
+					"requireIdentification": false,
+					"requireMagic": false
+				},
+				"healing": {
+					"types": [
+						"healing"
+					],
+					"custom": {
+						"enabled": true,
+						"formula": "1"
+					},
+					"modifiers": [],
+					"scaling": {
+						"number": 1,
+						"mode": ""
+					},
+					"number": null,
+					"denomination": null,
+					"bonus": ""
+				},
+				"useConditionText": "",
+				"useConditionReason": "",
+				"effectConditionText": "",
+				"otherActivityId": "none",
+				"macroData": {
+					"name": "",
+					"command": ""
+				},
+				"ignoreTraits": {
+					"idi": false,
+					"idr": false,
+					"idv": false,
+					"ida": false,
+					"idm": false
+				},
+				"midiProperties": {
+					"ignoreTraits": [],
+					"triggeredActivityId": "none",
+					"triggeredActivityConditionText": "",
+					"triggeredActivityTargets": "targets",
+					"triggeredActivityRollAs": "self",
+					"triggeredActivityConsume": true,
+					"triggeredActivityConfigure": true,
+					"followUp": false,
+					"followUpTargets": "default",
+					"followUpCondition": "",
+					"autoConsume": false,
+					"forceConsumeDialog": "default",
+					"forceRollDialog": "default",
+					"forceDamageDialog": "default",
+					"confirmTargets": "default",
+					"autoTargetType": "any",
+					"autoTargetAction": "default",
+					"automationOnly": false,
+					"otherActivityCompatible": true,
+					"otherActivityAsParentType": true,
+					"identifier": "",
+					"displayActivityName": false,
+					"rollMode": "default",
+					"chooseEffects": false,
+					"toggleEffect": false,
+					"ignoreFullCover": false,
+					"targetMustBeSeen": false,
+					"removeChatButtons": "default",
+					"magicEffect": false,
+					"magicDamage": false,
+					"noConcentrationCheck": false,
+					"skipConcentrationCheck": false,
+					"autoCEEffects": "default",
+					"statuses": []
+				},
+				"isOverTimeFlag": false,
+				"overTimeProperties": {
+					"saveRemoves": true,
+					"rollAs": "target",
+					"preRemoveConditionText": "",
+					"postRemoveConditionText": ""
+				},
+				"regionBehavior": {
+					"enabled": false,
+					"dispositionFilter": -1,
+					"excludeSource": true,
+					"oncePerTurn": true,
+					"wallRestriction": "none",
+					"regionVisibility": 2,
+					"attachToken": "default",
+					"moveDistance": 0,
+					"moveDirection": "away",
+					"moveTiming": "start",
+					"templateOrigin": "default",
+					"rules": []
+				},
+				"regionLight": {
+					"enabled": false,
+					"dim": 0,
+					"bright": 0,
+					"color": null,
+					"alpha": 0.5,
+					"luminosity": 0.5,
+					"animationType": "",
+					"animationSpeed": 5,
+					"animationIntensity": 5
+				}
 			}
 		},
 		"identifier": "mending"

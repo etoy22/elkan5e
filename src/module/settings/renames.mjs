@@ -42,6 +42,7 @@ export const RENAMED_IDENTIFIERS = {
 	hellcaller: "flamecaller",
 	// "The Dazing Blow combat maneuver is now called Ringing Blow."
 	"dazing-blow": "ringing-blow",
+	"dazing-blow-fighter": "ringing-blow-fighter",
 };
 
 /**

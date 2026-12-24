@@ -8,69 +8,210 @@
 				"value": 14,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"dex": {
 				"value": 16,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"con": {
 				"value": 12,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"int": {
 				"value": 2,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"wis": {
 				"value": 11,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"cha": {
 				"value": 4,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			}
 		},
 		"attributes": {
 			"ac": {
 				"flat": 14,
-				"calc": "natural",
-				"formula": ""
+				"calcs": [
+					"natural"
+				],
+				"formulas": [],
+				"override": null
 			},
 			"hp": {
 				"value": 19,
 				"max": 19,
 				"temp": null,
 				"tempmax": null,
-				"formula": "4d10 + 4"
+				"formula": "3d10 + 3"
 			},
 			"init": {
 				"ability": "",
@@ -78,19 +219,19 @@
 					"bonus": "0",
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"movement": {
 				"speeds": {
-					"walk": 30,
-					"burrow": null,
-					"climb": 30,
-					"fly": null,
-					"swim": null
+					"walk": "30",
+					"climb": "30"
 				},
 				"units": "ft",
-				"hover": false
+				"hover": false,
+				"ignoredDifficultTerrain": []
 			},
 			"attunement": {
 				"max": 3
@@ -112,10 +253,9 @@
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
-				},
-				"bonuses": {
-					"save": ""
+					"mode": 0,
+					"fail": null,
+					"success": null
 				},
 				"limit": 1
 			},
@@ -123,14 +263,23 @@
 				"spent": 0
 			},
 			"death": {
-				"ability": "",
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				},
 				"success": 0,
 				"failure": 0
+			},
+			"spell": {
+				"level": 0
+			},
+			"loyalty": {},
+			"price": {
+				"value": null,
+				"denomination": "gp"
 			}
 		},
 		"details": {
@@ -146,12 +295,17 @@
 				"swarm": "",
 				"custom": ""
 			},
-			"environment": "Underdark",
 			"cr": 5,
-			"spellLevel": 0,
 			"ideal": "",
 			"bond": "",
-			"flaw": ""
+			"flaw": "",
+			"habitat": {
+				"custom": "Forest, Underdark",
+				"value": []
+			},
+			"treasure": {
+				"value": []
+			}
 		},
 		"traits": {
 			"size": "lg",
@@ -176,10 +330,17 @@
 			},
 			"languages": {
 				"value": [],
-				"custom": ""
+				"custom": "",
+				"communication": {}
 			},
 			"dm": {
 				"amount": {},
+				"bypasses": []
+			},
+			"important": false,
+			"da": {
+				"value": [],
+				"custom": "",
 				"bypasses": []
 			}
 		},
@@ -195,234 +356,252 @@
 				"value": 0,
 				"ability": "dex",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ani": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"arc": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ath": {
 				"value": 0,
 				"ability": "str",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"dec": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"his": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ins": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"itm": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"inv": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"med": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"nat": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"prc": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"prf": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"per": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"rel": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"slt": {
 				"value": 0,
 				"ability": "dex",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ste": {
 				"value": 2,
 				"ability": "dex",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"sur": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			}
 		},
@@ -474,43 +653,23 @@
 			}
 		},
 		"bonuses": {
-			"mwak": {
-				"attack": "",
-				"damage": ""
-			},
-			"rwak": {
-				"attack": "",
-				"damage": ""
-			},
-			"msak": {
-				"attack": "",
-				"damage": ""
-			},
-			"rsak": {
-				"attack": "",
-				"damage": ""
-			},
-			"abilities": {
-				"check": "",
-				"save": "",
-				"skill": ""
-			},
 			"spell": {
 				"dc": ""
 			}
 		},
 		"resources": {
 			"legact": {
-				"value": 0,
-				"max": 0
+				"max": 0,
+				"spent": 0
 			},
 			"legres": {
-				"value": 0,
-				"max": 0
+				"max": 0,
+				"spent": 0
 			},
 			"lair": {
 				"value": false,
-				"initiative": 0
+				"initiative": 0,
+				"inside": false
 			}
 		},
 		"source": {
@@ -521,7 +680,8 @@
 			"page": "",
 			"license": ""
 		},
-		"identifier": "giant-spitting-spider"
+		"identifier": "giant-spitting-spider",
+		"rolls": {}
 	},
 	"prototypeToken": {
 		"name": "Giant Spitting Spider",
@@ -529,7 +689,7 @@
 		"actorLink": false,
 		"width": 2,
 		"height": 2,
-		"lockRotation": false,
+		"lockRotation": true,
 		"rotation": 0,
 		"disposition": -1,
 		"displayBars": 50,
@@ -609,7 +769,7 @@
 			"radius": 0
 		},
 		"ring": {
-			"enabled": false,
+			"enabled": true,
 			"colors": {
 				"ring": null,
 				"background": null
@@ -660,11 +820,15 @@
 				"identifier": "spider-climb",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
 				"properties": [
 					"trait"
-				]
+				],
+				"advancement": {},
+				"crewed": false
 			},
 			"effects": [],
 			"folder": null,
@@ -700,11 +864,15 @@
 				"identifier": "web-sense",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
 				"properties": [
 					"trait"
-				]
+				],
+				"advancement": {},
+				"crewed": false
 			},
 			"effects": [],
 			"folder": null,
@@ -740,11 +908,15 @@
 				"identifier": "web-walker",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
 				"properties": [
 					"trait"
-				]
+				],
+				"advancement": {},
+				"crewed": false
 			},
 			"effects": [],
 			"folder": null,
@@ -811,14 +983,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -835,7 +1009,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "",
@@ -869,7 +1044,105 @@
 							},
 							"includeBase": true,
 							"parts": []
-						}
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"attackMode": "oneHanded",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"ammunitionPerTarget": "default",
+						"fumbleThreshold": 1
 					},
 					"dnd5eactivity100": {
 						"_id": "dnd5eactivity100",
@@ -899,14 +1172,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -923,7 +1198,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "",
@@ -941,7 +1217,10 @@
 						},
 						"damage": {
 							"onSave": "half",
-							"parts": []
+							"parts": [],
+							"critical": {
+								"allow": false
+							}
 						},
 						"save": {
 							"ability": [
@@ -950,16 +1229,114 @@
 							"dc": {
 								"calculation": "",
 								"formula": "12"
-							}
-						}
+							},
+							"visible": true
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"friendlySave": "default"
 					}
 				},
 				"identifier": "web",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
-				"properties": []
+				"properties": [],
+				"advancement": {},
+				"crewed": false
 			},
 			"effects": [],
 			"folder": null,
@@ -995,10 +1372,8 @@
 				},
 				"attunement": "",
 				"equipped": true,
-				"rarity": "",
 				"identified": true,
 				"cover": null,
-				"crewed": false,
 				"range": {
 					"value": 30,
 					"long": 60,
@@ -1024,7 +1399,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					},
 					"base": {
 						"number": 2,
@@ -1041,7 +1417,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					}
 				},
 				"armor": {
@@ -1081,14 +1458,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -1105,7 +1484,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "1",
@@ -1139,15 +1519,116 @@
 							},
 							"includeBase": true,
 							"parts": []
-						}
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"attackMode": "oneHanded",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"ammunitionPerTarget": "default",
+						"fumbleThreshold": 1
 					}
 				},
 				"identifier": "spit-acid",
 				"container": null,
 				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null,
-				"mastery": ""
+				"mastery": "",
+				"rarities": [],
+				"crew": {
+					"value": []
+				}
 			},
 			"_id": "LGIPsL6PN5sCAp6C",
 			"img": "icons/magic/acid/projectile-faceted-glob.webp",

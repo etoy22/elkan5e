@@ -124,6 +124,9 @@ import {
 import { refs } from "./module/rules/references.mjs";
 import { scroll } from "./module/rules/scroll.mjs";
 import { compendiumBrowser } from "./module/rules/compendium-browser.mjs";
+// Creature Level automation (encounters) is disabled for now.
+import { /* encounters, */ removeSecondTurn, syncSecondTurn } from "./module/rules/encounters.mjs";
+import { migrateCreatureFlags } from "./module/settings/creature-flags-migration.mjs";
 import { skills } from "./module/rules/skills.mjs";
 import { tools, updateToolTypes } from "./module/rules/tools.mjs";
 import { weapons } from "./module/rules/weapon.mjs";
@@ -204,6 +207,7 @@ function registerHooks() {
 			asiWithoutFeat();
 			scroll();
 			compendiumBrowser();
+			// encounters(); // Creature Level automation disabled for now.
 			skills();
 			refs();
 			speed();
@@ -267,9 +271,11 @@ function registerHooks() {
 				);
 				await backfillModifyItemRiders();
 				await migrateWarlockSpellMethod();
+				await migrateCreatureFlags();
 
 				// Registers custom DAE auto-fields so they appear in the DAE field picker.
 				globalThis.DAE?.addAutoFields?.([
+					"flags.dnd5e.secondTurn",
 					"flags.elkan5e.marksman",
 					"flags.elkan5e.pushResist",
 					"flags.elkan5e.swarm",
@@ -854,6 +860,24 @@ function registerHooks() {
 	Hooks.on("updateCombat", (combat, changes) => {
 		assassinsReflexesEnd(combat, changes).catch((error) => {
 			console.error("Elkan 5e | Error in Assassin's Reflexes updateCombat hook:", error);
+		});
+	});
+
+	Hooks.on("createCombatant", (combatant) => {
+		syncSecondTurn(combatant).catch((error) => {
+			console.error("Elkan 5e | Error in Second Turn createCombatant hook:", error);
+		});
+	});
+
+	Hooks.on("updateCombatant", (combatant, changes) => {
+		syncSecondTurn(combatant, changes).catch((error) => {
+			console.error("Elkan 5e | Error in Second Turn updateCombatant hook:", error);
+		});
+	});
+
+	Hooks.on("deleteCombatant", (combatant) => {
+		removeSecondTurn(combatant).catch((error) => {
+			console.error("Elkan 5e | Error in Second Turn deleteCombatant hook:", error);
 		});
 	});
 

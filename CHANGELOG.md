@@ -4,8 +4,6 @@
 
 ## Bug Fixes
 
-- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
-    - _[Mage Armor](https://www.elkan5e.com/spells/mage-armor)_, Greater Mage Armor, Monk Focused Defense, and Draconic Toughness.
 - In DAE's effect editor, a new Fire Damage Taken change now defaults to a mode that works.
 - The Ancestry Feature option in a feature's Feature Type drop-down shows its name again instead of raw text.
 - Worlds using the 2014 rules no longer show "Race" in place of "Ancestry", or call Elkan's Rare Languages "Exotic Languages".
@@ -31,13 +29,6 @@
 - Searing Blast deals its damage again. Its formula pointed at the wrong subclass, so it rolled nothing.
 - Dragonborn Breath Weapon uses the Draconic sorcerer's doubled breath weapon dice when they're higher. Its formula pointed at the wrong subclass, so they never applied.
 - Update Items matches a re-created advancement by name again, so your choices on it carry over. It read a field dnd5e renamed.
-- Oil of Sharpness's Apply Oil to Ammunition now applies the ammunition version of the oil instead of the weapon version, and the oil no longer enchants itself.
-- Eldritch Weapon lets you use Charisma with any weapon you enchant. Before, it only worked on weapons whose attack had dnd5e's default ID.
-- Damage links that didn't roll now work:
-    - _[Shocking Grasp](https://www.elkan5e.com/spells/shocking-grasp)_ ("lighting" was misspelled).
-    - _[Sonic Pulse](https://www.elkan5e.com/spells/sonic-pulse)_ and _[Thunderwave](https://www.elkan5e.com/spells/thunderwave)_, including the Elementalist ki versions. They named the type "sonic", but dnd5e's key for it is thunder.
-    - _[Dragon Breath](https://www.elkan5e.com/spells/dragon-breath)_'s 3d6 and _[Ensnaring Vine](https://www.elkan5e.com/spells/ensnaring-vine)_'s damage, which pointed at nothing.
-- Save links on 14 poisons, such as Assassin's Blood and Purple Worm Poison, now include their DC.
 - Links that showed as raw text or led nowhere now work:
     - "Heavily obscured" on the Octopus, _[Wall of Ice](https://www.elkan5e.com/spells/wall-of-ice)_, and the Vision rules' Darkness.
     - Thieves' Tools on Smithing Tools, and grappled on the Malakai Hound.
@@ -45,46 +36,59 @@
     - The Cursed and Diseased effects' descriptions.
     - Crawling in Being Prone, and Mounts and Vehicles in Travel Pace.
 - The Spells by Class lists no longer include entries for spells that no longer exist. The Druid and Sorcerer lists now include _[Befuddlement](https://www.elkan5e.com/spells/befuddlement)_, which replaced Feeblemind.
-- Subclass spell lists, such as the Lifebinder's and the Spellsword's, are now registered with dnd5e, as the wizard schools' already were:
-    - The Compendium Browser's spell list filter offers them.
-    - A [spell scroll](https://www.elkan5e.com/spellcasting#spell-scrolls) of a spell on your subclass's list counts as one of your spells, so you cast it with your own attack bonus and DC.
-- The Compendium Browser shows the spell components from the Spells compendium, such as Pinch of Diamond Dust.
 - Movement now appears in the Rules compendium's table of contents, between Languages and Skills.
 - The Compendium Browser's filters now find these creatures and features:
     - The Commoner, under Humanoid. It had no creature type.
     - The Cunning Action and Fire Absorption creature features, under Monster Features. They had no category.
-- These formulas pointed at values that don't exist, so they added nothing or failed to roll. They work now:
-    - The upcast damage links on Flaming Sphere and Animate Objects, and Mark of Thorns' damage. Their dice had words after them that a roll can't read.
-    - Blackguard's Howl of Terror and Lull of Death use your Charisma save DC on their repeat saves.
-    - _[Heroism](https://www.elkan5e.com/spells/heroism)_'s temporary hit points, and the healing links on _[Cure Wounds](https://www.elkan5e.com/spells/cure-wounds)_, _[Healing Word](https://www.elkan5e.com/spells/healing-word)_, _[Prayer of Healing](https://www.elkan5e.com/spells/prayer-of-healing)_, _[Mass Healing Word](https://www.elkan5e.com/spells/mass-healing-word)_, _[Mass Cure Wounds](https://www.elkan5e.com/spells/mass-cure-wounds)_, and the Kobold Shaman, add your spellcasting modifier.
-    - _[Aid](https://www.elkan5e.com/spells/aid)_, _[Arms of Earth](https://www.elkan5e.com/spells/arms-of-earth)_, and _[Phantasmal Killer](https://www.elkan5e.com/spells/phantasmal-killer)_ scale with the level you cast them at.
-    - _[Animate Objects](https://www.elkan5e.com/spells/animate-objects)_, _[Arcane Hand](https://www.elkan5e.com/spells/arcane-hand)_, and _[Wall of Stone](https://www.elkan5e.com/spells/wall-of-stone)_ add their extra hit points and damage when cast above 5th level.
-- Shape-changing now follows the features' rules:
-    - Lesser Shifting keeps your own hit points, and only offers beasts without a flying speed.
-    - Wild Shapeshifting keeps your own hit points, your languages, and your spells, and offers elementals as well as beasts.
-    - _[Animal Shapes](https://www.elkan5e.com/spells/animal-shapes)_ gives each target the new form's hit points, and no longer grants temporary hit points or keeps the target's languages and features.
-    - Wild Shapeshifting grants Durable Form's temporary hit points (5 + your druid level) from level 10, and no longer logs an error each time you use it before then.
-- _[Polymorph](https://www.elkan5e.com/spells/polymorph)_:
-    - Casting it uses your action and a spell slot, and you concentrate on it.
-    - On a failed save, the target is marked with how many temporary hit points it gets: 10, plus 10 for each spell level above 4th. Transforming it grants them. Before, it granted none.
-- Echolocation stops working while you're deafened: the Cacophony bard's blindsight and Perception advantage, and the Bat's blindsight.
-- _[Enlarge/Reduce](https://www.elkan5e.com/spells/enlarge-reduce)_ now doubles or halves the target's carrying capacity. It changed a field dnd5e no longer uses.
-- Ajerast now raises your hit point maximum by 2 per level through dnd5e's per-level hit point bonus.
-- Basic Poison now adds its 1d4 poison damage to the poisoned weapon's attacks and names the attack "Basic Poison, [attack]".
-- Armor of Vulnerability shows the armor's name followed by "of Vulnerability" instead of a stray "{}".
-- Earth Elemental Form's resistance is now bypassed by adamantine weapons. It used a wrong property key.
+
+
+## Ancestry
+
+- Dragonborn Breath Weapon uses the Draconic sorcerer's doubled breath weapon dice when they're higher. Its formula pointed at the wrong subclass, so they never applied.
 
 ## Classes
 
+**[Barbarian](https://www.elkan5e.com/barbarian)**
+
+- [Rage](https://www.elkan5e.com/barbarian#rage)'s damage bonus now applies when you throw a melee weapon, as the feature says.
+- [Bloodrager](https://www.elkan5e.com/classes/barbarian/bloodrager)
+    - Origin spells are filled in correctly on dnd5e 6.x.
+
 **[Bard](https://www.elkan5e.com/bard)**
 
+- [Cacophony](https://www.elkan5e.com/classes/bard/cacophony)
+    - Echolocation's blindsight and Perception advantage stop working while you're deafened.
 - [Warchanter](https://www.elkan5e.com/classes/bard/warchanter)
     - [Warchant](https://www.elkan5e.com/classes/bard/warchanter#warchanter-warchant) can now target you as well as an ally.
+    - Warchant and Herald of Glory now add your Bardic Inspiration die to weapon attack rolls, and the Warchant Damage Dice to weapon damage rolls. Their effects pointed at roll bonuses that don't exist in dnd5e, so they never applied.
+    - Warchant Damage Dice is 2d12 at level 15 instead of 1d12, keeping the two dice it gains at level 10.
+
+**[Cleric](https://www.elkan5e.com/cleric)**
+
+- [Lifebinder](https://www.elkan5e.com/classes/cleric/lifebinder)
+    - [Blessed Healing](https://www.elkan5e.com/classes/cleric/lifebinder#lifebinder-blessed-healing)'s extra healing now comes from the feature's own effect instead of a module script.
 
 **[Druid](https://www.elkan5e.com/druid)**
 
+- [Chthonic](https://www.elkan5e.com/classes/druid/chthonic)
+    - Aspect of the Underworld is a Subclass Feature instead of a Supernatural Gift.
+    - Echoes in the Dark's Wisdom save now uses your spell save DC. It had no DC set.
+- [Shepherd](https://www.elkan5e.com/classes/druid/shepherd)
+    - Stampede is a Subclass Feature instead of a Supernatural Gift.
+- [Shifter](https://www.elkan5e.com/classes/druid/shifter)
+    - Removed the duplicate Durable Form scale value.
+    - Wild Shapeshifting keeps your own hit points, your languages, and your spells, and offers elementals as well as beasts.
+    - Wild Shapeshifting grants Durable Form's temporary hit points (5 + your druid level) from level 10, and no longer logs an error each time you use it before then.
 - [Wild Shape](https://www.elkan5e.com/druid#wild-shape)
+    - Lesser Shifting keeps your own hit points, and only offers beasts without a flying speed.
     - Shifting Sands now says its area is an Emanation (Self) instead of a Radius, since it's centered on you.
+
+**[Fighter](https://www.elkan5e.com/fighter)**
+
+- The Fighter's copies of these combat maneuvers now match the feats:
+    - Dazing Blow (Fighter) is now Ringing Blow (Fighter).
+    - Ringing Blow, Bull Rush, and Opportunistic Strike are level 4 maneuvers instead of level 8.
+    - Opportunistic Strike is Once Per Turn and makes one opportunity attack without spending your Reaction, instead of any number each round.
 
 **[Monk](https://www.elkan5e.com/monk)**
 
@@ -110,19 +114,25 @@
     - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) counts as a Focus Weapon attack, and its ranged version reaches 30 ft. instead of 60 ft.
     - [Elemental Thrust](https://www.elkan5e.com/classes/monk/elementalist#elementalist-elemental-thrust) with Air Attunement deals electric damage instead of sonic.
 - [Windwalker](https://www.elkan5e.com/classes/monk/windwalker)
+    - Twin Currents no longer adds its activity to an item twice on dnd5e 6.1 and later.
     - [Draw Energy](https://www.elkan5e.com/classes/monk/windwalker#windwalker-draw-energy)'s healing now rolls three Focus Dice correctly.
     - [Quivering Palm](https://www.elkan5e.com/classes/monk/windwalker#windwalker-quivering-palm) and Draw Energy refer to Focus Weapons and the Focus Die.
 
 **[Paladin](https://www.elkan5e.com/paladin)**
 
+- Cleansing Touch no longer adds its activity to an item twice on dnd5e 6.1 and later.
 - [Divine Strikes](https://www.elkan5e.com/paladin#divine-strikes) makes your weapon attacks count as silver, and a new enchant activity marks your weapon as silvered.
 - [Blackguard](https://www.elkan5e.com/classes/paladin/blackguard)
+    - Channel Conviction: Howl of Terror and Lull of Death use your Charisma save DC on their repeat saves. Their formula pointed at a value that doesn't exist.
     - [Channel Conviction](https://www.elkan5e.com/classes/paladin/blackguard#blackguard-channel-conviction): Lull of Death is now a Bonus Action instead of a no-cost trigger when a creature tries to move away.
 - [Paragon](https://www.elkan5e.com/classes/paladin/paragon)
+    - [Channel Conviction](https://www.elkan5e.com/classes/paladin/paragon#paragon-channel-conviction): Sacred Weapon now adds your Charisma modifier to weapon attack rolls and as radiant damage. Its effect pointed at roll bonuses that don't exist in dnd5e, so it never applied.
     - Holy Nimbus now says its area is an Emanation (Self) instead of a Radius, since it's centered on you.
 
 **[Ranger](https://www.elkan5e.com/ranger)**
 
+- [Beast Master](https://www.elkan5e.com/classes/ranger/beastmaster)
+    - Your animal companion's Armor Class of 10 + your proficiency bonus now works with bonuses such as _[Shield of Faith](https://www.elkan5e.com/spells/shield-of-faith)_ and with _[Barkskin](https://www.elkan5e.com/spells/barkskin)_, instead of acting as a floor that replaced them.
 - [Spellbreaker](https://www.elkan5e.com/classes/ranger/spellbreaker)
     - [Spell Shield](https://www.elkan5e.com/classes/ranger/spellbreaker#spellbreaker-spell-shield)'s effect now applies to your character instead of staying on the item.
 
@@ -131,30 +141,55 @@
 - [Thief](https://www.elkan5e.com/classes/rogue/thief)
     - Second-Story Work gives a swimming speed equal to your walking speed, as well as the climbing speed.
 
+**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+
+- Earth Savant
+    - Earth Elemental Form's resistance is now bypassed by adamantine weapons. It used a wrong property key.
+
 **[Warlock](https://www.elkan5e.com/warlock)**
 
+- [Pact of the Chain](https://www.elkan5e.com/warlock#pact-of-the-chain)
+    - Your familiar has an Armor Class of 10 + your proficiency bonus, as the feature says, instead of keeping its stat block's AC when it's higher.
+- [Invocations](https://www.elkan5e.com/invocation)
+    - Repelling Blast no longer adds its activity to an item twice on dnd5e 6.1 and later.
+- [Pact of the Warrior](https://www.elkan5e.com/warlock#pact-of-the-warrior) invocations
+    - Lifedrinker no longer adds your Charisma modifier as force damage to every weapon attack. That was left over from an older version; its 1d6 damage activity is what the feature describes.
+    - Lifedrinker's Expend Hit Die to Heal rolls your warlock hit die again. It pointed at a field dnd5e no longer has.
+    - Eldritch Weapon lets you use Charisma with any weapon you enchant. Before, it only worked on weapons whose attack had dnd5e's default ID.
 - [Dreamweaver](https://www.elkan5e.com/classes/warlock/dreamweaver)
     - Now grants one subclass spell at each spell level instead of two: _[Hideous Laughter](https://www.elkan5e.com/spells/hideous-laughter)_, _[Calm Emotions](https://www.elkan5e.com/spells/calm-emotions)_, _[Thundering Omen](https://www.elkan5e.com/spells/thundering-omen)_, _[Polymorph](https://www.elkan5e.com/spells/polymorph)_, and _[Geas](https://www.elkan5e.com/spells/geas)_.
 - [Flamecaller](https://www.elkan5e.com/classes/warlock/hellcaller)
     - Hellcaller is now called Flamecaller.
     - Now grants one subclass spell at each spell level instead of two: _[Burning Hands](https://www.elkan5e.com/spells/burning-hands)_, _[Scorching Ray](https://www.elkan5e.com/spells/scorching-ray)_, _[Fireball](https://www.elkan5e.com/spells/fireball)_, _[Wall of Fire](https://www.elkan5e.com/spells/wall-of-fire)_, and _[Flamestrike](https://www.elkan5e.com/spells/flamestrike)_.
 - [Radiant Servant](https://www.elkan5e.com/classes/warlock/radiant-servant)
+    - Searing Blast deals its damage again. Its formula pointed at the wrong subclass, so it rolled nothing.
     - Now grants one subclass spell at each spell level instead of two: _[Healing Word](https://www.elkan5e.com/spells/healing-word)_, _[Moonbeam](https://www.elkan5e.com/spells/moonbeam)_, _[Mass Healing Word](https://www.elkan5e.com/spells/mass-healing-word)_, _[Guardian of Faith](https://www.elkan5e.com/spells/guardian-of-faith)_, and _[Flamestrike](https://www.elkan5e.com/spells/flamestrike)_.
 
 **[Wizard](https://www.elkan5e.com/wizard)**
 
 - [Abjurer](https://www.elkan5e.com/classes/wizard/abjurer)
     - [Greater Mage Armor](https://www.elkan5e.com/classes/wizard/abjurer#abjurer-greater-mage-armor) is changed and now its own AC option, and sets your Armor Class to a flat 16.
+- [Evoker](https://www.elkan5e.com/classes/wizard/evoker)
+    - [Empowered Evocation](https://www.elkan5e.com/classes/wizard/evoker#evoker-empowered-evocation) now adds your Intelligence modifier to spell damage. Its effect pointed at a roll bonus that doesn't exist in dnd5e, so it never applied.
+
+## Creature Features
+
+- Legendary creatures now take two turns in initiative. Once a Legendary creature rolls initiative, it gets a second turn at that roll −10, or +10 if that would be negative. The second turn moves if initiative changes, follows the creature's hidden and defeated state, and is removed when initiative is reset. Removing either turn from combat removes both.
+- Legendary's description now says five times as many hit points (it said four) and describes the second turn.
+- Huge Frame counts as Huge when grappling or being grappled. It still pushes as a Large creature.
 
 ## Creatures
 
-- Green Slime is now called Cyanoslime
-- Mutant Warrior is now Toxic Mutant Warrior
+- Green Slime is now called Cyanoslime.
+- Mutant Warrior is now Toxic Mutant Warrior.
 - Mutant Wizard is now Toxic Mutant Wizard.
 - Limited uses and recharges are now spent when used, instead of being usable again and again.
+- The Kobold Shaman's healing links add its spellcasting modifier. Their formula pointed at a value that doesn't exist.
 - Rock Golem: a successful save now takes no damage, as the text says, instead of half.
+- The Iron Sentry's and Rock Golem's Slam damage uses damage links instead of plain dice rolls.
 - Added 12 shared features to the Creature Features compendium so they can be reused on new creatures: Air Form, Beast of Burden, Bloodied Frenzy, Compression, Cunning Action, Earth Glide, Fire Absorption, Illumination, Jumper, Mimicry, Running Leap, and Water Form.
 - Creature features that still used the original monster wording now use the Elkan format (header line, save line, and Failure/Success bullets).
+- The Bat's Echolocation blindsight stops working while it's deafened.
 - The Efreeti's Elemental Restoration now dissolves its body into ash, not dirt.
 - Attacks that grapple on a hit no longer grapple on a miss.
 - Zombie Brute
@@ -164,21 +199,34 @@
     - Death Burst is now a 15 ft. Emanation that affects every creature, instead of an area with no size limited to 15 enemies.
     - The save to end Noxious Breath's poison is now DC 13, matching the breath.
     - Death Burst and Noxious Breath now say that they poison the target.
-- Undead Fortitude now rolls its save automatically for the Zombie, Zombie Brute, Swarm of Zombies, and Cadaverous Graveguard.
+- Undead Fortitude now rolls its save automatically for the Zombie, Zombie Brute, Swarm of Zombies, Cadaverous Graveguard, and summoned Zombie.
 - The Deceiver's, Kobold Shaman's, and Toxic Mutant Wizard's spells now list their material components on the spell sheet.
 - Condition effects from several creature features now always show their icon on the token.
 
 ## Equipment
 
 - Items now spend their limited uses when used, instead of being usable again and again.
+- Bracers of Archery's +2 damage now applies only to longbows and shortbows, so you no longer need to turn its effect off for other ranged weapons.
+- Bracers of Defense only add to your Armor Class while you wear no armor and use no shield, so you no longer need to turn the effect off.
+- Robe of the Archmagi's 15 + Dexterity Armor Class only applies while you wear no armor, and your sheet uses it only when it's higher than your other options.
 - Potion of Mind Reading is used up when you drink it.
 - Ammunition of Slaying no longer shows an empty uses counter.
 - Helm of Brilliance: a successful save now takes no damage, as the text says, instead of half.
 - Spellbook is now Gear.
 - Holy Scripture of the Kraken is now Gear.
 - Robe of Stars gives its +1 bonus to saving throws.
+- Defender's attack and damage penalty, when you move its bonus to your Armor Class, now applies only to attacks with the Defender instead of all your melee attacks.
+- Oil of Sharpness's Apply Oil to Ammunition now applies the ammunition version of the oil instead of the weapon version, and the oil no longer enchants itself.
+- Basic Poison now adds its 1d4 poison damage to the poisoned weapon's attacks and names the attack "Basic Poison, [attack]".
+- Save links on 14 poisons, such as Assassin's Blood and Purple Worm Poison, now include their DC.
+- Armor of Vulnerability shows the armor's name followed by "of Vulnerability" instead of a stray "{}".
+- Samar Quarterstaff and Staff of Truth +1 now add their bonus to spell attack rolls. Their effects pointed at a roll bonus that doesn't exist in dnd5e, so it never applied.
 - Ioun Stone of Fortitude raises Constitution instead of Strength.
-- Hammer of Thunderbolts adds 4 to Strength before applying its cap of 30.
+- Hammer of Thunderbolts
+    - Adds 4 to Strength before applying its cap of 30.
+    - Giant's Bane's name uses dnd5e's recommended name format. The name it shows is the same.
+- Amulet of the War God gives martial weapon proficiency through dnd5e itself instead of needing DAE.
+- Ajerast raises your hit point maximum by 2 per level through dnd5e's per-level hit point bonus.
 - Oil of Etherealness takes 10 minutes to apply, as written, instead of an action, and is used up when applied.
 - Boots of Speed
     - Their 1/Long Rest use is spent when activated.
@@ -208,9 +256,14 @@
 
 - The feat type list shows dnd5e's General, Origin, Fighting Style, and Epic Boon subtypes again, which Elkan 5e was hiding.
 - Volley now spends its limited uses when used, instead of being usable again and again.
+- Fighting Style: Archery and Improved Archery now apply to thrown weapons, as the features say.
+- Find Familiar: your familiar has an Armor Class of 10 + your proficiency bonus, as the feat says, instead of keeping its stat block's AC when it's higher.
+- Mark of Thorns' damage rolls again. Its dice had words after them that a roll can't read.
+- Fighting Style: Defense and Improved Defense only add to your Armor Class while you wear armor, as the features say.
 - Ringing Blow
     - The Dazing Blow combat maneuver is now called Ringing Blow.
     - It leaves the target deafened and unable to take Reactions, instead of dazed.
+    - Its effect now stops the target from taking Reactions, as well as deafening it.
 - Bull Rush and Ringing Blow are now level 4 maneuvers that need a Fighting Style, instead of level 8 maneuvers that need Extra Attack.
 - Fighting Style: Martial Arts
     - New Fighting Style that makes your unarmed strikes deal a d6 and count as light, and lets you make an off-hand unarmed strike when you take the Attack action.
@@ -220,6 +273,7 @@
 - The Fighting Style feats and the Fighter's Improved Fighting Style feats now use the Fighting Style subtype.
 - Champion's Improved Fighting Style features also use the Fighting Style subtype, replacing the separate Improved Fighting Style subtype.
 - The level 12 Extra Attack feat is now a feat instead of a class feature.
+- Powerful Build makes you count one size larger when grappling, being grappled, or shoving. Grapple and shove checked for a trait called "powerful build" and missed the feat's effect, so it never applied.
 - Tough now adds 1 to each hit die you roll to regain hit points, and its Short Rest link works.
 - Escape Artist gives advantage on Strength and Dexterity saves against effects that grapple, restrain, slow, or reduce your speed.
 - Shifty gives opportunity attacks against you disadvantage. This needs midi-qol's attack of opportunity tracking.
@@ -229,6 +283,8 @@
 
 ## Game Rules
 
+- Armor Class features now offer their formula as an option instead of replacing your AC calculation, so your sheet uses whichever AC is highest:
+    - _[Mage Armor](https://www.elkan5e.com/spells/mage-armor)_, Greater Mage Armor, Monk Focused Defense, and Draconic Toughness.
 - With the language setting on, Elkan's language groups now reuse dnd5e's language entries, so language names are translated.
 - Languages that dnd5e or another module adds as exotic now appear under Other Languages instead of disappearing.
 - The Long Rest dialog now has a Use on Long Rest section, like the Short Rest dialog, where you can check features to use when the rest finishes.
@@ -236,6 +292,23 @@
 - Rules pages for abilities, skills, damage types, spell schools, spell components, and Area of Effect now use dnd5e's matching types, so their tooltips are labeled Ability, Skill, Damage Type, and so on.
 - Environmental effect pages are labeled Environment, and hazard pages are labeled Hazard.
 - The Spells by Subclass page lists the new Dreamweaver, Flamecaller, and Radiant Servant spells.
+- New Second Turn special trait (Elkan Rules section of Special Traits). It sets the initiative offset of a creature's second turn, so any creature can have one. The Legendary feature sets it to 10.
+- Undead Fortitude's special trait name and description can now be translated.
+
+## Rules References
+
+- Added the Building Combat Encounters journal from elkan5e.com.
+
+## Settings
+
+<!-- Creature Level automation disabled for now.
+- New Encounter Building Rules setting (off by default):
+    - NPC XP uses the Elkan creature level table. Elite creatures count as 2 monsters and Legendary creatures as 5.
+    - Fractional CRs round up to the next creature level.
+    - Encounter sheet difficulty treats one monster of the party's level per character as a Moderate encounter.
+    - Challenge Rating (CR) is labeled Creature Level (CL).
+-->
+- When a world loads, the GM is asked once whether to update existing Legendary and Undead Fortitude creatures in that world so their automation works. Choosing Skip doesn't ask again; closing the dialog asks again next time. Worlds with no outdated creatures aren't asked.
 
 ## Spells
 
@@ -246,39 +319,67 @@
 - _[Shillelagh](https://www.elkan5e.com/spells/shillelagh)_: attacks and damage with the weapon use the higher of your Strength modifier or your spellcasting modifier, instead of always using Wisdom.
 - Fixed typos in _[Spirit Link](https://www.elkan5e.com/spells/spirit-link)_, _[Vitriolic Sphere](https://www.elkan5e.com/spells/vitriolic-sphere)_, and _[Guards and Wards](https://www.elkan5e.com/spells/guards-and-wards)_.
 - _[Detect Magic](https://www.elkan5e.com/spells/detect-magic)_ and _[Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease)_ apply their effect directly to creatures in the area, using Midi-QOL's area rules, instead of through a hidden extra activity.
+- Subclass spell lists, such as the Lifebinder's and the Spellsword's, are now registered with dnd5e, as the wizard schools' already were:
+    - The Compendium Browser's spell list filter offers them.
+    - A [spell scroll](https://www.elkan5e.com/spellcasting#spell-scrolls) of a spell on your subclass's list counts as one of your spells, so you cast it with your own attack bonus and DC.
+- _[Animal Shapes](https://www.elkan5e.com/spells/animal-shapes)_ now transforms its targets: each target gets the new form's hit points, without temporary hit points or the target's own languages and features.
+- _[Polymorph](https://www.elkan5e.com/spells/polymorph)_ now grants its temporary hit points. On a failed save, the target is marked with how many it gets (10, plus 10 for each spell level above 4th), and transforming it grants them.
+- Damage links that didn't roll now work:
+    - _[Shocking Grasp](https://www.elkan5e.com/spells/shocking-grasp)_ ("lighting" was misspelled).
+    - _[Sonic Pulse](https://www.elkan5e.com/spells/sonic-pulse)_ and _[Thunderwave](https://www.elkan5e.com/spells/thunderwave)_, including the Elementalist ki versions. They used "sonic", the name Elkan shows for the damage type, instead of dnd5e's own key for it, thunder.
+    - _[Dragon Breath](https://www.elkan5e.com/spells/dragon-breath)_'s 3d6 and _[Ensnaring Vine](https://www.elkan5e.com/spells/ensnaring-vine)_'s damage, which pointed at nothing.
+- These formulas pointed at values that don't exist, so they added nothing or failed to roll. They work now:
+    - The upcast damage links on Flaming Sphere and Animate Objects. Their dice had words after them that a roll can't read.
+    - _[Heroism](https://www.elkan5e.com/spells/heroism)_'s temporary hit points, and the healing links on _[Cure Wounds](https://www.elkan5e.com/spells/cure-wounds)_, _[Healing Word](https://www.elkan5e.com/spells/healing-word)_, _[Prayer of Healing](https://www.elkan5e.com/spells/prayer-of-healing)_, _[Mass Healing Word](https://www.elkan5e.com/spells/mass-healing-word)_, _[Mass Cure Wounds](https://www.elkan5e.com/spells/mass-cure-wounds)_, add your spellcasting modifier.
+    - _[Aid](https://www.elkan5e.com/spells/aid)_, _[Arms of Earth](https://www.elkan5e.com/spells/arms-of-earth)_, and _[Phantasmal Killer](https://www.elkan5e.com/spells/phantasmal-killer)_ scale with the level you cast them at.
+    - _[Animate Objects](https://www.elkan5e.com/spells/animate-objects)_, _[Arcane Hand](https://www.elkan5e.com/spells/arcane-hand)_, and _[Wall of Stone](https://www.elkan5e.com/spells/wall-of-stone)_ add their extra hit points and damage when cast above 5th level.
+- Casting _[Polymorph](https://www.elkan5e.com/spells/polymorph)_ uses your action and a spell slot, and you concentrate on it.
+- _[Enlarge/Reduce](https://www.elkan5e.com/spells/enlarge-reduce)_ now doubles or halves the target's carrying capacity. It changed a field dnd5e no longer uses.
+- _[Floating Disk](https://www.elkan5e.com/spells/floating-disk)_'s Disk Platform activity places a 0 ft. Emanation on the disk. Any creature standing on the disk gets its 30 ft. hovering fly speed and loses it when it steps off, instead of one creature you target keeping it.
+- _[Blink](https://www.elkan5e.com/spells/blink)_ and _[Gaseous Form](https://www.elkan5e.com/spells/gaseous-form)_ change the token's opacity and image through Foundry itself instead of the Active Token Effects module.
+- _[Lightning Bolt](https://www.elkan5e.com/spells/lightning-bolt)_'s burning objects and _[Dimension Door](https://www.elkan5e.com/spells/dimension-door)_'s damage use damage links instead of plain dice rolls.
+- Removed leftover empty activities from _[Guidance](https://www.elkan5e.com/spells/guidance)_, _[Minor Magic Missile](https://www.elkan5e.com/spells/minor-magic-missile)_, _[Spare the Dying](https://www.elkan5e.com/spells/spare-the-dying)_, and _[Vine Lash](https://www.elkan5e.com/spells/vine-lash)_.
 - Spell activities that had no name now have one, mostly Cast, as in dnd5e's spells.
 - Spells with a single activity use dnd5e's more specific name where it has one, for example _[Revivify](https://www.elkan5e.com/spells/revivify)_'s Revive Target and _[Suggestion](https://www.elkan5e.com/spells/suggestion)_'s Speak Suggestion.
 - Area templates now match the spell text:
     - _[Earthquake](https://www.elkan5e.com/spells/earthquake)_ is a 100 ft. circle and _[Sunburst](https://www.elkan5e.com/spells/sunburst)_ a 60 ft. sphere, both placed at a point within range instead of centered on you.
     - _[Entangle](https://www.elkan5e.com/spells/entangle)_ is a 20 ft. sphere instead of a square.
     - _[Arms of Earth](https://www.elkan5e.com/spells/arms-of-earth)_ is a single 30 ft. cube instead of one 5 ft. circle per spell level.
+- Spell descriptions use the same formatting:
+    - "Utility Spell" is now "Utility" and "Control Spell" is now "Control".
+    - Label colons sit inside the bold text, and missing colons were added.
+    - Distances are written as "ft." (for example, "within 30 ft. of you" instead of "within 30 feet of you" or "a 10-foot radius").
+    - _[Continual Flame](https://www.elkan5e.com/spells/continual-flame)_, _[Fireball](https://www.elkan5e.com/spells/fireball)_, _[Thundering Omen](https://www.elkan5e.com/spells/thundering-omen)_, and _[Wrath of the Reaper](https://www.elkan5e.com/spells/wrath-of-the-reaper)_ now show a clickable save roll.
+    - _[Jump](https://www.elkan5e.com/spells/jump)_ now has the Buff label, and _[Regenerate](https://www.elkan5e.com/spells/regenerate)_'s Healing label matches other spells.
+    - _[Spirit Guardians](https://www.elkan5e.com/spells/spirit-guardians)_' upcasting says "radiant" instead of "radient".
+- Spell categories now match what each spell does:
+    - Utility: _[Detect Magic](https://www.elkan5e.com/spells/detect-magic)_, _[Detect Evil and Good](https://www.elkan5e.com/spells/detect-evil-and-good)_, _[Detect Poison and Disease](https://www.elkan5e.com/spells/detect-poison-and-disease)_, _[Speak with Animals](https://www.elkan5e.com/spells/speak-with-animals)_, _[Clairvoyance](https://www.elkan5e.com/spells/clairvoyance)_, _[Scrying](https://www.elkan5e.com/spells/scrying)_, _[Wall of Force](https://www.elkan5e.com/spells/wall-of-force)_, _[Wall of Stone](https://www.elkan5e.com/spells/wall-of-stone)_.
+    - Buff: _[Nondetection](https://www.elkan5e.com/spells/nondetection)_, _[Protection from Curses](https://www.elkan5e.com/spells/protection-from-curses)_, _[Holy Aura](https://www.elkan5e.com/spells/holy-aura)_.
+    - Buff/Utility: _[Alter Self](https://www.elkan5e.com/spells/alter-self)_, _[Animal Shapes](https://www.elkan5e.com/spells/animal-shapes)_, _[Shapechange](https://www.elkan5e.com/spells/shapechange)_.
+    - Enchant Item: _[Shillelagh](https://www.elkan5e.com/spells/shillelagh)_, _[Flame Blade](https://www.elkan5e.com/spells/flame-blade)_, and _[Explosive Runes](https://www.elkan5e.com/spells/explosive-runes)_, with _[Instant Summons](https://www.elkan5e.com/spells/instant-summons)_ now Utility/Enchant Item.
+    - Teleportation: _[Teleportation Circle](https://www.elkan5e.com/spells/teleportation-circle)_, _[Transport via Plants](https://www.elkan5e.com/spells/transport-via-plants)_, _[Tree Stride](https://www.elkan5e.com/spells/tree-stride)_, and _[Word of Recall](https://www.elkan5e.com/spells/word-of-recall)_, with _[Shadow Strike](https://www.elkan5e.com/spells/shadow-strike)_ now Teleportation/Buff and _[Gate](https://www.elkan5e.com/spells/gate)_ Teleportation/Summoning.
+    - Area Hazard: _[Fog Cloud](https://www.elkan5e.com/spells/fog-cloud)_, _[Silence](https://www.elkan5e.com/spells/silence)_, _[Plant Growth](https://www.elkan5e.com/spells/plant-growth)_, and _[Earthquake](https://www.elkan5e.com/spells/earthquake)_, with _[Hallow](https://www.elkan5e.com/spells/hallow)_ now Utility/Area Hazard.
+    - _[Heroes' Feast](https://www.elkan5e.com/spells/heroes-feast)_ is now Summoning/Buff, _[Shadow Clone](https://www.elkan5e.com/spells/shadow-clone)_ is Summoning/Illusory Image, and _[Mislead](https://www.elkan5e.com/spells/mislead)_ is Illusory Image/Buff.
 
 ## UI
 
 - The Compendium Browser now opens with only the Elkan 5e source selected, so you see Elkan content first.
-- To see everything, untick Elkan 5e in the Source filter or turn this off in the module settings.
+    - To see everything, untick Elkan 5e in the Source filter or turn this off in the module settings.
+- 558 Elkan items now have a source book set, so they appear in the Elkan 5e source filter.
+- The Compendium Browser shows the spell components from the Spells compendium, such as Pinch of Diamond Dust.
 
 ## Misc
 
-- Bloodrager's origin spells are filled in correctly on dnd5e 6.x.
-- Cleansing Touch, Repelling Blast, and Twin Currents no longer add their activity to an item twice on dnd5e 6.1 and later.
 - Midi-QOL 14.6.3 or later is now the minimum recommended version.
 - dnd5e 6.1.0 or later is now required.
-- [Blessed Healing](https://www.elkan5e.com/classes/cleric/lifebinder#lifebinder-blessed-healing)'s extra healing now comes from the feature's own effect instead of a module script.
 - Active effects use dnd5e's current keys instead of deprecated ones: ability save and check bonuses, skill check bonuses, and concentration and death save bonuses.
 - Resistances, immunities, vulnerabilities, and condition immunities from about 40 items now apply through dnd5e itself, so they no longer need DAE.
-- Blink and Gaseous Form change the token's opacity and image through Foundry itself instead of the Active Token Effects module.
 - Effects that drop your speed to 0, such as Bodyblock, the Bear Trap, Phantasmal Killer, and zombies' grabs, now set each speed to 0 through dnd5e itself instead of needing DAE.
-- Amulet of the War God gives martial weapon proficiency through dnd5e itself instead of needing DAE.
-- Potion of Flying, Ring of Air Elemental Command, Floating Disk, Levitate, Gaseous Form, and the Efreeti set hover through dnd5e itself instead of needing DAE.
-- Removed leftover empty activities from Guidance, Minor Magic Missile, Spare the Dying, and Vine Lash.
+- Potion of Flying, Ring of Air Elemental Command, Levitate, Gaseous Form, and the Efreeti set hover through dnd5e itself instead of needing DAE.
 - Advancements on about 150 classes, subclasses, ancestries, backgrounds, and feats are stored in dnd5e's current format (name, image, and spell casting method) instead of older fields dnd5e had to convert each time they loaded.
 - Scale values that had no identifier now have one set, so renaming one no longer breaks the formulas that use it.
-- Removed the Shifter's duplicate Durable Form scale value.
 - Removed old enchantment fields dnd5e no longer uses: an empty identifier on 37 enchant activities, and leftover level settings on _[Flame Blade](https://www.elkan5e.com/spells/flame-blade)_ and _[Magic Weapon](https://www.elkan5e.com/spells/magic-weapon)_'s effects (Magic Weapon's were wrong, but the spell already used the correct ones).
-- Hammer of Thunderbolts' Giant's Bane name uses dnd5e's recommended name format. The name it shows is the same.
 - Elkan's roll automation listens to dnd5e's current roll hooks, such as `dnd5e.preRollDamage`, instead of the older `V2` names dnd5e keeps for compatibility.
-- Damage in the Iron Sentry's and Rock Golem's Slam, _[Lightning Bolt](https://www.elkan5e.com/spells/lightning-bolt)_'s burning objects, and _[Dimension Door](https://www.elkan5e.com/spells/dimension-door)_ uses damage links instead of plain dice rolls.
 - More damage and healing in descriptions uses damage and healing links instead of plain dice rolls, so they roll with their damage type and can be applied from chat:
     - The upcast damage on the seven alternative smites, _[Flaming Sphere](https://www.elkan5e.com/spells/flaming-sphere)_ (spell and sphere), _[Animate Objects](https://www.elkan5e.com/spells/animate-objects)_, and _[Flamestrike](https://www.elkan5e.com/spells/flamestrike)_.
     - Mark for Death's extra damage and Mark of Thorns' piercing damage.
@@ -290,7 +391,6 @@
     - Class and subclass features are Class Features or Subclass Features.
     - Ancestry features such as Merfolk Speed and Steadfast are Ancestry Features.
     - Adamantine Weapon, Cold Iron Weapon, and Silver Weapon are Enchantments.
-- Aspect of the Underworld and Stampede are Subclass Features instead of Supernatural Gifts.
 - Removed the unused "During a Short Rest" and "During a Long Rest" activation types, which duplicated dnd5e's "End of a Short Rest" and "End of a Long Rest".
 - In feature, item, and spell descriptions, "Magical" now comes before the cost or limited use in the header line (for example, "Self - Magical - 1/Long Rest").
 - Class features, feats, creature features, and ancestry features use the same formatting as spells:

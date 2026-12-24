@@ -69,7 +69,7 @@ const SUBCLASS_FEATURE_TYPE = {
 
 /**
  * Special Traits checkboxes added by Elkan 5e, stored as flags.dnd5e.<key> on the actor.
- * The push and Undead Fortitude code read these flags.
+ * The push, Undead Fortitude and second turn code read these flags.
  * @type {Record<string, CharacterFlagConfiguration>}
  */
 const CHARACTER_FLAGS = {
@@ -84,6 +84,12 @@ const CHARACTER_FLAGS = {
 		hint: "elkan5e.traits.undeadFortitude.hint",
 		section: "elkan5e.traits.section",
 		type: Boolean,
+	},
+	secondTurn: {
+		name: "elkan5e.traits.secondTurn.name",
+		hint: "elkan5e.traits.secondTurn.hint",
+		section: "elkan5e.traits.section",
+		type: Number,
 	},
 };
 
