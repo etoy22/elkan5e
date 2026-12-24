@@ -271,25 +271,6 @@ export function hasSpecialTrait(actor, trait) {
 		dndDirectFlag ||
 		dndCaseInsensitive;
 
-	if (key === "powerful build") {
-		console.log(
-			`Elkan 5e | hasSpecialTrait("${key}") actor="${actor?.name ?? "Unknown"}" matched=${matched}`,
-			{
-				valueMatch,
-				customMatch,
-				elkanTraitFlag,
-				elkanDirectFlag,
-				elkanCaseInsensitive,
-				dndDirectFlag,
-				dndCaseInsensitive,
-				specialValues: values,
-				specialCustom: special?.custom ?? "",
-				traitsCustom: traits?.custom ?? "",
-				dnd5eFlagKeys: Object.keys(dnd5eFlags ?? {}),
-			},
-		);
-	}
-
 	return matched;
 }
 
@@ -504,15 +485,15 @@ export function registerDaeSpecials(_actorType, specials) {
 	];
 	specials["flags.elkan5e.undeadFortitude"] = [
 		new BooleanField({
-			label: "Undead Fortitude",
-			hint: "When enabled, this creature rolls a Constitution saving throw (DC 5 + damage taken) when reduced to 0 HP, dropping to 1 HP on a success.",
+			label: game.i18n.localize("elkan5e.traits.undeadFortitude.name"),
+			hint: game.i18n.localize("elkan5e.traits.undeadFortitude.hint"),
 		}),
 		CONST.ACTIVE_EFFECT_MODES.CUSTOM,
 	];
 	specials["flags.elkan5e.undeadFortitudeDCModifier"] = [
 		new NumberField({
-			label: "Undead Fortitude DC Modifier",
-			hint: "Added to the Undead Fortitude save DC. Use a negative number to lower the DC.",
+			label: game.i18n.localize("elkan5e.traits.undeadFortitude.dcModifier.name"),
+			hint: game.i18n.localize("elkan5e.traits.undeadFortitude.dcModifier.hint"),
 			integer: true,
 			initial: 0,
 		}),
@@ -561,8 +542,9 @@ let elkan5eSocket = null;
  * and skill rolls on the responsible GM or owning player. Returns without registering handlers
  * if socketlib is unavailable or module registration returns no socket.
  *
+ * @param {Record<string, Function>} [handlers={}] - Extra handlers from other modules, by name.
  */
-export function registerElkan5eSocket() {
+export function registerElkan5eSocket(handlers = {}) {
 	if (!globalThis.socketlib) {
 		console.warn("Elkan 5e | socketlib not found; light spells will require GM ownership.");
 		return;
@@ -583,6 +565,7 @@ export function registerElkan5eSocket() {
 	elkan5eSocket.register("createEffects", applyCreateEffects);
 	elkan5eSocket.register("rollSkill", applyRollSkill);
 	elkan5eSocket.register("addRegionBehavior", applyRegionBehavior);
+	for (const [name, handler] of Object.entries(handlers)) elkan5eSocket.register(name, handler);
 }
 
 /**
@@ -750,7 +733,7 @@ const onSendersScene = (user, scene) =>
  * @param {string} actorUuid - UUID of the actor.
  * @returns {Promise<Actor|null>}
  */
-async function relayedActor(socketdata, actorUuid) {
+export async function relayedActor(socketdata, actorUuid) {
 	const sender = activeSender(socketdata);
 	if (!sender) return null;
 	const doc = typeof actorUuid === "string" ? await fromUuid(actorUuid).catch(() => null) : null;
@@ -810,7 +793,7 @@ async function applyActorUpdate(actorUuid, data, options = {}) {
  * @returns {Promise<*>|null} Handler result, or null after a warning if a GM relay is needed
  * but socketlib is unavailable.
  */
-function runForActor(handler, local, actor, ...args) {
+export function runForActor(handler, local, actor, ...args) {
 	if (actor.isOwner) return local(actor.uuid, ...args);
 	if (!elkan5eSocket) {
 		ui.notifications.warn(

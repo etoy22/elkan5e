@@ -158,16 +158,22 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.attack.weapon.bonus",
+						"key": "attack",
+						"type": "dnd5e.bonus",
 						"value": "1@scale.bard.inspiration",
+						"phase": "initial",
 						"priority": 20,
-						"type": "add"
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"o\":\"in\",\"v\":[\"weapon\",\"unarmed\"]}]",
+						"replacement": ""
 					},
 					{
-						"key": "system.rolls.damage.weapon.bonus",
-						"value": "@scale.warchanter.warchant-damage-dice(@scale.bard.inspiration)",
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "@scale.warchanter.warchant-damage-dice",
+						"phase": "initial",
 						"priority": 20,
-						"type": "add"
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"o\":\"in\",\"v\":[\"weapon\",\"unarmed\"]}]",
+						"replacement": ""
 					}
 				],
 				"magical": true

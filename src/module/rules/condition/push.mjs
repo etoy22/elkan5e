@@ -340,7 +340,7 @@ export async function push(
 
 	const pusher = workflow.actor;
 	const pusherSkillKey = acr ? "acr" : "ath";
-	const pusherSize = sizeIndex(pusher);
+	const pusherSize = sizeIndex(pusher, "push");
 	const flavor = workflow.item?.name ?? t("elkan5e.push.name");
 	const sourcePointInput = typeof sourcePointOrSkiped === "boolean" ? null : sourcePointOrSkiped;
 	const skipContestedRoll =
@@ -369,7 +369,7 @@ export async function push(
 			continue;
 		}
 		const targetSkill = chooseDefenderSkill(targetActor);
-		const targetSize = sizeIndex(targetActor);
+		const targetSize = sizeIndex(targetActor, "base");
 		const pushResist = hasPushResist(targetActor);
 
 		const pusherAdv = pusherSize > targetSize;

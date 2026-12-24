@@ -9,62 +9,204 @@
 				"value": 16,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"dex": {
 				"value": 8,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"con": {
 				"value": 16,
 				"proficient": 1,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"int": {
 				"value": 6,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"wis": {
 				"value": 10,
 				"proficient": 1,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			},
 			"cha": {
 				"value": 2,
 				"proficient": 0,
 				"max": null,
-				"bonuses": {
-					"check": "",
-					"save": ""
+				"attack": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"check": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
+				},
+				"save": {
+					"roll": {
+						"min": null,
+						"max": null,
+						"mode": 0,
+						"fail": null,
+						"success": null
+					}
 				}
 			}
 		},
 		"attributes": {
 			"ac": {
 				"flat": null,
-				"calc": "default",
-				"formula": ""
+				"calcs": [
+					"unarmored",
+					"armored"
+				],
+				"formulas": [],
+				"override": null
 			},
 			"hp": {
 				"value": 102,
@@ -75,23 +217,25 @@
 			},
 			"init": {
 				"ability": "",
-				"bonus": "",
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"movement": {
 				"speeds": {
-					"walk": 20,
-					"burrow": 0,
-					"climb": 0,
-					"fly": 0,
-					"swim": 0
+					"walk": "20",
+					"burrow": "0",
+					"climb": "0",
+					"fly": "0",
+					"swim": "0"
 				},
 				"units": "ft",
-				"hover": false
+				"hover": false,
+				"ignoredDifficultTerrain": []
 			},
 			"attunement": {
 				"max": 3
@@ -113,10 +257,9 @@
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
-				},
-				"bonuses": {
-					"save": ""
+					"mode": 0,
+					"fail": null,
+					"success": null
 				},
 				"limit": 1
 			},
@@ -124,14 +267,23 @@
 				"spent": 0
 			},
 			"death": {
-				"ability": "",
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				},
 				"success": 0,
 				"failure": 0
+			},
+			"spell": {
+				"level": 0
+			},
+			"loyalty": {},
+			"price": {
+				"value": null,
+				"denomination": "gp"
 			}
 		},
 		"details": {
@@ -147,12 +299,17 @@
 				"swarm": "",
 				"custom": ""
 			},
-			"environment": "",
-			"cr": 5,
-			"spellLevel": 0,
+			"cr": 10,
 			"ideal": "",
 			"bond": "",
-			"flaw": ""
+			"flaw": "",
+			"habitat": {
+				"custom": "Underdark, Urban",
+				"value": []
+			},
+			"treasure": {
+				"value": []
+			}
 		},
 		"traits": {
 			"size": "lg",
@@ -197,10 +354,17 @@
 					"orc",
 					"primordial"
 				],
-				"custom": "Can only speak Abyssal"
+				"custom": "Can only speak Abyssal",
+				"communication": {}
 			},
 			"dm": {
 				"amount": {},
+				"bypasses": []
+			},
+			"important": false,
+			"da": {
+				"value": [],
+				"custom": "",
 				"bypasses": []
 			}
 		},
@@ -216,234 +380,252 @@
 				"value": 0,
 				"ability": "dex",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ani": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"arc": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ath": {
 				"value": 1,
 				"ability": "str",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"dec": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"his": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ins": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"itm": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"inv": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"med": {
 				"value": 1,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"nat": {
 				"value": 1,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"prc": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"prf": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"per": {
 				"value": 0,
 				"ability": "cha",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"rel": {
 				"value": 0,
 				"ability": "int",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"slt": {
 				"value": 0,
 				"ability": "dex",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"ste": {
 				"value": 0,
 				"ability": "dex",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			},
 			"sur": {
 				"value": 0,
 				"ability": "wis",
 				"bonuses": {
-					"check": "",
 					"passive": ""
 				},
 				"roll": {
 					"min": null,
 					"max": null,
-					"mode": 0
+					"mode": 0,
+					"fail": null,
+					"success": null
 				}
 			}
 		},
@@ -491,43 +673,23 @@
 			}
 		},
 		"bonuses": {
-			"mwak": {
-				"attack": "",
-				"damage": ""
-			},
-			"rwak": {
-				"attack": "",
-				"damage": ""
-			},
-			"msak": {
-				"attack": "",
-				"damage": ""
-			},
-			"rsak": {
-				"attack": "",
-				"damage": ""
-			},
-			"abilities": {
-				"check": "",
-				"save": "",
-				"skill": ""
-			},
 			"spell": {
 				"dc": ""
 			}
 		},
 		"resources": {
 			"legact": {
-				"value": 0,
-				"max": 0
+				"max": 0,
+				"spent": 0
 			},
 			"legres": {
-				"value": 0,
-				"max": 0
+				"max": 0,
+				"spent": 0
 			},
 			"lair": {
 				"value": false,
-				"initiative": null
+				"initiative": null,
+				"inside": false
 			}
 		},
 		"source": {
@@ -538,7 +700,8 @@
 			"page": "",
 			"license": ""
 		},
-		"identifier": "malakai-crawler"
+		"identifier": "malakai-crawler",
+		"rolls": {}
 	},
 	"prototypeToken": {
 		"name": "Malakai Crawler",
@@ -558,7 +721,7 @@
 		},
 		"width": 2,
 		"height": 2,
-		"lockRotation": false,
+		"lockRotation": true,
 		"rotation": 0,
 		"alpha": 1,
 		"disposition": -1,
@@ -616,7 +779,7 @@
 			"radius": 0
 		},
 		"ring": {
-			"enabled": false,
+			"enabled": true,
 			"colors": {
 				"ring": null,
 				"background": null
@@ -675,9 +838,25 @@
 								"key": "system.skills.prc.roll.mode",
 								"value": 1,
 								"priority": 20,
-								"type": "add"
+								"type": "add",
+								"phase": "initial",
+								"_id": "DfaNZw4q801X6Mqe",
+								"conditions": "{}",
+								"replacement": ""
 							}
-						]
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
 					},
 					"start": null,
 					"showIcon": 1,
@@ -688,7 +867,7 @@
 			"folder": "l7f5m3qKNPTxwDpN",
 			"system": {
 				"description": {
-					"value": "<p>While this [[lookup @name lowercase]] has at least one other [[lookup @name lowercase]] drone nearby, it has Advantage on Perception checks. It can be &amp;reference[Blinded apply=false], but can effectively fight through the eyes of another [[lookup @name lowercase]] nearby, seeing everything they can see.</p><p><em>Note that when they have Advantage on Perception, their passive Perception increases by 5. We have not marked them as immune to the Blinded condition, but this isn't entirely true. A lone drone can be blinded, but if there are only two drones and one is blinded, they can both see what the unblinded one can see. They still suffer the normal effects of the Blinded condition, but can use the perceptions of other [[lookup @name lowercase]] for Perception checks.</em></p>",
+					"value": "<p>While this [[lookup @name lowercase]]{monster} has at least one other [[lookup @name lowercase]]{monster} drone nearby, it has Advantage on Perception checks. It can be &amp;reference[Blinded apply=false], but can effectively fight through the eyes of another [[lookup @name lowercase]]{monster} nearby, seeing everything they can see.</p><p><em>Note that when they have Advantage on Perception, their passive Perception increases by 5. We have not marked them as immune to the Blinded condition, but this isn't entirely true. A lone drone can be blinded, but if there are only two drones and one is blinded, they can both see what the unblinded one can see. They still suffer the normal effects of the Blinded condition, but can use the perceptions of other [[lookup @name lowercase]]{monster} for Perception checks.</em></p>",
 					"chat": ""
 				},
 				"source": {
@@ -702,7 +881,7 @@
 					"recovery": []
 				},
 				"type": {
-					"value": "race",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "Malakai",
@@ -710,11 +889,15 @@
 				"activities": {},
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
 				"properties": [
 					"trait"
-				]
+				],
+				"advancement": {},
+				"crewed": false
 			},
 			"_key": "!actors.items!trzFb9QLrHcxqVTu.C8XbK9I4REwZF1Gk"
 		},
@@ -723,7 +906,7 @@
 			"type": "feat",
 			"system": {
 				"description": {
-					"value": "<p>Any effect targeting the mind of a [[lookup @name lowercase]] is partially distributed among other [[lookup @name lowercase]] drones, rendering them immune to the &amp;reference[Charmed apply=false] and &amp;reference[Frightened apply=false] conditions and giving them Resistance to Psychic damage.</p><p>If a [[lookup @name lowercase]] suffers an ongoing effect as a result of failing an Intelligence, Wisdom, or Charisma &amp;reference[savingthrow]{saving throw}, another [[lookup @name lowercase]] within 30 feet, or the local [[lookup @name lowercase]] commander, can take a Reaction to suffer the effect instead.</p>",
+					"value": "<p>Any effect targeting the mind of a [[lookup @name lowercase]]{monster} is partially distributed among other [[lookup @name lowercase]]{monster} drones, rendering them immune to the &amp;reference[Charmed apply=false] and &amp;reference[Frightened apply=false] conditions and giving them Resistance to Psychic damage.</p><p>If a [[lookup @name lowercase]]{monster} suffers an ongoing effect as a result of failing an Intelligence, Wisdom, or Charisma &amp;reference[savingthrow]{saving throw}, another [[lookup @name lowercase]]{monster} within 30 ft., or the local [[lookup @name lowercase]]{monster} commander, can take a Reaction to suffer the effect instead.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -761,18 +944,20 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
-							"units": "",
+							"units": "self",
 							"special": "",
 							"override": false
 						},
@@ -784,7 +969,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "",
@@ -806,15 +992,110 @@
 							"prompt": false,
 							"visible": false
 						},
-						"useConditionText": "false"
+						"useConditionText": "false",
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true
 					}
 				},
 				"identifier": "shared-mind",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
-				"properties": []
+				"properties": [],
+				"advancement": {},
+				"crewed": false
 			},
 			"_id": "GnimrFqm14y9Z6B2",
 			"img": "icons/commodities/biological/organ-brain-red.webp",
@@ -855,7 +1136,7 @@
 			"type": "feat",
 			"system": {
 				"description": {
-					"value": "<p>The malakai touches one intact corpse or large size or smaller, absorbing the entire body.</p><p>The malakai regains hit points depending on the size of the corpse.</p><p>A tiny creature grants 10 hit points. A small or medium creature grants 20 hit points, and a large creature grants 40.</p><p>Crawlers are not as efficient as other drones, but are convenient in battle.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} touches one intact corpse or large size or smaller, absorbing the entire body.</p><p>The [[lookup @name lowercase]]{monster} regains hit points depending on the size of the corpse.</p><p>A tiny creature grants 10 hit points. A small or medium creature grants 20 hit points, and a large creature grants 40.</p><p>Crawlers are not as efficient as other drones, but are convenient in battle.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -893,14 +1174,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
 							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -917,7 +1200,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "1",
@@ -948,11 +1232,101 @@
 								"mode": "whole",
 								"number": null,
 								"formula": ""
-							}
+							},
+							"modifiers": []
 						},
 						"name": "Tiny Creature",
 						"img": "",
-						"appliedEffects": []
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
 					},
 					"4D7QGM0saUQL9PIn": {
 						"type": "heal",
@@ -971,14 +1345,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
 							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -995,7 +1371,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "1",
@@ -1026,15 +1403,102 @@
 								"mode": "whole",
 								"number": null,
 								"formula": ""
-							}
+							},
+							"modifiers": []
 						},
 						"name": "Small or Medium Creature",
 						"useConditionText": "",
-						"forceDialog": false,
 						"effectConditionText": "",
 						"_id": "4D7QGM0saUQL9PIn",
 						"img": "",
-						"appliedEffects": []
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionReason": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
 					},
 					"bXLpJ8J4vHXxRFvl": {
 						"type": "heal",
@@ -1053,14 +1517,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
 							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -1077,7 +1543,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "1",
@@ -1108,23 +1575,114 @@
 								"mode": "whole",
 								"number": null,
 								"formula": ""
-							}
+							},
+							"modifiers": []
 						},
 						"name": "Large Creature",
 						"useConditionText": "",
-						"forceDialog": false,
 						"effectConditionText": "",
 						"_id": "bXLpJ8J4vHXxRFvl",
 						"img": "",
-						"appliedEffects": []
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionReason": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
 					}
 				},
 				"identifier": "absorb-corpse",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
-				"properties": []
+				"properties": [],
+				"advancement": {},
+				"crewed": false
 			},
 			"_id": "PKfREPE0mW13CTnh",
 			"img": "icons/skills/wounds/blood-cells-red.webp",
@@ -1172,7 +1730,7 @@
 			"type": "feat",
 			"system": {
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]] are vestiges of a greater entity. This entity can communicate through them if the [[lookup @name lowercase]] touches the person the entity wants to talk to. The [[lookup @name lowercase]] can communicate telepathically in any language listed on this drone.</p><p>The [[lookup @name lowercase]] are mentally connected by either this entity or a local commander, such as Emrys or Lorkul. They know the location of all other [[lookup @name lowercase]] controlled by the same commander, and share all their senses.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} are vestiges of a greater entity. This entity can communicate through them if the [[lookup @name lowercase]]{monster} touches the person the entity wants to talk to. The [[lookup @name lowercase]]{monster} can communicate telepathically in any language listed on this drone.</p><p>The [[lookup @name lowercase]]{monster} are mentally connected by either this entity or a local commander, such as Emrys or Lorkul. They know the location of all other [[lookup @name lowercase]]{monster} controlled by the same commander, and share all their senses.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1186,7 +1744,7 @@
 					"recovery": []
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "Malakai",
@@ -1194,11 +1752,15 @@
 				"activities": {},
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
 				"properties": [
 					"trait"
-				]
+				],
+				"advancement": {},
+				"crewed": false
 			},
 			"_id": "DXXDs6TQmW3VzzeA",
 			"img": "icons/commodities/biological/pustules-pink.webp",
@@ -1226,7 +1788,7 @@
 					"spent": 0
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "Malakai",
@@ -1249,14 +1811,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
 							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -1273,7 +1837,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": "ft"
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "5",
@@ -1305,9 +1870,13 @@
 									],
 									"scaling": {
 										"number": 1
-									}
+									},
+									"modifiers": []
 								}
-							]
+							],
+							"critical": {
+								"allow": false
+							}
 						},
 						"save": {
 							"ability": [
@@ -1316,19 +1885,115 @@
 							"dc": {
 								"calculation": "con",
 								"formula": ""
-							}
+							},
+							"visible": true
 						},
 						"name": "",
 						"img": "",
-						"appliedEffects": []
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"friendlySave": "default"
 					}
 				},
 				"identifier": "corrupting-cloud",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
-				"properties": []
+				"properties": [],
+				"advancement": {},
+				"crewed": false
 			},
 			"_id": "3bSqlcODLp290Gld",
 			"img": "icons/magic/air/fog-gas-smoke-green.webp",
@@ -1381,7 +2046,7 @@
 			"folder": null,
 			"system": {
 				"description": {
-					"value": "<p>The malakai crawler uses flailing limbs if it can, can choose to use Siphon Flesh, then uses Corrupting Cloud (which activates even if the crawler is dead).</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} uses flailing limbs if it can, can choose to use Siphon Flesh, then uses Corrupting Cloud (which activates even if the [[lookup @name lowercase]]{monster} is dead).</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1396,7 +2061,7 @@
 					"spent": 0
 				},
 				"type": {
-					"value": "",
+					"value": "monster",
 					"subtype": ""
 				},
 				"requirements": "",
@@ -1419,18 +2084,20 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
-							"units": "",
+							"units": "self",
 							"special": "",
 							"override": false
 						},
@@ -1442,7 +2109,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "",
@@ -1463,15 +2131,111 @@
 							"name": "",
 							"prompt": false,
 							"visible": false
-						}
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true
 					}
 				},
 				"identifier": "multiattack",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
-				"properties": []
+				"properties": [],
+				"advancement": {},
+				"crewed": false
 			},
 			"_key": "!actors.items!trzFb9QLrHcxqVTu.UQFubXXUW5zum0Jp"
 		},
@@ -1480,7 +2244,7 @@
 			"type": "weapon",
 			"system": {
 				"description": {
-					"value": "<p><span> <em>The Malakai Crawler attacks with its </em></span> <em>flailing limbs</em><span> <em>.</em></span></p><p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack Bonus: </strong> +6</p></li><li><p><strong>Damage:</strong> [[/damage 2d6+3 bludgeoning]] damage, and the target is &amp;reference[grappled].</p></li></ul>",
+					"value": "<p><span> <em>The [[lookup @name lowercase]]{monster} attacks with its </em></span> <em>flailing limbs</em><span> <em>.</em></span></p><p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack Bonus: </strong> +6</p></li><li><p><strong>Damage:</strong> [[/damage 2d6+3 bludgeoning]] damage, and the target is &amp;reference[grappled].</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -1500,14 +2264,12 @@
 				},
 				"attunement": "",
 				"equipped": true,
-				"rarity": "",
 				"identified": true,
 				"cover": null,
-				"crewed": false,
 				"range": {
 					"value": null,
 					"long": null,
-					"units": "",
+					"units": "ft",
 					"reach": null
 				},
 				"uses": {
@@ -1529,7 +2291,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					},
 					"base": {
 						"number": 2,
@@ -1546,7 +2309,8 @@
 							"mode": "",
 							"number": null,
 							"formula": ""
-						}
+						},
+						"modifiers": []
 					}
 				},
 				"armor": {
@@ -1586,23 +2350,26 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
-							"units": "",
+							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [
 							{
 								"_id": "Uf37TKgoUKREMOTE",
-								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkangrappled000"
+								"uuid": "Compendium.elkan5e.elkan5e-effects.ActiveEffect.elkangrappled000",
+								"level": {}
 							}
 						],
 						"range": {
-							"units": "",
+							"units": "self",
 							"special": "",
 							"override": false
 						},
@@ -1614,7 +2381,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "",
@@ -1648,15 +2416,116 @@
 							},
 							"includeBase": true,
 							"parts": []
-						}
+						},
+						"img": null,
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						},
+						"otherActivityAsParentType": true,
+						"attackMode": "oneHanded",
+						"ammunition": "",
+						"otherActivityUuid": "",
+						"attackRollPerTarget": "default",
+						"ammunitionPerTarget": "default",
+						"fumbleThreshold": 1
 					}
 				},
 				"identifier": "flailing-limbs",
 				"container": null,
 				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null,
-				"mastery": ""
+				"mastery": "",
+				"rarities": [],
+				"crew": {
+					"value": []
+				}
 			},
 			"_id": "nBbelgGzzgLmkAPa",
 			"img": "icons/commodities/biological/hand-clawed-tan.webp",
@@ -1711,7 +2580,7 @@
 			"type": "feat",
 			"system": {
 				"description": {
-					"value": "<p>The malakai crawler loses 10 hit points as a chunk of itself separates to combine with a nearby malakai creature. The target creature gains 20 hit points.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} loses 10 hit points as a chunk of itself separates to combine with a nearby malakai creature. The target creature gains 20 hit points.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1749,14 +2618,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
 							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -1773,7 +2644,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "1",
@@ -1806,13 +2678,103 @@
 									"types": [],
 									"scaling": {
 										"number": 1
-									}
+									},
+									"modifiers": []
 								}
 							]
 						},
 						"name": "Self",
 						"img": "",
-						"appliedEffects": []
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
 					},
 					"dqZszyKbVCtK4a1t": {
 						"type": "heal",
@@ -1831,14 +2793,16 @@
 							"spellSlot": true
 						},
 						"description": {
-							"chatFlavor": ""
+							"chatFlavor": "",
+							"value": ""
 						},
 						"duration": {
 							"concentration": false,
 							"value": "",
 							"units": "inst",
 							"special": "",
-							"override": false
+							"override": false,
+							"expiry": null
 						},
 						"effects": [],
 						"range": {
@@ -1855,7 +2819,8 @@
 								"size": "",
 								"width": "",
 								"height": "",
-								"units": ""
+								"units": "ft",
+								"stationary": false
 							},
 							"affects": {
 								"count": "1",
@@ -1886,23 +2851,114 @@
 								"mode": "whole",
 								"number": null,
 								"formula": ""
-							}
+							},
+							"modifiers": []
 						},
 						"useConditionText": "",
-						"forceDialog": false,
 						"effectConditionText": "",
 						"_id": "dqZszyKbVCtK4a1t",
 						"name": "Target",
 						"img": "",
-						"appliedEffects": []
+						"behaviors": [],
+						"visibility": {
+							"level": {},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false
+						},
+						"useConditionReason": "",
+						"otherActivityId": null,
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "dnd5eactivity000",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "self",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": false,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
 					}
 				},
 				"identifier": "siphon-flesh",
 				"enchant": {},
 				"prerequisites": {
-					"level": null
+					"level": null,
+					"items": [],
+					"repeatable": false
 				},
-				"properties": []
+				"properties": [],
+				"advancement": {},
+				"crewed": false
 			},
 			"_id": "G6mDGE6aXDcKy18P",
 			"img": "icons/skills/wounds/blood-cells-vessel-red.webp",
@@ -1944,6 +3000,134 @@
 				}
 			},
 			"_key": "!actors.items!trzFb9QLrHcxqVTu.G6mDGE6aXDcKy18P"
+		},
+		{
+			"name": "Elite",
+			"type": "feat",
+			"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+			"effects": [
+				{
+					"_id": "xvgdbskjzi8vtfi5",
+					"disabled": false,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"origin": "Scene.3T2wHyISkVY8QnUv.Token.QDVHh3UJnRAGPYbT.Item.0ocy1a80k4aximla",
+					"transfer": true,
+					"flags": {
+						"core": {
+							"statusId": "yes"
+						},
+						"dae": {
+							"stackable": "none",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"specialDuration": [],
+							"transfer": true,
+							"selfTarget": false
+						}
+					},
+					"tint": "#ffffff",
+					"name": "Elite",
+					"description": "",
+					"statuses": [],
+					"img": "icons/skills/melee/weapons-crossed-swords-white-blue.webp",
+					"type": "base",
+					"system": {
+						"changes": [
+							{
+								"key": "system.rolls.ability.save.bonus",
+								"value": "+2",
+								"priority": 20,
+								"type": "add",
+								"phase": "initial",
+								"_id": "zU0Ka4J5wrg8mPHg",
+								"conditions": "{}",
+								"replacement": ""
+							}
+						],
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
+					},
+					"start": null,
+					"showIcon": 1,
+					"folder": null,
+					"_key": "!actors.items.effects!trzFb9QLrHcxqVTu.mdJElC3GYoSMxYlL.xvgdbskjzi8vtfi5"
+				}
+			],
+			"folder": null,
+			"flags": {
+				"midiProperties": {
+					"confirmTargets": "default",
+					"autoFailFriendly": false,
+					"autoSaveFriendly": false,
+					"critOther": false,
+					"offHandWeapon": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"noConcentrationCheck": false,
+					"toggleEffect": false,
+					"ignoreTotalCover": false
+				},
+				"midi-qol": {
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p>An Elite creature counts as two monsters of a given level for the purposes of XP and encounter difficulty.</p><p>It has</p><ul><li><p>+2 to all saves.</p></li><li><p>Higher primary ability scores (~+2).</p></li><li><p>Twice as many hit points.</p></li><li><p>Twice as much damage as a typical monster of its level, often using area of effect abilities.</p></li></ul>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "Elkan 5e",
+					"rules": "",
+					"revision": 1,
+					"book": "Elkan 5e",
+					"page": "",
+					"license": ""
+				},
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				},
+				"requirements": "",
+				"identifier": "elite",
+				"activities": {},
+				"enchant": {},
+				"prerequisites": {
+					"level": null,
+					"items": [],
+					"repeatable": false
+				},
+				"properties": [
+					"trait"
+				],
+				"advancement": {},
+				"crewed": false
+			},
+			"_id": "mdJElC3GYoSMxYlL",
+			"_key": "!actors.items!trzFb9QLrHcxqVTu.mdJElC3GYoSMxYlL"
 		}
 	],
 	"effects": [
@@ -1983,14 +3167,30 @@
 						"key": "system.skills.prc.roll.mode",
 						"value": 1,
 						"priority": 20,
-						"type": "add"
+						"type": "add",
+						"phase": "initial",
+						"_id": "eVMKUNuQAH4BG7Sb",
+						"conditions": "{}",
+						"replacement": ""
 					}
-				]
+				],
+				"origin": {
+					"actor": null,
+					"behavior": null,
+					"effect": null,
+					"item": null,
+					"message": null
+				},
+				"conditions": "{}",
+				"magical": false,
+				"rider": {
+					"statuses": []
+				}
 			},
 			"start": {
 				"combat": null,
 				"round": null,
-				"time": 1688256169,
+				"time": 32478,
 				"turn": null,
 				"combatant": null,
 				"initiative": null

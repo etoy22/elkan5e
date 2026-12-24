@@ -39,7 +39,7 @@
 				"changes": [
 					{
 						"key": "system.attributes.hp.tempmax",
-						"value": "5 * (max(@spell.level,2) - 1)",
+						"value": "5 * (max(@spellLevel,2) - 1)",
 						"priority": 20,
 						"type": "add",
 						"replacement": "origin"
@@ -71,7 +71,7 @@
 			"effects": [
 				{
 					"modSpecKey": "data.attributes.hp.max",
-					"value": "5 * @spell.level + @classes.paladin.levels",
+					"value": "5 * @spellLevel + @classes.paladin.levels",
 					"mode": "+",
 					"targetSpecific": false,
 					"id": 1,
@@ -257,7 +257,7 @@
 					},
 					"bonus": ""
 				},
-				"name": "",
+				"name": "Cast",
 				"img": "",
 				"appliedEffects": [
 					"9lafpgID8ffkvJ9q"

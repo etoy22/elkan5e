@@ -5,7 +5,7 @@
 	"img": "icons/weapons/daggers/dagger-crooked-ice-blue.webp",
 	"system": {
 		"description": {
-			"value": "<p><em>Mystic Tricksters wield magic alongside their roguish talents. They know how to strike with spells just as effectively as weapons, and can use magic to distract their opponents. Rather than developing their own system of magic, they dabble in the spells used by more dedicated spellcasters, picking what simple spells will integrate with their martial skills.</em></p><table><caption><p>The Mystic Trickster</p></caption><thead><tr><th scope=\"col\"><p>Level</p></th><th scope=\"col\"><p>Features</p></th></tr></thead><tbody><tr><td><p>3</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J]{Mystic Trickster Spellcasting},<br>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA]{Devastating Cantrips}</p></td></tr><tr><td><p>6</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.18SE6ew12R312LCV]{Magic Trickery}</p></td></tr><tr><td><p>10</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.ZqgiSUDq1KDntJLa]{Devastating Spells}</p></td></tr><tr><td><p>14</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.3hnzj18kvWBnicVF]{Master Trickster}</p></td></tr></tbody></table>",
+			"value": "<p><em>Mystic Tricksters wield magic alongside their roguish talents. They know how to strike with spells just as effectively as weapons, and can use magic to distract their opponents. Rather than developing their own system of magic, they dabble in the spells used by more dedicated spellcasters, picking what simple spells will integrate with their martial skills.</em></p><table><caption><p>The Mystic Trickster</p></caption><thead><tr><th scope=\"col\"><p>Level</p></th><th scope=\"col\"><p>Features</p></th></tr></thead><tbody><tr><td><p>3</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J]{Mystic Trickster Spellcasting}, <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.VAn6kqpftI8yLkit]{Minor Illusion}</em>, <br>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA]{Devastating Cantrips}</p></td></tr><tr><td><p>6</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.18SE6ew12R312LCV]{Magic Trickery}</p></td></tr><tr><td><p>10</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.ZqgiSUDq1KDntJLa]{Devastating Spells}</p></td></tr><tr><td><p>14</p></td><td><p>@UUID[Compendium.elkan5e.elkan5e-class-features.Item.3hnzj18kvWBnicVF]{Master Trickster}</p></td></tr></tbody></table>",
 			"chat": ""
 		},
 		"source": {
@@ -18,8 +18,8 @@
 		},
 		"identifier": "mystic-trickster-cleric",
 		"classIdentifier": "rogue",
-		"advancement": [
-			{
+		"advancement": {
+			"JoVDWXOXZBv7Xty4": {
 				"_id": "JoVDWXOXZBv7Xty4",
 				"type": "ItemGrant",
 				"configuration": {
@@ -34,10 +34,9 @@
 				},
 				"value": {},
 				"level": 14,
-				"title": "Mystic Trickster Feature",
-				"icon": null
+				"name": "Mystic Trickster Feature"
 			},
-			{
+			"D8JvMxZg0IpyHUR9": {
 				"_id": "D8JvMxZg0IpyHUR9",
 				"type": "ItemGrant",
 				"configuration": {
@@ -52,10 +51,9 @@
 				},
 				"value": {},
 				"level": 10,
-				"title": "Mystic Trickster Feature",
-				"icon": null
+				"name": "Mystic Trickster Feature"
 			},
-			{
+			"eXEBVCPqB7HXZxco": {
 				"_id": "eXEBVCPqB7HXZxco",
 				"type": "ItemGrant",
 				"configuration": {
@@ -70,32 +68,43 @@
 				},
 				"value": {},
 				"level": 6,
-				"title": "Mystic Trickster Feature",
-				"icon": null
+				"name": "Mystic Trickster Feature"
 			},
-			{
+			"FnWEH2pn3mawBs6g": {
 				"_id": "FnWEH2pn3mawBs6g",
 				"type": "ItemGrant",
 				"configuration": {
 					"items": [
 						{
-							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J",
-							"optional": false
+							"optional": false,
+							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.LhXcmXLI2Npn3o1J"
 						},
 						{
-							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA",
+							"optional": false,
+							"uuid": "Compendium.elkan5e.elkan5e-class-features.Item.O29zKgYzRrvoT3lA"
+						},
+						{
+							"uuid": "Compendium.elkan5e.elkan5e-spells.Item.VAn6kqpftI8yLkit",
 							"optional": false
 						}
 					],
 					"optional": false,
-					"spell": null
+					"spell": {
+						"ability": [],
+						"method": "spell",
+						"uses": {
+							"max": "",
+							"per": "",
+							"requireSlot": false
+						},
+						"prepared": 2
+					}
 				},
 				"value": {},
 				"level": 3,
-				"title": "Mystic Trickster Features",
-				"icon": null
+				"name": "Mystic Trickster Features"
 			},
-			{
+			"Lsnz4faCJKeR8VAn": {
 				"_id": "Lsnz4faCJKeR8VAn",
 				"type": "ItemChoice",
 				"configuration": {
@@ -135,10 +144,10 @@
 					"added": {},
 					"replaced": {}
 				},
-				"title": "Spells Known",
+				"name": "Spells Known",
 				"hint": ""
 			},
-			{
+			"QQw1GSmlcR3XH3yF": {
 				"_id": "QQw1GSmlcR3XH3yF",
 				"type": "ItemChoice",
 				"configuration": {
@@ -182,10 +191,10 @@
 					"added": {},
 					"replaced": {}
 				},
-				"title": "Spells Known",
+				"name": "Spells Known",
 				"hint": "This list only shows 2nd level spells. If you want to pick a lower level spell, you can drag-drop the spell from the Elkan 5e Spells compendium."
 			},
-			{
+			"5kvTAtJSgpRynxfo": {
 				"_id": "5kvTAtJSgpRynxfo",
 				"type": "ItemChoice",
 				"configuration": {
@@ -229,10 +238,10 @@
 					"added": {},
 					"replaced": {}
 				},
-				"title": "Spells Known",
+				"name": "Spells Known",
 				"hint": "This list only shows 3rd level spells. If you want to pick a lower level spell, you can drag-drop the spell from the Elkan 5e Spells compendium."
 			},
-			{
+			"HOV39QdT3DtONqTi": {
 				"_id": "HOV39QdT3DtONqTi",
 				"type": "ItemChoice",
 				"configuration": {
@@ -268,10 +277,10 @@
 					"added": {},
 					"replaced": {}
 				},
-				"title": "Spells Known",
+				"name": "Spells Known",
 				"hint": "This list only shows 4th level spells. If you want to pick a lower level spell, you can drag-drop the spell from the Elkan 5e Spells compendium."
 			},
-			{
+			"uftSxsFyMdif9ocP": {
 				"_id": "uftSxsFyMdif9ocP",
 				"type": "ItemChoice",
 				"configuration": {
@@ -311,10 +320,10 @@
 					"added": {},
 					"replaced": {}
 				},
-				"title": "Cantrips",
+				"name": "Cantrips",
 				"hint": ""
 			},
-			{
+			"17LF6CcisAJXfQR0": {
 				"_id": "17LF6CcisAJXfQR0",
 				"type": "ItemChoice",
 				"configuration": {
@@ -368,10 +377,10 @@
 					"added": {},
 					"replaced": {}
 				},
-				"title": "Magical Precision",
+				"name": "Magical Precision",
 				"hint": "You can use a Precision Attack using Devastating Cantrips (except Poisoned Weapon, which still requires a weapon). You can use your spellcasting ability instead of strength or dexterity for calculating a Precision Attack's DC when you deal Sneak Attack damage with a cantrip. When you use a Precision Attack with a spell, it becomes a magical effect.\n\nChoose the same Precision Attack you gain as a rogue. You can use this version of that Precision Attack with cantrips.\n\nIf you choose Poisoned Weapon, Slicing Blow, or Focusing Attack, skip this step."
 			}
-		],
+		},
 		"spellcasting": {
 			"progression": "third",
 			"ability": "wis",

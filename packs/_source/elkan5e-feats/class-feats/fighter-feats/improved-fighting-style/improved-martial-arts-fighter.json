@@ -1,0 +1,200 @@
+{
+	"name": "Improved Martial Arts (Fighter)",
+	"type": "feat",
+	"img": "icons/equipment/hand/gauntlet-tooled-leather-brown.webp",
+	"effects": [
+		{
+			"name": "Improved Martial Arts",
+			"img": "icons/equipment/hand/gauntlet-tooled-leather-brown.webp",
+			"type": "enchantment",
+			"transfer": true,
+			"system": {
+				"magical": false,
+				"changes": [
+					{
+						"key": "system.description.value",
+						"type": "override",
+						"value": "{}<p><strong>Martial Arts.</strong> You roll a d8 instead of a d4 in place of the normal damage dice of this unarmed strike. It counts as having the &amp;reference[light weapon] property.</p>",
+						"phase": "initial",
+						"priority": null,
+						"_id": "46eCmvaIjKegjKLo",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.number",
+						"type": "override",
+						"value": 1,
+						"phase": "initial",
+						"priority": null,
+						"_id": "Mf7kQ2sLx9RtBn4c",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.denomination",
+						"type": "override",
+						"value": 8,
+						"phase": "initial",
+						"priority": null,
+						"_id": "Pz3vH8wJd1YcGe6a",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "lgt",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Tq5nW2kRb7XuLm0s",
+						"conditions": "{}",
+						"replacement": ""
+					}
+				],
+				"origin": {
+					"actor": null,
+					"behavior": null,
+					"effect": null,
+					"item": "Compendium.elkan5e.elkan5e-class-features.Item.NE2vykyNlKvVswH7",
+					"message": null
+				},
+				"rider": {
+					"activities": [],
+					"effects": [],
+					"items": []
+				}
+			},
+			"_id": "AgyGLZGFkLkAgz8b",
+			"disabled": false,
+			"start": {
+				"time": 32478,
+				"combat": null,
+				"combatant": null,
+				"initiative": null,
+				"round": null,
+				"turn": null
+			},
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"origin": null,
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"flags": {
+				"dae": {
+					"enableCondition": "",
+					"disableCondition": "",
+					"stackable": "noneName",
+					"applicationMode": "default",
+					"expiryMode": "default",
+					"durationExpression": "",
+					"macroRepeat": "none",
+					"specialDuration": []
+				}
+			},
+			"_key": "!items.effects!8vZA3e8a8KD99Vit.AgyGLZGFkLkAgz8b"
+		}
+	],
+	"flags": {
+		"midiProperties": {
+			"confirmTargets": "default",
+			"nodam": false,
+			"fulldam": false,
+			"halfdam": false,
+			"autoFailFriendly": false,
+			"autoSaveFriendly": false,
+			"critOther": false,
+			"offHandWeapon": false,
+			"magicdam": false,
+			"magiceffect": false,
+			"concentration": false,
+			"noConcentrationCheck": false,
+			"toggleEffect": false,
+			"ignoreTotalCover": false,
+			"idr": false,
+			"idi": false,
+			"idv": false,
+			"ida": false
+		},
+		"midi-qol": {
+			"rollAttackPerTarget": "default",
+			"itemCondition": "",
+			"effectCondition": "",
+			"reactionCondition": "",
+			"removeAttackDamageButtons": "default",
+			"otherCondition": ""
+		}
+	},
+	"system": {
+		"description": {
+			"value": "<p><em><strong>Prerequisite: Fighter level 12, Martial Arts Fighting Style</strong></em></p><p><span>Your unarmed strikes now deal 1d8 damage instead of 1d6.</span></p>",
+			"chat": ""
+		},
+		"source": {
+			"custom": "elkan5e.com/feats/improved-defense",
+			"rules": "",
+			"revision": 1,
+			"book": "Elkan 5e",
+			"page": "",
+			"license": ""
+		},
+		"uses": {
+			"max": "",
+			"spent": 0,
+			"recovery": []
+		},
+		"type": {
+			"value": "feat",
+			"subtype": "fightingStyle"
+		},
+		"requirements": "Feat (Fighter Level 12)",
+		"properties": [
+			"trait"
+		],
+		"prerequisites": {
+			"level": 12,
+			"items": [
+				"fighter",
+				"fighting-style-martial-arts"
+			],
+			"repeatable": false
+		},
+		"identifier": "improved-martial-arts-fighter",
+		"activities": {},
+		"enchant": {},
+		"advancement": {
+			"W1KHFnlo27QJEHgQ": {
+				"name": "",
+				"type": "ModifyItem",
+				"_id": "W1KHFnlo27QJEHgQ",
+				"configuration": {
+					"changes": [
+						{
+							"_id": "AgyGLZGFkLkAgz8b",
+							"uuid": null,
+							"identifiers": [
+								"weapon:unarmed-strike"
+							]
+						}
+					]
+				},
+				"value": {
+					"modified": []
+				},
+				"level": 0,
+				"hint": ""
+			}
+		},
+		"crewed": false
+	},
+	"folder": "7jLpyN1aDF7GxaPb",
+	"_id": "8vZA3e8a8KD99Vit",
+	"_key": "!items!8vZA3e8a8KD99Vit"
+}

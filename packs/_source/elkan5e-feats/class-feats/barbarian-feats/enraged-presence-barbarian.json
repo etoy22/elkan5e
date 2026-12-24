@@ -24,7 +24,7 @@
 		},
 		"type": {
 			"value": "feat",
-			"subtype": ""
+			"subtype": "class"
 		},
 		"properties": [
 			"trait"
@@ -76,29 +76,29 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.skills.dec.bonuses.check",
-						"value": "@scale.barbarian.rage-bonus",
+						"key": "system.skills.dec.roll.bonus",
+						"value": "max(0, sign(2 - @skills.dec.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.dec.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"
 					},
 					{
-						"key": "system.skills.itm.bonuses.check",
-						"value": "@scale.barbarian.rage-bonus",
+						"key": "system.skills.itm.roll.bonus",
+						"value": "max(0, sign(2 - @skills.itm.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.itm.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"
 					},
 					{
-						"key": "system.skills.prf.bonuses.check",
-						"value": "@scale.barbarian.rage-bonus",
+						"key": "system.skills.prf.roll.bonus",
+						"value": "max(0, sign(2 - @skills.prf.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.prf.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"
 					},
 					{
-						"key": "system.skills.per.bonuses.check",
-						"value": "@scale.barbarian.rage-bonus",
+						"key": "system.skills.per.roll.bonus",
+						"value": "max(0, sign(2 - @skills.per.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.per.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"

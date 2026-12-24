@@ -1,0 +1,364 @@
+{
+	"_id": "4km0TjS91nC4PBNL",
+	"name": "Monk's Focus",
+	"type": "feat",
+	"img": "icons/skills/melee/strike-blade-knife-orange-blue.webp",
+	"effects": [
+		{
+			"name": "Focus Weapon",
+			"img": "icons/skills/melee/strike-blade-knife-orange-blue.webp",
+			"type": "enchantment",
+			"transfer": false,
+			"_id": "fOcWpN3aRk7Tq2Ls",
+			"system": {
+				"changes": [
+					{
+						"key": "system.description.value",
+						"type": "override",
+						"value": "{}<p><strong>Focus Weapon.</strong> You use your Focus Die in place of the normal damage dice of this weapon, and you can use &amp;reference[dexterity]{dexterity} instead of &amp;reference[strength]{strength} for its attack and damage rolls.</p>",
+						"phase": "initial",
+						"priority": null,
+						"_id": "FdLETcxYwlz7tCnr",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.custom.formula",
+						"type": "override",
+						"value": "@scale.monk.die + @mod",
+						"phase": "initial",
+						"priority": null,
+						"_id": "C0vToBmz1BA0aJlo",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.custom.enabled",
+						"type": "override",
+						"value": true,
+						"phase": "initial",
+						"priority": null,
+						"_id": "lxZjSQGJatEi9qwG",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "fin",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Wpa5CJmoVLblfWY1",
+						"conditions": "{}",
+						"replacement": ""
+					}
+				],
+				"origin": {
+					"actor": null,
+					"behavior": null,
+					"effect": null,
+					"item": null,
+					"message": null
+				},
+				"magical": false,
+				"conditions": "{\"o\":\"NOT\",\"v\":{\"k\":\"item.properties\",\"o\":\"has\",\"v\":\"hvy\"}}"
+			},
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"origin": null,
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"flags": {
+				"dae": {
+					"enableCondition": "",
+					"disableCondition": "",
+					"stackable": "noneName",
+					"applicationMode": "default",
+					"expiryMode": "default",
+					"durationExpression": "",
+					"macroRepeat": "none",
+					"specialDuration": []
+				}
+			},
+			"_key": "!items.effects!4km0TjS91nC4PBNL.fOcWpN3aRk7Tq2Ls"
+		},
+		{
+			"name": "Focus Weapon (Ki-Empowered)",
+			"img": "icons/skills/melee/strike-blade-knife-orange-blue.webp",
+			"type": "enchantment",
+			"transfer": false,
+			"_id": "kIfWpE8mVb4Zx1Hc",
+			"system": {
+				"changes": [
+					{
+						"key": "system.description.value",
+						"type": "override",
+						"value": "{}<p><strong>Focus Weapon.</strong> You use your Focus Die in place of the normal damage dice of this weapon, and you can use &amp;reference[dexterity]{dexterity} instead of &amp;reference[strength]{strength} for its attack and damage rolls.</p><p><strong>Ki-Empowered Strikes.</strong> This weapon counts as &amp;reference[magicweapon] and &amp;reference[coldiron] for the purpose of overcoming resistance and immunity to nonmagical damage.</p>",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Kd9sLq2WmZ4xRt7b",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.custom.formula",
+						"type": "override",
+						"value": "@scale.monk.die + @mod",
+						"phase": "initial",
+						"priority": null,
+						"_id": "C0vToBmz1BA0aJlo",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.custom.enabled",
+						"type": "override",
+						"value": true,
+						"phase": "initial",
+						"priority": null,
+						"_id": "lxZjSQGJatEi9qwG",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "fin",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Wpa5CJmoVLblfWY1",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "mgc",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Hy3nQ8vXc1JpLw5e",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "coldIron",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Rb6tM2kYs9GfDz0a",
+						"conditions": "{}",
+						"replacement": ""
+					}
+				],
+				"origin": {
+					"actor": null,
+					"behavior": null,
+					"effect": null,
+					"item": null,
+					"message": null
+				},
+				"magical": false,
+				"conditions": "{\"o\":\"NOT\",\"v\":{\"k\":\"item.properties\",\"o\":\"has\",\"v\":\"hvy\"}}"
+			},
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"origin": null,
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"flags": {
+				"dae": {
+					"enableCondition": "",
+					"disableCondition": "",
+					"stackable": "noneName",
+					"applicationMode": "default",
+					"expiryMode": "default",
+					"durationExpression": "",
+					"macroRepeat": "none",
+					"specialDuration": []
+				}
+			},
+			"_key": "!items.effects!4km0TjS91nC4PBNL.kIfWpE8mVb4Zx1Hc"
+		}
+	],
+	"folder": "0pkJJHVz20jLFoE1",
+	"flags": {
+		"midiProperties": {
+			"confirmTargets": "default",
+			"autoFailFriendly": false,
+			"autoSaveFriendly": false,
+			"critOther": false,
+			"offHandWeapon": false,
+			"magicdam": false,
+			"magiceffect": false,
+			"concentration": false,
+			"noConcentrationCheck": false,
+			"toggleEffect": false,
+			"ignoreTotalCover": false,
+			"idr": false,
+			"idi": false,
+			"idv": false,
+			"ida": false
+		},
+		"midi-qol": {
+			"rollAttackPerTarget": "default",
+			"itemCondition": "",
+			"effectCondition": "",
+			"reactionCondition": "",
+			"AoETargetType": "any",
+			"autoTarget": "default",
+			"removeAttackDamageButtons": "default",
+			"otherCondition": ""
+		}
+	},
+	"system": {
+		"description": {
+			"value": "<p><em>Magic flows through you, augmenting your strength and martial prowess.</em></p><ul><li><p>Your Focus Die is a [[/r 1d6]]. Many abilities reference Focus Dice. This die increases to [[/r 1d8]] at level 5, [[/r 1d10]] at level 11, and [[/r 1d12]] at level 17, as shown in the Focus Die column of the @UUID[Compendium.elkan5e.elkan5e-class.Item.VQiQktedzIusKs4y]{monk table}.</p></li><li><p>You can choose to wield a weapon (including unarmed strikes) as a Focus Weapon. You must be proficient with the weapon, and it can't have the &amp;reference[heavy] property. You can use your Focus Die for damage rolls with Focus Weapons instead of the weapon's normal damage dice.</p></li><li><p>You can use &amp;reference[dexterity]{dexterity} instead of &amp;reference[strength]{strength} for the attack and damage rolls of your Focus Weapons.</p></li><li><p>You can use &amp;reference[acrobatics] instead of &amp;reference[athletics] to &amp;reference[grappled]{grapple} or push creatures.</p></li></ul><p><em>If you take the Attack action and attack with a spear, you can use your dexterity for the &amp;reference[attackrolls]{attack roll}. The spear would deal (1d6+dex) in damage if wielded one-handed and (1d8+dex) in damage if wielded two handed. However, a spear wielded by a level 20 monk would deal (1d12+dex) damage, because the monk's Focus Die is a d12, which is higher than the weapon's normal damage die.</em></p>",
+			"chat": ""
+		},
+		"source": {
+			"rules": "",
+			"revision": 1,
+			"book": "Elkan 5e",
+			"page": "",
+			"license": "",
+			"custom": "elkan5e.com/monk"
+		},
+		"uses": {
+			"max": "",
+			"spent": 0,
+			"recovery": []
+		},
+		"type": {
+			"value": "class",
+			"subtype": ""
+		},
+		"requirements": "Monk 1",
+		"identifier": "monks-focus",
+		"activities": {
+			"mFcEnCh6Wq9Pd3Ty": {
+				"type": "enchant",
+				"_id": "mFcEnCh6Wq9Pd3Ty",
+				"activation": {
+					"type": "special",
+					"value": null,
+					"override": false,
+					"condition": ""
+				},
+				"consumption": {
+					"scaling": {
+						"allowed": false
+					},
+					"spellSlot": true,
+					"targets": []
+				},
+				"description": {
+					"chatFlavor": "Choose a weapon you are proficient with. The enchantment does nothing on a weapon with the Heavy property."
+				},
+				"duration": {
+					"units": "inst",
+					"concentration": false,
+					"override": false
+				},
+				"effects": [
+					{
+						"_id": "fOcWpN3aRk7Tq2Ls"
+					}
+				],
+				"range": {
+					"override": false,
+					"units": "self",
+					"special": ""
+				},
+				"target": {
+					"template": {
+						"contiguous": false,
+						"units": "ft",
+						"type": ""
+					},
+					"affects": {
+						"choice": false,
+						"type": "self",
+						"special": ""
+					},
+					"override": false,
+					"prompt": true
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"enchant": {},
+				"restrictions": {
+					"allowMagical": true,
+					"categories": [
+						"simpleM",
+						"simpleR",
+						"martialM",
+						"martialR"
+					],
+					"properties": [],
+					"type": "weapon"
+				},
+				"useConditionText": "",
+				"effectConditionText": "",
+				"macroData": {
+					"name": "",
+					"command": ""
+				},
+				"ignoreTraits": {
+					"idi": false,
+					"idr": false,
+					"idv": false,
+					"ida": false
+				},
+				"midiProperties": {
+					"ignoreTraits": [],
+					"triggeredActivityId": "none",
+					"triggeredActivityConditionText": "",
+					"triggeredActivityTargets": "targets",
+					"triggeredActivityRollAs": "self",
+					"forceDialog": false,
+					"confirmTargets": "default",
+					"autoTargetType": "any",
+					"autoTargetAction": "default",
+					"automationOnly": false,
+					"otherActivityCompatible": true
+				},
+				"name": "Focus Weapon",
+				"img": "",
+				"appliedEffects": [
+					"fOcWpN3aRk7Tq2Ls"
+				]
+			}
+		},
+		"enchant": {},
+		"prerequisites": {
+			"level": null
+		},
+		"properties": [
+			"trait"
+		],
+		"advancement": {}
+	},
+	"_key": "!items!4km0TjS91nC4PBNL"
+}

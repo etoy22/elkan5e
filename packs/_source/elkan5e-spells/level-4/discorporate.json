@@ -22,7 +22,13 @@
 					"stackable": "none",
 					"durationExpression": "",
 					"macroRepeat": "none",
-					"specialDuration": []
+					"specialDuration": [],
+					"enableCondition": "",
+					"disableCondition": "",
+					"applicationMode": "default",
+					"expiryMode": "default",
+					"disableIncapacitated": false,
+					"dontApply": false
 				}
 			},
 			"name": "Discorporate",
@@ -34,89 +40,152 @@
 						"priority": 20,
 						"type": "add",
 						"key": "system.traits.dr.value",
-						"value": "bludgeoning"
+						"value": "bludgeoning",
+						"phase": "initial",
+						"_id": "satBfoIph0ZdrBiV",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"priority": 20,
 						"type": "add",
 						"key": "system.traits.dr.value",
-						"value": "piercing"
+						"value": "piercing",
+						"phase": "initial",
+						"_id": "FCTA2h0nV7OdwxDU",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"priority": 20,
 						"type": "add",
 						"key": "system.traits.dr.value",
-						"value": "slashing"
+						"value": "slashing",
+						"phase": "initial",
+						"_id": "RBDLqUe17e7G4TNS",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"priority": 20,
 						"type": "add",
 						"key": "system.traits.dr.bypasses",
-						"value": "mgc"
+						"value": "mgc",
+						"phase": "initial",
+						"_id": "kyTuRA3irKBJihVy",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.dr.value",
 						"value": "acid",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "9mxIK0I6IHkQejIq",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.dr.value",
 						"value": "cold",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "bFCS0sRAIA5BeT0y",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.dr.value",
 						"value": "fire",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "7wDqi7GSR4K3g5Pt",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.dr.value",
 						"value": "lightning",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "8BNpcKFbMZLNvBtm",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.di.value",
 						"value": "necrotic",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "pvv1eCAfxwGH6Iuc",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.di.value",
 						"value": "poison",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "MvNlP6edh6valxAX",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.ci.value",
 						"value": "poisoned",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "1UbWJIIS7dETOlRI",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.ci.value",
 						"value": "petrified",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "oPgzxHtXS2XBl6lA",
+						"conditions": "{}",
+						"replacement": ""
 					},
 					{
 						"key": "system.traits.ci.value",
 						"value": "restrained",
 						"priority": 20,
-						"type": "custom"
+						"type": "add",
+						"phase": "initial",
+						"_id": "4btnn1c2BADnwCeK",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.traits.ci.value",
+						"type": "add",
+						"value": "grappled",
+						"phase": "initial",
+						"_id": "wjmAZQkmYdkVqyrb",
+						"conditions": "{}",
+						"replacement": "",
+						"priority": 1
 					}
 				],
 				"magical": true
 			},
 			"description": "",
 			"statuses": [
+				"transformed",
 				"weakened"
 			],
 			"start": null,
-			"showIcon": 1,
+			"showIcon": 2,
 			"folder": null,
 			"_key": "!items.effects!G8Z7DOwP559PZFLE.4lOzG9ipdkDBPANR"
 		}
@@ -187,7 +256,7 @@
 	},
 	"system": {
 		"description": {
-			"value": "<p><em>Placing your fingers in the residue left behind by a ghost, you draw incorporeal symbols in the air, attempting to transfer the ghostly energy to your target.</em></p><p><strong>[[/save cha]]{Charisma Save}</strong></p><ul><li><p><strong>Failure:</strong> Target becomes a ghostly version of themselves. While transformed, the target deals half as much damage with weapon attacks, takes half as much damage from nonmagical physical, &amp;reference[acid], &amp;reference[cold], &amp;reference[fire]{fire}, and &amp;reference[lightning] damage, is immune to &amp;reference[poison]{poison} and &amp;reference[necrotic] damage, is immune to the &amp;reference[poisoned apply=false], &amp;reference[petrified apply=false], and &amp;reference[restrained apply=false] condition, and can pass through solid objects as &amp;reference[difficult terrain] (but cannot end their turn inside a solid object or be forcibly moved into one). An incorporeal creature also can't move any object or creature that is not also incorporeal.</p></li><li><p><strong>Success:</strong> No Effect</p></li></ul><p><strong>Upcasting:</strong> Target one additional creature for each spell level above 4th.</p><p><em>If a discorporated target would somehow unwillingly end their turn in a solid object, they are immediately moved to the nearest empty space.</em></p>",
+			"value": "<p><em>Placing your fingers in the residue left behind by a ghost, you draw incorporeal symbols in the air, attempting to transfer the ghostly energy to your target.</em></p><p><strong>[[/save cha]]{Charisma Save}</strong></p><ul><li><p><strong>Failure:</strong> Target and their equipment are &amp;reference[transformed]. While transformed, the target is &amp;reference[weakened], takes half as much damage from nonmagical physical, &amp;reference[acid], &amp;reference[cold], &amp;reference[fire]{fire}, and &amp;reference[lightning] damage, is immune to &amp;reference[poison]{poison} and &amp;reference[necrotic] damage, is immune to the &amp;reference[grappled apply=false], &amp;reference[poisoned apply=false], &amp;reference[petrified apply=false], and &amp;reference[restrained apply=false] condition, and gains the Incorporeal Movement ability. An incorporeal creature also can't move any object or creature that is not also incorporeal.</p><ul><li><p>Incorporeal Movement: Target can move through solid objects. For every 5 ft. the target travels where some of its body is inside a solid object, target takes 1d10 force damage. They cannot end their turn in an object.</p></li></ul></li><li><p><strong>Success:</strong> No Effect</p></li></ul><p><strong>Upcasting:</strong> Target one additional creature for each spell level above 4th.</p>",
 			"chat": ""
 		},
 		"source": {
@@ -313,7 +382,7 @@
 						"formula": "16"
 					}
 				},
-				"name": "",
+				"name": "Cast",
 				"img": "",
 				"appliedEffects": [
 					"4lOzG9ipdkDBPANR"

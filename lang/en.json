@@ -1,6 +1,7 @@
 {
   "elkan5e": {
     "SkillEng": "Engineering",
+    "LanguageRare": "Rare Languages",
     "conditions": {
       "advantage": "Advantage",
       "bloodied": "Bloodied",
@@ -123,18 +124,70 @@
         "unpushable": "{name} cannot be pushed."
       }
     },
-    "burning": {
-      "effects": {
-        "fireDamageTaken": "Burning Fire Damage Taken",
-        "fireDamageTakenDescription": "Formula added to fire damage taken while affected by burning. Negative values reduce damage taken."
-      }
-    },
     "traits": {
       "section": "Elkan Rules",
       "unpushable": {
         "name": "Unpushable",
         "hint": "Makes this creature unpushable."
+      },
+      "undeadFortitude": {
+        "name": "Undead Fortitude",
+        "hint": "When reduced to 0 HP, this creature rolls a Constitution saving throw (DC 5 + damage taken), dropping to 1 HP on a success. Bypassed by radiant damage and critical hits.",
+        "dcModifier": {
+          "name": "Undead Fortitude DC Modifier",
+          "hint": "Added to the Undead Fortitude save DC. Use a negative number to lower the DC."
+        }
+      },
+      "secondTurn": {
+        "name": "Second Turn",
+        "hint": "Initiative offset of a second turn each round (10 for Legendary creatures). The second turn takes place at the creature's initiative minus this value, or plus it if that would be negative. 0 for no second turn.",
+        "turnName": "{name} (Second Turn)"
       }
+    },
+    "creatureFlagsMigration": {
+      "title": "Elkan 5e: Update Creature Features",
+      "content": "Some creatures in this world were made before these features applied their automation. Choose which to update. This is only asked once.",
+      "secondTurn": "Legendary creatures take a second turn in initiative ({count} found)",
+      "undeadFortitude": "Undead Fortitude saves creatures from dropping to 0 hit points ({count} found)",
+      "apply": "Update Selected",
+      "skip": "Skip"
+    },
+    "lootTypes": {
+      "spellComponents": "Spell Components"
+    },
+    "featureTypes": {
+      "class": {
+        "precision": "Precision Attack",
+        "wild": "Wild Shape"
+      },
+      "feat": {
+        "manuevers": "Manuevers",
+        "class": "Class Feat",
+        "ancestry": "Ancestry Feat"
+      },
+      "subclass": {
+        "label": "Subclass Feature",
+        "channelDivinity": "Channel Divinity",
+        "huntersPrey": "Hunter's Prey",
+        "ki": "Ki Ability"
+      }
+    },
+    "activation": {
+      "once": "Once Per Turn",
+      "nocost": "No Action Cost"
+    },
+    "ruleTypes": {
+      "weaponProperty": "Weapon Property",
+      "hazard": "Hazard",
+      "environment": "Environment"
+    },
+    "restActivations": {
+      "legend": {
+        "short": "Use on Short Rest",
+        "long": "Use on Long Rest"
+      },
+      "available": "{count} available.",
+      "unavailable": "Unavailable."
     },
     "migration": {
       "start": "Start Migration: {type}",
@@ -248,6 +301,10 @@
     "draconic-toughness": {
       "name": "Draconic Toughness",
       "hint": "Use 13 + Cha. Uncheck to use the standard 13 + Dex."
+    },
+    "mage-armor": {
+      "name": "Mage Armor",
+      "hint": "Use a flat 14 that doesn't work with a shield. Uncheck to use the standard 13 + Dex, which does."
     },
     "moduleVersion": {
       "name": "Module Version",
@@ -424,6 +481,10 @@
         "modeBoth": "Elkan 5e + modules"
       }
     },
+    "compendiumElkanSource": {
+      "name": "Compendium Browser: Show Elkan 5e by Default",
+      "hint": "The Compendium Browser opens with only the Elkan 5e source selected. Untick it in the Source filter to see other content."
+    },
     "scrolls": {
       "name": "Spell Scroll Rules",
       "hint": "Characters need a class with spell slots to use spell scrolls. Spells on their list use their own attack bonus and save DC. Other spells need a check (DC 10 + spell level) and use +5 to hit and DC 13.",
@@ -431,6 +492,21 @@
       "checkTitle": "Spell Scroll Check",
       "checkPrompt": "{spell} isn't on your spell list. Choose a skill for the DC {dc} check.",
       "checkFailed": "{name} fails to cast {spell} from the scroll. The scroll isn't used up and can be tried again."
+    },
+    "encounterBuilding": {
+      "name": "Encounter Building Rules",
+      "hint": "Monster XP and Encounter sheet difficulty use the Elkan creature level rules. Challenge rating (CR) becomes creature level (CL), Elite creatures count as 2 monsters and Legendary creatures as 5. One monster of the party's level per character is a Moderate encounter.",
+      "labels": {
+        "abbr": "CL",
+        "label": "Creature Level",
+        "format": "CL {cr}",
+        "maxLabel": "Creature Level of {cr} or lower",
+        "scaleHint": "Use this for representing creature levels for features like Wild Shape",
+        "summonHint": "Maximum CL of the summoned creature.",
+        "summonMode": "By Creature Level & Type",
+        "transformHint": "Maximum CL of the source creature.",
+        "transformMode": "Creature Stats (by Creature Level)"
+      }
     },
     "background": {
       "sailorsVigilancePrompt": "{name} rolled {total} for initiative. Use Sailor's Vigilance to reroll it and keep the higher result?",
@@ -501,6 +577,7 @@
   },
   "DND5E": {
     "RacialTraits": "Ancestry Traits",
+    "RacialTraitsLegacy": "Ancestry Traits",
     "ToolArtisans": "Artist's Tools",
     "DAMAGE": {
       "Type": {
@@ -511,11 +588,19 @@
     "ArmorClassDraconic": "Draconic Toughness",
     "LanguagesStandard": "Trade Language",
     "ItemSpeciesDetails": "Ancestry Details",
-    "Feature.Species": "Ancestry Feature",
+    "ItemSpeciesDetailsLegacy": "Ancestry Details",
+    "Feature": {
+      "Species": {
+        "Label": "Ancestry Feature",
+        "LabelLegacy": "Ancestry Feature"
+      }
+    },
     "Species": {
       "Label": "Ancestry",
       "Add": "Add Ancestry",
+      "AddLegacy": "Add Ancestry",
       "Features": "Ancestry Features",
+      "FeaturesLegacy": "Ancestry Features",
       "Name": "Ancestry Name"
     },
     "movement": {

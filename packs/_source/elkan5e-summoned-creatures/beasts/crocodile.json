@@ -549,7 +549,7 @@
 			"type": {
 				"value": "beast"
 			},
-			"cr": 6,
+			"cr": 5,
 			"habitat": {
 				"value": [
 					{
@@ -639,8 +639,8 @@
 			"anchorX": 0.5,
 			"anchorY": 0.5,
 			"fit": "contain",
-			"scaleX": 1.2,
-			"scaleY": 1.2,
+			"scaleX": 1,
+			"scaleY": 1,
 			"tint": "#ffffff",
 			"alphaThreshold": 0.75
 		},
@@ -734,7 +734,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]] can hold its breath for 15 minutes, enabling it to submerge for long periods.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} can hold its breath for 15 minutes, enabling it to submerge for long periods.</p>",
 					"chat": ""
 				},
 				"identifier": "hold-breath",
@@ -912,7 +912,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]], and the target is &amp;reference[grappled]. If the target is large or smaller, it is also &amp;reference[restrained]. If the crocodile attacks again with its bite, the grappled creature is released.</p></li></ul>",
+					"value": "<p><strong>Melee Attack</strong> - 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]], and the target is &amp;reference[grappled]. If the target is large or smaller, it is also &amp;reference[restrained]. If the [[lookup @name lowercase]]{monster} attacks again with its bite, the grappled creature is released.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "bite",
@@ -941,7 +941,7 @@
 					"base": {
 						"denomination": 10,
 						"bonus": "",
-						"number": 2,
+						"number": 1,
 						"types": [
 							"piercing"
 						],
@@ -950,7 +950,8 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1076,7 +1077,13 @@
 						},
 						"effects": [
 							{
-								"_id": "2rdG3AHe5m9mKcKu"
+								"_id": "2rdG3AHe5m9mKcKu",
+								"uuid": null,
+								"onSave": false,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -1112,12 +1119,16 @@
 										"enabled": false,
 										"formula": ""
 									},
-									"number": 2,
+									"number": 1,
 									"denomination": 10,
-									"bonus": "",
+									"bonus": "3",
+									"modifiers": [],
 									"types": [
 										"piercing"
-									]
+									],
+									"scaling": {
+										"number": 1
+									}
 								}
 							]
 						},
@@ -1128,7 +1139,8 @@
 							"dc": {
 								"calculation": "",
 								"formula": "14"
-							}
+							},
+							"bonus": ""
 						},
 						"useConditionText": "",
 						"useConditionReason": "",
@@ -1182,7 +1194,14 @@
 						"friendlySave": "default",
 						"name": "",
 						"img": "",
-						"appliedEffects": []
+						"appliedEffects": [],
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						}
 					}
 				},
 				"uses": {
@@ -1191,7 +1210,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Action</strong> - 1 Creature (5 ft.)</p><p>The crocodile can use this ability on a creature it has &amp;reference[grappled].</p><p><strong>[[/save str 14]]{Strength Save (DC 14)}</strong></p><ul><li><p><strong>Failure:</strong> [[/damage]], and the target is &amp;reference[prone].</p></li><li><p><strong>Success:</strong> Half damage, no other effect.</p></li></ul>",
+					"value": "<p><strong>Action</strong> - 1 Creature (5 ft.)</p><p>The [[lookup @name lowercase]]{monster} can use this ability on a creature it has &amp;reference[grappled].</p><p><strong>[[/save str 14]]{Strength Save (DC 14)}</strong></p><ul><li><p><strong>Failure:</strong> [[/damage]], and the target is &amp;reference[prone].</p></li><li><p><strong>Success:</strong> Half damage, no other effect.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "thrash",
@@ -1219,8 +1238,8 @@
 				"damage": {
 					"base": {
 						"denomination": 10,
-						"bonus": "",
-						"number": 2,
+						"bonus": "3",
+						"number": 1,
 						"types": [
 							"piercing"
 						],
@@ -1229,7 +1248,8 @@
 						},
 						"scaling": {
 							"number": 1
-						}
+						},
+						"modifiers": []
 					},
 					"versatile": {
 						"number": null,
@@ -1334,7 +1354,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p>The crocodile has advantage on athletics checks to prevent a creature from escaping a grapple.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} has advantage on athletics checks to prevent a creature from escaping a grapple.</p>",
 					"chat": ""
 				},
 				"identifier": "strong-jaws",
@@ -1371,7 +1391,7 @@
 		{
 			"name": "Prone",
 			"img": "modules/elkan5e/icons/conditions/prone.svg",
-			"_id": "TiueRUZRe6LQ9V6Z",
+			"_id": "ClaomwOvvtpvjksR",
 			"statuses": [
 				"prone"
 			],
@@ -1437,7 +1457,7 @@
 					"specialDuration": []
 				}
 			},
-			"_key": "!actors.effects!IstCVqtjfTrC1YVC.TiueRUZRe6LQ9V6Z"
+			"_key": "!actors.effects!IstCVqtjfTrC1YVC.ClaomwOvvtpvjksR"
 		}
 	],
 	"folder": "sZp8iPulLry2FZPt",

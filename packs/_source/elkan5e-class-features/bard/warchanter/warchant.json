@@ -124,7 +124,7 @@
 			"max": ""
 		},
 		"description": {
-			"value": "<p><em>Your sing a song of battle or let out a war cry that empowers one of your allies to become a juggernaut of destruction.</em></p><p><strong>Bonus Action</strong> - 1 Ally (60 ft.) - 1 Round - Magical</p><p>You expend a use of @UUID[Compendium.elkan5e.elkan5e-class-features.Item.kg7VBahhFH6gDFIh]{Bardic Inspiration} to use this ability. This ability ends early if you use it again or become &amp;reference[incapacitated apply=false]{incapacitated}.</p><ul><li><p>Your chosen ally adds your bardic inspiration die to all weapon attack and damage rolls.*</p></li></ul><p><em>*This feature improves at level 10, at which point it adds double your bardic inspiration die to the target's damage rolls. The bonus to &amp;reference[attackrolls]{attack rolls} remains the same.</em></p>",
+			"value": "<p><em>Your sing a song of battle or let out a war cry that empowers you or one of your allies to become a juggernaut of destruction.</em></p><p><strong>Bonus Action</strong> - 1 Ally (60 ft.) - 1 Round - Magical</p><p>You expend a use of @UUID[Compendium.elkan5e.elkan5e-class-features.Item.kg7VBahhFH6gDFIh]{Bardic Inspiration} to use this ability. This ability ends early if you use it again or become &amp;reference[incapacitated apply=false]{incapacitated}.</p><ul><li><p>Target adds your bardic inspiration die to all weapon attack and damage rolls.*</p></li></ul><p><em>*This feature improves at level 10, at which point it adds double your bardic inspiration die to the target's damage rolls. The bonus to &amp;reference[attackrolls]{attack rolls} remains the same.</em></p>",
 			"chat": ""
 		},
 		"identifier": "warchant",
@@ -163,23 +163,23 @@
 			"system": {
 				"changes": [
 					{
-						"key": "system.rolls.attack.weapon.bonus",
-						"type": "add",
-						"value": "+1@scale.bard.inspiration",
+						"key": "attack",
+						"type": "dnd5e.bonus",
+						"value": "1@scale.bard.inspiration",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "WG52c1iTJO1yJ8Uk",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"o\":\"in\",\"v\":[\"weapon\",\"unarmed\"]}]",
 						"replacement": "origin"
 					},
 					{
-						"key": "system.rolls.damage.weapon.bonus",
-						"type": "add",
-						"value": "+@scale.warchanter.warchant-damage-dice",
+						"key": "damage",
+						"type": "dnd5e.bonus",
+						"value": "@scale.warchanter.warchant-damage-dice",
 						"phase": "initial",
 						"priority": 20,
 						"_id": "NzqOrJTrvtGh03jv",
-						"conditions": "{}",
+						"conditions": "[{\"k\":\"roll.attack.classification\",\"o\":\"in\",\"v\":[\"weapon\",\"unarmed\"]}]",
 						"replacement": "origin"
 					}
 				],

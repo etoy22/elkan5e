@@ -33,7 +33,13 @@
 					"concentration": false,
 					"override": false
 				},
-				"effects": [],
+				"effects": [
+					{
+						"_id": "67ofG0FVqrrkAHKa",
+						"uuid": null,
+						"level": {}
+					}
+				],
 				"range": {
 					"override": false,
 					"value": "15",
@@ -265,7 +271,7 @@
 			"revision": 1,
 			"rules": "",
 			"license": "",
-			"book": "",
+			"book": "Elkan 5e",
 			"page": "",
 			"custom": "elkan5e.com/items/net"
 		},
@@ -323,6 +329,16 @@
 						"type": "custom",
 						"value": "restrained",
 						"phase": "final",
+						"priority": 20,
+						"_id": "a4IEYSYiq28yfrW3",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "flags.midi-qol.OverTime",
+						"type": "add",
+						"value": "turn=start, label=Net, rollType=skill, saveAbility=ath|acr, saveDC=10, actionSave=roll",
+						"phase": "initial",
 						"priority": 20
 					}
 				]

@@ -358,6 +358,13 @@ const hasValue = (adv) => adv?.value && Object.keys(adv.value).length > 0;
 const levelOf = (adv) => adv?.level ?? adv?.configuration?.level ?? null;
 
 /**
+ * An advancement's name. dnd5e renamed `title` to `name`; data it has loaded only has `name`.
+ * @param {object} adv - Advancement data.
+ * @returns {string} The name, or "" when unnamed.
+ */
+export const advancementName = (adv) => adv?.name || adv?.title || "";
+
+/**
  * Whether a Trait key is offered by a pool or grant entry. Entries can name a key exactly, end in
  * a wildcard ("skills:*"), or name a category whose keys sit under it ("tool:art").
  *
@@ -410,7 +417,7 @@ export function carryAdvancementValues(oldList, newList) {
 	let carried = 0;
 	const lost = [];
 	const lose = (old) =>
-		lost.push({ type: old.type, title: old.title ?? "", level: levelOf(old) });
+		lost.push({ type: old.type, title: advancementName(old), level: levelOf(old) });
 	const give = (target, old) => {
 		if (!valueStillAllowed(old, target)) {
 			lose(old);
@@ -433,7 +440,7 @@ export function carryAdvancementValues(oldList, newList) {
 	for (const old of pending) {
 		const free = newList.filter((n) => !taken.has(n) && n.type === old.type);
 		const exact = free.filter(
-			(n) => (n.title ?? "") === (old.title ?? "") && levelOf(n) === levelOf(old),
+			(n) => advancementName(n) === advancementName(old) && levelOf(n) === levelOf(old),
 		);
 		if (exact.length === 1) give(exact[0], old);
 		else stillPending.push(old);
@@ -526,7 +533,7 @@ export function describeBuildChanges(oldSide, newSide, nameOf) {
 			list
 				.filter((a) => !["ItemGrant", "ItemChoice"].includes(a.type))
 				.map((a) => [
-					`${a.type}|${a.title ?? ""}|${levelOf(a)}`,
+					`${a.type}|${advancementName(a)}|${levelOf(a)}`,
 					JSON.stringify(a.configuration ?? {}),
 				]),
 		);

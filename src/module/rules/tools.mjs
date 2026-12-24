@@ -25,8 +25,6 @@ const TOOLS_TO_REMOVE = [
 	"glassblower",
 	"potter",
 	"weaver",
-	"herb",
-	"forg",
 	"tailor",
 	"bagpipes",
 	"flute",
@@ -41,46 +39,154 @@ const TOOLS_TO_REMOVE = [
 ];
 
 const TOOLS = {
-	alchemist: { id: "Compendium.elkan5e.elkan5e-equipment.Item.5TRgfcXqzHRvcYql" },
-	brass: { ability: "cha", id: "Compendium.elkan5e.elkan5e-equipment.Item.wYJIoj2Cc6paR1l5" },
-	keyboard: { ability: "cha", id: "Compendium.elkan5e.elkan5e-equipment.Item.dYeakzaHyN4ajpdX" },
+	alchemist: {
+		ability: "int",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.5TRgfcXqzHRvcYql",
+	},
+	brass: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.wYJIoj2Cc6paR1l5",
+	},
+	keyboard: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.dYeakzaHyN4ajpdX",
+	},
 	percussion: {
 		ability: "cha",
 		id: "Compendium.elkan5e.elkan5e-equipment.Item.Ty9cLS7SN5YAiiES",
 	},
-	string: { ability: "cha", id: "Compendium.elkan5e.elkan5e-equipment.Item.kxrPi9bBrsNf7LGW" },
-	wind: { ability: "cha", id: "Compendium.elkan5e.elkan5e-equipment.Item.XPuBMG9JIyJuqRbT" },
-	vocal: { ability: "cha", id: "Compendium.elkan5e.elkan5e-equipment.Item.9KOZArOUMbYym1PI" },
-	bagpipes: { id: "Compendium.elkan5e.elkan5e-equipment.Item.bltntEoiFJvXR939" },
-	brewer: { id: "Compendium.elkan5e.elkan5e-equipment.Item.sETCxXco4DFwc95F" },
-	calligrapher: { id: "Compendium.elkan5e.elkan5e-equipment.Item.PSBsNmH0WWBmwTMY" },
-	cook: { id: "Compendium.elkan5e.elkan5e-equipment.Item.oUY4OJSPtFBSuMJ5" },
-	disg: { id: "Compendium.elkan5e.elkan5e-equipment.Item.ArsBY1Z7YMKYCWp5" },
-	drum: { id: "Compendium.elkan5e.elkan5e-equipment.Item.VLTPhQqTAOk2LPHW" },
-	dulcimer: { id: "Compendium.elkan5e.elkan5e-equipment.Item.v72QLYutEG6w5ZRI" },
-	fashion: { ability: "dex", id: "Compendium.elkan5e.elkan5e-equipment.Item.tRhjq67DVUwHu63D" },
-	flute: { id: "Compendium.elkan5e.elkan5e-equipment.Item.uDJgqlZsYrqLrNEX" },
-	forg: { id: "Compendium.elkan5e.elkan5e-equipment.Item.dFa31G5pfZ3FGcjk" },
-	game: { ability: "int", id: "Compendium.elkan5e.elkan5e-equipment.Item.xC669rfIiGBpAALC" },
-	herb: { id: "Compendium.elkan5e.elkan5e-equipment.Item.LQiHNDl73EtsWxj1" },
-	horn: { id: "Compendium.elkan5e.elkan5e-equipment.Item.PgP06DVVwXZNPMOW" },
-	jeweler: { id: "Compendium.elkan5e.elkan5e-equipment.Item.0xX2toS9DTCJapez" },
-	leatherworker: { id: "Compendium.elkan5e.elkan5e-equipment.Item.SMTANmxywrhJQVmr" },
-	lute: { id: "Compendium.elkan5e.elkan5e-equipment.Item.yQy1cBGK6P3eD4GZ" },
-	lyre: { id: "Compendium.elkan5e.elkan5e-equipment.Item.BrCG6C5mCLPahCml" },
-	mason: { id: "Compendium.elkan5e.elkan5e-equipment.Item.daNXsoFk7oYAeDRt" },
-	navg: { id: "Compendium.elkan5e.elkan5e-equipment.Item.lExi8Y6jXHBv8vd2" },
-	painter: { id: "Compendium.elkan5e.elkan5e-equipment.Item.qZe6ua1j3TtX3QGv" },
-	panflute: { id: "Compendium.elkan5e.elkan5e-equipment.Item.VC36HOskyNfD6DXV" },
-	pois: { id: "Compendium.elkan5e.elkan5e-equipment.Item.PGHsgtscRcDrKt6j" },
-	sculpt: { ability: "dex", id: "Compendium.elkan5e.elkan5e-equipment.Item.6x1yyzDnWGRNRwJD" },
-	shawm: { id: "Compendium.elkan5e.elkan5e-equipment.Item.ZN6lVBJAeNqt4EE9" },
-	smith: { id: "Compendium.elkan5e.elkan5e-equipment.Item.aFpNp019JYV5bcgI" },
-	tailor: { ability: "dex", id: "Compendium.elkan5e.elkan5e-equipment.Item.C3PHE8sJKlVZs9bH" },
-	thief: { id: "Compendium.elkan5e.elkan5e-equipment.Item.LMnHshpVe3ciVIwF" },
-	tinker: { id: "Compendium.elkan5e.elkan5e-equipment.Item.2Yeb51C04CmAhbsv" },
-	viol: { id: "Compendium.elkan5e.elkan5e-equipment.Item.rrNz3sZQQdb8ygRW" },
-	woodcarver: { id: "Compendium.elkan5e.elkan5e-equipment.Item.FDsEsGSSPWhqwjlE" },
+	string: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.kxrPi9bBrsNf7LGW",
+	},
+	wind: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.XPuBMG9JIyJuqRbT",
+	},
+	vocal: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.9KOZArOUMbYym1PI",
+	},
+	bagpipes: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.bltntEoiFJvXR939",
+	},
+	brewer: {
+		ability: "wis",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.sETCxXco4DFwc95F",
+	},
+	calligrapher: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.PSBsNmH0WWBmwTMY",
+	},
+	cook: {
+		ability: "wis",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.oUY4OJSPtFBSuMJ5",
+	},
+	disg: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.ArsBY1Z7YMKYCWp5",
+	},
+	drum: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.VLTPhQqTAOk2LPHW",
+	},
+	dulcimer: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.v72QLYutEG6w5ZRI",
+	},
+	fashion: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.tRhjq67DVUwHu63D",
+	},
+	flute: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.uDJgqlZsYrqLrNEX",
+	},
+	forg: {
+		ability: "int",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.dFa31G5pfZ3FGcjk",
+	},
+	game: {
+		ability: "int",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.xC669rfIiGBpAALC",
+	},
+	herb: {
+		ability: "wis",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.LQiHNDl73EtsWxj1",
+	},
+	horn: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.PgP06DVVwXZNPMOW",
+	},
+	jeweler: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.0xX2toS9DTCJapez",
+	},
+	leatherworker: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.SMTANmxywrhJQVmr",
+	},
+	lute: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.yQy1cBGK6P3eD4GZ",
+	},
+	lyre: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.BrCG6C5mCLPahCml",
+	},
+	mason: {
+		ability: "wis",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.daNXsoFk7oYAeDRt",
+	},
+	navg: {
+		ability: "int",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.lExi8Y6jXHBv8vd2",
+	},
+	painter: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.qZe6ua1j3TtX3QGv",
+	},
+	panflute: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.VC36HOskyNfD6DXV",
+	},
+	pois: {
+		ability: "int",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.PGHsgtscRcDrKt6j",
+	},
+	sculpt: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.6x1yyzDnWGRNRwJD",
+	},
+	shawm: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.ZN6lVBJAeNqt4EE9",
+	},
+	smith: {
+		ability: "str",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.aFpNp019JYV5bcgI",
+	},
+	tailor: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.C3PHE8sJKlVZs9bH",
+	},
+	thief: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.LMnHshpVe3ciVIwF",
+	},
+	tinker: {
+		ability: "int",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.2Yeb51C04CmAhbsv",
+	},
+	viol: {
+		ability: "cha",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.rrNz3sZQQdb8ygRW",
+	},
+	woodcarver: {
+		ability: "dex",
+		id: "Compendium.elkan5e.elkan5e-equipment.Item.FDsEsGSSPWhqwjlE",
+	},
 };
 
 const SRD_TOOL_TYPES = {
@@ -138,49 +244,39 @@ const ELKAN_TOOL_TYPES = {
 	painter: "art",
 	sculpt: "art",
 	brass: "music",
-	bagpipes: "music",
 	keyboard: "music",
 	percussion: "music",
 	string: "music",
 	wind: "music",
 	vocal: "music",
-	drum: "music",
-	dulcimer: "music",
-	flute: "music",
-	horn: "music",
-	lute: "music",
-	lyre: "music",
-	panflute: "music",
-	shawm: "music",
-	viol: "music",
 
 	// Craft
 	alchemist: "craft",
-	brewer: "craft",
 	calligrapher: "craft",
 	cook: "craft",
 	fashion: "craft",
-	forg: "craft",
 	herb: "craft",
 	jeweler: "craft",
 	leatherworker: "craft",
 	mason: "craft",
 	pois: "craft",
 	smith: "craft",
-	tailor: "craft",
 	tinker: "craft",
 	woodcarver: "craft",
-	game: "craft",
-	navg: "craft",
-	thief: "craft",
+
+	// Other Tools: no type, so a crafting tool choice doesn't offer them
+	forg: "",
+	game: "",
+	navg: "",
+	thief: "",
 };
 
 function getToolType(key, toolSetting) {
 	switch (toolSetting) {
 		case 2:
-			return SRD_TOOL_TYPES[key] ?? "";
+			return SRD_TOOL_TYPES[key];
 		case 0:
-			return ELKAN_TOOL_TYPES[key] ?? "";
+			return ELKAN_TOOL_TYPES[key];
 		default:
 			return "";
 	}
@@ -277,11 +373,9 @@ export async function updateToolTypes() {
 		}
 
 		const desiredType = getToolType(key, TOOL_SETTING);
+		// Tools that aren't part of this tool set (e.g. SRD instruments under Elkan tools) are left as they are.
+		if (desiredType === undefined) continue;
 		const currentType = foundry.utils.getProperty(item, "system.type.value") ?? "";
-
-		if (!desiredType) {
-			console.warn(`Elkan 5e | ⚠ getToolType() returned empty for ${key}. Check mapping.`);
-		}
 
 		if (currentType !== desiredType) {
 			try {

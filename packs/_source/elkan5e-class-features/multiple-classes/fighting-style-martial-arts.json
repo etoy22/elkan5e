@@ -1,0 +1,187 @@
+{
+	"name": "Fighting Style: Martial Arts",
+	"type": "feat",
+	"img": "icons/equipment/hand/gauntlet-tooled-leather-brown.webp",
+	"effects": [
+		{
+			"name": "Fighting Style: Martial Arts",
+			"img": "icons/equipment/hand/gauntlet-tooled-leather-brown.webp",
+			"type": "enchantment",
+			"transfer": false,
+			"system": {
+				"magical": false,
+				"changes": [
+					{
+						"key": "system.description.value",
+						"type": "override",
+						"value": "{}<p><strong>Martial Arts.</strong> You roll a d6 instead of a d4 in place of the normal damage dice of this unarmed strike. It counts as having the &amp;reference[light weapon] property.</p>",
+						"phase": "initial",
+						"priority": null,
+						"_id": "46eCmvaIjKegjKLo",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.number",
+						"type": "override",
+						"value": 1,
+						"phase": "initial",
+						"priority": null,
+						"_id": "Mf7kQ2sLx9RtBn4c",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.damage.base.denomination",
+						"type": "override",
+						"value": 6,
+						"phase": "initial",
+						"priority": null,
+						"_id": "Pz3vH8wJd1YcGe6a",
+						"conditions": "{}",
+						"replacement": ""
+					},
+					{
+						"key": "system.properties",
+						"type": "add",
+						"value": "lgt",
+						"phase": "initial",
+						"priority": null,
+						"_id": "Tq5nW2kRb7XuLm0s",
+						"conditions": "{}",
+						"replacement": ""
+					}
+				],
+				"origin": {
+					"actor": null,
+					"behavior": null,
+					"effect": null,
+					"item": null,
+					"message": null
+				},
+				"rider": {
+					"activities": [],
+					"effects": [],
+					"items": []
+				}
+			},
+			"_id": "ciFlvKccirPA8qmr",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"origin": null,
+			"tint": "#ffffff",
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"flags": {
+				"dae": {
+					"enableCondition": "",
+					"disableCondition": "",
+					"stackable": "noneName",
+					"applicationMode": "default",
+					"expiryMode": "default",
+					"durationExpression": "",
+					"macroRepeat": "none",
+					"specialDuration": []
+				}
+			},
+			"_key": "!items.effects!NE2vykyNlKvVswH7.ciFlvKccirPA8qmr"
+		}
+	],
+	"folder": "HJa0dwryAja2hKWd",
+	"flags": {
+		"midiProperties": {
+			"confirmTargets": "default",
+			"autoFailFriendly": false,
+			"autoSaveFriendly": false,
+			"critOther": false,
+			"offHandWeapon": false,
+			"magicdam": false,
+			"magiceffect": false,
+			"concentration": false,
+			"noConcentrationCheck": false,
+			"toggleEffect": false,
+			"ignoreTotalCover": false,
+			"idr": false,
+			"idi": false,
+			"idv": false,
+			"ida": false
+		},
+		"midi-qol": {
+			"rollAttackPerTarget": "default",
+			"itemCondition": "",
+			"effectCondition": "",
+			"reactionCondition": "",
+			"removeAttackDamageButtons": "default",
+			"otherCondition": ""
+		}
+	},
+	"system": {
+		"description": {
+			"value": "<ul><li><p>You roll a d6 instead of a d4 in place of the normal damage dice of your unarmed strikes.</p></li><li><p>On a turn where you take the &amp;reference[Attack] action and you have an empty second hand, you can make an unarmed strike as if your empty hand were an off-hand weapon, without the normal penalties for off-hand weapons. For the purpose of other abilities, your unarmed strikes count as having the &amp;reference[light weapon] property.</p></li><li><p>You can also make unarmed strikes with your feet, even if your hands are bound or holding something, but a kick cannot be used as an off-hand attack.</p></li><li><p>You can make unarmed strikes against a creature using the same hand you're using to &amp;reference[grappled]{grapple} them.</p></li><li><p>Whether you have this fighting style or not, unarmed strikes are weapon attacks, can be enchanted, or otherwise trigger abilities that are triggered by weapon attacks.</p></li></ul>",
+			"chat": ""
+		},
+		"source": {
+			"rules": "",
+			"revision": 1,
+			"book": "Elkan 5e",
+			"page": "",
+			"license": "",
+			"custom": "elkan5e.com/feats/fighting-style"
+		},
+		"uses": {
+			"max": "",
+			"spent": 0,
+			"recovery": []
+		},
+		"type": {
+			"value": "class",
+			"subtype": "fightingStyle"
+		},
+		"requirements": "Fighting Style",
+		"identifier": "fighting-style-martial-arts",
+		"activities": {},
+		"enchant": {},
+		"prerequisites": {
+			"level": null,
+			"items": [],
+			"repeatable": false
+		},
+		"properties": [
+			"trait"
+		],
+		"advancement": {
+			"W1KHFnlo27QJEHgQ": {
+				"name": "",
+				"type": "ModifyItem",
+				"_id": "W1KHFnlo27QJEHgQ",
+				"configuration": {
+					"changes": [
+						{
+							"_id": "ciFlvKccirPA8qmr",
+							"uuid": null,
+							"identifiers": [
+								"weapon:unarmed-strike"
+							]
+						}
+					]
+				},
+				"value": {
+					"modified": []
+				},
+				"level": 0,
+				"hint": ""
+			}
+		},
+		"crewed": false
+	},
+	"_id": "NE2vykyNlKvVswH7",
+	"_key": "!items!NE2vykyNlKvVswH7"
+}

@@ -1,0 +1,1272 @@
+{
+	"name": "Bandit Knife-Thrower",
+	"type": "npc",
+	"img": "icons/skills/ranged/dagger-thrown-jeweled-purple.webp",
+	"items": [
+		{
+			"name": "Dagger",
+			"type": "weapon",
+			"img": "icons/weapons/daggers/dagger-jeweled-purple.webp",
+			"effects": [],
+			"flags": {
+				"midi-qol": {
+					"effectActivation": false,
+					"fumbleThreshold": null,
+					"removeAttackDamageButtons": "default",
+					"rollAttackPerTarget": "default",
+					"itemCondition": "",
+					"effectCondition": ""
+				},
+				"midiProperties": {
+					"nodam": false,
+					"fulldam": false,
+					"halfdam": false,
+					"rollOther": false,
+					"critOther": false,
+					"magicdam": false,
+					"magiceffect": false,
+					"concentration": false,
+					"toggleEffect": false,
+					"autoFailFriendly": false,
+					"offHandWeapon": false,
+					"ignoreTotalCover": false,
+					"confirmTargets": "never",
+					"autoSaveFriendly": false,
+					"noConcentrationCheck": false
+				}
+			},
+			"system": {
+				"description": {
+					"value": "<p><em>A dagger is a short blade balanced both for thrusting and throwing. Daggers, as opposed to common knives, were made for combat. Many improvised weapons use the statistics of a dagger.</em></p><p>Properties:</p><p>&amp;reference[Finesse], &amp;reference[light weapon], &amp;reference[Thrown]</p>",
+					"chat": ""
+				},
+				"source": {
+					"custom": "elkan5e.com/weapons",
+					"revision": 1,
+					"rules": "",
+					"book": "Elkan 5e"
+				},
+				"quantity": 4,
+				"weight": {
+					"value": 1,
+					"units": "lb"
+				},
+				"price": {
+					"value": 2,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"rarity": "common",
+				"identified": true,
+				"cover": null,
+				"crewed": false,
+				"range": {
+					"value": 20,
+					"long": 60,
+					"units": "ft",
+					"reach": null
+				},
+				"uses": {
+					"max": "",
+					"recovery": [],
+					"spent": 0
+				},
+				"damage": {
+					"versatile": {
+						"number": null,
+						"denomination": null,
+						"bonus": "",
+						"types": [],
+						"custom": {
+							"enabled": false,
+							"formula": ""
+						},
+						"scaling": {
+							"mode": "",
+							"number": null,
+							"formula": ""
+						}
+					},
+					"base": {
+						"number": 1,
+						"denomination": 4,
+						"bonus": "",
+						"types": [
+							"piercing"
+						],
+						"custom": {
+							"enabled": false,
+							"formula": ""
+						},
+						"scaling": {
+							"mode": "",
+							"number": null,
+							"formula": ""
+						}
+					}
+				},
+				"armor": {
+					"value": 10
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"properties": [
+					"fin",
+					"lgt",
+					"thr"
+				],
+				"unidentified": {
+					"description": ""
+				},
+				"type": {
+					"value": "simpleM",
+					"baseItem": "dagger"
+				},
+				"container": null,
+				"equipped": true,
+				"proficient": null,
+				"activities": {
+					"dnd5eactivity000": {
+						"_id": "dnd5eactivity000",
+						"type": "attack",
+						"activation": {
+							"type": "action",
+							"value": 1,
+							"condition": "",
+							"override": false
+						},
+						"consumption": {
+							"targets": [],
+							"scaling": {
+								"allowed": false,
+								"max": ""
+							},
+							"spellSlot": true
+						},
+						"description": {
+							"chatFlavor": ""
+						},
+						"duration": {
+							"concentration": false,
+							"value": "",
+							"units": "",
+							"special": "",
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"value": "20",
+							"units": "ft",
+							"special": "",
+							"override": false
+						},
+						"target": {
+							"template": {
+								"count": "",
+								"contiguous": false,
+								"type": "",
+								"size": "",
+								"width": "",
+								"height": "",
+								"units": ""
+							},
+							"affects": {
+								"count": "0",
+								"type": "",
+								"choice": false,
+								"special": ""
+							},
+							"prompt": true,
+							"override": false
+						},
+						"uses": {
+							"spent": 0,
+							"max": "",
+							"recovery": []
+						},
+						"attack": {
+							"ability": "",
+							"bonus": "",
+							"critical": {
+								"threshold": null
+							},
+							"flat": false,
+							"type": {
+								"value": "",
+								"classification": "weapon"
+							}
+						},
+						"damage": {
+							"critical": {
+								"bonus": ""
+							},
+							"includeBase": true,
+							"parts": []
+						}
+					}
+				},
+				"identifier": "dagger",
+				"attuned": false,
+				"ammunition": {},
+				"magicalBonus": null
+			},
+			"folder": "MOTIBBOBycuJqtPv",
+			"_id": "KaXLRc7Fki8psTKN",
+			"_key": "!actors.items!P4EIdtPWfPuO89fJ.KaXLRc7Fki8psTKN"
+		},
+		{
+			"type": "feat",
+			"name": "Ambush Tactics",
+			"_id": "WylWLUKB5fhSkDtZ",
+			"img": "icons/equipment/head/hood-purple-mask.webp",
+			"system": {
+				"activities": {},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"advancement": {},
+				"description": {
+					"value": "<p>The [[lookup @name lowercase]]{monster} has advantage on initiative rolls.</p>",
+					"chat": ""
+				},
+				"identifier": "new-feature",
+				"source": {
+					"revision": 1,
+					"rules": "2024"
+				},
+				"crewed": false,
+				"enchant": {},
+				"prerequisites": {
+					"items": [],
+					"repeatable": false,
+					"level": null
+				},
+				"properties": [],
+				"requirements": "Bandit",
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				}
+			},
+			"effects": [
+				{
+					"name": "Ambush Tactics",
+					"img": "icons/equipment/head/hood-purple-mask.webp",
+					"system": {
+						"magical": false,
+						"origin": {
+							"item": "Actor.04Xcn1Gi2UgGhvGX.Item.2gwHP0xPZcNp2wdT",
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"message": null
+						},
+						"changes": [
+							{
+								"key": "system.attributes.init.roll.mode",
+								"type": "add",
+								"value": 1,
+								"phase": "initial",
+								"_id": "YYGigr3h3lLkFUXq",
+								"conditions": "{}",
+								"replacement": "",
+								"priority": null
+							}
+						],
+						"conditions": "{}",
+						"rider": {
+							"statuses": []
+						}
+					},
+					"type": "base",
+					"_id": "2cRy0HoeqdiDh5mT",
+					"disabled": false,
+					"start": null,
+					"duration": {
+						"value": null,
+						"units": "seconds",
+						"expiry": null,
+						"expired": false
+					},
+					"description": "",
+					"origin": "Actor.04Xcn1Gi2UgGhvGX.Item.2gwHP0xPZcNp2wdT",
+					"tint": "#ffffff",
+					"transfer": true,
+					"statuses": [],
+					"showIcon": 1,
+					"folder": null,
+					"flags": {
+						"dae": {
+							"disableCondition": "",
+							"stackable": "noneName",
+							"expiryMode": "default",
+							"durationExpression": "",
+							"macroRepeat": "none",
+							"disableIncapacitated": false,
+							"specialDuration": []
+						}
+					},
+					"_key": "!actors.items.effects!P4EIdtPWfPuO89fJ.WylWLUKB5fhSkDtZ.2cRy0HoeqdiDh5mT"
+				}
+			],
+			"folder": null,
+			"_key": "!actors.items!P4EIdtPWfPuO89fJ.WylWLUKB5fhSkDtZ"
+		},
+		{
+			"type": "feat",
+			"name": "Knife-Thrower's Ambush",
+			"_id": "wErZGikjMbVezjwA",
+			"img": "icons/skills/ranged/dagger-thrown-jeweled-purple.webp",
+			"system": {
+				"activities": {
+					"O8uXIzxSXppe892d": {
+						"type": "damage",
+						"name": "",
+						"_id": "O8uXIzxSXppe892d",
+						"img": "",
+						"activation": {
+							"type": "once",
+							"override": false,
+							"condition": ""
+						},
+						"behaviors": [],
+						"consumption": {
+							"scaling": {
+								"allowed": false
+							},
+							"spellSlot": true,
+							"targets": []
+						},
+						"description": {
+							"value": "",
+							"chatFlavor": ""
+						},
+						"duration": {
+							"units": "inst",
+							"expiry": null,
+							"concentration": false,
+							"override": false
+						},
+						"effects": [],
+						"range": {
+							"units": "any",
+							"override": false,
+							"special": ""
+						},
+						"target": {
+							"template": {
+								"contiguous": false,
+								"stationary": false,
+								"units": "ft",
+								"type": ""
+							},
+							"affects": {
+								"choice": false,
+								"count": "1",
+								"type": "creature",
+								"special": ""
+							},
+							"override": false,
+							"prompt": true
+						},
+						"uses": {
+							"spent": 0,
+							"recovery": [],
+							"max": ""
+						},
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"requireAttunement": false,
+							"requireIdentification": false,
+							"requireMagic": false,
+							"identifier": ""
+						},
+						"damage": {
+							"critical": {
+								"allow": false
+							},
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 1,
+									"denomination": 6,
+									"bonus": "",
+									"modifiers": [],
+									"types": [
+										"piercing"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							]
+						},
+						"useConditionText": "",
+						"useConditionReason": "",
+						"effectConditionText": "",
+						"otherActivityId": "none",
+						"macroData": {
+							"name": "",
+							"command": ""
+						},
+						"ignoreTraits": {
+							"idi": false,
+							"idr": false,
+							"idv": false,
+							"ida": false,
+							"idm": false
+						},
+						"midiProperties": {
+							"ignoreTraits": [],
+							"triggeredActivityId": "none",
+							"triggeredActivityConditionText": "",
+							"triggeredActivityTargets": "targets",
+							"triggeredActivityRollAs": "self",
+							"triggeredActivityConsume": true,
+							"triggeredActivityConfigure": true,
+							"followUp": false,
+							"followUpTargets": "default",
+							"followUpCondition": "",
+							"autoConsume": false,
+							"forceConsumeDialog": "default",
+							"forceRollDialog": "default",
+							"forceDamageDialog": "default",
+							"confirmTargets": "default",
+							"autoTargetType": "any",
+							"autoTargetAction": "default",
+							"automationOnly": false,
+							"otherActivityCompatible": true,
+							"otherActivityAsParentType": true,
+							"identifier": "",
+							"displayActivityName": false,
+							"rollMode": "default",
+							"chooseEffects": false,
+							"toggleEffect": false,
+							"ignoreFullCover": false,
+							"targetMustBeSeen": false,
+							"removeChatButtons": "default",
+							"magicEffect": false,
+							"magicDamage": false,
+							"noConcentrationCheck": false,
+							"skipConcentrationCheck": false,
+							"autoCEEffects": "default",
+							"statuses": []
+						},
+						"isOverTimeFlag": false,
+						"overTimeProperties": {
+							"saveRemoves": true,
+							"rollAs": "target",
+							"preRemoveConditionText": "",
+							"postRemoveConditionText": ""
+						},
+						"regionBehavior": {
+							"enabled": false,
+							"dispositionFilter": -1,
+							"excludeSource": true,
+							"oncePerTurn": true,
+							"wallRestriction": "none",
+							"regionVisibility": 2,
+							"attachToken": "default",
+							"moveDistance": 0,
+							"moveDirection": "away",
+							"moveTiming": "start",
+							"templateOrigin": "default",
+							"rules": []
+						},
+						"regionLight": {
+							"enabled": false,
+							"dim": 0,
+							"bright": 0,
+							"color": null,
+							"alpha": 0.5,
+							"luminosity": 0.5,
+							"animationType": "",
+							"animationSpeed": 5,
+							"animationIntensity": 5
+						}
+					}
+				},
+				"uses": {
+					"spent": 0,
+					"recovery": [],
+					"max": ""
+				},
+				"advancement": {},
+				"description": {
+					"value": "<p><strong>Once Per Turn </strong>- 1 Creature</p><p><em>Trigger: The [[lookup @name lowercase]]{monster} hits a creature that has not acted in combat.</em></p><ul><li><p>The target takes 1d6 piercing damage.</p></li></ul>",
+					"chat": ""
+				},
+				"identifier": "",
+				"source": {
+					"revision": 1,
+					"rules": "2024"
+				},
+				"crewed": false,
+				"enchant": {},
+				"prerequisites": {
+					"items": [],
+					"repeatable": false,
+					"level": null
+				},
+				"properties": [],
+				"requirements": "",
+				"type": {
+					"value": "monster",
+					"subtype": ""
+				}
+			},
+			"effects": [],
+			"folder": null,
+			"_key": "!actors.items!P4EIdtPWfPuO89fJ.wErZGikjMbVezjwA"
+		},
+		{
+			"name": "Padded Armor",
+			"type": "equipment",
+			"img": "icons/equipment/chest/breastplate-quilted-brown.webp",
+			"effects": [],
+			"system": {
+				"description": {
+					"value": "<p>Padded armor usually consists of thick quilted layers and cloth. This is the cheapest form of armor, and is usually worn by infantry in large armies or by adventurers at the beginning of their career. It may also be worn as a fashion choice for those wishing to look like a warrior while off the battlefield.</p>",
+					"chat": ""
+				},
+				"source": {
+					"rules": "",
+					"revision": 1,
+					"book": "Elkan 5e"
+				},
+				"quantity": 1,
+				"weight": {
+					"value": 10,
+					"units": "lb"
+				},
+				"price": {
+					"value": 10,
+					"denomination": "gp"
+				},
+				"attunement": "",
+				"identified": true,
+				"cover": null,
+				"uses": {
+					"max": "",
+					"spent": 0,
+					"recovery": []
+				},
+				"armor": {
+					"value": 11,
+					"dex": null
+				},
+				"hp": {
+					"value": 0,
+					"max": 0,
+					"dt": null,
+					"conditions": ""
+				},
+				"speed": {
+					"value": null,
+					"conditions": "",
+					"units": "ft"
+				},
+				"strength": null,
+				"proficient": 1,
+				"identifier": "padded-armor",
+				"unidentified": {
+					"description": ""
+				},
+				"type": {
+					"value": "light",
+					"baseItem": "leather"
+				},
+				"activities": {},
+				"container": null,
+				"properties": [
+					"gear"
+				],
+				"rarities": [
+					"common"
+				],
+				"crew": {
+					"value": []
+				},
+				"attuned": false,
+				"equipped": true
+			},
+			"folder": null,
+			"_id": "zz05KvzWSLFZSqA6",
+			"_key": "!actors.items!P4EIdtPWfPuO89fJ.zz05KvzWSLFZSqA6"
+		}
+	],
+	"effects": [],
+	"flags": {
+		"tidy5e-sheet": {
+			"gender": "",
+			"age": "",
+			"height": "",
+			"weight": "",
+			"eyes": "",
+			"skin": "",
+			"hair": "",
+			"notes1": {
+				"name": ""
+			},
+			"notes2": {
+				"name": ""
+			},
+			"notes3": {
+				"name": ""
+			},
+			"notes4": {
+				"name": ""
+			},
+			"death": {
+				"success": 0,
+				"failure": 0
+			},
+			"maxPreparedSpells": null,
+			"traitsExpanded": true,
+			"allow-edit": true,
+			"skillsExpanded": true
+		},
+		"midi-qol": {
+			"concentration-damage": 0
+		}
+	},
+	"system": {
+		"abilities": {
+			"str": {
+				"value": 10,
+				"proficient": 0,
+				"max": null,
+				"bonuses": {
+					"check": "",
+					"save": ""
+				}
+			},
+			"dex": {
+				"value": 14,
+				"proficient": 1,
+				"max": null,
+				"bonuses": {
+					"check": "",
+					"save": ""
+				}
+			},
+			"con": {
+				"value": 12,
+				"proficient": 0,
+				"max": null,
+				"bonuses": {
+					"check": "",
+					"save": ""
+				}
+			},
+			"int": {
+				"value": 8,
+				"proficient": 0,
+				"max": null,
+				"bonuses": {
+					"check": "",
+					"save": ""
+				}
+			},
+			"wis": {
+				"value": 8,
+				"proficient": 0,
+				"max": null,
+				"bonuses": {
+					"check": "",
+					"save": ""
+				}
+			},
+			"cha": {
+				"value": 8,
+				"proficient": 0,
+				"max": null,
+				"bonuses": {
+					"check": "",
+					"save": ""
+				}
+			}
+		},
+		"attributes": {
+			"ac": {
+				"flat": 12,
+				"calc": "default",
+				"formula": ""
+			},
+			"hp": {
+				"value": 11,
+				"max": 11,
+				"temp": null,
+				"tempmax": null,
+				"formula": "2d8+2"
+			},
+			"init": {
+				"ability": "",
+				"roll": {
+					"bonus": "0",
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"movement": {
+				"speeds": {
+					"walk": 30,
+					"burrow": 0,
+					"climb": 0,
+					"fly": 0,
+					"swim": 0
+				},
+				"units": "ft",
+				"hover": false
+			},
+			"attunement": {
+				"max": 3
+			},
+			"senses": {
+				"ranges": {
+					"darkvision": 0,
+					"blindsight": 0,
+					"tremorsense": 0,
+					"truesight": 0
+				},
+				"units": "ft",
+				"special": ""
+			},
+			"spellcasting": "",
+			"exhaustion": 0,
+			"concentration": {
+				"ability": "",
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				},
+				"bonuses": {
+					"save": ""
+				},
+				"limit": 1
+			},
+			"hd": {
+				"spent": 0
+			},
+			"death": {
+				"ability": "",
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				},
+				"success": 0,
+				"failure": 0
+			}
+		},
+		"details": {
+			"biography": {
+				"value": "",
+				"public": ""
+			},
+			"alignment": "",
+			"race": null,
+			"type": {
+				"value": "humanoid",
+				"subtype": "",
+				"swarm": "",
+				"custom": ""
+			},
+			"environment": "",
+			"cr": 3,
+			"spellLevel": 0,
+			"ideal": "",
+			"bond": "",
+			"flaw": ""
+		},
+		"traits": {
+			"size": "med",
+			"di": {
+				"value": [],
+				"bypasses": [],
+				"custom": ""
+			},
+			"dr": {
+				"value": [],
+				"bypasses": [],
+				"custom": ""
+			},
+			"dv": {
+				"value": [],
+				"bypasses": [],
+				"custom": ""
+			},
+			"ci": {
+				"value": [],
+				"custom": ""
+			},
+			"languages": {
+				"value": [
+					"common"
+				],
+				"custom": ""
+			},
+			"dm": {
+				"amount": {},
+				"bypasses": []
+			}
+		},
+		"currency": {
+			"pp": 0,
+			"gp": 0,
+			"ep": 0,
+			"sp": 0,
+			"cp": 0
+		},
+		"skills": {
+			"acr": {
+				"value": 0,
+				"ability": "dex",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"ani": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"arc": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"ath": {
+				"value": 0,
+				"ability": "str",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"dec": {
+				"value": 1,
+				"ability": "cha",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"his": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"ins": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"itm": {
+				"value": 0,
+				"ability": "cha",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"inv": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"med": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"nat": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"prc": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"prf": {
+				"value": 0,
+				"ability": "cha",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"per": {
+				"value": 0,
+				"ability": "cha",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"rel": {
+				"value": 0,
+				"ability": "int",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"slt": {
+				"value": 1,
+				"ability": "dex",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"ste": {
+				"value": 1,
+				"ability": "dex",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			},
+			"sur": {
+				"value": 0,
+				"ability": "wis",
+				"bonuses": {
+					"check": "",
+					"passive": ""
+				},
+				"roll": {
+					"min": null,
+					"max": null,
+					"mode": 0
+				}
+			}
+		},
+		"tools": {},
+		"spells": {
+			"spell1": {
+				"value": 0,
+				"override": null
+			},
+			"spell2": {
+				"value": 0,
+				"override": null
+			},
+			"spell3": {
+				"value": 0,
+				"override": null
+			},
+			"spell4": {
+				"value": 0,
+				"override": null
+			},
+			"spell5": {
+				"value": 0,
+				"override": null
+			},
+			"spell6": {
+				"value": 0,
+				"override": null
+			},
+			"spell7": {
+				"value": 0,
+				"override": null
+			},
+			"spell8": {
+				"value": 0,
+				"override": null
+			},
+			"spell9": {
+				"value": 0,
+				"override": null
+			},
+			"pact": {
+				"value": 0,
+				"override": null
+			},
+			"spell0": {
+				"value": 0,
+				"override": null
+			}
+		},
+		"bonuses": {
+			"mwak": {
+				"attack": "",
+				"damage": ""
+			},
+			"rwak": {
+				"attack": "",
+				"damage": ""
+			},
+			"msak": {
+				"attack": "",
+				"damage": ""
+			},
+			"rsak": {
+				"attack": "",
+				"damage": ""
+			},
+			"abilities": {
+				"check": "",
+				"save": "",
+				"skill": ""
+			},
+			"spell": {
+				"dc": ""
+			}
+		},
+		"resources": {
+			"legact": {
+				"value": 0,
+				"max": 0
+			},
+			"legres": {
+				"value": 0,
+				"max": 0
+			},
+			"lair": {
+				"value": false,
+				"initiative": 0
+			}
+		},
+		"source": {
+			"custom": "Elkan 5e",
+			"revision": 1,
+			"rules": "",
+			"book": "Elkan 5e",
+			"page": "",
+			"license": ""
+		},
+		"identifier": "bandit-knife-thrower"
+	},
+	"prototypeToken": {
+		"flags": {
+			"token-z": {
+				"zIndex": 0
+			},
+			"perfect-vision": {
+				"light": {
+					"resolution": 1
+				}
+			}
+		},
+		"name": "Knife-Thrower",
+		"displayName": 50,
+		"width": 1,
+		"height": 1,
+		"rotation": 0,
+		"lockRotation": false,
+		"actorLink": false,
+		"disposition": -1,
+		"displayBars": 50,
+		"bar1": {
+			"attribute": "attributes.hp"
+		},
+		"bar2": {
+			"attribute": null
+		},
+		"randomImg": false,
+		"alpha": 1,
+		"light": {
+			"alpha": 1,
+			"angle": 360,
+			"bright": 0,
+			"coloration": 1,
+			"dim": 0,
+			"luminosity": 0.5,
+			"saturation": 0,
+			"contrast": 0,
+			"shadows": 0,
+			"animation": {
+				"speed": 5,
+				"intensity": 5,
+				"type": null,
+				"reverse": false
+			},
+			"darkness": {
+				"min": 0,
+				"max": 1
+			},
+			"attenuation": 0.5,
+			"color": null,
+			"negative": false,
+			"priority": 0
+		},
+		"texture": {
+			"src": "icons/skills/ranged/dagger-thrown-jeweled-purple.webp",
+			"tint": "#ffffff",
+			"scaleX": 1,
+			"scaleY": 1,
+			"anchorX": 0.5,
+			"anchorY": 0.5,
+			"fit": "contain",
+			"alphaThreshold": 0.75
+		},
+		"sight": {
+			"angle": 360,
+			"enabled": true,
+			"range": 0,
+			"brightness": 0,
+			"visionMode": "darkvision",
+			"color": null,
+			"attenuation": 0,
+			"saturation": -1,
+			"contrast": 0
+		},
+		"detectionModes": {},
+		"appendNumber": false,
+		"prependAdjective": false,
+		"occludable": {
+			"radius": 0
+		},
+		"ring": {
+			"enabled": false,
+			"colors": {
+				"ring": null,
+				"background": null
+			},
+			"effects": 1,
+			"subject": {
+				"scale": 1,
+				"texture": null
+			}
+		},
+		"turnMarker": {
+			"mode": 1,
+			"animation": null,
+			"src": null,
+			"disposition": false
+		},
+		"movementAction": null,
+		"depth": 1
+	},
+	"folder": "LSbul8xx2nTzmGIU",
+	"_id": "P4EIdtPWfPuO89fJ",
+	"_key": "!actors!P4EIdtPWfPuO89fJ"
+}

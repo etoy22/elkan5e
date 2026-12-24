@@ -23,9 +23,6 @@
 					"transfer": false,
 					"selfTarget": false,
 					"selfTargetAlways": false
-				},
-				"elkan5e": {
-					"endsOnRegionExit": true
 				}
 			},
 			"tint": "#ffffff",
@@ -82,7 +79,7 @@
 	},
 	"system": {
 		"description": {
-			"value": "<p><em>You gain the ability to sense magic, usually as smells. Different schools of magic are different to your senses, and you can usually tell where the magic is coming from.</em></p><p><strong>Ritual Casting Time:</strong> 1 Minute</p><p><strong>Buff</strong></p><ul><li><p>You sense the presence of magic within 30 feet of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic in the case of active spells. The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.</p></li></ul>",
+			"value": "<p><em>You gain the ability to sense magic, usually as smells. Different schools of magic are different to your senses, and you can usually tell where the magic is coming from.</em></p><p><strong>Ritual Casting Time:</strong> 1 Minute</p><p><strong>Utility</strong></p><ul><li><p>You sense the presence of magic within 30 ft. of you. If you sense magic in this way, you can use your action to see a faint aura around any visible creature or object in the area that bears magic, and you learn its school of magic in the case of active spells. The spell can penetrate most barriers, but it is blocked by 1 ft. of stone, 1 inch of common metal, a thin sheet of lead, or 3 ft. of wood or dirt.</p></li></ul>",
 			"chat": ""
 		},
 		"source": {
@@ -200,7 +197,7 @@
 					"name": "",
 					"formula": ""
 				},
-				"name": "",
+				"name": "Cast",
 				"img": "",
 				"appliedEffects": [],
 				"effects": [],
@@ -215,8 +212,8 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectMagicAura"
+							"action": "applyEffect",
+							"targetId": "bhgxa3G06NV8jWNt"
 						}
 					]
 				}
@@ -291,88 +288,10 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectMagicAura"
+							"action": "applyEffect",
+							"targetId": "bhgxa3G06NV8jWNt"
 						}
 					]
-				}
-			},
-			"dmDetectMagic001": {
-				"type": "utility",
-				"activation": {
-					"type": "",
-					"value": null,
-					"override": true,
-					"condition": ""
-				},
-				"consumption": {
-					"targets": [],
-					"scaling": {
-						"allowed": false,
-						"max": ""
-					},
-					"spellSlot": false
-				},
-				"description": {
-					"chatFlavor": ""
-				},
-				"duration": {
-					"units": "inst",
-					"concentration": false,
-					"override": true
-				},
-				"effects": [
-					{
-						"_id": "bhgxa3G06NV8jWNt"
-					}
-				],
-				"range": {
-					"override": false
-				},
-				"target": {
-					"prompt": true,
-					"template": {
-						"contiguous": false,
-						"type": "",
-						"units": "ft",
-						"stationary": false
-					},
-					"affects": {
-						"type": "self"
-					},
-					"override": true
-				},
-				"uses": {
-					"spent": 0,
-					"recovery": [],
-					"max": ""
-				},
-				"_id": "dmDetectMagic001",
-				"name": "Detect Magic (Emanation)",
-				"img": "",
-				"appliedEffects": [
-					"bhgxa3G06NV8jWNt"
-				],
-				"visibility": {
-					"level": {
-						"min": null,
-						"max": null
-					}
-				},
-				"midiProperties": {
-					"identifier": "detectMagicAura",
-					"automationOnly": true,
-					"confirmTargets": "never"
-				},
-				"regionBehavior": {
-					"enabled": false,
-					"dispositionFilter": -1,
-					"excludeSource": true,
-					"oncePerTurn": true,
-					"wallRestriction": "none",
-					"regionVisibility": 2,
-					"attachToken": "default",
-					"rules": []
 				}
 			}
 		},

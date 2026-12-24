@@ -58,6 +58,14 @@ export async function registerGameSettings() {
 		default: false,
 	});
 
+	game.settings.register(MODULE_ID, "creatureFlagsMigration", {
+		name: "Elkan 5e Creature Flags Migration Flag",
+		scope: "world",
+		config: false,
+		type: Boolean,
+		default: false,
+	});
+
 	game.settings.register(MODULE_ID, "deathSaveClear", {
 		name: "elkan5e.deathSaveClear.name",
 		hint: "elkan5e.deathSaveClear.hint",
@@ -120,9 +128,43 @@ export async function registerGameSettings() {
 		restricted: true,
 	});
 
+	game.settings.register(MODULE_ID, "mage-armor", {
+		name: "elkan5e.mage-armor.name",
+		hint: "elkan5e.mage-armor.hint",
+		scope: "world",
+		config: true,
+		requiresReload: true,
+		default: true,
+		type: Boolean,
+		restricted: true,
+	});
+
 	game.settings.register(MODULE_ID, "scrollRules", {
 		name: "elkan5e.scrolls.name",
 		hint: "elkan5e.scrolls.hint",
+		scope: "world",
+		config: true,
+		requiresReload: true,
+		default: true,
+		type: Boolean,
+		restricted: true,
+	});
+
+	// Creature Level automation is disabled for now; see encounters() in rules/encounters.mjs.
+	// game.settings.register(MODULE_ID, "encounterBuilding", {
+	// 	name: "elkan5e.encounterBuilding.name",
+	// 	hint: "elkan5e.encounterBuilding.hint",
+	// 	scope: "world",
+	// 	config: true,
+	// 	requiresReload: true,
+	// 	default: false,
+	// 	type: Boolean,
+	// 	restricted: true,
+	// });
+
+	game.settings.register(MODULE_ID, "compendiumElkanSource", {
+		name: "elkan5e.compendiumElkanSource.name",
+		hint: "elkan5e.compendiumElkanSource.hint",
 		scope: "world",
 		config: true,
 		requiresReload: true,
@@ -253,6 +295,7 @@ const SETTING_GROUPS = [
 			"conditionsSettings",
 			"skillCriticalAdjustment",
 			"draconic-toughness",
+			"mage-armor",
 			"scrollRules",
 		],
 	],

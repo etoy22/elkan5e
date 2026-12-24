@@ -74,9 +74,6 @@
 					"expiryMode": "default",
 					"combatActorOverride": "source",
 					"phaseStamped": true
-				},
-				"elkan5e": {
-					"endsOnRegionExit": true
 				}
 			},
 			"tint": "#ffffff",
@@ -134,7 +131,7 @@
 	},
 	"system": {
 		"description": {
-			"value": "<p><em>You hold a yew leaf as you chant a short spell. You gain the ability to sense poisons and diseases, usually by amplifying visual or olfactory cues that a creature or object is contaminated.</em></p><p><strong>Ritual Casting Time:</strong> 1 Minute</p><p><strong>Buff</strong></p><ul><li><p>You can sense the presence and location of poisons, poisonous creatures, diseases, and creatures afflicted with a poison or a disease within 30 feet of you. The spell can penetrate most barriers, but it is blocked by 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt.</p></li></ul>",
+			"value": "<p><em>You hold a yew leaf as you chant a short spell. You gain the ability to sense poisons and diseases, usually by amplifying visual or olfactory cues that a creature or object is contaminated.</em></p><p><strong>Ritual Casting Time:</strong> 1 Minute</p><p><strong>Utility</strong></p><ul><li><p>You can sense the presence and location of poisons, poisonous creatures, diseases, and creatures afflicted with a poison or a disease within 30 ft. of you. The spell can penetrate most barriers, but it is blocked by 1 ft. of stone, 1 inch of common metal, a thin sheet of lead, or 3 ft. of wood or dirt.</p></li></ul>",
 			"chat": ""
 		},
 		"source": {
@@ -202,7 +199,7 @@
 			"dnd5eactivity000": {
 				"_id": "dnd5eactivity000",
 				"type": "utility",
-				"name": "",
+				"name": "Cast",
 				"img": "",
 				"activation": {
 					"type": "action",
@@ -275,8 +272,8 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectPoisonDisease"
+							"action": "applyEffect",
+							"targetId": "PqX7nRvTm3ZcWkYb"
 						}
 					]
 				}
@@ -358,88 +355,10 @@
 					"rules": [
 						{
 							"trigger": "entry",
-							"action": "useActivity",
-							"targetId": "detectPoisonDisease"
+							"action": "applyEffect",
+							"targetId": "PqX7nRvTm3ZcWkYb"
 						}
 					]
-				}
-			},
-			"pdDetectPnD00001": {
-				"type": "utility",
-				"activation": {
-					"type": "",
-					"value": null,
-					"override": true,
-					"condition": ""
-				},
-				"consumption": {
-					"targets": [],
-					"scaling": {
-						"allowed": false,
-						"max": ""
-					},
-					"spellSlot": false
-				},
-				"description": {
-					"chatFlavor": ""
-				},
-				"duration": {
-					"units": "inst",
-					"concentration": false,
-					"override": true
-				},
-				"effects": [
-					{
-						"_id": "PqX7nRvTm3ZcWkYb"
-					}
-				],
-				"range": {
-					"override": false
-				},
-				"target": {
-					"prompt": true,
-					"template": {
-						"contiguous": false,
-						"type": "",
-						"units": "ft",
-						"stationary": false
-					},
-					"affects": {
-						"type": "self"
-					},
-					"override": true
-				},
-				"uses": {
-					"spent": 0,
-					"recovery": [],
-					"max": ""
-				},
-				"_id": "pdDetectPnD00001",
-				"name": "Detect Poison/Disease (Emanation)",
-				"img": "",
-				"appliedEffects": [
-					"PqX7nRvTm3ZcWkYb"
-				],
-				"visibility": {
-					"level": {
-						"min": null,
-						"max": null
-					}
-				},
-				"midiProperties": {
-					"identifier": "detectPoisonDisease",
-					"automationOnly": true,
-					"confirmTargets": "never"
-				},
-				"regionBehavior": {
-					"enabled": false,
-					"dispositionFilter": -1,
-					"excludeSource": true,
-					"oncePerTurn": true,
-					"wallRestriction": "none",
-					"regionVisibility": 2,
-					"attachToken": "default",
-					"rules": []
 				}
 			}
 		},

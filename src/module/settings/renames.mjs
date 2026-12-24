@@ -33,6 +33,16 @@ export const RENAMED_IDENTIFIERS = {
 	"oath-of-devotion": "paragon",
 	// "Ensnaring Strike renamed to Ensnaring Vine"
 	"ensnaring-strike": "ensnaring-vine",
+	// Herbalism Tools renamed to Herbalism Kit, matching the website
+	"herbalism-tools": "herbalism-kit",
+	// "Martial Arts is now called Monk's Focus, and Unarmored Defense is now Focused Defense."
+	"martial-arts": "monks-focus",
+	"unarmored-defense-monk": "focused-defense",
+	// "Hellcaller is now called Flamecaller."
+	hellcaller: "flamecaller",
+	// "The Dazing Blow combat maneuver is now called Ringing Blow."
+	"dazing-blow": "ringing-blow",
+	"dazing-blow-fighter": "ringing-blow-fighter",
 };
 
 /**

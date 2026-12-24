@@ -68,9 +68,7 @@
 					"recovery": [],
 					"max": ""
 				},
-				"enchant": {
-					"identifier": ""
-				},
+				"enchant": {},
 				"restrictions": {
 					"allowMagical": false,
 					"categories": [],
@@ -97,7 +95,7 @@
 		"source": {
 			"revision": 1,
 			"rules": "",
-			"book": "",
+			"book": "Elkan 5e",
 			"license": "",
 			"page": "",
 			"custom": ""
@@ -192,16 +190,22 @@
 						"type": "add"
 					},
 					{
-						"key": "system.rolls.damage.mwak.bonus",
+						"key": "damage",
+						"type": "dnd5e.bonus",
 						"value": -1,
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"o\":\"NOT\",\"v\":{\"k\":\"item.flags.elkan5e.defender\",\"o\":\"empty\"}}]",
+						"replacement": ""
 					},
 					{
-						"key": "system.rolls.attack.mwak.bonus",
+						"key": "attack",
+						"type": "dnd5e.bonus",
 						"value": -1,
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"o\":\"NOT\",\"v\":{\"k\":\"item.flags.elkan5e.defender\",\"o\":\"empty\"}}]",
+						"replacement": ""
 					}
 				],
 				"magical": true
@@ -233,6 +237,12 @@
 						"key": "name",
 						"value": "Defender {}",
 						"priority": 50,
+						"type": "override"
+					},
+					{
+						"key": "flags.elkan5e.defender",
+						"value": true,
+						"priority": null,
 						"type": "override"
 					},
 					{
@@ -316,16 +326,22 @@
 						"type": "add"
 					},
 					{
-						"key": "system.rolls.damage.mwak.bonus",
+						"key": "damage",
+						"type": "dnd5e.bonus",
 						"value": -2,
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"o\":\"NOT\",\"v\":{\"k\":\"item.flags.elkan5e.defender\",\"o\":\"empty\"}}]",
+						"replacement": ""
 					},
 					{
-						"key": "system.rolls.attack.mwak.bonus",
+						"key": "attack",
+						"type": "dnd5e.bonus",
 						"value": -2,
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"o\":\"NOT\",\"v\":{\"k\":\"item.flags.elkan5e.defender\",\"o\":\"empty\"}}]",
+						"replacement": ""
 					}
 				],
 				"magical": true
@@ -361,16 +377,22 @@
 						"type": "add"
 					},
 					{
-						"key": "system.rolls.damage.mwak.bonus",
+						"key": "damage",
+						"type": "dnd5e.bonus",
 						"value": -3,
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"o\":\"NOT\",\"v\":{\"k\":\"item.flags.elkan5e.defender\",\"o\":\"empty\"}}]",
+						"replacement": ""
 					},
 					{
-						"key": "system.rolls.attack.mwak.bonus",
+						"key": "attack",
+						"type": "dnd5e.bonus",
 						"value": -3,
+						"phase": "initial",
 						"priority": null,
-						"type": "add"
+						"conditions": "[{\"o\":\"NOT\",\"v\":{\"k\":\"item.flags.elkan5e.defender\",\"o\":\"empty\"}}]",
+						"replacement": ""
 					}
 				],
 				"magical": true

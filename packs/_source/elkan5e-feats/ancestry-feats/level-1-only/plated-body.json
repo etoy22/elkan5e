@@ -1,0 +1,121 @@
+{
+	"folder": "iiUcZyAKSPT3Rn9s",
+	"name": "Plated Body",
+	"type": "feat",
+	"_id": "R0ni43EcEIVGyZsP",
+	"img": "icons/commodities/biological/tail-scaled-green.webp",
+	"system": {
+		"activities": {},
+		"uses": {
+			"spent": 0,
+			"recovery": [],
+			"max": ""
+		},
+		"advancement": {},
+		"description": {
+			"value": "<p><em>Prerequisite: Animalfolk, @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.1N4Kd56zar6xNXgI]{Construct}, @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.2dpWmAkT2Simv1Lh]{Earth Genasi}, or @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.CgP9p46fONndLjgp]{Dragonborn}. Must be taken at level 1.</em></p><ul><li><p>When not wearing armor, your armor class equals 16. You still benefit from shields.</p></li><li><p>When wearing armor, your armor class is increased by 1.</p></li></ul>",
+			"chat": ""
+		},
+		"identifier": "plated-body",
+		"source": {
+			"revision": 1,
+			"rules": "",
+			"book": "Elkan 5e",
+			"page": "",
+			"custom": "elkan5e.com/feats/plated-body",
+			"license": ""
+		},
+		"crewed": false,
+		"enchant": {},
+		"prerequisites": {
+			"items": [
+				"animalfolk",
+				"dragonborn",
+				"earth-genasi",
+				"construct"
+			],
+			"repeatable": false,
+			"level": null
+		},
+		"properties": [
+			"trait"
+		],
+		"requirements": "Feat (Level 1)",
+		"type": {
+			"value": "feat",
+			"subtype": "ancestry"
+		}
+	},
+	"effects": [
+		{
+			"name": "Plated Body",
+			"img": "icons/commodities/biological/tail-scaled-green.webp",
+			"system": {
+				"magical": false,
+				"origin": {
+					"item": "Compendium.elkan5e.elkan5e-feats.Item.R0ni43EcEIVGyZsP",
+					"actor": null,
+					"behavior": null,
+					"effect": null,
+					"message": null
+				},
+				"changes": [
+					{
+						"key": "system.attributes.ac.calcs",
+						"type": "add",
+						"value": "elkanPlatedBody",
+						"phase": "initial",
+						"_id": "NylGpKlPDef68igZ",
+						"conditions": "{}",
+						"replacement": "",
+						"priority": 20
+					},
+					{
+						"key": "system.attributes.ac.bonus",
+						"type": "add",
+						"value": "+1",
+						"phase": "initial",
+						"_id": "aBNQkeKlJsIIYJz0",
+						"conditions": "{\"o\":\"NOT\",\"v\":{\"k\":\"attributes.ac.equippedArmor\",\"o\":\"empty\"}}",
+						"replacement": "",
+						"priority": null
+					}
+				],
+				"conditions": "{}",
+				"rider": {
+					"statuses": []
+				}
+			},
+			"type": "base",
+			"_id": "m6VOK5khQEZGk8Bk",
+			"disabled": false,
+			"start": null,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"origin": "Compendium.elkan5e.elkan5e-feats.Item.R0ni43EcEIVGyZsP",
+			"tint": "#ffffff",
+			"transfer": true,
+			"statuses": [],
+			"showIcon": 1,
+			"folder": null,
+			"flags": {
+				"dae": {
+					"disableCondition": "",
+					"stackable": "noneName",
+					"expiryMode": "default",
+					"durationExpression": "",
+					"macroRepeat": "none",
+					"disableIncapacitated": false,
+					"specialDuration": []
+				}
+			},
+			"_key": "!items.effects!R0ni43EcEIVGyZsP.m6VOK5khQEZGk8Bk"
+		}
+	],
+	"_key": "!items!R0ni43EcEIVGyZsP"
+}
