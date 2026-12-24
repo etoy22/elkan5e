@@ -92,6 +92,7 @@ import {
 	registerSeeThroughDarkness,
 } from "./module/rules/condition/vision.mjs";
 import {
+	applyGrappleToActor,
 	grapple,
 	handleDeadGrapplePrompt,
 	handleGrapplerMove,
@@ -184,7 +185,7 @@ function registerHooks() {
 
 	Hooks.once("socketlib.ready", () => {
 		try {
-			registerElkan5eSocket();
+			registerElkan5eSocket({ applyGrapple: applyGrappleToActor });
 		} catch (error) {
 			console.error("Elkan 5e | Error registering socketlib socket:", error);
 		}

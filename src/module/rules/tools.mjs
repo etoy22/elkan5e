@@ -289,9 +289,7 @@ export function getEffectiveToolSetting() {
 		(() => {
 			const oldValue = game.settings.storage
 				?.get("world")
-				?._source?.find(
-					(entry) => entry.key === "elkan5e.tools",
-				)?.value;
+				?._source?.find((entry) => entry.key === "elkan5e.tools")?.value;
 			return (
 				oldValue === true ||
 				oldValue === "true" ||
@@ -365,10 +363,7 @@ export async function updateToolTypes() {
 		try {
 			item = await fromUuid(uuid);
 		} catch (err) {
-			console.error(
-				`Elkan 5e | romUuid() threw an error for ${key}`,
-				err,
-			);
+			console.error(`Elkan 5e | romUuid() threw an error for ${key}`, err);
 			continue;
 		}
 
@@ -380,8 +375,7 @@ export async function updateToolTypes() {
 		const desiredType = getToolType(key, TOOL_SETTING);
 		// Tools that aren't part of this tool set (e.g. SRD instruments under Elkan tools) are left as they are.
 		if (desiredType === undefined) continue;
-		const currentType =
-			foundry.utils.getProperty(item, "system.type.value") ?? "";
+		const currentType = foundry.utils.getProperty(item, "system.type.value") ?? "";
 
 		if (currentType !== desiredType) {
 			try {

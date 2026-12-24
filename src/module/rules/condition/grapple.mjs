@@ -1,6 +1,14 @@
 import { chooseDefenderSkill, sizeIndex } from "../../global.mjs";
 import { createClimberEffect, createGrappledEffect } from "../../shared/effect-factories.mjs";
-import { esc, measureRangeDistance, t, tHTML } from "../../shared/helpers.mjs";
+import {
+	deleteEffects,
+	esc,
+	measureRangeDistance,
+	relayedActor,
+	runForActor,
+	t,
+	tHTML,
+} from "../../shared/helpers.mjs";
 import { brutalFighting } from "../../classes/rogue.mjs";
 import { contestedRoll, tokenForActor } from "../../shared/midi-compat.mjs";
 
@@ -396,7 +404,6 @@ const getFirstFullSpacePosition = (token, dx, dy) => {
  * @param {string} options.icon
  * @param {ActiveEffect|null} [options.existingEffect=null]
  * @param {string|null} [options.originOverride=null]
- * @param {boolean} [options.notify=true]
  * @returns {Promise<void>}
  */
 const applyElkanGrapple = async ({
@@ -408,7 +415,6 @@ const applyElkanGrapple = async ({
 	icon,
 	existingEffect = null,
 	originOverride = null,
-	notify = true,
 }) => {
 	if (!grappler || !targetActor || !targetToken) return;
 	const current = existingEffect ? foundry.utils.duplicate(existingEffect) : {};
@@ -555,16 +561,66 @@ const applyElkanGrapple = async ({
 
 	if (existingEffect) await existingEffect.update(payload);
 	else await targetActor.createEmbeddedDocuments("ActiveEffect", [payload]);
-
-	if (notify) {
-		ui.notifications.info(
-			t("elkan5e.grapple.notifications.grappled", {
-				grappler: grappler.name,
-				target: targetActor.name,
-			}),
-		);
-	}
 };
+
+/**
+ * Grapples an actor. Also runs on the GM's client for players who don't own the target, so the
+ * effect is built here from the two actors instead of being sent over the socket.
+ *
+ * @param {string} targetUuid - UUID of the actor being grappled.
+ * @param {string} grapplerUuid - UUID of the grappling actor; a relayed sender must own it.
+ * @param {object} options
+ * @param {string} options.targetTokenUuid - UUID of the target's token.
+ * @param {number} options.range - Grapple reach in scene distance units.
+ * @param {string} options.icon - Icon for the effect.
+ * @param {string|null} [options.itemUuid] - Item used, to find an effect it already applied.
+ * @returns {Promise<boolean>} Whether the grapple was applied.
+ */
+export async function applyGrappleToActor(
+	targetUuid,
+	grapplerUuid,
+	{ targetTokenUuid, range, icon, itemUuid = null } = {},
+) {
+	const socketdata = this?.socketdata;
+	const targetActor = await relayedActor(socketdata, targetUuid);
+	const grappler = await relayedActor(socketdata, grapplerUuid);
+	if (!targetActor || !grappler) return false;
+	if (socketdata) {
+		const sender = game.users.get(socketdata.userId);
+		if (
+			!grappler.testUserPermission(sender, "OWNER") ||
+			!Number.isFinite(range) ||
+			typeof icon !== "string"
+		) {
+			console.warn(`Elkan 5e | Refused a relayed grapple on ${targetActor.name}.`);
+			return false;
+		}
+	}
+	const targetToken =
+		typeof targetTokenUuid === "string"
+			? await fromUuid(targetTokenUuid).catch(() => null)
+			: null;
+	if (targetToken?.documentName !== "Token" || targetToken.actor?.uuid !== targetActor.uuid)
+		return false;
+
+	const existing = targetActor.effects.find(
+		(e) =>
+			(e?.flags?.elkan5e?.grapple?.grapplerUuid === grappler.uuid ||
+				e?.origin === grappler.uuid ||
+				(itemUuid && e?.origin === itemUuid)) &&
+			isGrappledEffect(e),
+	);
+	await applyElkanGrapple({
+		grappler,
+		targetActor,
+		targetToken,
+		sizeDiff: sizeIndex(grappler) - sizeIndex(targetActor),
+		grappleRange: range,
+		icon,
+		existingEffect: existing ?? null,
+	});
+	return true;
+}
 
 /**
  * Maintain grapple movement rules when either token moves.
@@ -850,37 +906,36 @@ export async function grapple(workflow, acr = false, skipRoll = false) {
 		for (const idx of releaseIndexes) {
 			const entry = activeGrapples[idx];
 			if (!entry) continue;
-			for (const effect of entry.effects) {
-				try {
-					await effect.delete();
-				} catch (error) {
-					console.warn("Elkan 5e | Failed to release grapple", error);
-				}
+			try {
+				await deleteEffects(entry.actor, entry.effects);
+			} catch (error) {
+				console.warn("Elkan 5e | Failed to release grapple", error);
 			}
 			await removeClimberEffect(grappler, entry.actor);
 		}
 	}
 
-	const applyGrapple = async (_sourceToken, targetToken, sizeDiff, grappleRange) => {
-		const targetActor = targetToken?.actor;
-		if (!targetActor) return;
-		const sourceItemUuid = workflow.item?.uuid ?? null;
-		const existing = targetActor.effects.find(
-			(e) =>
-				(e?.flags?.elkan5e?.grapple?.grapplerUuid === grappler.uuid ||
-					e?.origin === grappler.uuid ||
-					(sourceItemUuid && e?.origin === sourceItemUuid)) &&
-				isGrappledEffect(e),
-		);
-		await applyElkanGrapple({
-			grappler,
+	const applyGrapple = async (targetToken) => {
+		const targetActor = targetToken.actor;
+		const applied = await runForActor(
+			"applyGrapple",
+			applyGrappleToActor,
 			targetActor,
-			targetToken,
-			sizeDiff,
-			grappleRange,
-			icon,
-			existingEffect: existing ?? null,
-		});
+			grappler.uuid,
+			{
+				targetTokenUuid: targetToken.document.uuid,
+				range,
+				icon,
+				itemUuid: workflow.item?.uuid ?? null,
+			},
+		);
+		if (!applied) return;
+		ui.notifications.info(
+			t("elkan5e.grapple.notifications.grappled", {
+				grappler: grappler.name,
+				target: targetActor.name,
+			}),
+		);
 	};
 
 	// After an attack roll, only targets that were hit are grappled; a miss grapples nobody.
@@ -911,9 +966,8 @@ export async function grapple(workflow, acr = false, skipRoll = false) {
 
 		const targetSkill = chooseDefenderSkill(targetActor);
 		const targetSize = sizeIndex(targetActor);
-		const sizeDiff = grapplerSize - targetSize;
 		if (skipRoll) {
-			await applyGrapple(token, targetToken, sizeDiff, range);
+			await applyGrapple(targetToken);
 			continue;
 		}
 
@@ -935,7 +989,7 @@ export async function grapple(workflow, acr = false, skipRoll = false) {
 			},
 			flavor,
 			success: async () => {
-				await applyGrapple(token, targetToken, sizeDiff, range);
+				await applyGrapple(targetToken);
 				await brutalFighting(workflow, targetToken, "grapple");
 			},
 			displayResults: true,

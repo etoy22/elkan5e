@@ -27,10 +27,7 @@ export function compendiumBrowser() {
 		try {
 			selectElkanSource(this);
 		} catch (error) {
-			console.error(
-				"Elkan 5e | Error selecting the Elkan source filter:",
-				error,
-			);
+			console.error("Elkan 5e | Error selecting the Elkan source filter:", error);
 		}
 		return result;
 	};
