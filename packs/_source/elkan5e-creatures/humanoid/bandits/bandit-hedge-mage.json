@@ -17,7 +17,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p>Bandits have advantage on initiative rolls.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} has advantage on initiative rolls.</p>",
 					"chat": ""
 				},
 				"identifier": "new-feature",
@@ -155,7 +155,7 @@
 							"affects": {
 								"choice": false,
 								"count": "1",
-								"type": "ally",
+								"type": "creature",
 								"special": ""
 							},
 							"override": false,
@@ -275,7 +275,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p><strong>Once Per Turn </strong>- 1 Creature (60 ft.)</p><p><em>Trigger: The hedge-mage damages a creature that has not acted in combat.</em></p><ul><li><p>The Hedge Mage casts <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.CmSMaOFx3F2fa4gg]{Spook}</em>.</p></li></ul>",
+					"value": "<p><strong>Once Per Turn </strong>- 1 Creature (60 ft.)</p><p><em>Trigger: The [[lookup @name lowercase]]{monster} damages a creature that has not acted in combat.</em></p><ul><li><p>The [[lookup @name lowercase]]{monster} casts <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.CmSMaOFx3F2fa4gg]{Spook}</em>.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "",
@@ -299,7 +299,20 @@
 			},
 			"effects": [],
 			"folder": null,
-			"_key": "!actors.items!AHpzN8l0NMKYYkB5.olB0kqae7C4CVXAV"
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.olB0kqae7C4CVXAV",
+			"flags": {
+				"midi-qol": {
+					"onUseMacroName": "[postActiveEffects]ItemMacro"
+				},
+				"dae": {
+					"macro": {
+						"name": "Hedge Mage's Ambush",
+						"type": "script",
+						"scope": "global",
+						"command": "const spook = workflow.actor.items.getName(\"Spook\")?.system.activities.contents[0]; const targetUuids = [...workflow.targets].map((t) => t.document.uuid); if (!spook || !targetUuids.length) return; await MidiQOL.completeActivityUse(spook, { midiOptions: { targetUuids, ignoreUserTargets: true } }, { configure: false });"
+					}
+				}
+			}
 		},
 		{
 			"name": "Padded Armor",
@@ -1428,7 +1441,7 @@
 					"start": null,
 					"showIcon": 1,
 					"folder": null,
-					"_key": "!items.effects!3wT0BXLrGDEtFkUP.dNFOxJA3UGDHtSmJ"
+					"_key": "!actors.items.effects!AHpzN8l0NMKYYkB5.L6HSs4vtiSC3S3ED.dNFOxJA3UGDHtSmJ"
 				}
 			],
 			"folder": "SjVk5lAwzIpqSBbH",
@@ -1836,7 +1849,7 @@
 					"showIcon": 2,
 					"start": null,
 					"folder": null,
-					"_key": "!items.effects!CmSMaOFx3F2fa4gg.5SuoRBUBfu3ron2h"
+					"_key": "!actors.items.effects!AHpzN8l0NMKYYkB5.KknqDiKLJ2HvvTus.5SuoRBUBfu3ron2h"
 				}
 			],
 			"folder": "SjVk5lAwzIpqSBbH",

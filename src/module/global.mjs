@@ -33,7 +33,9 @@ export const chooseDefenderSkill = (actor) => {
 const hasPowerfulBuild = (actor) =>
 	Boolean(actor?.flags?.dnd5e?.powerfulBuild) ||
 	hasSpecialTrait(actor, "powerful build") ||
-	Boolean(actor?.items?.some((i) => ["powerful-build", "huge-frame"].includes(i.system?.identifier)));
+	Boolean(
+		actor?.items?.some((i) => ["powerful-build", "huge-frame"].includes(i.system?.identifier)),
+	);
 
 /**
  * Get size index for an actor, applying Powerful Build / Huge Frame.

@@ -16,13 +16,7 @@ const FEATURE_ROOT = "packs/_source/elkan5e-creature-features";
 const CREATURE_ROOT = "packs/_source/elkan5e-creatures";
 const SUMMONED_ROOT = "packs/_source/elkan5e-summoned-creatures";
 // Keep in step with EXCLUDED_NAMES in scripts/sync-features.mjs.
-const EXCLUDED_NAMES = new Set([
-	"Shapechanger",
-	"Multiattack",
-	"Slam",
-	"Claws",
-	"Charge",
-]);
+const EXCLUDED_NAMES = new Set(["Shapechanger", "Multiattack", "Slam", "Claws", "Charge"]);
 const REPORT_PATH = "scripts/logs/feature-drift-report.log";
 
 function buildFeatureIndex() {
@@ -34,8 +28,7 @@ function buildFeatureIndex() {
 			name: feature.name,
 			description: feature.system.description,
 		};
-		if (feature.system.identifier)
-			byKey.set(feature.system.identifier, entry);
+		if (feature.system.identifier) byKey.set(feature.system.identifier, entry);
 		if (feature.name) byKey.set(feature.name, entry);
 	}
 	return byKey;
@@ -62,10 +55,7 @@ function collectDrift(index, root, label, isSynced) {
 		for (const item of actor?.items ?? []) {
 			const feature = findFeature(index, item);
 			if (!feature) continue;
-			if (
-				JSON.stringify(item.system.description) ===
-				JSON.stringify(feature.description)
-			)
+			if (JSON.stringify(item.system.description) === JSON.stringify(feature.description))
 				continue;
 			rows.push({
 				pack: label,
@@ -84,9 +74,7 @@ function collectDrift(index, root, label, isSynced) {
 function checkFeatureDrift() {
 	const index = buildFeatureIndex();
 	const baseNames = new Set(
-		walkJsonFiles(CREATURE_ROOT).map((f) =>
-			path.basename(f, ".json").toLowerCase(),
-		),
+		walkJsonFiles(CREATURE_ROOT).map((f) => path.basename(f, ".json").toLowerCase()),
 	);
 	const rows = [
 		...collectDrift(index, CREATURE_ROOT, "creatures", () => true),

@@ -345,6 +345,7 @@ async function extractPacks(packName, entryName) {
 
 		const folders = {};
 		const containers = {};
+		const entries = [];
 
 		// First pass: collect folder and container metadata for path resolution
 		await extractPack(packInfo.path, dest, {
@@ -367,6 +368,7 @@ async function extractPacks(packName, entryName) {
 						container: e.system?.container,
 						folder: e.folder,
 					};
+				else entries.push(e);
 
 				return false;
 			},
@@ -387,6 +389,17 @@ async function extractPacks(packName, entryName) {
 			const folder = folders[c.folder];
 			if (folder) c.path = path.join(folder.path, c.path);
 		});
+
+		const parentPath = (e) =>
+			(containers[e.system?.container] ?? folders[e.folder])?.path ?? "";
+		const entryPaths = uniqueEntryPaths(
+			entries.map((e) => ({
+				id: e._id,
+				name: e.name,
+				identifier: e.system?.identifier,
+				dir: parentPath(e),
+			})),
+		);
 
 		// Snapshot existing files before extraction
 		let existingFiles = [];
@@ -414,9 +427,7 @@ async function extractPacks(packName, entryName) {
 				} else if (entry._id in containers) {
 					filename = path.join(containers[entry._id].path, `${slugify(entry.name)}.json`);
 				} else {
-					const outputName = slugify(entry.name);
-					const parent = containers[entry.system?.container] ?? folders[entry.folder];
-					filename = path.join(parent?.path ?? "", `${outputName}.json`);
+					filename = entryPaths.get(entry._id);
 				}
 
 				const filePath = path.join(dest, filename);
@@ -464,6 +475,37 @@ function slugify(name) {
 		.replace(/[^a-z0-9]+/gi, " ")
 		.trim()
 		.replace(/\s+/g, "-");
+}
+
+/**
+ * Choose a file for each pack entry. Entries that share a name and folder use their identifier,
+ * or their name and ID if that isn't unique either, so none overwrites another when unpacking.
+ *
+ * @param {{id: string, name: string, identifier?: string, dir: string}[]} entries
+ * @returns {Map<string, string>} File path, relative to the pack's source folder, by entry ID.
+ */
+export function uniqueEntryPaths(entries) {
+	const byName = (e) => path.join(e.dir, `${slugify(e.name)}.json`);
+	const byIdentifier = (e) => path.join(e.dir, `${slugify(e.identifier || e.name)}.json`);
+	const count = (paths) => {
+		const counts = new Map();
+		for (const p of paths) counts.set(p, (counts.get(p) ?? 0) + 1);
+		return counts;
+	};
+	const names = count(entries.map(byName));
+	const shared = entries.filter((e) => names.get(byName(e)) > 1);
+	const identifiers = count(shared.map(byIdentifier));
+	const result = new Map();
+	for (const e of entries) {
+		let file = byName(e);
+		if (names.get(file) > 1) {
+			file = byIdentifier(e);
+			if (names.has(file) || identifiers.get(file) > 1)
+				file = path.join(e.dir, `${slugify(e.name)}-${e.id}.json`);
+		}
+		result.set(e.id, file);
+	}
+	return result;
 }
 
 /* ----------------------------------------- */

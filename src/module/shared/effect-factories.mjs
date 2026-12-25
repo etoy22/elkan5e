@@ -205,6 +205,9 @@ export async function createGrappledEffect(
 		changes,
 		disabled: false,
 		statuses: ["grappled"],
+		// The template hides its own icon because its macro.StatusEffect change adds the visible
+		// condition. That change is replaced here, so this effect has to show the icon itself.
+		showIcon: CONST.ACTIVE_EFFECT_SHOW_ICON.ALWAYS,
 	};
 	return createEffect("grappled", { ...defaultOptions, ...customOptions });
 }

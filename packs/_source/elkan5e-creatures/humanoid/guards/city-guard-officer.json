@@ -2509,7 +2509,7 @@
 			"folder": null,
 			"system": {
 				"description": {
-					"value": "<p>The officer makes two weapon attacks and uses Stop Right There!</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} makes two weapon attacks and uses Stop Right There!</p>",
 					"chat": ""
 				},
 				"source": {
@@ -2907,7 +2907,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p><em>The guard officer calls out to their quarry and sets their fellow guardsmen upon them.</em></p><p><strong>Action</strong> - 1 Creature (60 ft.) - 1 Round - 1/Short Rest</p><p><strong>Charisma Save</strong></p><ul><li><p><strong>Failure:</strong> Target's speed is halved and this guard officer's allies have advantage on attack rolls and attempts to grapple the target.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
+					"value": "<p><em>The [[lookup @name lowercase]]{monster} calls out to their quarry and sets their fellow guardsmen upon them.</em></p><p><strong>Action</strong> - 1 Creature (60 ft.) - 1 Round - 1/Short Rest</p><p><strong>Charisma Save</strong></p><ul><li><p><strong>Failure:</strong> Target's speed is halved and the [[lookup @name lowercase]]{monster}'s allies have advantage on attack rolls and attempts to grapple the target.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "",
@@ -2943,14 +2943,21 @@
 						},
 						"changes": [
 							{
-								"key": "system.attributes.movement.all",
-								"type": "custom",
-								"value": "/2",
+								"key": "system.attributes.movement.multiplier",
+								"type": "multiply",
+								"value": 0.5,
 								"phase": "final",
 								"priority": null,
 								"_id": "qZppFUD89rQQWPf2",
 								"conditions": "{}",
 								"replacement": ""
+							},
+							{
+								"key": "flags.midi-qol.grants.advantage.attack.all",
+								"type": "add",
+								"value": 1,
+								"phase": "initial",
+								"priority": 20
 							}
 						],
 						"conditions": "{}",

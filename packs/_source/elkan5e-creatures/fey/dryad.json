@@ -888,7 +888,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]] has <strong>advantage</strong> on &amp;reference[savingthrow]{saving throws} against spells and other magical effects.</p>",
+					"value": "<p>The [[lookup @name lowercase]]{monster} has <strong>advantage</strong> on &amp;reference[savingthrow]{saving throws} against spells and other magical effects.</p>",
 					"chat": ""
 				},
 				"identifier": "magic-resistance",
@@ -1164,7 +1164,7 @@
 			"system": {
 				"activities": {
 					"8av8Lh1jNLCrOJny": {
-						"type": "utility",
+						"type": "teleport",
 						"_id": "8av8Lh1jNLCrOJny",
 						"activation": {
 							"type": "bonus",
@@ -1219,12 +1219,6 @@
 							"spent": 0,
 							"recovery": [],
 							"max": ""
-						},
-						"roll": {
-							"prompt": false,
-							"visible": false,
-							"name": "",
-							"formula": ""
 						},
 						"name": "Expend Use",
 						"img": "systems/dnd5e/icons/svg/monster.svg",
@@ -1318,7 +1312,12 @@
 							"animationSpeed": 5,
 							"animationIntensity": 5
 						},
-						"otherActivityAsParentType": true
+						"otherActivityAsParentType": true,
+						"teleport": {
+							"override": true,
+							"units": "ft",
+							"value": "60"
+						}
 					}
 				},
 				"uses": {
@@ -1327,7 +1326,7 @@
 					"max": ""
 				},
 				"description": {
-					"value": "<p><strong>Bonus Action </strong>- 60 ft. - Magical</p><p>The dryad must be within 5 ft. of a living tree.</p><ul><li><p>The dryad teleports to another location within 5 ft. of a living tree.</p></li></ul>",
+					"value": "<p><strong>Bonus Action </strong>- 60 ft. - Magical</p><p>The [[lookup @name lowercase]]{monster} must be within 5 ft. of a living tree.</p><ul><li><p>The [[lookup @name lowercase]]{monster} teleports to another location within 5 ft. of a living tree.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "tree-stride",

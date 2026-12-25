@@ -13,7 +13,7 @@
 		},
 		"advancement": {},
 		"description": {
-			"value": "<p><em>Prerequisite: Animalfolk, @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.1N4Kd56zar6xNXgI]{Construct}, @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.2dpWmAkT2Simv1Lh]{Earth Genasi}, or @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.CgP9p46fONndLjgp]{Dragonborn}. Must be taken at level 1.</em></p><ul><li><p>When not wearing armor, your armor class equals 16. You still benefit from shields.</p></li><li><p>When wearing armor, your armor class is increased by 1.</p></li></ul><p><em>You may need to set your armor class to use 'natural armor' to activate the unarmored variant of Plated Body.</em></p>",
+			"value": "<p><em>Prerequisite: Animalfolk, @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.1N4Kd56zar6xNXgI]{Construct}, @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.2dpWmAkT2Simv1Lh]{Earth Genasi}, or @UUID[Compendium.elkan5e.elkan5e-ancestry-background.Item.CgP9p46fONndLjgp]{Dragonborn}. Must be taken at level 1.</em></p><ul><li><p>When not wearing armor, your armor class equals 16. You still benefit from shields.</p></li><li><p>When wearing armor, your armor class is increased by 1.</p></li></ul>",
 			"chat": ""
 		},
 		"identifier": "plated-body",
@@ -61,22 +61,22 @@
 				},
 				"changes": [
 					{
-						"key": "system.attributes.ac.armor",
+						"key": "system.attributes.ac.calcs",
 						"type": "add",
-						"value": 1,
-						"phase": "initial",
-						"_id": "aBNQkeKlJsIIYJz0",
-						"conditions": "{}",
-						"replacement": "",
-						"priority": null
-					},
-					{
-						"key": "system.attributes.ac.flat",
-						"type": "upgrade",
-						"value": 16,
+						"value": "elkanPlatedBody",
 						"phase": "initial",
 						"_id": "NylGpKlPDef68igZ",
 						"conditions": "{}",
+						"replacement": "",
+						"priority": 20
+					},
+					{
+						"key": "system.attributes.ac.bonus",
+						"type": "add",
+						"value": "+1",
+						"phase": "initial",
+						"_id": "aBNQkeKlJsIIYJz0",
+						"conditions": "{\"o\":\"NOT\",\"v\":{\"k\":\"attributes.ac.equippedArmor\",\"o\":\"empty\"}}",
 						"replacement": "",
 						"priority": null
 					}

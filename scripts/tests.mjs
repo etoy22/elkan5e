@@ -8,6 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildPayload, releaseToFoundry } from "../.github/workflows/scripts/release-foundry.js";
+import { uniqueEntryPaths } from "./packs.mjs";
 import { updateModuleJson } from "../.github/workflows/scripts/update-module.js";
 import { getZipIncludes } from "../.github/workflows/scripts/get-zip-includes.js";
 
@@ -287,9 +288,81 @@ test("class and subclass spell lists are registered in the manifest", () => {
 		}
 	}
 
-	for (const uuid of registered) assert.ok(pages.has(uuid), `${uuid} should be a spell list page`);
+	for (const uuid of registered)
+		assert.ok(pages.has(uuid), `${uuid} should be a spell list page`);
 	for (const [uuid, page] of pages) {
 		const key = `${page.system.type}:${page.system.identifier}`;
-		if (identifiers.has(key)) assert.ok(registered.has(uuid), `${page.name} (${key}) should be registered`);
+		if (identifiers.has(key))
+			assert.ok(registered.has(uuid), `${page.name} (${key}) should be registered`);
 	}
+});
+
+test("pack entries that share a name and folder unpack to different files", () => {
+	const dir = "wild-surge";
+	const paths = uniqueEntryPaths([
+		{ id: "a", name: "Lucky", identifier: "wild-surge-lucky", dir },
+		{ id: "b", name: "Charmed", identifier: "charmed-day", dir },
+		{ id: "c", name: "Charmed", identifier: "charmed-minute", dir },
+		{ id: "d", name: "Goaded", dir },
+		{ id: "e", name: "Goaded", dir },
+		{ id: "f", name: "Goaded", dir: "conditions" },
+	]);
+	assert.equal(paths.get("a"), join(dir, "lucky.json"));
+	assert.equal(paths.get("b"), join(dir, "charmed-day.json"));
+	assert.equal(paths.get("c"), join(dir, "charmed-minute.json"));
+	assert.equal(paths.get("d"), join(dir, "goaded-d.json"));
+	assert.equal(paths.get("e"), join(dir, "goaded-e.json"));
+	assert.equal(paths.get("f"), join("conditions", "goaded.json"));
+});
+
+test("Elkan compendium links in pack sources point at entries that exist", () => {
+	// Records of where a copy came from, not links anything opens.
+	const ignored = new Set(["origin", "sourceId", "dnd5e", "added"]);
+	const ids = new Map();
+	const links = [];
+	const visit = (value, pack, file) => {
+		if (typeof value === "string") {
+			for (const [, target, uuid] of value.matchAll(
+				/Compendium\.elkan5e\.([\w-]+)\.([\w.]+)/g,
+			))
+				links.push({ target, uuid, file });
+		} else if (value && typeof value === "object") {
+			if (typeof value._id === "string") ids.get(pack).add(value._id);
+			for (const [key, child] of Object.entries(value))
+				if (!ignored.has(key)) visit(child, pack, file);
+		}
+	};
+	for (const { name: pack } of readdirSync(packsRoot, { withFileTypes: true })) {
+		ids.set(pack, new Set());
+		for (const file of walkJsonFiles(join(packsRoot, pack)))
+			visit(JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, "")), pack, file);
+	}
+	const broken = links
+		.filter(({ target, uuid }) =>
+			uuid.split(".").some((part, i) => i % 2 === 1 && !ids.get(target)?.has(part)),
+		)
+		.map(({ target, uuid, file }) => `${target}.${uuid} in ${file}`);
+	assert.deepEqual([...new Set(broken)], []);
+});
+
+test("Embedded items and effects in pack sources are keyed to the document holding them", () => {
+	// A wrong key packs the entry under another document, so the actor or item loses it.
+	const wrong = [];
+	const check = (entries, prefix, file, visit) => {
+		for (const entry of entries ?? []) {
+			// Some packs reference embedded documents by id only.
+			if (!entry || typeof entry !== "object") continue;
+			if (entry._key !== `${prefix}.${entry._id}`) wrong.push(`${entry._key} in ${file}`);
+			visit?.(entry);
+		}
+	};
+	for (const file of walkJsonFiles(packsRoot)) {
+		const doc = JSON.parse(readFileSync(file, "utf8").replace(/^\uFEFF/, ""));
+		if (doc._key === `!items!${doc._id}`) check(doc.effects, `!items.effects!${doc._id}`, file);
+		if (doc._key !== `!actors!${doc._id}`) continue;
+		check(doc.items, `!actors.items!${doc._id}`, file, (item) =>
+			check(item.effects, `!actors.items.effects!${doc._id}.${item._id}`, file),
+		);
+	}
+	assert.deepEqual(wrong, []);
 });

@@ -178,6 +178,9 @@ function syncFeatures() {
 			Object.assign(newItem, keepFields);
 			newItem._id = keepFields._id;
 			newItem._key = keepFields._key;
+			// Re-key copied effects to this creature, or packing stores them under the spell instead.
+			for (const effect of newItem.effects ?? [])
+				effect._key = `!actors.items.effects!${data._id}.${item._id}.${effect._id}`;
 			// Keep the creature's prepared/known mode regardless of the base cantrip's own setting.
 			newItem.system.preparation = clone(
 				item?.system?.preparation ?? newItem.system?.preparation ?? {},

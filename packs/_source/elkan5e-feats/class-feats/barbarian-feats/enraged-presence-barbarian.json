@@ -77,28 +77,28 @@
 				"changes": [
 					{
 						"key": "system.skills.dec.roll.bonus",
-						"value": "@scale.barbarian.rage-bonus",
+						"value": "max(0, sign(2 - @skills.dec.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.dec.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"
 					},
 					{
 						"key": "system.skills.itm.roll.bonus",
-						"value": "@scale.barbarian.rage-bonus",
+						"value": "max(0, sign(2 - @skills.itm.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.itm.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"
 					},
 					{
 						"key": "system.skills.prf.roll.bonus",
-						"value": "@scale.barbarian.rage-bonus",
+						"value": "max(0, sign(2 - @skills.prf.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.prf.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"
 					},
 					{
 						"key": "system.skills.per.roll.bonus",
-						"value": "@scale.barbarian.rage-bonus",
+						"value": "max(0, sign(2 - @skills.per.value)) * @scale.barbarian.rage-bonus",
 						"conditions": "{ \n  \"k\": \"skills.per.value\",\n  \"o\": \"lt\",\n  \"v\": 2 \n}",
 						"priority": 20,
 						"type": "add"

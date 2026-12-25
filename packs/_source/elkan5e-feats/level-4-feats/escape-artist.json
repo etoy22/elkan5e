@@ -38,7 +38,60 @@
 		],
 		"advancement": []
 	},
-	"effects": [],
+	"effects": [
+		{
+			"name": "Escape Artist",
+			"transfer": true,
+			"img": "icons/magic/control/debuff-energy-snare-blue.webp",
+			"_id": "sFNLfcvGiqvOtqu3",
+			"type": "base",
+			"system": {
+				"changes": [
+					{
+						"key": "flags.midi-qol.advantage.ability.save.str",
+						"value": "workflow?.item?.effects?.some(ef => [\"grappled\", \"restrained\", \"slowed\"].some(s => ef.statuses?.has(s) || ef.system?.rider?.statuses?.has(s)) || [\"Grappled\", \"Restrained\", \"Slowed\"].includes(ef.name) || (ef.system?.changes ?? ef.changes ?? []).some(c => (c.key == \"macro.StatusEffect\" && [\"grappled\", \"restrained\", \"slowed\"].includes(c.value)) || c.key?.startsWith(\"system.attributes.movement\")))",
+						"priority": 20,
+						"type": "custom"
+					},
+					{
+						"key": "flags.midi-qol.advantage.ability.save.dex",
+						"value": "workflow?.item?.effects?.some(ef => [\"grappled\", \"restrained\", \"slowed\"].some(s => ef.statuses?.has(s) || ef.system?.rider?.statuses?.has(s)) || [\"Grappled\", \"Restrained\", \"Slowed\"].includes(ef.name) || (ef.system?.changes ?? ef.changes ?? []).some(c => (c.key == \"macro.StatusEffect\" && [\"grappled\", \"restrained\", \"slowed\"].includes(c.value)) || c.key?.startsWith(\"system.attributes.movement\")))",
+						"priority": 20,
+						"type": "custom"
+					}
+				]
+			},
+			"disabled": false,
+			"duration": {
+				"value": null,
+				"units": "seconds",
+				"expiry": null,
+				"expired": false
+			},
+			"description": "",
+			"origin": null,
+			"tint": "#ffffff",
+			"statuses": [],
+			"flags": {
+				"dae": {
+					"enableCondition": "",
+					"disableCondition": "",
+					"disableIncapacitated": false,
+					"selfTarget": false,
+					"selfTargetAlways": false,
+					"dontApply": false,
+					"stackable": "noneName",
+					"durationExpression": "",
+					"macroRepeat": "none",
+					"specialDuration": []
+				}
+			},
+			"start": null,
+			"showIcon": 1,
+			"folder": null,
+			"_key": "!items.effects!wt3bIGW5ndlQRfuf.sFNLfcvGiqvOtqu3"
+		}
+	],
 	"flags": {
 		"midiProperties": {
 			"confirmTargets": "default",
