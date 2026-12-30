@@ -13,6 +13,9 @@
 - Potion of Diminution and Potion of Shrinking last 2.5 hours, the average of their 1d4 hours, instead of 1.
 - Potion of Protection from Poison casts _[Protection from Poison](https://elkan5e.com/spells/protection-from-poison/)_ instead of _[Barkskin](https://elkan5e.com/spells/barkskin/)_.
 - The effects of _[Barkskin](https://elkan5e.com/spells/barkskin/)_ and _[Protection from Evil and Good](https://elkan5e.com/spells/protection-from-evil-and-good/)_ last 8 hours and 10 minutes, as the spells do, instead of 1 hour.
+- Spells no longer list D&D material components that Elkan 5e doesn't use, such as "a pinch of colorful sand" for _[Color Spray](https://elkan5e.com/spells/color-spray/)_. Spells only list materials that have a gold cost or a special requirement, such as _[Town Portal](https://elkan5e.com/spells/town-portal/)_. This also applies to the spells of creatures.
+- The materials on the spell sheet now match the description for _[Break Enchantment](https://elkan5e.com/spells/break-enchantment/)_, _[Chromatic Orb](https://elkan5e.com/spells/chromatic-orb/)_, _[Circle of Death](https://elkan5e.com/spells/circle-of-death/)_, _[Explosive Runes](https://elkan5e.com/spells/explosive-runes/)_, _[Holy Aura](https://elkan5e.com/spells/holy-aura/)_, _[Nondetection](https://elkan5e.com/spells/nondetection/)_, and _[Private Sanctum](https://elkan5e.com/spells/private-sanctum/)_.
+- The Crawl speed shows as "Crawl" instead of `elkan5e.movement.crawl`.
 
 ## Creatures
 
