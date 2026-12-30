@@ -80,7 +80,7 @@
 	},
 	"system": {
 		"description": {
-			"value": "<p><em>The Cripple's Crutch is a lanky looking cane that empowers its wielder with unnatural strength. Unfortunately, the wielder has to hold it to gain the benefit, and the crutch itself is a poor weapon.</em></p><p>This is a quarterstaff with a penalty of -2 to both attack and damage rolls. It does not deal magical damage.</p><p>While attuned to this item and holding it, the wielder's strength score becomes 17 if it isn't already higher.</p><p><strong>Properties:</strong></p><p>&amp;reference[Versatile] (1d8)</p>",
+			"value": "<p><em>The Cripple's Crutch is a lanky looking cane that empowers its wielder with unnatural strength. Unfortunately, the wielder has to hold it to gain the benefit, and the crutch itself is a poor weapon.</em></p><p>This is a quarterstaff with a penalty of -2 to both attack and damage rolls. It does not deal magical damage.</p><p>While attuned to this item and holding it, the wielder's strength score becomes 17 if it isn't already higher.</p><p><strong>Properties:</strong></p><p>&amp;reference[Reach] (10ft.), &amp;reference[Handed]</p>",
 			"chat": ""
 		},
 		"source": {
@@ -110,7 +110,7 @@
 			"value": null,
 			"long": null,
 			"units": "ft",
-			"reach": null
+			"reach": 10
 		},
 		"uses": {
 			"max": "",
@@ -119,13 +119,13 @@
 		},
 		"damage": {
 			"versatile": {
-				"number": 1,
+				"number": null,
 				"denomination": null,
-				"bonus": "-2",
+				"bonus": "",
 				"types": [],
 				"custom": {
 					"enabled": false,
-					"formula": "1d8 -2 + @mod"
+					"formula": ""
 				},
 				"scaling": {
 					"mode": "",
@@ -135,14 +135,14 @@
 			},
 			"base": {
 				"number": 1,
-				"denomination": 6,
+				"denomination": 8,
 				"bonus": "-2",
 				"types": [
 					"bludgeoning"
 				],
 				"custom": {
 					"enabled": false,
-					"formula": "1d6 + @mod -2"
+					"formula": ""
 				},
 				"scaling": {
 					"mode": "",
@@ -162,7 +162,8 @@
 		},
 		"properties": [
 			"mgc",
-			"ver"
+			"rch",
+			"two"
 		],
 		"proficient": null,
 		"unidentified": {

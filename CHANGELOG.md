@@ -1,5 +1,74 @@
 # Changelog
 
+# v14.6.3
+
+## Bug Fixes
+
+- These potions now last as long as they say:
+    - 1 minute: Potion of Freedom of Movement, Potion of Invulnerability, and Potion of Protection.
+    - 10 minutes: Potion of Bless and Potion of Growth.
+    - 1 hour: Philter of Love, and Potions of Bear's Endurance, Bull's Strength, Cat's Grace, Eagle's Splendor, Fox's Cunning, Heroism, Owl's Wisdom, Protection from Poison, Tongues, Toxic Strength, and Water Walk.
+    - 8 hours: Oil of Slipperiness, and Potions of Barkskin, Death Ward, Mage Armor, and Nondetection.
+    - 24 hours: Potion of Mind Blank.
+- Potion of Diminution and Potion of Shrinking last 2.5 hours, the average of their 1d4 hours, instead of 1.
+- Potion of Protection from Poison casts _[Protection from Poison](https://elkan5e.com/spells/protection-from-poison/)_ instead of _[Barkskin](https://elkan5e.com/spells/barkskin/)_.
+- The effects of _[Barkskin](https://elkan5e.com/spells/barkskin/)_ and _[Protection from Evil and Good](https://elkan5e.com/spells/protection-from-evil-and-good/)_ last 8 hours and 10 minutes, as the spells do, instead of 1 hour.
+
+## Creatures
+
+- Every creature now has a habitat.
+- The Crowd, Lizard, and Lobber Pod have hit dice, and the hit dice of the Kobold Shaman, Ogre Mage, and Ogre Mauler match their hit points.
+- The Dire Wolf's Bite has its full description, and its Dire Transformation lets it Bite as a bonus action instead of using a Multiattack it doesn't have.
+- The Giant Owl is a Beast instead of a Celestial.
+- The graveguards have the proficiencies listed on elkan5e.com: the Cadaverous Graveguard is proficient in Athletics, and the Skeletal Graveguard in Wisdom saves. Their weapons and armor are marked as proficient. The Cadaverous and Skeletal Graveguards have a new Proficiencies feature that lists their armor and weapon proficiencies, since the sheet has no place for them.
+- The Cadaverous Graveguard matches elkan5e.com: it wears Scale Mail (AC 14) instead of Chain Mail (AC 16), and its speed is 30 ft. instead of 20.
+- Fixed a typo in the summoned Air Elemental's habitat.
+
+## Equipment
+
+- These magic staves deal 1d8 base damage instead of 1d6: Quarterstaff of the Acrobat, Staff of Charming, Staff of Fire, Staff of Frost, Staff of Healing, Staff of Power, Staff of Swarming Insects, Staff of the Magi, Staff of the Woodlands, and Staff of Thunder and Lightning.
+- Staff of the Python now has base damage for its attack. It's a two-handed quarterstaff with a reach of 10 ft. that deals 1d8 bludgeoning damage.
+- The Cripple's Crutch is a two-handed quarterstaff with a reach of 10 ft. that deals 1d8 damage, instead of a versatile 1d6/1d8 weapon. It keeps its -2 penalty.
+- Adamantine, Cold Iron, and Silver Darts cost 2 pounds of their material per set of 20, as the Weapons page says, instead of 1. A set of Adamantine Darts is 201 gold instead of 101, and Cold Iron and Silver Darts are 101 gold instead of 51.
+- Adamantine, Cold Iron, and Silver Pikes have the Heavy property, like the regular Pike. An Adamantine Pike is 210 gold instead of 110, and Cold Iron and Silver Pikes are 110 gold instead of 60.
+- Adamantine, Cold Iron, and Silver Greatclubs now have their material's property.
+
+## Rules References
+
+- The Summary of Changes journal is up to date with this version and matches elkan5e.com's Summary of Changes page.
+- The Tools page matches elkan5e.com's Tools page:
+    - Tool proficiencies give advantage on related checks and list each tool's actions and what it can craft, instead of adding your proficiency bonus.
+    - Added the general crafting rules: the time, materials, and cost of crafting, and the level needed for +1 to +3 weapons and armor.
+    - Added the Fashion Kit, which replaces Tailor's Tools, and removed Brewer's Tools.
+    - Disguise Kit is now under Artist's Tools, and Navigation Tools and Thieves' Tools are under Other Tools, replacing the Exploration Tools section.
+    - Vehicles are land, air, and water. Proficiency gives advantage on checks to control simple vehicles, and lets you control complex ones.
+- The Ranger and Rogue descriptions list the tools you can choose as the site does: any two tools or vehicles for the Ranger, and Thieves' Tools and any one tool for the Rogue.
+- The Weapons page has updated entries for:
+    - Battleaxe: costs 12 gold instead of 10.
+    - Lance: has the Heavy property.
+    - Pike: costs 10 gold instead of 100, and has the Two-Handed property.
+    - Pistol: has the Light property.
+    - Sickle: has the Finesse property, so its damage can use Strength or Dexterity.
+- The Armor page has updated entries for:
+    - Padded Armor: weighs 10 lbs. instead of 8, and costs 10 gold instead of 5.
+    - Leather Armor: weighs 13 lbs. instead of 10, and costs 45 gold instead of 40.
+    - Half Plate Armor: fixed a typo in its weight.
+    - Chain Mail: requires 12 Strength instead of 13, and costs 100 gold instead of 75.
+    - Splint Armor: requires 14 Strength instead of 15.
+    - Plate Armor: requires 14 Strength instead of 15, and costs 1200 gold instead of 1500.
+- These rules had two different answers in the rules journals, and now only have the one on elkan5e.com:
+    - Food and Water: the Appendix shows the Malnutrition and Dehydration rules instead of its own.
+    - Extreme Heat: the save's DC goes up by 5 per prior hour, not by 1 per previous check.
+    - Frigid Water: saves start after a number of minutes equal to your Constitution score, and cold resistance automatically succeeds instead of giving advantage.
+    - High Altitude: each hour of travel counts as 2 hours, with no Constitution save.
+    - Stabilizing a Character: the DC 10 Medicine check goes up by 5 per failed death save and down by 5 per success.
+- Fixed typos in the Extreme Heat and Malnutrition rules.
+
+## Spells
+
+- _[Prismatic Bolt](https://elkan5e.com/spells/prismatic-bolt/)_'s Upcasting text says above 2nd level instead of above 1st, since it's a 2nd level spell.
+- The Crystal Ball spell component is now called Crystal Orb, matching elkan5e.com, and _[Scrying](https://elkan5e.com/spells/scrying/)_ uses the new name. The Crystal Ball magic items keep their names.
+
 # v14.6.2
 
 ## Bug Fixes
