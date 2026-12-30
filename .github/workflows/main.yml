@@ -233,6 +233,26 @@ jobs:
           TEST: ${{ needs.version-check.outputs.test }}
         run: node .github/workflows/scripts/release-foundry.js
 
+  release-jira:
+    runs-on: ubuntu-latest
+    needs: [version-check, create-github-release]
+    if: needs.version-check.outputs.should_continue == 'true' && needs.create-github-release.result == 'success' && needs.version-check.outputs.test != 'true' && needs.version-check.outputs.prerelease != 'true'
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Mark the version as released in Jira
+        env:
+          JIRA_BASE_URL: https://ethanleider.atlassian.net
+          JIRA_PROJECT_KEY: EE
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          VERSION: ${{ needs.version-check.outputs.version }}
+        run: node .github/workflows/scripts/release-jira.js
+
   notify-discord:
     runs-on: ubuntu-latest
     needs:
