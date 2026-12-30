@@ -33,11 +33,15 @@
 - Adamantine, Cold Iron, and Silver Pikes have the Heavy property, like the regular Pike. An Adamantine Pike is 210 gold instead of 110, and Cold Iron and Silver Pikes are 110 gold instead of 60.
 - Adamantine, Cold Iron, and Silver Greatclubs now have their material's property.
 
+## Game Rules
+
+- With the Tools List setting on Elkan 5e, being proficient with a tool or vehicle gives advantage on its checks instead of adding your proficiency bonus. The SRD list keeps adding the bonus.
+
 ## Rules References
 
 - The Summary of Changes journal is up to date with this version and matches elkan5e.com's Summary of Changes page.
-- The Tools page matches elkan5e.com's Tools page:
-    - Tool proficiencies give advantage on related checks and list each tool's actions and what it can craft, instead of adding your proficiency bonus.
+- The Tools page in the rules journal matches elkan5e.com's Tools page. The tools offered by the Tools List setting haven't changed.
+    - It says tool proficiencies give advantage on related checks, instead of adding your proficiency bonus, and lists each tool's actions and what it can craft.
     - Added the general crafting rules: the time, materials, and cost of crafting, and the level needed for +1 to +3 weapons and armor.
     - Added the Fashion Kit, which replaces Tailor's Tools, and removed Brewer's Tools.
     - Disguise Kit is now under Artist's Tools, and Navigation Tools and Thieves' Tools are under Other Tools, replacing the Exploration Tools section.

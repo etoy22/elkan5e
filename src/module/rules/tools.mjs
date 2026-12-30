@@ -333,12 +333,59 @@ export function tools() {
 		delete CONFIG.DND5E.toolTypes.game;
 		delete CONFIG.DND5E.toolProficiencies.game;
 		for (const tool of TOOLS_TO_REMOVE) delete CONFIG.DND5E.tools[tool];
+		registerToolAdvantage();
 	}
 
 	if (TOOL_SETTING === 2) {
 		// SRD Tools
 		for (const tool of TOOLS_TO_REMOVE_SRD) delete CONFIG.DND5E.tools[tool];
 	}
+}
+
+/**
+ * Makes tool proficiency give advantage on tool checks instead of adding the proficiency bonus.
+ * Advantage is set while the actor is prepared, in the field dnd5e and Midi-QOL both read, so it
+ * combines with other advantage and disadvantage. Checks without proficiency are unchanged.
+ */
+export function registerToolAdvantage() {
+	for (const type of ["character", "npc"]) {
+		const model = CONFIG.Actor.dataModels[type];
+		const prepareTools = model?.prototype?.prepareTools;
+		if (!prepareTools) continue;
+		model.prototype.prepareTools = function (...args) {
+			const result = prepareTools.apply(this, args);
+			for (const [key, tool] of Object.entries(this.tools ?? {})) {
+				if (!isToolProficient(tool)) continue;
+				dnd5e.dataModels.fields.AdvantageModeField.setMode(
+					this,
+					`tools.${key}.roll.mode`,
+					1,
+				);
+				if (Number.isNumeric(tool.prof.term)) tool.total -= tool.prof.flat;
+			}
+			return result;
+		};
+	}
+
+	Hooks.on("dnd5e.postBuildToolRollConfig", (process, config) => {
+		const { tools, skills } = process.subject?.system ?? {};
+		if (!isToolProficient(tools?.[process.tool])) return;
+
+		// A check that also uses a skill keeps that skill's own proficiency bonus.
+		const skillProf = skills?.[process.skill]?.prof;
+		if (skillProf?.hasProficiency) config.data.prof = skillProf.term;
+		else config.parts = config.parts.filter((part) => part !== "@prof");
+	});
+}
+
+/**
+ * Whether prepared tool data has at least full proficiency (Jack of All Trades doesn't count).
+ *
+ * @param {object} tool - Prepared tool data from an actor.
+ * @returns {boolean} True when proficient.
+ */
+function isToolProficient(tool) {
+	return (tool?.prof?.multiplier ?? 0) >= 1;
 }
 
 export async function updateToolTypes() {
