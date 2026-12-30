@@ -39,6 +39,21 @@
 ## Rules References
 
 - The Summary of Changes journal is up to date with this version and matches elkan5e.com's Summary of Changes page.
+- The Combat journal matches elkan5e.com's [Combat](https://elkan5e.com/combat/) page, and its pages are in the same order.
+    - Added The Order of Combat, Cover, Movement, Mounts, and Alternative Attack Options.
+    - Dual Wielding says your off-hand weapon must be Light.
+    - Falling deals 1d10 bludgeoning damage per 10 ft., and you can use your reaction to reduce it if you're trained in Acrobatics.
+    - The Damage Types list shows the right descriptions for Piercing and Poison.
+    - Fixed typos and repeated sentences.
+- These rules in the Movement, Conditions, and Appendix journals also match the Combat page:
+    - Grappled: a grappled creature escapes by replacing one of its weapon attacks, instead of making a check at the end of each of its turns.
+    - Dropping prone uses 5 ft. of movement instead of none.
+    - Squeezing depends on the space each size needs, and no longer gives disadvantage on Dexterity saves.
+    - Moving Through Creatures: you squeeze to share a willing creature's space.
+    - Mounts are either trained or untrained, and you no longer get a reaction to land on your feet when your mount falls prone.
+    - Flying: being knocked prone no longer makes a creature fall.
+    - Added Burrowing and Hovering.
+- The Building Combat Encounters journal matches the current wording of elkan5e.com's [Combat Encounters](https://elkan5e.com/combat-encounters/) page, and its two broken links to the Creatures compendium are now plain text.
 - The Tools page in the rules journal matches elkan5e.com's Tools page. The tools offered by the Tools List setting haven't changed.
     - It says tool proficiencies give advantage on related checks, instead of adding your proficiency bonus, and lists each tool's actions and what it can craft.
     - Added the general crafting rules: the time, materials, and cost of crafting, and the level needed for +1 to +3 weapons and armor.
