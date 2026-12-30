@@ -33,10 +33,6 @@
 - Adamantine, Cold Iron, and Silver Pikes have the Heavy property, like the regular Pike. An Adamantine Pike is 210 gold instead of 110, and Cold Iron and Silver Pikes are 110 gold instead of 60.
 - Adamantine, Cold Iron, and Silver Greatclubs now have their material's property.
 
-## Game Rules
-
-- With the Tools List setting on Elkan 5e, being proficient with a tool or vehicle gives advantage on its checks instead of adding your proficiency bonus. The SRD list keeps adding the bonus.
-
 ## Rules References
 
 - The Summary of Changes journal is up to date with this version and matches elkan5e.com's Summary of Changes page.
