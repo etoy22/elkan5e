@@ -38,7 +38,7 @@
 
 ## Rules References
 
-- The Summary of Changes journal is up to date with this version and matches elkan5e.com's Summary of Changes page.
+- The Summary of Changes journal now links to elkan5e.com's [Summary of Changes](https://elkan5e.com/changes/) page instead of repeating it. The Ability Scores and Changelog pages are still in the journal.
 - The Combat journal matches elkan5e.com's [Combat](https://elkan5e.com/combat/) page, and its pages are in the same order.
     - Added The Order of Combat, Cover, Movement, Mounts, and Alternative Attack Options.
     - Dual Wielding says your off-hand weapon must be Light.
