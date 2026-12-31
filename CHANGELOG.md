@@ -16,6 +16,87 @@
 - Spells no longer list D&D material components that Elkan 5e doesn't use, such as "a pinch of colorful sand" for _[Color Spray](https://elkan5e.com/spells/color-spray/)_. Spells only list materials that have a gold cost or a special requirement, such as _[Town Portal](https://elkan5e.com/spells/town-portal/)_. This also applies to the spells of creatures.
 - The materials on the spell sheet now match the description for _[Break Enchantment](https://elkan5e.com/spells/break-enchantment/)_, _[Chromatic Orb](https://elkan5e.com/spells/chromatic-orb/)_, _[Circle of Death](https://elkan5e.com/spells/circle-of-death/)_, _[Contingency](https://elkan5e.com/spells/contingency/)_, _[Explosive Runes](https://elkan5e.com/spells/explosive-runes/)_, _[Holy Aura](https://elkan5e.com/spells/holy-aura/)_, _[Nondetection](https://elkan5e.com/spells/nondetection/)_, and _[Private Sanctum](https://elkan5e.com/spells/private-sanctum/)_.
 - The Crawl speed shows as "Crawl" instead of `elkan5e.movement.crawl`.
+- _[Guiding Bolt](https://elkan5e.com/spells/guiding-bolt/)_ is a ranged attack instead of melee, and _[Blades](https://elkan5e.com/spells/blades/)_ is a melee attack instead of ranged.
+- The Giant Spitting Spider's and Lobber's Spit Acid are ranged attacks instead of melee.
+
+## Classes
+
+- Each class's "summary of changes" link goes to elkan5e.com's [Summary of Changes](https://elkan5e.com/changes/) page.
+
+**[Barbarian](https://www.elkan5e.com/barbarian)**
+
+- Can choose Insight as a skill.
+- Bloodrager: the level 6 features say Wild Blood is only for the Wild Magic bloodline, in addition to Savage Spellcasting.
+- Swarmhost: Whirling Form has a reach of 15 ft. instead of 10.
+
+**[Bard](https://www.elkan5e.com/bard)**
+
+- Is proficient in Wisdom saves instead of Dexterity, and in scimitars.
+- The spells known count matches elkan5e.com from level 10 on, ending at 18 instead of 22. Magical Secrets spells don't count toward it.
+- Jester: Vicious Mockery deals 3d10 damage at level 11, 3d12 at level 15, and 4d12 at level 17. Its dice were missing at levels 11 and 17, and it had one die too many at levels 15 and 16.
+
+**[Cleric](https://www.elkan5e.com/cleric)**
+
+- Deceiver: Last Laugh has 3 uses per long rest instead of 1.
+
+**[Druid](https://www.elkan5e.com/druid)**
+
+- Can choose Stealth as a skill, and is proficient in all simple weapons instead of only some.
+- Howling Storm no longer halves speed or gives disadvantage on melee attacks.
+
+**[Fighter](https://www.elkan5e.com/fighter)**
+
+- Can choose Engineering as a skill. The option was broken.
+- The class table shows Indomitable as 2d10 at level 13, and no longer lists a third use at level 17.
+- Champion: Improved Critical says it only works with weapon attacks.
+
+**[Monk](https://www.elkan5e.com/monk)**
+
+- Can choose Medicine and Perception as skills.
+- No longer gets an artisan's tool or musical instrument proficiency, or two sets of Artist's Tools, at level 1. Multiclassing into monk gives one type of artist's tools.
+- Purity of Mind replaces Purity of Body, and is gained at level 18 instead of 17. You are immune to being charmed, confused, frightened, and goaded instead of diseased and poisoned, and are still immune to poison damage.
+- Stunning Strike's description says Constitution save instead of Strength.
+- Elementalist: False Life (3 Ki) gives 1d8 + 15 temporary hit points instead of 1d4 + 15.
+- Shadowdancer: Hijack Shadow lasts 10 minutes instead of 1 hour. Darkness (Shadow Casting) has somatic components instead of verbal, and a clearer description.
+
+**[Paladin](https://www.elkan5e.com/paladin)**
+
+- Sapping Smite deals 2d8 damage instead of 2d6.
+- Divine Strikes says it works with all weapon attacks, not only melee.
+- Lay on Hands lists its points, and no longer says it takes an action. It's a bonus action.
+- Inquisitor: the level 6 expertise can only be in Deception, Insight, Intimidation, Investigation, Perception, or Persuasion. The class table lists the bonus skill and expertise.
+
+**[Ranger](https://www.elkan5e.com/ranger)**
+
+- Can choose Medicine as a skill, and learns a language of your choice at level 1.
+- Tireless gives 4d6 temporary hit points instead of 4d8.
+- Unrelenting Focus says it only works with weapon attacks.
+- Beastmaster: Raise Companion takes 1 minute instead of an action.
+- Spellbreaker is reworked to match elkan5e.com:
+    - Magic Shackles triggers when you damage a creature marked with Mark for Death, instead of using a bonus action and 3 uses per short rest. It has a range of 120 ft. instead of 60 and uses a Constitution save instead of Dexterity. It deals 1d6 force damage, or 1d12 from level 11, even on a success. On a failure, the target's speed is halved and it is siphoned.
+    - Rend Magic triggers when a creature fails its save against Magic Shackles, once per short rest. The target is blinded, loses concentration, and can't concentrate or teleport while shackled. It no longer deals damage or silences.
+    - Cleanse Magic can end spells of a higher level than you can cast, with a Wisdom check against a DC of 10 + the spell's level. A 20 always succeeds.
+
+**[Rogue](https://www.elkan5e.com/rogue)**
+
+- Is proficient in scimitars.
+- Mystic Trickster: Vicious Wound lasts 8 hours instead of 1. The spellcasting table shows 2 1st level spell slots at level 3 instead of 3.
+- Thief: Second Story Work no longer gives a swimming speed.
+
+**[Sorcerer](https://www.elkan5e.com/sorcerer)**
+
+- Is proficient in clubs and light hammers, and no longer in light crossbows.
+- Careful Spell says the chosen creatures take no damage.
+- Air Savant: Volatile Current says it deals bludgeoning or electric damage, whichever the original spell dealt.
+
+**[Warlock](https://www.elkan5e.com/warlock)**
+
+- Restore Familiar takes 1 minute instead of an action.
+- Radiant Servant: the class table lists Searing Blast at level 3.
+
+**[Wizard](https://www.elkan5e.com/wizard)**
+
+- Is proficient in clubs and light hammers, and no longer in light crossbows.
 
 ## Creatures
 
@@ -27,6 +108,19 @@
 - The graveguards have the proficiencies listed on elkan5e.com: the Cadaverous Graveguard is proficient in Athletics, and the Skeletal Graveguard in Wisdom saves. Their weapons and armor are marked as proficient. The Cadaverous and Skeletal Graveguards have a new Proficiencies feature that lists their armor and weapon proficiencies, since the sheet has no place for them.
 - The Cadaverous Graveguard matches elkan5e.com: it wears Scale Mail (AC 14) instead of Chain Mail (AC 16), and its speed is 30 ft. instead of 20.
 - Fixed a typo in the summoned Air Elemental's habitat.
+- Added the Ice Mephit (CR 4), Ice Mite (CR 2), and Stirge (CR 3).
+- Bullywugs
+    - Each has a loot container with its spears, and the Champion's and Hunter's armor.
+    - The Champion's and Hunter's spears deal 1d4 extra poison damage.
+    - The Champion is proficient in Dexterity saves, and the Hunter in Strength saves.
+- The Badger has Keen Smell.
+- The Baboon is proficient in Dexterity saves, the Brown Bear in Strength saves, and the Rat in Stealth.
+- The Cat's Claws are now a Bite.
+- The Cyanoslime's Slimy Pseudopod uses a Strength save to avoid being grappled, instead of a Constitution save, and always deals its 3d6 acid damage on a hit.
+- The Giant Spitting Spider's Spit Acid has a range of 60 ft. instead of 30/60 ft., and the Lobber's description says 30 ft. instead of 5.
+- These descriptions now match what is rolled: the Dire Badger's Claws (1d4), the Thunder Bug Elder's Electrified Shell (1d6), and the DC of Trample for the Elephant (19), Warhorse (15), and Warhorse Skeleton (15). The Malakai Crawler's Flailing Limbs has an attack button.
+- The Smoke Mite's Smoke Touch has a new icon.
+- The summoned Skeletal Graveguard no longer starts with its Shortbow equipped.
 
 ## Equipment
 
@@ -36,6 +130,9 @@
 - Adamantine, Cold Iron, and Silver Darts cost 2 pounds of their material per set of 20, as the Weapons page says, instead of 1. A set of Adamantine Darts is 201 gold instead of 101, and Cold Iron and Silver Darts are 101 gold instead of 51.
 - Adamantine, Cold Iron, and Silver Pikes have the Heavy property, like the regular Pike. An Adamantine Pike is 210 gold instead of 110, and Cold Iron and Silver Pikes are 110 gold instead of 60.
 - Adamantine, Cold Iron, and Silver Greatclubs now have their material's property.
+- Quarterstaffs deal 1d8 damage instead of 1d6, including the Adamantine, Cold Iron, Silver, and +1 to +3 versions.
+- These firearms have the Concussive property: Musket, Musket +1 to +3, Pistol, Pistol +2, and Pistol +3.
+- Leather Armor +2 costs 2,160 gold instead of 2,020.
 
 ## Rules References
 
@@ -82,12 +179,62 @@
     - High Altitude: each hour of travel counts as 2 hours, with no Constitution save.
     - Stabilizing a Character: the DC 10 Medicine check goes up by 5 per failed death save and down by 5 per success.
 - Fixed typos in the Extreme Heat and Malnutrition rules.
+- The Conditions journal matches elkan5e.com and the module's automation:
+    - Blinded: creatures no longer get advantage on Dexterity saves against a blinded creature's spells and abilities.
+    - Confused: the second result of the table is 4-6 instead of 3-5.
+    - Deafened: a deafened creature has disadvantage on Dexterity saves and skill checks.
+    - Unconscious: no longer says the creature automatically fails Strength and Dexterity saves and checks to avoid being grappled.
+- The Languages journal has the right description for Sign Language, which showed Halfling's, and an introduction to rare languages.
+- Character Creation says small shields give +1 AC and large shields +2, and lists goblins and hobgoblins with elves for Keen Sight.
+- The links to the summary of changes in the Armor and Weapons journals, Fighting Styles, and Wild Shape go to elkan5e.com.
 
 ## Spells
 
 - _[Prismatic Bolt](https://elkan5e.com/spells/prismatic-bolt/)_'s Upcasting text says above 2nd level instead of above 1st, since it's a 2nd level spell.
 - The Crystal Ball spell component is now called Crystal Orb, matching elkan5e.com, and _[Scrying](https://elkan5e.com/spells/scrying/)_ uses the new name. The Crystal Ball magic items keep their names.
 - _[Symbol](https://elkan5e.com/spells/symbol/)_ requires 1 pound of pure diamond dust worth 500 gold, instead of 1,000 gold of mercury, phosphorus, and powdered diamond and opal, matching elkan5e.com.
+- Removed Guards and Wards.
+- Spell lists
+    - Cleric: added _[Insect Plague](https://elkan5e.com/spells/insect-plague/)_.
+    - Druid: added _[Ensnaring Vine](https://elkan5e.com/spells/ensnaring-vine/)_.
+    - Sorcerer: removed _[Befuddlement](https://elkan5e.com/spells/befuddlement/)_ and _[Wall of Force](https://elkan5e.com/spells/wall-of-force/)_.
+    - Warlock: removed _[Wall of Force](https://elkan5e.com/spells/wall-of-force/)_.
+    - Wizard: added _[Time Stop](https://elkan5e.com/spells/time-stop/)_, which is no longer on the Transmuter's list.
+    - The Spellsword and Mystic Trickster lists have the same Insect Plague, Ensnaring Vine, and Wall of Force changes.
+- Casting time
+    - An action instead of 1 minute: _[Conjure Celestial](https://elkan5e.com/spells/conjure-celestial/)_, _[Conjure Elemental](https://elkan5e.com/spells/conjure-elemental/)_, _[Contingency](https://elkan5e.com/spells/contingency/)_, _[Find the Path](https://elkan5e.com/spells/find-the-path/)_, _[Heroes' Feast](https://elkan5e.com/spells/heroes-feast/)_, _[Planar Ally](https://elkan5e.com/spells/planar-ally/)_, _[Regenerate](https://elkan5e.com/spells/regenerate/)_, and _[Sending](https://elkan5e.com/spells/sending/)_.
+    - 1 minute instead of 10: _[Clairvoyance](https://elkan5e.com/spells/clairvoyance/)_.
+    - 1 minute instead of an action: _[Transport via Plants](https://elkan5e.com/spells/transport-via-plants/)_.
+- Range
+    - _[Arcane Sword](https://elkan5e.com/spells/arcane-sword/)_: 90 ft. instead of 60.
+    - _[Barkskin](https://elkan5e.com/spells/barkskin/)_: 30 ft. instead of touch.
+    - _[Blade Barrier](https://elkan5e.com/spells/blade-barrier/)_: 60 ft. instead of 90.
+    - _[Calm Emotions](https://elkan5e.com/spells/calm-emotions/)_: 30 ft. instead of 60.
+    - _[Daylight](https://elkan5e.com/spells/daylight/)_: 120 ft. instead of 60.
+    - _[Fabricate](https://elkan5e.com/spells/fabricate/)_: 20 ft. instead of 120.
+    - _[Mage Armor](https://elkan5e.com/spells/mage-armor/)_: self instead of touch.
+    - _[Wrath of the Reaper](https://elkan5e.com/spells/wrath-of-the-reaper/)_: 60 ft. instead of touch.
+- Duration
+    - _[Fog Cloud](https://elkan5e.com/spells/fog-cloud/)_: 1 hour instead of 1 minute, including the Kobold Shaman's.
+    - _[Goodberry](https://elkan5e.com/spells/goodberry/)_: 1 hour instead of instantaneous.
+    - _[Nondetection](https://elkan5e.com/spells/nondetection/)_: 24 hours instead of 8.
+    - _[Transport via Plants](https://elkan5e.com/spells/transport-via-plants/)_: 1 hour instead of 1 round. It ends early if the plant moves.
+- Components
+    - Somatic instead of verbal: _[Darkness](https://elkan5e.com/spells/darkness/)_ and _[Message](https://elkan5e.com/spells/message/)_.
+    - Somatic only: _[Minor Illusion](https://elkan5e.com/spells/minor-illusion/)_ and _[Zone of Truth](https://elkan5e.com/spells/zone-of-truth/)_.
+    - Verbal only: _[Calm Emotions](https://elkan5e.com/spells/calm-emotions/)_.
+    - Verbal and somatic, with no materials: _[Dragon Breath](https://elkan5e.com/spells/dragon-breath/)_, _[Gust of Wind](https://elkan5e.com/spells/gust-of-wind/)_, and _[Lashing Wind](https://elkan5e.com/spells/lashing-wind/)_.
+    - Verbal, somatic, and material: _[Prismatic Spray](https://elkan5e.com/spells/prismatic-spray/)_ and _[Tongues](https://elkan5e.com/spells/tongues/)_.
+- _[Chromatic Orb](https://elkan5e.com/spells/chromatic-orb/)_ can no longer deal force damage, and its upcasting text lists necrotic instead of poison.
+- _[Mage Hand](https://elkan5e.com/spells/mage-hand/)_ vanishes if it moves more than 90 ft. from you.
+- _[Prismatic Bolt](https://elkan5e.com/spells/prismatic-bolt/)_'s white or rainbow result adds 10 damage instead of 5.
+- _[Spirit Guardians](https://elkan5e.com/spells/spirit-guardians/)_ takes an action to use again on later turns.
+- _[Town Portal](https://elkan5e.com/spells/town-portal/)_ uses a pound of water instead of half a pound, and consumes it.
+- _[Tsunami](https://elkan5e.com/spells/tsunami/)_'s description is shorter and clearer. A creature that succeeds on the Athletics check can move at its swimming speed or half its walking speed.
+- _[Unseen Servant](https://elkan5e.com/spells/unseen-servant/)_ moves up to 30 ft. instead of 15, and the summoned servant has 10 Dexterity instead of 2.
+- _[Wind Walk](https://elkan5e.com/spells/wind-walk/)_ targets up to 12 creatures instead of 11.
+- _[Spook](https://elkan5e.com/spells/spook/)_ no longer has an upcasting line, since it's a cantrip. This includes the Bandit Hedge-Mage's.
+- Clearer or corrected descriptions for _[Antipathy/Sympathy](https://elkan5e.com/spells/antipathy-sympathy/)_, _[Calm Emotions](https://elkan5e.com/spells/calm-emotions/)_, _[Darkvision](https://elkan5e.com/spells/darkvision/)_, _[Explosive Shot](https://elkan5e.com/spells/explosive-shot/)_, _[Lapidate](https://elkan5e.com/spells/lapidate/)_, and _[Transport via Plants](https://elkan5e.com/spells/transport-via-plants/)_.
 
 # v14.6.2
 
