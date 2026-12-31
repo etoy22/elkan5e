@@ -22,6 +22,7 @@
 - Every creature now has a habitat.
 - The Crowd, Lizard, and Lobber Pod have hit dice, and the hit dice of the Kobold Shaman, Ogre Mage, and Ogre Mauler match their hit points.
 - The Dire Wolf's Bite has its full description, and its Dire Transformation lets it Bite as a bonus action instead of using a Multiattack it doesn't have.
+- The Bullywug Hunter no longer has Multiattack.
 - The Giant Owl is a Beast instead of a Celestial.
 - The graveguards have the proficiencies listed on elkan5e.com: the Cadaverous Graveguard is proficient in Athletics, and the Skeletal Graveguard in Wisdom saves. Their weapons and armor are marked as proficient. The Cadaverous and Skeletal Graveguards have a new Proficiencies feature that lists their armor and weapon proficiencies, since the sheet has no place for them.
 - The Cadaverous Graveguard matches elkan5e.com: it wears Scale Mail (AC 14) instead of Chain Mail (AC 16), and its speed is 30 ft. instead of 20.
