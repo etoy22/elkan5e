@@ -733,7 +733,7 @@
 			"img": "icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp",
 			"system": {
 				"description": {
-					"value": "<p>The Green Slime attacks with its Pseudopod. The target is &amp;reference[grappled apply=false]{grappled}, and must succeed on a constitution &amp;reference[savingthrow]{saving throw} or take 3d6 acid damage (save for half).</p>",
+					"value": "<p><strong>Melee Attack</strong> – 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]]. Target must make a save.</p></li></ul><p><strong>Strength Save (DC 13)</strong></p><ul><li><p><strong>Failure:</strong> Target is grappled.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -850,7 +850,12 @@
 						},
 						"effects": [
 							{
-								"_id": "RRqusMY4JQ14TivJ"
+								"_id": "RRqusMY4JQ14TivJ",
+								"uuid": null,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -899,9 +904,36 @@
 							"critical": {
 								"bonus": ""
 							},
-							"includeBase": true,
-							"parts": []
-						}
+							"includeBase": false,
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 3,
+									"denomination": 6,
+									"bonus": "",
+									"modifiers": [],
+									"types": [
+										"acid"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							]
+						},
+						"name": "",
+						"img": "",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						},
+						"otherActivityId": ""
 					},
 					"dnd5eactivity100": {
 						"_id": "dnd5eactivity100",
@@ -933,7 +965,12 @@
 						"effects": [
 							{
 								"_id": "RRqusMY4JQ14TivJ",
-								"onSave": false
+								"uuid": null,
+								"onSave": false,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -972,20 +1009,32 @@
 						},
 						"save": {
 							"ability": [
-								"con"
+								"str"
 							],
 							"dc": {
 								"calculation": "con",
 								"formula": ""
-							}
-						}
+							},
+							"bonus": ""
+						},
+						"name": "",
+						"img": "",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						},
+						"otherActivityId": ""
 					}
 				},
 				"identifier": "slimy-pseudopod",
 				"container": null,
 				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null
+				"magicalBonus": null,
+				"mastery": ""
 			},
 			"effects": [
 				{

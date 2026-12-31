@@ -1408,7 +1408,7 @@
 			"type": "weapon",
 			"system": {
 				"description": {
-					"value": "<p><strong>Ranged Attack</strong> - 1 Creature (30 ft. short 60 ft. long)</p><ul><li><strong>Attack Bonus:</strong> +5</li><li><strong>Damage:</strong> [[/damage 2d8+3 acid]] damage</li></ul>",
+					"value": "<p><strong>Ranged Attack</strong> - 1 Creature (60 ft.)</p><ul><li><p><strong>Attack Bonus:</strong> +5</p></li><li><p><strong>Damage:</strong> [[/damage 2d8+3 acid]] damage</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -1431,8 +1431,8 @@
 				"identified": true,
 				"cover": null,
 				"range": {
-					"value": 30,
-					"long": 60,
+					"value": 60,
+					"long": null,
 					"units": "ft",
 					"reach": null
 				},
@@ -1565,7 +1565,7 @@
 							},
 							"flat": false,
 							"type": {
-								"value": "melee",
+								"value": "ranged",
 								"classification": "weapon"
 							}
 						},
@@ -1576,18 +1576,22 @@
 							"includeBase": true,
 							"parts": []
 						},
-						"img": null,
+						"img": "",
 						"behaviors": [],
 						"visibility": {
-							"level": {},
+							"level": {
+								"min": null,
+								"max": null
+							},
 							"requireAttunement": false,
 							"requireIdentification": false,
-							"requireMagic": false
+							"requireMagic": false,
+							"identifier": ""
 						},
 						"useConditionText": "",
 						"useConditionReason": "",
 						"effectConditionText": "",
-						"otherActivityId": null,
+						"otherActivityId": "",
 						"macroData": {
 							"name": "",
 							"command": ""
@@ -1673,7 +1677,8 @@
 						"otherActivityUuid": "",
 						"attackRollPerTarget": "default",
 						"ammunitionPerTarget": "default",
-						"fumbleThreshold": 1
+						"fumbleThreshold": 1,
+						"name": ""
 					}
 				},
 				"identifier": "spit-acid",
