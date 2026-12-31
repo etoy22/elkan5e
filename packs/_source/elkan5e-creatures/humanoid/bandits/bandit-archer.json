@@ -12,7 +12,7 @@
 			"folder": null,
 			"system": {
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} makes two attacks.</p>",
+					"value": "<p>The bandit makes two attacks.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -318,7 +318,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} has advantage on initiative rolls.</p>",
+					"value": "<p>Bandits have advantage on initiative rolls.</p>",
 					"chat": ""
 				},
 				"identifier": "new-feature",
@@ -449,8 +449,7 @@
 								"units": "ft"
 							},
 							"affects": {
-								"choice": false,
-								"type": "self"
+								"choice": false
 							},
 							"override": false,
 							"prompt": true
@@ -486,12 +485,12 @@
 						},
 						"midiProperties": {
 							"ignoreTraits": [],
-							"triggeredActivityId": "archerStealth000",
+							"triggeredActivityId": "none",
 							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "self",
+							"triggeredActivityTargets": "targets",
 							"triggeredActivityRollAs": "self",
 							"triggeredActivityConsume": true,
-							"triggeredActivityConfigure": false,
+							"triggeredActivityConfigure": true,
 							"followUp": false,
 							"followUpTargets": "default",
 							"followUpCondition": "",
@@ -553,97 +552,6 @@
 							"animationIntensity": 5
 						},
 						"otherActivityAsParentType": true
-					},
-					"archerStealth000": {
-						"type": "check",
-						"_id": "archerStealth000",
-						"activation": {
-							"type": "action",
-							"value": null,
-							"override": false,
-							"condition": ""
-						},
-						"consumption": {
-							"scaling": {
-								"allowed": false
-							},
-							"spellSlot": true,
-							"targets": []
-						},
-						"description": {
-							"chatFlavor": ""
-						},
-						"duration": {
-							"units": "inst",
-							"concentration": false,
-							"override": false
-						},
-						"effects": [],
-						"range": {
-							"override": false,
-							"units": "self",
-							"special": ""
-						},
-						"target": {
-							"template": {
-								"contiguous": false,
-								"units": "ft",
-								"type": ""
-							},
-							"affects": {
-								"choice": false,
-								"type": ""
-							},
-							"override": false,
-							"prompt": true
-						},
-						"uses": {
-							"spent": 0,
-							"recovery": [],
-							"max": ""
-						},
-						"check": {
-							"associated": [
-								"ste"
-							],
-							"dc": {
-								"calculation": "",
-								"formula": ""
-							},
-							"ability": ""
-						},
-						"useConditionText": "",
-						"effectConditionText": "",
-						"macroData": {
-							"name": "",
-							"command": ""
-						},
-						"ignoreTraits": {
-							"idi": false,
-							"idr": false,
-							"idv": false,
-							"ida": false
-						},
-						"midiProperties": {
-							"ignoreTraits": [],
-							"triggeredActivityId": "none",
-							"triggeredActivityConditionText": "",
-							"triggeredActivityTargets": "targets",
-							"triggeredActivityRollAs": "self",
-							"forceDialog": false,
-							"confirmTargets": "default",
-							"autoTargetType": "any",
-							"autoTargetAction": "default",
-							"automationOnly": true,
-							"otherActivityCompatible": true
-						},
-						"damage": {
-							"onSave": "half",
-							"parts": []
-						},
-						"name": "Stealth Check",
-						"img": "",
-						"appliedEffects": []
 					}
 				},
 				"uses": {
@@ -653,7 +561,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p><strong>Once Per Turn </strong>- Self</p><p><em>Trigger: The [[lookup @name lowercase]]{monster} hits a creature that has not acted in combat.</em></p><ul><li><p>The [[lookup @name lowercase]]{monster} uses the &amp;reference[hide] action.</p></li></ul>",
+					"value": "<p><strong>Once Per Turn </strong>- Self</p><p><em>Trigger: The archer hits a creature that has not acted in combat.</em></p><ul><li><p>The archer uses the &amp;reference[hide] action.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "",

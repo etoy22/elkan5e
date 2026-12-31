@@ -6,44 +6,67 @@
 	"img": "icons/skills/ranged/arrows-flying-salvo-blue-light.webp",
 	"system": {
 		"activities": {
-			"kRgP8ciGK4SbgmKH": {
-				"type": "save",
-				"_id": "kRgP8ciGK4SbgmKH",
+			"fzxS7l0t2DE8kjFb": {
+				"type": "utility",
+				"name": "Rend Magic",
+				"_id": "fzxS7l0t2DE8kjFb",
+				"img": "",
 				"activation": {
-					"type": "once",
-					"value": null,
+					"type": "nocost",
 					"override": false,
 					"condition": ""
 				},
+				"behaviors": [],
 				"consumption": {
 					"scaling": {
 						"allowed": false
 					},
 					"spellSlot": true,
-					"targets": []
+					"targets": [
+						{
+							"type": "itemUses",
+							"value": "1",
+							"target": "",
+							"scaling": {}
+						}
+					]
 				},
 				"description": {
+					"value": "",
 					"chatFlavor": ""
 				},
 				"duration": {
-					"units": "round",
+					"units": "minute",
+					"expiry": null,
 					"concentration": false,
 					"override": false,
 					"value": "1"
 				},
 				"effects": [
 					{
-						"_id": "Bw1gXIPxBLCuGXzs"
+						"_id": "E3h7xGxoMtZ7sYt3",
+						"uuid": null,
+						"level": {
+							"min": null,
+							"max": null
+						}
+					},
+					{
+						"_id": "Bw1gXIPxBLCuGXzs",
+						"uuid": null,
+						"level": {}
 					}
 				],
 				"range": {
+					"units": "ft",
 					"override": false,
-					"units": "spec",
-					"special": ""
+					"special": "",
+					"value": "120"
 				},
 				"target": {
 					"template": {
 						"contiguous": false,
+						"stationary": false,
 						"units": "ft",
 						"type": ""
 					},
@@ -54,45 +77,33 @@
 						"special": ""
 					},
 					"override": false,
-					"prompt": true
+					"prompt": false
 				},
 				"uses": {
 					"spent": 0,
 					"recovery": [],
 					"max": ""
 				},
-				"damage": {
-					"parts": [
-						{
-							"custom": {
-								"enabled": false,
-								"formula": ""
-							},
-							"number": 1,
-							"denomination": "10",
-							"bonus": "",
-							"types": [
-								"force"
-							]
-						}
-					],
-					"critical": {
-						"allow": false
+				"visibility": {
+					"level": {
+						"min": null,
+						"max": null
 					},
-					"onSave": "full"
+					"requireAttunement": false,
+					"requireIdentification": false,
+					"requireMagic": true,
+					"identifier": ""
 				},
-				"save": {
-					"ability": [
-						"con"
-					],
-					"dc": {
-						"calculation": "spellcasting",
-						"formula": ""
-					}
+				"roll": {
+					"prompt": false,
+					"visible": false,
+					"name": "",
+					"formula": ""
 				},
 				"useConditionText": "",
 				"useConditionReason": "",
-				"effectConditionText": "!target.traits.ci.value.has('silenced')",
+				"effectConditionText": "",
+				"otherActivityId": "none",
 				"macroData": {
 					"name": "",
 					"command": ""
@@ -101,7 +112,8 @@
 					"idi": false,
 					"idr": false,
 					"idv": false,
-					"ida": false
+					"ida": false,
+					"idm": false
 				},
 				"midiProperties": {
 					"ignoreTraits": [],
@@ -109,39 +121,83 @@
 					"triggeredActivityConditionText": "",
 					"triggeredActivityTargets": "targets",
 					"triggeredActivityRollAs": "self",
-					"forceDialog": false,
+					"triggeredActivityConsume": true,
+					"triggeredActivityConfigure": true,
+					"followUp": false,
+					"followUpTargets": "default",
+					"followUpCondition": "",
+					"autoConsume": false,
+					"forceConsumeDialog": "default",
+					"forceRollDialog": "default",
+					"forceDamageDialog": "default",
 					"confirmTargets": "default",
 					"autoTargetType": "any",
 					"autoTargetAction": "default",
 					"automationOnly": false,
 					"otherActivityCompatible": true,
+					"otherActivityAsParentType": true,
+					"identifier": "",
 					"displayActivityName": false,
 					"rollMode": "default",
 					"chooseEffects": false,
 					"toggleEffect": false,
-					"ignoreFullCover": false
+					"ignoreFullCover": false,
+					"targetMustBeSeen": false,
+					"removeChatButtons": "default",
+					"magicEffect": false,
+					"magicDamage": false,
+					"noConcentrationCheck": false,
+					"skipConcentrationCheck": false,
+					"autoCEEffects": "default",
+					"statuses": []
 				},
 				"isOverTimeFlag": false,
 				"overTimeProperties": {
 					"saveRemoves": true,
+					"rollAs": "target",
 					"preRemoveConditionText": "",
 					"postRemoveConditionText": ""
 				},
-				"otherActivityId": "",
-				"name": "",
-				"img": "",
-				"appliedEffects": [
-					"Bw1gXIPxBLCuGXzs"
-				]
+				"regionBehavior": {
+					"enabled": false,
+					"dispositionFilter": -1,
+					"excludeSource": true,
+					"oncePerTurn": true,
+					"wallRestriction": "none",
+					"regionVisibility": 2,
+					"attachToken": "default",
+					"moveDistance": 0,
+					"moveDirection": "away",
+					"moveTiming": "start",
+					"templateOrigin": "default",
+					"rules": []
+				},
+				"regionLight": {
+					"enabled": false,
+					"dim": 0,
+					"bright": 0,
+					"color": null,
+					"alpha": 0.5,
+					"luminosity": 0.5,
+					"animationType": "",
+					"animationSpeed": 5,
+					"animationIntensity": 5
+				},
+				"otherActivityAsParentType": true
 			}
 		},
 		"uses": {
 			"spent": 0,
-			"recovery": [],
-			"max": ""
+			"recovery": [
+				{
+					"period": "sr",
+					"type": "recoverAll"
+				}
+			],
+			"max": "1"
 		},
 		"description": {
-			"value": "<p><strong>Once Per Turn</strong> - 1 Creature - 1 Round - Magical</p><p>When you hit a creature with a weapon attack, you can use this ability on your target. This damage counts as part of your weapon's damage for the sake of calculating the DC for &amp;reference[concentration]{concentration} checks, and this damage is doubled on a critical hit.</p><p><strong>[[/save constitution]]{Constitution Save}</strong></p><ul><li><p><strong>Failure:</strong> Target takes [[/damage 1d10 force]] damage and is &amp;reference[silenced].</p></li><li><p><strong>Success:</strong> [[/damage 1d10 force]], no other effect.</p></li></ul>",
+			"value": "<p><em>Your magic blasts a creature, ripping away their connection to mana.</em></p><p><strong>No Action Cost</strong> - 1 Creature (120 ft.) - 1 Minute - Magical - 1/Short Rest</p><p><em>Trigger: A creature fails their save against @UUID[Compendium.elkan5e.elkan5e-class-features.Item.DTO0IEWtZxQvqJrP]{Magic Shackles}.</em></p><p>For the duration of the Magic Shackles effect:</p><ul><li><p>Target is &amp;reference[blinded].</p></li><li><p>Target cannot cast a spell requiring &amp;reference[concentration] and loses concentration if they were concentrating.</p></li><li><p>Target becomes unable to teleport.</p></li></ul>",
 			"chat": ""
 		},
 		"identifier": "rend-magic",
@@ -181,11 +237,24 @@
 			"system": {
 				"changes": [
 					{
-						"key": "macro.StatusEffect",
+						"key": "system.attributes.concentration.roll.fail",
 						"type": "custom",
-						"value": "silenced",
-						"phase": "final",
-						"priority": 20
+						"value": 1,
+						"phase": "initial",
+						"_id": "zM5uUc2rYpeWm9gG",
+						"conditions": "{}",
+						"replacement": "",
+						"priority": null
+					},
+					{
+						"key": "system.attributes.concentration.limit",
+						"type": "add",
+						"value": 0,
+						"phase": "initial",
+						"_id": "ERgrtsihomcBlrBn",
+						"conditions": "{}",
+						"replacement": "",
+						"priority": null
 					}
 				],
 				"magical": true
@@ -193,13 +262,15 @@
 			"disabled": false,
 			"duration": {
 				"value": 1,
-				"units": "rounds",
-				"expiry": "sourceEnd",
+				"units": "minutes",
+				"expiry": null,
 				"expired": false
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [],
+			"statuses": [
+				"blinded"
+			],
 			"flags": {
 				"dae": {
 					"enableCondition": "",
@@ -212,7 +283,8 @@
 					"durationExpression": "",
 					"macroRepeat": "none",
 					"specialDuration": [],
-					"expiryMode": "default"
+					"expiryMode": "default",
+					"applicationMode": "default"
 				}
 			},
 			"showIcon": 0,

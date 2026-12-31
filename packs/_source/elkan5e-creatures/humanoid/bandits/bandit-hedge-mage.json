@@ -17,7 +17,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} has advantage on initiative rolls.</p>",
+					"value": "<p>Bandits have advantage on initiative rolls.</p>",
 					"chat": ""
 				},
 				"identifier": "new-feature",
@@ -155,7 +155,7 @@
 							"affects": {
 								"choice": false,
 								"count": "1",
-								"type": "creature",
+								"type": "ally",
 								"special": ""
 							},
 							"override": false,
@@ -275,7 +275,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p><strong>Once Per Turn </strong>- 1 Creature (60 ft.)</p><p><em>Trigger: The [[lookup @name lowercase]]{monster} damages a creature that has not acted in combat.</em></p><ul><li><p>The [[lookup @name lowercase]]{monster} casts <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.CmSMaOFx3F2fa4gg]{Spook}</em>.</p></li></ul>",
+					"value": "<p><strong>Once Per Turn </strong>- 1 Creature (60 ft.)</p><p><em>Trigger: The hedge-mage damages a creature that has not acted in combat.</em></p><ul><li><p>The Hedge Mage casts <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.CmSMaOFx3F2fa4gg]{Spook}</em>.</p></li></ul>",
 					"chat": ""
 				},
 				"identifier": "",
@@ -299,20 +299,7 @@
 			},
 			"effects": [],
 			"folder": null,
-			"_key": "!actors.items!AHpzN8l0NMKYYkB5.olB0kqae7C4CVXAV",
-			"flags": {
-				"midi-qol": {
-					"onUseMacroName": "[postActiveEffects]ItemMacro"
-				},
-				"dae": {
-					"macro": {
-						"name": "Hedge Mage's Ambush",
-						"type": "script",
-						"scope": "global",
-						"command": "const spook = workflow.actor.items.getName(\"Spook\")?.system.activities.contents[0]; const targetUuids = [...workflow.targets].map((t) => t.document.uuid); if (!spook || !targetUuids.length) return; await MidiQOL.completeActivityUse(spook, { midiOptions: { targetUuids, ignoreUserTargets: true } }, { configure: false });"
-					}
-				}
-			}
+			"_key": "!actors.items!AHpzN8l0NMKYYkB5.olB0kqae7C4CVXAV"
 		},
 		{
 			"name": "Padded Armor",
@@ -1661,7 +1648,7 @@
 			"img": "icons/creatures/magical/spirit-fear-energy-pink.webp",
 			"system": {
 				"description": {
-					"value": "<p><em>You shout or make a loud noise, projecting your voice towards your target. Your magic creates a terrible illusion to startle your target and disrupt their focus.</em></p><p><strong>[[/save wisdom]]{Wisdom Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[frightened]. While they are frightened in this way, they have disadvantage on &amp;reference[concentration] saves.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul><p><strong>Upcasting:</strong> Target one additional creature for each spell level above 1st.</p>",
+					"value": "<p><em>You shout or make a loud noise, projecting your voice towards your target. Your magic creates a terrible illusion to startle your target and disrupt their focus.</em></p><p><strong>[[/save wisdom]]{Wisdom Save}</strong></p><ul><li><p><strong>Failure:</strong> Target is &amp;reference[frightened]. While they are frightened in this way, they have disadvantage on &amp;reference[concentration] saves.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {

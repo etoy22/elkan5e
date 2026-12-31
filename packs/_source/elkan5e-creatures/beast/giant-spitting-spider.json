@@ -797,7 +797,7 @@
 			"img": "icons/creatures/invertebrates/spider-beetle-runed-green.webp",
 			"system": {
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} can climb any surface, including walls and ceilings.</p>",
+					"value": "<p>The [[lookup @name lowercase]] can climb any surface, including walls and ceilings.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -841,7 +841,7 @@
 			"img": "icons/creatures/webs/web-spider-glowing-purple.webp",
 			"system": {
 				"description": {
-					"value": "<p>While in contact with a web, the [[lookup @name lowercase]]{monster} knows the exact location of any other creature in contact with the same web.</p>",
+					"value": "<p>While in contact with a web, the [[lookup @name lowercase]] knows the exact location of any other creature in contact with the same web.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -885,7 +885,7 @@
 			"img": "icons/magic/nature/tree-bare-glow-yellow.webp",
 			"system": {
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} ignores movement restrictions caused by webs, and it knows the location of any other creature in contact with the same web.</p>",
+					"value": "<p>The [[lookup @name lowercase]] ignores movement restrictions caused by webs, and it knows the location of any other creature in contact with the same web.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -994,13 +994,7 @@
 							"override": false,
 							"expiry": null
 						},
-						"effects": [
-							{
-								"_id": "ewebRestrained00",
-								"uuid": null,
-								"level": {}
-							}
-						],
+						"effects": [],
 						"range": {
 							"value": "30",
 							"units": "ft",
@@ -1062,7 +1056,7 @@
 						"useConditionText": "",
 						"useConditionReason": "",
 						"effectConditionText": "",
-						"otherActivityId": "none",
+						"otherActivityId": null,
 						"macroData": {
 							"name": "",
 							"command": ""
@@ -1152,7 +1146,7 @@
 					},
 					"dnd5eactivity100": {
 						"_id": "dnd5eactivity100",
-						"type": "check",
+						"type": "save",
 						"activation": {
 							"type": "action",
 							"value": 1,
@@ -1160,7 +1154,17 @@
 							"override": false
 						},
 						"consumption": {
-							"targets": [],
+							"targets": [
+								{
+									"type": "itemUses",
+									"target": "",
+									"value": "1",
+									"scaling": {
+										"mode": "",
+										"formula": ""
+									}
+								}
+							],
 							"scaling": {
 								"allowed": false,
 								"max": ""
@@ -1181,9 +1185,10 @@
 						},
 						"effects": [],
 						"range": {
-							"units": "self",
-							"override": false,
-							"special": ""
+							"value": "30",
+							"units": "ft",
+							"special": "",
+							"override": false
 						},
 						"target": {
 							"template": {
@@ -1209,6 +1214,23 @@
 							"spent": 0,
 							"max": "",
 							"recovery": []
+						},
+						"damage": {
+							"onSave": "half",
+							"parts": [],
+							"critical": {
+								"allow": false
+							}
+						},
+						"save": {
+							"ability": [
+								"str"
+							],
+							"dc": {
+								"calculation": "",
+								"formula": "12"
+							},
+							"visible": true
 						},
 						"img": null,
 						"behaviors": [],
@@ -1252,7 +1274,7 @@
 							"autoTargetType": "any",
 							"autoTargetAction": "default",
 							"automationOnly": false,
-							"otherActivityCompatible": false,
+							"otherActivityCompatible": true,
 							"otherActivityAsParentType": true,
 							"identifier": "",
 							"displayActivityName": false,
@@ -1302,15 +1324,7 @@
 							"animationIntensity": 5
 						},
 						"otherActivityAsParentType": true,
-						"check": {
-							"associated": [],
-							"dc": {
-								"calculation": "",
-								"formula": "12"
-							},
-							"ability": "str"
-						},
-						"name": "Break Free"
+						"friendlySave": "default"
 					}
 				},
 				"identifier": "web",
@@ -1324,77 +1338,7 @@
 				"advancement": {},
 				"crewed": false
 			},
-			"effects": [
-				{
-					"name": "Webbed",
-					"img": "icons/creatures/webs/web-spider-glowing-purple.webp",
-					"origin": "Item.phbagNet00000000",
-					"transfer": false,
-					"_id": "ewebRestrained00",
-					"type": "base",
-					"system": {
-						"changes": [
-							{
-								"key": "macro.StatusEffect",
-								"type": "custom",
-								"value": "restrained",
-								"phase": "final",
-								"priority": 20,
-								"_id": "a4IEYSYiq28yfrW3",
-								"conditions": "{}",
-								"replacement": ""
-							},
-							{
-								"key": "flags.midi-qol.OverTime",
-								"type": "add",
-								"value": "turn=start, label=Webbed, rollType=check, saveAbility=str, saveDC=12, actionSave=roll",
-								"phase": "initial",
-								"priority": 20
-							}
-						],
-						"origin": {
-							"actor": null,
-							"behavior": null,
-							"effect": null,
-							"item": null,
-							"message": null
-						},
-						"conditions": "{}",
-						"magical": false,
-						"rider": {
-							"statuses": []
-						}
-					},
-					"disabled": false,
-					"duration": {
-						"value": null,
-						"units": "seconds",
-						"expiry": null,
-						"expired": false
-					},
-					"description": "",
-					"tint": "#ffffff",
-					"statuses": [],
-					"flags": {
-						"dae": {
-							"enableCondition": "",
-							"disableCondition": "",
-							"stackable": "noneName",
-							"disableIncapacitated": false,
-							"selfTarget": false,
-							"selfTargetAlways": false,
-							"dontApply": false,
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"specialDuration": []
-						}
-					},
-					"showIcon": 0,
-					"start": null,
-					"folder": null,
-					"_key": "!actors.items.effects!nPfFydrtbMOdFhS3.g7e60AxXarlQ9xQC.ewebRestrained00"
-				}
-			],
+			"effects": [],
 			"folder": null,
 			"flags": {
 				"dnd5e": {
@@ -1408,7 +1352,7 @@
 			"type": "weapon",
 			"system": {
 				"description": {
-					"value": "<p><strong>Ranged Attack</strong> - 1 Creature (30 ft. short 60 ft. long)</p><ul><li><strong>Attack Bonus:</strong> +5</li><li><strong>Damage:</strong> [[/damage 2d8+3 acid]] damage</li></ul>",
+					"value": "<p><strong>Ranged Attack</strong> - 1 Creature (60 ft.)</p><ul><li><p><strong>Attack Bonus:</strong> +5</p></li><li><p><strong>Damage:</strong> [[/damage 2d8+3 acid]] damage</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -1431,8 +1375,8 @@
 				"identified": true,
 				"cover": null,
 				"range": {
-					"value": 30,
-					"long": 60,
+					"value": 60,
+					"long": null,
 					"units": "ft",
 					"reach": null
 				},
@@ -1565,7 +1509,7 @@
 							},
 							"flat": false,
 							"type": {
-								"value": "melee",
+								"value": "ranged",
 								"classification": "weapon"
 							}
 						},
@@ -1576,18 +1520,22 @@
 							"includeBase": true,
 							"parts": []
 						},
-						"img": null,
+						"img": "",
 						"behaviors": [],
 						"visibility": {
-							"level": {},
+							"level": {
+								"min": null,
+								"max": null
+							},
 							"requireAttunement": false,
 							"requireIdentification": false,
-							"requireMagic": false
+							"requireMagic": false,
+							"identifier": ""
 						},
 						"useConditionText": "",
 						"useConditionReason": "",
 						"effectConditionText": "",
-						"otherActivityId": null,
+						"otherActivityId": "",
 						"macroData": {
 							"name": "",
 							"command": ""
@@ -1673,7 +1621,8 @@
 						"otherActivityUuid": "",
 						"attackRollPerTarget": "default",
 						"ammunitionPerTarget": "default",
-						"fumbleThreshold": 1
+						"fumbleThreshold": 1,
+						"name": ""
 					}
 				},
 				"identifier": "spit-acid",

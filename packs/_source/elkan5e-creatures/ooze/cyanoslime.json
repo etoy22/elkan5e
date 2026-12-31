@@ -643,7 +643,7 @@
 			"img": "icons/creatures/slimes/slime-movement-dripping-purple.webp",
 			"system": {
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} can move through a space as narrow as 1 inch wide without squeezing.</p>",
+					"value": "<p>The [[lookup @name lowercase]] can move through a space as narrow as 1 inch wide without squeezing.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -683,7 +683,7 @@
 			"img": "icons/magic/nature/stealth-hide-eyes-green.webp",
 			"system": {
 				"description": {
-					"value": "<p>While the &amp;reference[ooze] remains motionless, it looks only like a slimy moss and counts as hidden. A DC 14 nature check can identify the [[lookup @name lowercase]]{monster}.</p>",
+					"value": "<p>While the &amp;reference[ooze] remains motionless, it looks only like a slimy moss and counts as hidden. A DC 14 nature check can identify the slime.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -722,7 +722,7 @@
 			"img": "icons/creatures/slimes/slime-movement-dripping-pseudopods-green.webp",
 			"system": {
 				"description": {
-					"value": "<p>The Green Slime attacks with its Pseudopod. The target is &amp;reference[grappled apply=false]{grappled}, and must succeed on a constitution &amp;reference[savingthrow]{saving throw} or take 3d6 acid damage (save for half).</p>",
+					"value": "<p><strong>Melee Attack</strong> – 1 Creature (5 ft.)</p><ul><li><p><strong>Attack:</strong> [[/attack]]</p></li><li><p><strong>Hit:</strong> [[/damage]]. Target must make a save.</p></li></ul><p><strong>Strength Save (DC 13)</strong></p><ul><li><p><strong>Failure:</strong> Target is grappled.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
 					"chat": ""
 				},
 				"source": {
@@ -839,7 +839,12 @@
 						},
 						"effects": [
 							{
-								"_id": "RRqusMY4JQ14TivJ"
+								"_id": "RRqusMY4JQ14TivJ",
+								"uuid": null,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -888,9 +893,36 @@
 							"critical": {
 								"bonus": ""
 							},
-							"includeBase": true,
-							"parts": []
-						}
+							"includeBase": false,
+							"parts": [
+								{
+									"custom": {
+										"enabled": false,
+										"formula": ""
+									},
+									"number": 3,
+									"denomination": 6,
+									"bonus": "",
+									"modifiers": [],
+									"types": [
+										"acid"
+									],
+									"scaling": {
+										"number": 1
+									}
+								}
+							]
+						},
+						"name": "",
+						"img": "",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						},
+						"otherActivityId": ""
 					},
 					"dnd5eactivity100": {
 						"_id": "dnd5eactivity100",
@@ -922,7 +954,12 @@
 						"effects": [
 							{
 								"_id": "RRqusMY4JQ14TivJ",
-								"onSave": false
+								"uuid": null,
+								"onSave": false,
+								"level": {
+									"min": null,
+									"max": null
+								}
 							}
 						],
 						"range": {
@@ -961,20 +998,32 @@
 						},
 						"save": {
 							"ability": [
-								"con"
+								"str"
 							],
 							"dc": {
 								"calculation": "con",
 								"formula": ""
-							}
-						}
+							},
+							"bonus": ""
+						},
+						"name": "",
+						"img": "",
+						"visibility": {
+							"level": {
+								"min": null,
+								"max": null
+							},
+							"identifier": ""
+						},
+						"otherActivityId": ""
 					}
 				},
 				"identifier": "slimy-pseudopod",
 				"container": null,
 				"attuned": false,
 				"ammunition": {},
-				"magicalBonus": null
+				"magicalBonus": null,
+				"mastery": ""
 			},
 			"effects": [
 				{
@@ -1084,7 +1133,7 @@
 			"type": "feat",
 			"system": {
 				"description": {
-					"value": "<p>If the [[lookup @name lowercase]]{monster} is left without water for at least 24 hours, or if it takes at least 10 fire damage from a single source, it becomes &amp;reference[incapacitated apply=false]{incapacitated} until it comes into contact with water as it shrivels up.</p>",
+					"value": "<p>If this creature is left without water for at least 24 hours, or if it takes at least 10 fire damage from a single source, it becomes &amp;reference[incapacitated apply=false]{incapacitated} until it comes into contact with water as it shrivels up.</p>",
 					"chat": ""
 				},
 				"source": {
@@ -1235,7 +1284,7 @@
 			"type": "feat",
 			"system": {
 				"description": {
-					"value": "<p>If the [[lookup @name lowercase]]{monster} is outside with access to sunlight for 8 hours, it gains temporary hit points for 24 hours.</p>",
+					"value": "<p>If the [[lookup @name lowercase]] is outside with access to sunlight for 8 hours, it gains temporary hit points for 24 hours.</p>",
 					"chat": ""
 				},
 				"source": {

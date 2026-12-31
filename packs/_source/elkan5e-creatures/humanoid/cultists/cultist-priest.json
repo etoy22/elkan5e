@@ -1010,117 +1010,7 @@
 			"img": "icons/magic/perception/silhouette-stealth-shadow.webp",
 			"effects": [
 				{
-					"name": "Blindness/Deafness [Blinded]",
-					"transfer": false,
-					"_id": "bdBlindedOnly001",
-					"disabled": false,
-					"duration": {
-						"value": null,
-						"units": "seconds",
-						"expiry": null,
-						"expired": false
-					},
-					"description": "",
-					"origin": null,
-					"statuses": [],
-					"flags": {
-						"dae": {
-							"disableIncapacitated": false,
-							"selfTarget": false,
-							"selfTargetAlways": false,
-							"dontApply": false,
-							"stackable": "noneName",
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"specialDuration": [],
-							"enableCondition": "",
-							"disableCondition": ""
-						}
-					},
-					"tint": "#ffffff",
-					"img": "icons/magic/perception/silhouette-stealth-shadow.webp",
-					"type": "base",
-					"system": {
-						"changes": [
-							{
-								"key": "flags.midi-qol.OverTime",
-								"value": "turn = end,saveAbility=con,saveDC=@attributes.spell.dc,saveMagic=true",
-								"priority": 20,
-								"type": "add",
-								"replacement": "origin"
-							},
-							{
-								"key": "macro.StatusEffect",
-								"type": "custom",
-								"value": "blinded",
-								"phase": "final",
-								"priority": 20
-							}
-						],
-						"magical": true
-					},
-					"showIcon": 0,
-					"start": null,
-					"folder": null,
-					"_key": "!actors.items.effects!mmCultistFanatic.Y4km1zzvda9iddNn.bdBlindedOnly001"
-				},
-				{
-					"name": "Blindness/Deafness [Deafened]",
-					"transfer": false,
-					"_id": "bdDeafenedOnly01",
-					"disabled": false,
-					"duration": {
-						"value": null,
-						"units": "seconds",
-						"expiry": null,
-						"expired": false
-					},
-					"description": "",
-					"origin": null,
-					"statuses": [],
-					"flags": {
-						"dae": {
-							"disableIncapacitated": false,
-							"selfTarget": false,
-							"selfTargetAlways": false,
-							"dontApply": false,
-							"stackable": "noneName",
-							"durationExpression": "",
-							"macroRepeat": "none",
-							"specialDuration": [],
-							"enableCondition": "",
-							"disableCondition": ""
-						}
-					},
-					"tint": "#ffffff",
-					"img": "icons/magic/perception/silhouette-stealth-shadow.webp",
-					"type": "base",
-					"system": {
-						"changes": [
-							{
-								"key": "flags.midi-qol.OverTime",
-								"value": "turn = end,saveAbility=con,saveDC=@attributes.spell.dc,saveMagic=true",
-								"priority": 20,
-								"type": "add",
-								"replacement": "origin"
-							},
-							{
-								"key": "macro.StatusEffect",
-								"type": "custom",
-								"value": "deafened",
-								"phase": "final",
-								"priority": 20
-							}
-						],
-						"magical": true
-					},
-					"showIcon": 0,
-					"start": null,
-					"folder": null,
-					"_key": "!actors.items.effects!mmCultistFanatic.Y4km1zzvda9iddNn.bdDeafenedOnly01"
-				},
-				{
-					"name": "Blindness/Deafness [Both]",
+					"name": "Blindness/Deafness",
 					"transfer": false,
 					"_id": "euxD3H8QtSNEsBWw",
 					"disabled": false,
@@ -1132,7 +1022,10 @@
 					},
 					"description": "",
 					"origin": null,
-					"statuses": [],
+					"statuses": [
+						"blinded",
+						"deafened"
+					],
 					"flags": {
 						"dae": {
 							"disableIncapacitated": false,
@@ -1157,26 +1050,26 @@
 								"value": "turn = end,saveAbility=con,saveDC=@attributes.spell.dc,saveMagic=true",
 								"priority": 20,
 								"type": "add",
-								"replacement": "origin"
-							},
-							{
-								"key": "macro.StatusEffect",
-								"type": "custom",
-								"value": "blinded",
-								"phase": "final",
-								"priority": 20
-							},
-							{
-								"key": "macro.StatusEffect",
-								"type": "custom",
-								"value": "deafened",
-								"phase": "final",
-								"priority": 20
+								"phase": "initial",
+								"_id": "lWRe6YmMkBCBW1Sh",
+								"conditions": "{}",
+								"replacement": ""
 							}
 						],
-						"magical": true
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
 					},
-					"showIcon": 0,
+					"showIcon": 2,
 					"start": null,
 					"folder": null,
 					"_key": "!actors.items.effects!mmCultistFanatic.Y4km1zzvda9iddNn.euxD3H8QtSNEsBWw"
@@ -1447,7 +1340,7 @@
 					"system": {
 						"changes": [
 							{
-								"key": "system.rolls.ability.save.bonus",
+								"key": "system.bonuses.abilities.save",
 								"type": "add",
 								"value": "-1d4",
 								"phase": "initial",
@@ -1457,7 +1350,7 @@
 								"replacement": ""
 							},
 							{
-								"key": "system.rolls.attack.mwak.bonus",
+								"key": "system.bonuses.mwak.attack",
 								"type": "add",
 								"value": "-1d4",
 								"phase": "initial",
@@ -1467,7 +1360,7 @@
 								"replacement": ""
 							},
 							{
-								"key": "system.rolls.attack.msak.bonus",
+								"key": "system.bonuses.msak.attack",
 								"type": "add",
 								"value": "-1d4",
 								"phase": "initial",
@@ -1477,7 +1370,7 @@
 								"replacement": ""
 							},
 							{
-								"key": "system.rolls.attack.rsak.bonus",
+								"key": "system.bonuses.rsak.attack",
 								"type": "add",
 								"value": "-1d4",
 								"phase": "initial",
@@ -1487,7 +1380,7 @@
 								"replacement": ""
 							},
 							{
-								"key": "system.rolls.attack.rwak.bonus",
+								"key": "system.bonuses.rwak.attack",
 								"type": "add",
 								"value": "-1d4",
 								"phase": "initial",
@@ -1495,16 +1388,20 @@
 								"_id": "JFwB182746yzOMdd",
 								"conditions": "{}",
 								"replacement": ""
-							},
-							{
-								"key": "flags.midi-qol.OverTime",
-								"value": "turn=end,\nsaveAbility=cha,\nsaveDC=@attributes.spell.dc,\nsaveMagic=true,\nlabel=Bane",
-								"priority": 20,
-								"type": "add",
-								"replacement": "origin"
 							}
 						],
-						"magical": true
+						"origin": {
+							"actor": null,
+							"behavior": null,
+							"effect": null,
+							"item": null,
+							"message": null
+						},
+						"conditions": "{}",
+						"magical": false,
+						"rider": {
+							"statuses": []
+						}
 					},
 					"start": null,
 					"showIcon": 1,
@@ -1630,7 +1527,7 @@
 				"level": 1,
 				"school": "enc",
 				"materials": {
-					"value": "a drop of blood",
+					"value": "",
 					"consumed": false,
 					"cost": 0,
 					"supply": 0
@@ -2790,7 +2687,7 @@
 				},
 				"advancement": {},
 				"description": {
-					"value": "<p>The [[lookup @name lowercase]]{monster} has disadvantage on all wisdom and charisma saving throws.</p>",
+					"value": "<p>The cultist has disadvantage on all wisdom and charisma saving throws.</p>",
 					"chat": ""
 				},
 				"identifier": "weak-minded",
