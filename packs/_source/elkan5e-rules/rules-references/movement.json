@@ -14,7 +14,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>While climbing, each foot of movement costs 1 extra foot (2 extra feet in &amp;reference[difficult terrain]{difficult terrain}), unless a creature has a climbing speed. At the GM's option, climbing a slippery vertical surface or one with few handholds requires a successful Strength (Athletics) check.</p>"
+				"content": "<p>Used when climbing ropes, trees, ladders, etc. A creature without a climbing speed moves at half their walking speed while climbing. Climbing some surfaces may require an athletics check, and some may be impossible to climb, at your GM's discretion.</p>"
 			},
 			"video": {
 				"controls": true,
@@ -38,7 +38,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>While swimming, each foot of movement costs 1 extra foot (2 extra feet in &amp;reference[difficult terrain]{difficult terrain}), unless a creature has a swimming speed. At the GM’s option, gaining any distance in rough water might require a successful Strength (Athletics) check.</p>"
+				"content": "<p>Used in water. A creature without a swimming speed moves at half their walking speed while swimming.</p>"
 			},
 			"video": {
 				"controls": true,
@@ -63,7 +63,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>While crawling, each foot of movement costs 1 extra foot (2 extra feet in &amp;reference[difficult terrain]{difficult terrain}), unless a creature has a crawling speed.</p>"
+				"content": "<p>Used when &amp;reference[prone apply=false]{prone}. A creature without a crawling speed moves at half their walking speed while prone.</p>"
 			},
 			"video": {
 				"controls": true,
@@ -89,7 +89,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>The travel speeds given in the Travel Pace table assume relatively simple terrain: roads, open plains, or clear dungeon corridors. But adventurers often face dense forests, deep swamps, rubble-filled ruins, steep mountains, and ice-covered ground—all considered &amp;reference[difficult terrain]{difficult terrain}.</p><p>You move at half speed in difficult terrain—moving 1 foot in difficult terrain costs 2 feet of speed—so you can cover only half the normal distance in a minute, an hour, or a day.</p>"
+				"content": "<p>Difficult terrain is any area that is difficult to move through. It might be mundane, like waist-deep water or a crowd of people, or it might be magical, like a <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.9Jv3Nf3iGiDcSgWZ]{Sleet Storm}</em> spell.</p><ul><li><p>Moving into a space that is difficult terrain takes twice as much movement.</p></li><li><p>Multiple causes of difficult terrain in an area do not cause any additional penalties.</p></li></ul><p>When traveling through difficult terrain, you cover only half the normal distance in a minute, an hour, or a day.</p>"
 			},
 			"video": {
 				"controls": true,
@@ -264,7 +264,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>Flying creatures enjoy many benefits of mobility, but they must also deal with the danger of falling. If a flying creature is knocked &amp;reference[prone apply=false]{prone}, has its speed reduced to 0, or is otherwise deprived of the ability to move, the creature falls, unless it has the ability to hover or it is being held aloft by magic, such as by the <em>@UUID[Compendium.elkan5e.elkan5e-spells.Item.tsIwqzrHhbBDkkx5]{Fly}</em> spell.</p>"
+				"content": "<p>Used to fly. If a flying creature's speed is reduced to 0 for any reason, they fall if they ended their turn in the air.</p>"
 			},
 			"video": {
 				"controls": true,
@@ -279,7 +279,7 @@
 			"_key": "!journal.pages!zt8Y2LavXmFfCg6k.0B1fxfmw0a48tPsc"
 		},
 		{
-			"name": "Moving Around Other Creatures",
+			"name": "Moving Through Creatures",
 			"type": "rule",
 			"_id": "9ZWCknaXCOdhyOrX",
 			"title": {
@@ -289,7 +289,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>You can move through a nonhostile creature’s space. In contrast, you can move through a hostile creature’s space only if the creature is at least two sizes larger or smaller than you. Remember that another creature’s space is &amp;reference[difficult terrain]{difficult terrain} for you.</p><p>Whether a creature is a friend or an enemy, you can’t willingly end your move in its space.</p><p>If you leave a hostile creature’s reach during your move, you provoke an &amp;reference[opportunityattacks]{opportunity attack}.</p>"
+				"content": "<p>Under some circumstances, a creature can enter the space of another creature.</p><ul><li><p>A creature can &amp;reference[squeezing]{squeeze} to enter the space of a willing creature. Both creatures are squeezing while occupying the same space.</p></li><li><p>Unconscious or dead creatures might be &amp;reference[difficult terrain]{difficult terrain}, at the GM's discretion, but do not usually block movement.</p></li><li><p>A creature can enter the space of an unwilling creature that is two sizes bigger or smaller. Neither creature is squeezing.</p></li><li><p>Leaving the space of an unwilling creature can trigger an &amp;reference[opportunityattacks]{attack of opportunity}.</p></li></ul>"
 			},
 			"video": {
 				"controls": true,
@@ -318,7 +318,7 @@
 			"image": {},
 			"text": {
 				"format": 1,
-				"content": "<p>When you jump, you make either a Long Jump (horizontal) or a High Jump (vertical).</p><p>@Embed[.1U0myNrOvIVBUdJV inline]</p><p>@Embed[.raPwIkqKSv60ELmy inline]</p><p>@Embed[.sJtQmpAcbXKZq8Rn inline]</p>"
+				"content": "<p>When you jump, you expend movement points as if you were walking. You might need to &amp;reference[dash]{dash} or wait for your next turn to have enough movement points to complete a jump.</p><p>You make either a Long Jump (horizontal) or a High Jump (vertical).</p><p>@Embed[.1U0myNrOvIVBUdJV inline]</p><p>@Embed[.raPwIkqKSv60ELmy inline]</p><p>@Embed[.sJtQmpAcbXKZq8Rn inline]</p>"
 			},
 			"video": {
 				"controls": true,
@@ -339,7 +339,7 @@
 			"image": {},
 			"text": {
 				"markdown": "",
-				"content": "<p>Mounting a willing creature that is at least one size larger than you costs half your movement. The mount must be within 5 feet, and you can't mount if the creature is unwilling or already has a rider.</p>",
+				"content": "<ul><li><p>A mount must be at least one size larger than you.</p></li><li><p>While mounted, you occupy the same space as your mount.</p></li><li><p>Mounting costs half your movement.</p></li><li><p>Generally, a mount can carry one or two passengers of one size smaller, or more if the passengers are smaller than that. If there are more than 1 passenger, the mount acts on the initiative of the one driving the mount.</p></li></ul>",
 				"format": 1
 			},
 			"video": {
@@ -364,7 +364,7 @@
 			"image": {},
 			"text": {
 				"markdown": "",
-				"content": "<p>Dismounting costs half your movement and places you within 5 feet of the mount. If your mount is knocked &amp;reference[prone apply=false]{prone}, you can use your reaction to dismount, landing on your feet within 5 feet; otherwise you fall prone within 5 feet of it.</p>",
+				"content": "<ul><li><p>Dismounting costs half your movement and places you in a space of your choice within 5 ft. of the mount.</p></li><li><p>If you or the mount dies or falls &amp;reference[prone apply=false]{prone}, or if you are pushed or become &amp;reference[incapacitated apply=false]{incapacitated}, you fall prone in a space of your choice within 5 ft. of the mount.</p></li><li><p>If you are &amp;reference[incapacitated apply=false]{incapacitated} or dismount for any reason, the mount takes its own turn after your initiative count.</p></li></ul>",
 				"format": 1
 			},
 			"video": {
@@ -389,7 +389,7 @@
 			"image": {},
 			"text": {
 				"markdown": "",
-				"content": "<p>A controlled mount acts on your initiative. It can move and take the Dash, Disengage, or Dodge action, while you use your own actions normally. An independent mount rolls its own initiative and moves as it wishes, potentially requiring you to guide it with animal handling checks.</p>",
+				"content": "<p>Any time you're mounting a creature, the creature is either trained or untrained.</p><h4>Untrained Mounts</h4><ul><li><p>You must &amp;reference[grappling]{grapple} the mount, and you may need to roll &amp;reference[animalhandling]{animal handling} checks to keep the mount going in the general direction you want.</p></li><li><p>The mount rolls its own &amp;reference[initiative]{initiative} and generally does what its instincts tell it to.</p></li></ul><h4>Trained Mounts</h4><ul><li><p>The mount does not roll initiative, instead acting as part of your turn.</p></li><li><p>You can replace one of your attacks every turn with one of the mount's attacks if you want.</p></li><li><p>You use your movement on your turn to move the mount up to its speed. If you &amp;reference[dash]{dash} or &amp;reference[disengage]{disengage}, so does your mount.</p></li></ul><p>See the @UUID[Compendium.elkan5e.elkan5e-class-features.Item.fP3TVbRJ1PMTJdXK]{Mounted Combat Fighting Style} if you want to be more specialized in fighting while riding a mount.</p>",
 				"format": 1
 			},
 			"video": {
@@ -402,6 +402,56 @@
 			},
 			"category": null,
 			"_key": "!journal.pages!zt8Y2LavXmFfCg6k.f6db56ff5ad94d85"
+		},
+		{
+			"name": "Hovering",
+			"type": "rule",
+			"_id": "Hv7rQm2LxT9sKe4B",
+			"title": {
+				"level": 1,
+				"show": true
+			},
+			"image": {},
+			"text": {
+				"markdown": "",
+				"content": "<p>Used to fly. A hovering creature doesn't fall if their speed is reduced to 0, but they do fall if they become &amp;reference[incapacitated apply=false]{incapacitated}.</p>",
+				"format": 1
+			},
+			"video": {
+				"controls": true,
+				"volume": 0.5
+			},
+			"src": null,
+			"system": {
+				"type": "rule"
+			},
+			"category": null,
+			"_key": "!journal.pages!zt8Y2LavXmFfCg6k.Hv7rQm2LxT9sKe4B"
+		},
+		{
+			"name": "Burrowing",
+			"type": "rule",
+			"_id": "Bw3nZk8PdY6uGc1J",
+			"title": {
+				"level": 1,
+				"show": true
+			},
+			"image": {},
+			"text": {
+				"markdown": "",
+				"content": "<p>Used when traveling through sand, dirt, and other terrestrial material. Does not allow you to travel through hard materials like stone. Without a burrowing speed, burrowing takes minutes or hours.</p>",
+				"format": 1
+			},
+			"video": {
+				"controls": true,
+				"volume": 0.5
+			},
+			"src": null,
+			"system": {
+				"type": "rule"
+			},
+			"category": null,
+			"_key": "!journal.pages!zt8Y2LavXmFfCg6k.Bw3nZk8PdY6uGc1J"
 		}
 	],
 	"categories": [],

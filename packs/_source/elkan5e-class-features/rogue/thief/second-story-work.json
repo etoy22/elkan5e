@@ -6,7 +6,7 @@
 	"img": "icons/sundries/survival/rope-coiled-thick-yellow.webp",
 	"system": {
 		"description": {
-			"value": "<p>You gain a &reference[climbing]{Climbing} speed and a &reference[swimming]{Swimming} speed equal to your walking speed.</p>",
+			"value": "<p>You gain a &amp;reference[climbing]{Climbing} speed equal to your walking speed.</p>",
 			"chat": ""
 		},
 		"source": {
@@ -50,13 +50,11 @@
 						"key": "system.attributes.movement.speeds.climb",
 						"value": "@attributes.movement.speeds.walk",
 						"priority": 25,
-						"type": "add"
-					},
-					{
-						"key": "system.attributes.movement.speeds.swim",
-						"value": "@attributes.movement.speeds.walk",
-						"priority": 25,
-						"type": "add"
+						"type": "add",
+						"phase": "initial",
+						"_id": "xa41MagptXLhhvRN",
+						"conditions": "{}",
+						"replacement": ""
 					}
 				]
 			},
@@ -80,7 +78,9 @@
 					"stackable": "noneName",
 					"durationExpression": "",
 					"macroRepeat": "none",
-					"specialDuration": []
+					"specialDuration": [],
+					"disableCondition": "",
+					"expiryMode": "default"
 				}
 			},
 			"start": null,

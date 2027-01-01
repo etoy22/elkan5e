@@ -366,3 +366,20 @@ test("Embedded items and effects in pack sources are keyed to the document holdi
 	}
 	assert.deepEqual(wrong, []);
 });
+
+test("Spells only list materials that their description lists", () => {
+	const mismatched = [];
+	for (const filePath of walkJsonFiles(join(packsRoot, "elkan5e-spells"))) {
+		const { name, type, system } = JSON.parse(readFileSync(filePath, "utf8"));
+		if (type !== "spell") continue;
+		const described = /<strong>\s*(?:Optional )?Materials?:/i.test(
+			system.description?.value ?? "",
+		);
+		if (Boolean(system.materials?.value) !== described) mismatched.push(name);
+	}
+	assert.deepEqual(
+		mismatched,
+		[],
+		"Free components belong in the flavor text, not in the materials",
+	);
+});

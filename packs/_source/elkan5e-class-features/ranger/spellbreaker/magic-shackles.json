@@ -10,7 +10,7 @@
 				"type": "save",
 				"_id": "dDQyaL14AyTmOKyn",
 				"activation": {
-					"type": "bonus",
+					"type": "once",
 					"value": null,
 					"override": false,
 					"condition": ""
@@ -20,13 +20,7 @@
 						"allowed": false
 					},
 					"spellSlot": true,
-					"targets": [
-						{
-							"type": "itemUses",
-							"value": "1",
-							"target": ""
-						}
-					]
+					"targets": []
 				},
 				"description": {
 					"chatFlavor": ""
@@ -39,14 +33,20 @@
 				},
 				"effects": [
 					{
-						"_id": "BuHWEcTMu6q3qmld"
+						"_id": "BuHWEcTMu6q3qmld",
+						"uuid": null,
+						"onSave": false,
+						"level": {
+							"min": null,
+							"max": null
+						}
 					}
 				],
 				"range": {
 					"override": false,
 					"units": "ft",
 					"special": "",
-					"value": "60"
+					"value": "120"
 				},
 				"target": {
 					"template": {
@@ -69,20 +69,38 @@
 					"max": ""
 				},
 				"damage": {
-					"parts": [],
+					"parts": [
+						{
+							"custom": {
+								"enabled": true,
+								"formula": "@scale.spellbreaker.magic-shackles-damage"
+							},
+							"number": 1,
+							"denomination": 6,
+							"bonus": "",
+							"modifiers": [],
+							"types": [
+								"force"
+							],
+							"scaling": {
+								"number": 1
+							}
+						}
+					],
 					"critical": {
 						"allow": false
 					},
-					"onSave": "none"
+					"onSave": "full"
 				},
 				"save": {
 					"ability": [
-						"dex"
+						"con"
 					],
 					"dc": {
 						"calculation": "spellcasting",
 						"formula": ""
-					}
+					},
+					"bonus": ""
 				},
 				"useConditionText": "",
 				"useConditionReason": "",
@@ -126,7 +144,14 @@
 				"img": "",
 				"appliedEffects": [
 					"BuHWEcTMu6q3qmld"
-				]
+				],
+				"visibility": {
+					"level": {
+						"min": null,
+						"max": null
+					},
+					"identifier": ""
+				}
 			}
 		},
 		"uses": {
@@ -137,10 +162,10 @@
 					"type": "recoverAll"
 				}
 			],
-			"max": "3"
+			"max": ""
 		},
 		"description": {
-			"value": "<p><strong>Bonus Action</strong> - 1 Creature (60 ft.) - 1 Minute - Magical - 3/Short Rest</p><p><strong>[[/save dexterity]]{Dexterity Save}</strong></p><ul><li><p><strong>Failure:</strong> Target's speed is halved, and they cannot teleport. Target rolls again at end of their turns, ending effect on success.</p></li><li><p><strong>Success:</strong> No effect.</p></li></ul>",
+			"value": "<p><strong>Bonus Action</strong> - 1 Creature (120 ft.) - 1 Minute - Magical</p><p><em>Trigger: You damage a creature who you have marked with @UUID[Compendium.elkan5e.elkan5e-class-features.Item.HPrjgPXLsDRBbfsD]{Mark for Death.}.</em></p><p><strong>Constitution Save</strong></p><ul><li><p><strong>Failure:</strong> Target takes 1d6 force damage*, their speed is halved, and they are siphoned. Target rolls again at end of their turns, ending effect on success.</p></li><li><p><strong>Success:</strong> Target takes 1d6 force damage.</p></li></ul><p><em>*At level 11, this damage increases to 1d12.</em></p>",
 			"chat": ""
 		},
 		"identifier": "magic-shackles",
@@ -204,7 +229,9 @@
 			},
 			"description": "",
 			"tint": "#ffffff",
-			"statuses": [],
+			"statuses": [
+				"siphoned"
+			],
 			"flags": {
 				"dae": {
 					"enableCondition": "",
@@ -216,7 +243,9 @@
 					"stackable": "multi",
 					"durationExpression": "",
 					"macroRepeat": "none",
-					"specialDuration": []
+					"specialDuration": [],
+					"applicationMode": "default",
+					"expiryMode": "default"
 				}
 			},
 			"start": null,
