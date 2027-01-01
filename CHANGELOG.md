@@ -131,7 +131,7 @@
 - Adamantine, Cold Iron, and Silver Pikes have the Heavy property, like the regular Pike. An Adamantine Pike is 210 gold instead of 110, and Cold Iron and Silver Pikes are 110 gold instead of 60.
 - Adamantine, Cold Iron, and Silver Greatclubs now have their material's property.
 - Quarterstaffs deal 1d8 damage instead of 1d6, including the Adamantine, Cold Iron, Silver, and +1 to +3 versions.
-- These firearms have the Concussive property: Musket, Musket +1 to +3, Pistol, Pistol +2, and Pistol +3.
+- The Musket and Pistol have the Concussive property, including the +1 to +3 versions.
 - Leather Armor +2 costs 2,160 gold instead of 2,020.
 
 ## Rules References
